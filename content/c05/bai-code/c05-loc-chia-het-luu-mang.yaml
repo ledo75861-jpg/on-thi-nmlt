@@ -1,0 +1,70 @@
+id: c05-loc-chia-het-luu-mang
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: Lọc các số chia hết cho 7 và chia 6 dư 3, lưu vào mảng
+muc: "5.4"
+the: c05-code-tong-while
+do_kho: 2
+nguon: { loai: de-cu, chi_tiet: "Đề HK182, câu 22 (giữ khuôn đề, bỏ phần cần mảng)" }
+de: |
+  Nhập số nguyên N (N ≤ 1000). Tìm tất cả các số nguyên từ 1 đến N thỏa **cả hai** điều kiện: chia hết cho 7 và chia 6 dư 3. Lưu các số tìm được vào một mảng, theo thứ tự tăng dần.
+
+  In ra màn hình:
+  - Dòng 1: số lượng các số tìm được.
+  - Dòng 2: tổng các số tìm được.
+  - Dòng 3: các số tìm được, cách nhau một dấu cách. **Nếu không có số nào thì không in dòng 3.**
+
+  Ví dụ: với N = 100, các số tìm được là 21 và 63, nên in:
+  ```
+  2
+  84
+  21 63
+  ```
+khung: |
+  #include <stdio.h>
+  int main() {
+      int n;
+      int a[1000];
+      int dem = 0;
+      scanf("%d", &n);
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+  - "Duyệt i từ 1 đến n bằng vòng for. Số i chia hết cho 7 khi `i % 7 == 0`; chia 6 dư 3 khi `i % 6 == 3`."
+  - "Mỗi khi i thỏa cả hai điều kiện, ghi i vào `a[dem]` rồi tăng `dem` thêm 1. Biến dem vừa là số lượng đã lưu, vừa là vị trí trống kế tiếp của mảng."
+  - "In dem, rồi tính tổng bằng một vòng for chạy từ 0 đến dem - 1. Chỉ in dòng thứ ba khi dem > 0."
+loi_giai: |
+  #include <stdio.h>
+  int main() {
+      int n;
+      int a[1000];
+      int dem = 0, tong = 0, i;
+      scanf("%d", &n);
+      for (i = 1; i <= n; i++) {
+          if (i % 7 == 0 && i % 6 == 3) {
+              a[dem] = i;
+              dem++;
+          }
+      }
+      for (i = 0; i < dem; i++)
+          tong += a[i];
+      printf("%d\n%d\n", dem, tong);
+      for (i = 0; i < dem; i++) {
+          if (i > 0) printf(" ");
+          printf("%d", a[i]);
+      }
+      if (dem > 0) printf("\n");
+      return 0;
+  }
+giai_thich: |
+  Vòng for đầu tiên duyệt i từ 1 đến n và lưu mọi số thỏa điều kiện vào a, đồng thời dem đếm số phần tử. Vòng thứ hai cộng các phần tử của mảng để có tổng. Vòng thứ ba in mảng; dấu cách chỉ in trước phần tử thứ hai trở đi để không thừa dấu cách ở cuối. Khi dem = 0, vòng thứ ba không chạy nên không in gì.
+test:
+  - { vao: "100", ra: "2\n84\n21 63" }
+  - { vao: "200", ra: "5\n525\n21 63 105 147 189" }
+  - { vao: "0", ra: "0\n0", an: true, bien: "N = 0" }
+  - { vao: "1", ra: "0\n0", an: true, bien: "N = 1" }
+  - { vao: "-10", ra: "0\n0", an: true, bien: "N âm" }
+  - { vao: "20", ra: "0\n0", an: true, bien: "chưa có số nào (số đầu tiên là 21)" }
+  - { vao: "21", ra: "1\n21\n21", an: true, bien: "số cuối cùng của khoảng đúng bằng N" }
+  - { vao: "1000", ra: "24\n12096\n21 63 105 147 189 231 273 315 357 399 441 483 525 567 609 651 693 735 777 819 861 903 945 987", an: true, bien: "N lớn nhất" }

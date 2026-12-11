@@ -1,0 +1,57 @@
+id: c05-tong-chia-het-khong-chia-het
+loai: ham
+nhom: luyen-tap
+tieu_de: Tổng các số chia hết cho a nhưng không chia hết cho b
+muc: "5.2"
+the: c05-code-tong-while
+do_kho: 1
+nguon: { loai: de-cu, chi_tiet: "Đề HK171, câu 20 (điền chỗ trống: chia hết cho 2 nhưng không chia hết cho 4; đã tổng quát hóa)" }
+de: |
+  Viết hàm `int tongChiaHet(int n, int a, int b)` trả về **tổng các số nguyên từ 1 đến n** thỏa cả hai điều kiện: chia hết cho `a` và **không** chia hết cho `b`.
+
+  Ví dụ: `tongChiaHet(50, 2, 4)` là tổng các số chẵn từ 1 đến 50 không chia hết cho 4, tức 2 + 6 + 10 + ... + 50 = 338.
+
+  Lưu ý: a và b đều là số nguyên dương. Nếu n < 1 thì không có số nào, trả về 0. Kết quả đủ nhỏ để chứa trong `int`.
+chuong_trinh: |
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int n, a, b;
+      scanf("%d %d %d", &n, &a, &b);
+      printf("%d\n", tongChiaHet(n, a, b));
+      return 0;
+  }
+khung: |
+  int tongChiaHet(int n, int a, int b) {
+      int tong = 0;
+      int i;
+      for (i = 1; i <= n; i++) {
+          // Điền điều kiện vào đây: i chia hết cho a và i không chia hết cho b
+      }
+      return tong;
+  }
+goi_y:
+  - "Số i chia hết cho a khi `i % a == 0` (`%` là phép chia lấy số dư)."
+  - "Không chia hết cho b là `i % b != 0`. Hai điều kiện đồng thời cần nối với nhau bằng `&&` (và)."
+  - "Trong thân vòng for, nếu điều kiện đúng thì cộng i vào tong: `tong += i;`."
+loi_giai: |
+  int tongChiaHet(int n, int a, int b) {
+      int tong = 0;
+      int i;
+      for (i = 1; i <= n; i++) {
+          if (i % a == 0 && i % b != 0)
+              tong += i;
+      }
+      return tong;
+  }
+giai_thich: |
+  Vòng for duyệt mọi i từ 1 đến n. Với mỗi i, nếu `i % a == 0` (chia hết cho a) và `i % b != 0` (không chia hết cho b) thì cộng i vào tong. Khi n < 1, điều kiện `i <= n` sai ngay từ đầu nên thân không chạy và tong giữ nguyên 0.
+test:
+  - { vao: "50 2 4", ra: "338" }
+  - { vao: "10 3 9", ra: "9" }
+  - { vao: "0 2 4", ra: "0", an: true, bien: "n = 0" }
+  - { vao: "1 1 2", ra: "1", an: true, bien: "n = 1, số 1 chia hết cho 1 và không chia hết cho 2" }
+  - { vao: "1 2 4", ra: "0", an: true, bien: "n = 1, không có số nào chia hết cho 2" }
+  - { vao: "-7 2 4", ra: "0", an: true, bien: "n âm" }
+  - { vao: "12 2 2", ra: "0", an: true, bien: "a = b: chia hết cho a thì cũng chia hết cho b" }
+  - { vao: "100 7 5", ra: "630", an: true, bien: "kiểm tra nhiều số cùng lúc" }
