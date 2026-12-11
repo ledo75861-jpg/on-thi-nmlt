@@ -96,26 +96,51 @@ function kiemKhoiCode(k, noi, loi, viec, the) {
       }
     }
   }
-  if (k.kiem_tra !== undefined) kiemTruong(k.kiem_tra, ['chuong_trinh'], [], noi + ' > kiem_tra', loi);
-  const chuongTrinh = k.kiem_tra?.chuong_trinh;
-  const chayDuoc = coMain(k.code) || chuongTrinh;
-  if (k.output !== undefined && !chayDuoc) loi.them(noi, 'có "output" nhưng code không có hàm main; thêm kiem_tra.chuong_trinh chứa {{CODE}} để chạy kiểm');
+  // Code trong thẻ phải hiện đủ chương trình đã chạy (kể cả printf), để người học thấy số nào là của biến nào.
+  // Vì vậy thẻ không dùng khuôn kiem_tra.chuong_trinh; khuôn đó chỉ dành cho câu hỏi.
+  if (k.kiem_tra !== undefined) loi.them(noi, 'code trong thẻ không dùng kiem_tra.chuong_trinh: hãy viết đủ chương trình (có main và printf) để người học thấy kết quả đến từ đâu');
+  const chayDuoc = coMain(k.code);
+  if (k.output !== undefined && !chayDuoc) loi.them(noi, 'có "output" thì code phải là chương trình đầy đủ có main và dòng printf in ra kết quả đó');
   if (coMain(k.code) && k.output === undefined) loi.them(noi, 'code có hàm main thì phải ghi "output" (kết quả chạy gcc) để kiểm');
   if (k.chay_thu && !coMain(k.code)) loi.them(noi, '"chay_thu: true" cần code là chương trình đầy đủ có main');
   if (k.output !== undefined && chayDuoc) {
     try {
       const de = (the.khoi ?? []).map((x) => x?.md ?? x?.giai_thich ?? '').join('\n');
-      viec.push({ noi, de, chayThu: !!k.chay_thu, nguon: ghepChuongTrinh(k.code, chuongTrinh), stdin: k.stdin ?? '', mong: String(k.output), kieu: 'output' });
+      viec.push({ noi, de, chayThu: !!k.chay_thu, nguon: k.code, stdin: k.stdin ?? '', mong: String(k.output), kieu: 'output' });
     } catch (e) {
       loi.them(noi, e.message);
     }
   }
 }
 
+// Ước số dòng thẻ chiếm khi hiện: chữ 70 ký tự một dòng, code một dòng một dòng, hình khoảng 12 dòng.
+// Một màn hình laptop (1440×900) chứa khoảng 30 dòng như vậy.
+const DAI_THE_NEN = 32;
+const DAI_THE_TOI_DA = 45;
+export function uocDoDaiThe(t) {
+  const dongChu = (s) => String(s ?? '').trim().split('\n').reduce((a, l) => a + Math.max(1, Math.ceil(l.length / 70)), 0);
+  const dongCode = (k) => String(k.code).trimEnd().split('\n').length + (k.output != null ? 2 + String(k.output).split('\n').length : 0) + (k.dong ? 3 : 0) + 1;
+  let n = 3;
+  for (const k of t.khoi ?? []) {
+    if (!k) continue;
+    if (k.bay !== undefined) n += 2 + dongChu(k.giai_thich) + (k.code != null ? dongCode(k) : 0);
+    else if (k.hinh !== undefined) n += 12;
+    else if (k.code !== undefined) n += dongCode(k);
+    else if (k.md !== undefined) n += dongChu(k.md) + 1;
+  }
+  return n;
+}
+
 function kiemThe(t, noi, ch, loi, viec) {
   if (!kiemTruong(t, ['id', 'muc', 'tieu_de', 'loai', 'khoi'], [], noi, loi)) return;
   if (!LOAI_THE.includes(t.loai)) loi.them(noi, `loai phải là một trong: ${LOAI_THE.join(', ')}`);
   if (!Array.isArray(t.khoi) || !t.khoi.length) return loi.them(noi, '"khoi" phải là danh sách khối nội dung, không rỗng');
+  // Mỗi thẻ một ý, dài khoảng một màn hình laptop; mỗi bẫy một thẻ.
+  const soBay = t.khoi.filter((k) => k?.bay !== undefined).length;
+  if (soBay > 1) loi.them(noi, `thẻ có ${soBay} bẫy; mỗi thẻ chỉ một bẫy, tách thành ${soBay} thẻ`);
+  const dai = uocDoDaiThe(t);
+  if (dai > DAI_THE_TOI_DA) loi.them(noi, `thẻ quá dài (ước khoảng ${dai} dòng, tối đa ${DAI_THE_TOI_DA}, khoảng một màn hình laptop); tách thành nhiều thẻ, mỗi thẻ một ý`);
+  else if (dai > DAI_THE_NEN) loi.canh(noi, `thẻ hơi dài (ước khoảng ${dai} dòng, nên dưới ${DAI_THE_NEN}); cân nhắc tách thẻ`);
   t.khoi.forEach((k, i) => {
     const nk = `${noi} > khoi[${i}]`;
     // Loại khối: bay > hinh > code > md (khối bay có thể có code bên trong).
@@ -125,7 +150,7 @@ function kiemThe(t, noi, ch, loi, viec) {
       kiemTruong(k, ['md'], [], nk, loi);
       if (/```/.test(k.md)) loi.them(nk, 'không viết code trong khối md; dùng khối code riêng để code được tô màu và kiểm bằng gcc');
     } else if (loai[0] === 'code') {
-      kiemTruong(k, ['code'], ['dong', 'stdin', 'output', 'kiem_tra', 'chay_thu', 'tieu_de'], nk, loi);
+      kiemTruong(k, ['code'], ['dong', 'stdin', 'output', 'chay_thu', 'tieu_de'], nk, loi);
       kiemKhoiCode(k, nk, loi, viec, t);
     } else if (loai[0] === 'hinh') {
       kiemTruong(k, ['hinh', 'chu_thich'], [], nk, loi);
@@ -136,7 +161,7 @@ function kiemThe(t, noi, ch, loi, viec) {
       if (so && !(truoc?.md && truoc.md.includes('Hình ' + so)))
         loi.them(nk, `hình phải đặt ngay sau đoạn md nhắc tới "Hình ${so}"`);
     } else {
-      kiemTruong(k, ['bay', 'giai_thich'], ['code', 'output', 'stdin', 'kiem_tra', 'nguon', 'dong'], nk, loi);
+      kiemTruong(k, ['bay', 'giai_thich'], ['code', 'output', 'stdin', 'nguon', 'dong', 'chay_thu'], nk, loi);
       if (k.code !== undefined) kiemKhoiCode(k, nk, loi, viec, t);
     }
   });

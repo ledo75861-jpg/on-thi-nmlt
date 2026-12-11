@@ -59,7 +59,8 @@ Thứ tự nên là: khái niệm, cú pháp → code mẫu giải thích từng
   loai: khai-niem          # khai-niem | code-mau | bay | mo-rong | tom-tat
   khoi:                    # các khối nội dung, hiện theo thứ tự
     - md: |
-        **Vòng lặp** là ... (Markdown; không viết code trong khối md)
+        Muốn in 1, 2, 3 mà không viết ba lệnh printf thì làm thế nào?   (mở đầu bằng câu hỏi đời thường)
+        **Vòng for** là ... (Markdown; không viết code trong khối md)
         Hình 5.1 cho thấy thứ tự chạy của for.
     - hinh: hinh/for.svg
       chu_thich: Hình 5.1. Thứ tự chạy của vòng for
@@ -72,29 +73,57 @@ Thứ tự nên là: khái niệm, cú pháp → code mẫu giải thích từng
         }
       output: "1 2 3 "     # BẮT BUỘC nếu code có main; script so với gcc
       stdin: "..."         # nếu chương trình đọc dữ liệu
-      chay_thu: true       # hiện nút "Chạy thử" (chạy bằng trình chạy của trang)
+      chay_thu: true       # cho người học sửa code trong thẻ rồi chạy (trình chạy của trang)
       dong:                # giải thích từng dòng; người học bấm ← → để đi qua
         - dong: 3
           y: Biến i bắt đầu bằng 1 ...
         - dong: "4-5"
           y: ...
-    - bay: Dấu chấm phẩy ngay sau for        # khối "bẫy hay gặp"
+```
+
+Thẻ bẫy: **mỗi thẻ một bẫy**, code là chương trình đầy đủ có dòng printf in ra kết quả.
+
+```yaml
+- id: c05-bay-cham-phay-sau-for
+  muc: "5.2"
+  tieu_de: Dấu chấm phẩy ngay sau `for`
+  loai: bay
+  khoi:
+    - bay: Dấu chấm phẩy ngay sau ngoặc của for
       code: |
-        for (i = 0; i < 5; i++);
-      kiem_tra:            # code là một đoạn, không có main: cắm vào chương trình này để chạy kiểm
-        chuong_trinh: |
-          #include <stdio.h>
-          int main() { int i; {{CODE}} printf("%d", i); return 0; }
+        #include <stdio.h>
+        int main() {
+            int i;
+            for (i = 0; i < 5; i++);
+            printf("%d", i);
+            return 0;
+        }
       output: "5"
+      chay_thu: true
       giai_thich: |
         Dấu `;` là một lệnh rỗng ...
       nguon: Quiz 4, câu 3   # bẫy lấy từ đề cũ/quiz thì ghi nguồn
 ```
 
-Quy tắc:
+Quy tắc (script kiểm những gì kiểm được; phần còn lại người soạn tự kiểm):
+- **Mỗi thẻ một ý, dài khoảng một màn hình laptop.** Script ước độ dài thẻ (chữ 70 ký tự một dòng,
+  code một dòng một dòng, hình khoảng 12 dòng): trên 32 dòng thì cảnh báo, trên 45 dòng thì báo lỗi.
+  Ý lớn thì tách thành nhiều thẻ liên tiếp. Ví dụ thẻ mở đầu chương 5 tách thành 3 thẻ: vòng lặp là gì
+  và các phần của nó / while và do-while kèm Hình 5.1 / hai chương trình so sánh.
+- **Mỗi thẻ bẫy chỉ một bẫy** (script báo lỗi nếu một thẻ có từ 2 khối `bay`).
+- **Code trong thẻ phải hiện đủ phần đã chạy, kể cả dòng printf**, để người đọc thấy số nào là của biến
+  nào. Code có `output` phải là chương trình đầy đủ có `main`; thẻ không dùng `kiem_tra.chuong_trinh`
+  (khuôn này chỉ dành cho câu hỏi, nơi đề thi thật cũng cho một đoạn lệnh).
 - Khối `hinh` phải đặt **ngay sau** khối `md` nhắc đúng "Hình <số>" đó; `chu_thich` bắt đầu bằng "Hình <số>".
-- Code có `main` thì phải có `output`; đoạn code không có `main` mà muốn ghi kết quả thì thêm `kiem_tra.chuong_trinh` chứa `{{CODE}}`.
+  Chú thích chỉ nằm ở `chu_thich`, **không vẽ lại chú thích bên trong file hình**.
+- **Nhãn trong hình dùng đúng tên như trong chữ** (và đúng thuật ngữ slide), và hình vẽ đủ mọi phần
+  mà chữ nhắc tới. Chữ nói "ba phần Khởi động, Thân, Điều khiển" thì hình phải có ba khối mang đúng ba tên đó.
+- **Thẻ khái niệm mở đầu bằng một câu hỏi đời thường** mà khái niệm đó trả lời, rồi mới tới định nghĩa.
+  Ví dụ: "Muốn máy làm một việc 100 lần mà không phải viết 100 dòng thì làm thế nào?"
 - `output` là kết quả của gcc 64-bit. Script chạy gcc, clang và trình chạy của trang; khác nhau là lỗi.
+- `chay_thu: true` cho người học sửa code ngay trong thẻ (ví dụ thay số) rồi chạy. Nên bật cho code mẫu
+  mà đổi số sẽ thấy điều thú vị.
+- Tiêu đề thẻ, tiêu đề bẫy được viết bằng Markdown một dòng: code trong tiêu đề đặt trong dấu `` ` ``.
 
 ## 5. Câu hỏi (`cau-hoi.yaml`)
 
@@ -235,6 +264,9 @@ giống hệt (`npm run so-sanh-wasm`). Chỗ khác:
 - Dùng lại kết quả của thẻ trước thì nhắc lại kết quả đó ngay tại chỗ, không chỉ ghi "xem thẻ trước".
 - Hình đặt ngay sau đoạn chữ nói về nó, dùng đúng tên và số như trong đoạn chữ.
 - Công thức phức tạp không viết dồn trên một dòng.
+- Thẻ khái niệm mở đầu bằng một câu hỏi đời thường mà khái niệm trả lời, rồi mới định nghĩa.
+- Mỗi thẻ một ý, khoảng một màn hình laptop; mỗi bẫy một thẻ; code trong thẻ hiện đủ, kể cả printf.
+- Nhãn trong hình đúng tên như trong chữ, vẽ đủ các phần chữ nhắc tới.
 
 Mẹo YAML: chuỗi có dấu `:`, `#`, `{`, `,` (trong dạng `{ a: b }`) hoặc bắt đầu bằng `*`, `"`, `'`, `%`, `@`
 thì đặt trong dấu nháy kép; văn bản nhiều dòng và code dùng `|`.

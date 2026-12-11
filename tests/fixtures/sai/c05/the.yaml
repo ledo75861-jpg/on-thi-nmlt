@@ -4,3 +4,61 @@
   loai: khai-niem
   khoi:
     - md: Nội dung.
+- id: c05-the-hai-bay
+  muc: "5.1"
+  tieu_de: Hai bẫy trong một thẻ
+  loai: bay
+  khoi:
+    - bay: Bẫy một
+      code: |
+        for (i = 0; i < 5; i++);
+      output: "5"
+      giai_thich: Đoạn code không có main và printf.
+    - bay: Bẫy hai
+      giai_thich: Bẫy thứ hai.
+- id: c05-the-qua-dai
+  muc: "5.1"
+  tieu_de: Thẻ quá dài
+  loai: khai-niem
+  khoi:
+    - md: |
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.
+        Một dòng chữ dài để làm thẻ vượt quá một màn hình laptop, lặp lại nhiều lần cho đủ độ dài cần kiểm.

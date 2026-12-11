@@ -30,11 +30,13 @@
           y: In giá trị i và một dấu cách.
     - bay: Dấu chấm phẩy sau for
       code: |
-        for (i = 0; i < 5; i++);
-      kiem_tra:
-        chuong_trinh: |
-          #include <stdio.h>
-          int main() { int i; {{CODE}} printf("%d", i); return 0; }
+        #include <stdio.h>
+        int main() {
+            int i;
+            for (i = 0; i < 5; i++);
+            printf("%d", i);
+            return 0;
+        }
       output: "5"
       giai_thich: Dấu `;` ngay sau ngoặc là một lệnh rỗng, nên thân vòng lặp là lệnh rỗng; khi thoát vòng, i bằng 5.
       nguon: Quiz 4 (thử)
