@@ -1,24 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" width="640" height="330" role="img" aria-label="Lưu đồ while và do-while" font-family="sans-serif" font-size="15" fill="none" stroke="currentColor" stroke-width="2">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 370" width="700" height="370" role="img" aria-label="Lưu đồ vòng lặp while và do-while" font-family="sans-serif" font-size="15" fill="none" stroke="currentColor" stroke-width="2">
   <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
-  <text x="80" y="22" fill="currentColor" stroke="none" font-weight="bold">while</text>
-  <text x="400" y="22" fill="currentColor" stroke="none" font-weight="bold">do-while</text>
+  <g fill="currentColor" stroke="none" font-weight="bold"><text x="120" y="24" text-anchor="middle">while</text><text x="480" y="24" text-anchor="middle">do-while</text></g>
   <!-- while -->
-  <rect x="40" y="36" width="120" height="36" rx="6"/><text x="100" y="60" text-anchor="middle" fill="currentColor" stroke="none">Khởi động</text>
-  <path d="M100 72V100" marker-end="url(#m)"/>
-  <path d="M100 100L160 130L100 160L40 130Z"/><text x="100" y="135" text-anchor="middle" fill="currentColor" stroke="none">Điều kiện?</text>
-  <path d="M100 160V200" marker-end="url(#m)"/><text x="108" y="184" fill="currentColor" stroke="none">Đúng</text>
-  <rect x="40" y="200" width="120" height="36" rx="6"/><text x="100" y="224" text-anchor="middle" fill="currentColor" stroke="none">Thân</text>
-  <path d="M40 218H20V130H40" marker-end="url(#m)"/>
-  <path d="M160 130H230" marker-end="url(#m)"/><text x="172" y="122" fill="currentColor" stroke="none">Sai</text>
-  <rect x="230" y="112" width="70" height="36" rx="6"/><text x="265" y="136" text-anchor="middle" fill="currentColor" stroke="none">Thoát</text>
+  <rect x="60" y="40" width="120" height="36" rx="6"/>
+  <path d="M120 76V103" marker-end="url(#m)"/>
+  <path d="M120 103L190 135L120 167L50 135Z" stroke-width="4"/>
+  <path d="M120 167V200" marker-end="url(#m)"/>
+  <rect x="60" y="200" width="120" height="36" rx="6"/>
+  <path d="M120 236V264" marker-end="url(#m)"/>
+  <rect x="35" y="264" width="170" height="36" rx="6" stroke-width="4"/>
+  <path d="M35 282H18V135H50" marker-end="url(#m)"/>
+  <path d="M190 135H250" marker-end="url(#m)"/>
+  <rect x="250" y="117" width="70" height="36" rx="6"/>
+  <g fill="currentColor" stroke="none" text-anchor="middle">
+    <text x="120" y="64">Khởi động</text><text x="120" y="140">Điều kiện?</text><text x="120" y="224">Thân</text><text x="120" y="288">Đổi biến điều khiển</text><text x="285" y="141">Thoát</text>
+    <text x="144" y="188" text-anchor="start">Đúng</text><text x="200" y="125" text-anchor="start">Sai</text>
+  </g>
   <!-- do-while -->
-  <rect x="360" y="36" width="120" height="36" rx="6"/><text x="420" y="60" text-anchor="middle" fill="currentColor" stroke="none">Khởi động</text>
-  <path d="M420 72V100" marker-end="url(#m)"/>
-  <rect x="360" y="100" width="120" height="36" rx="6"/><text x="420" y="124" text-anchor="middle" fill="currentColor" stroke="none">Thân</text>
-  <path d="M420 136V164" marker-end="url(#m)"/>
-  <path d="M420 164L480 194L420 224L360 194Z"/><text x="420" y="199" text-anchor="middle" fill="currentColor" stroke="none">Điều kiện?</text>
-  <path d="M360 194H340V118H360" marker-end="url(#m)"/><text x="296" y="186" fill="currentColor" stroke="none">Đúng</text>
-  <path d="M480 194H550" marker-end="url(#m)"/><text x="492" y="186" fill="currentColor" stroke="none">Sai</text>
-  <rect x="550" y="176" width="70" height="36" rx="6"/><text x="585" y="200" text-anchor="middle" fill="currentColor" stroke="none">Thoát</text>
-  <text x="320" y="300" text-anchor="middle" fill="currentColor" stroke="none">while kiểm tra điều kiện trước thân; do-while kiểm tra sau thân.</text>
+  <rect x="420" y="40" width="120" height="36" rx="6"/>
+  <path d="M480 76V100" marker-end="url(#m)"/>
+  <rect x="420" y="100" width="120" height="36" rx="6"/>
+  <path d="M480 136V164" marker-end="url(#m)"/>
+  <rect x="395" y="164" width="170" height="36" rx="6" stroke-width="4"/>
+  <path d="M480 200V228" marker-end="url(#m)"/>
+  <path d="M480 228L550 260L480 292L410 260Z" stroke-width="4"/>
+  <path d="M410 260H378V118H420" marker-end="url(#m)"/>
+  <path d="M550 260H610" marker-end="url(#m)"/>
+  <rect x="610" y="242" width="70" height="36" rx="6"/>
+  <g fill="currentColor" stroke="none" text-anchor="middle">
+    <text x="480" y="64">Khởi động</text><text x="480" y="124">Thân</text><text x="480" y="188">Đổi biến điều khiển</text><text x="480" y="265">Điều kiện?</text><text x="645" y="266">Thoát</text>
+    <text x="330" y="250" text-anchor="start">Đúng</text><text x="560" y="250" text-anchor="start">Sai</text>
+  </g>
+  <g fill="currentColor" stroke="none" text-anchor="middle"><text x="350" y="350">Nét đậm là phần Điều khiển: kiểm tra điều kiện lặp và đổi biến điều khiển.</text></g>
 </svg>

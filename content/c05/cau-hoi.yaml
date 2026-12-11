@@ -1,7 +1,7 @@
 # ---------- TRẮC NGHIỆM ----------
 - id: c05-tn-while-do-while
   loai: trac-nghiem
-  the: c05-vong-lap-tong-quan
+  the: c05-while-do-while-hinh
   muc: "5.3"
   do_kho: 1
   nguon: { loai: quiz, chi_tiet: "Quiz 4, câu 1" }
@@ -18,7 +18,7 @@
 
 - id: c05-tn-do-while-mot-lan
   loai: trac-nghiem
-  the: c05-vong-lap-tong-quan
+  the: c05-while-do-while-so-sanh
   muc: "5.3"
   do_kho: 1
   nguon: { loai: moi }
@@ -51,7 +51,7 @@
 
 - id: c05-tn-dem-lan-for
   loai: trac-nghiem
-  the: c05-for-hai-bien
+  the: c05-for-cu-phap
   muc: "5.2"
   do_kho: 2
   nguon: { loai: quiz, chi_tiet: "Quiz 4, câu 4 (for với bước nhảy 3)" }
@@ -82,7 +82,7 @@
 
 - id: c05-tn-thieu-ngoac
   loai: trac-nghiem
-  the: c05-bay-thuong-gap
+  the: c05-bay-thieu-ngoac
   muc: "5.4"
   do_kho: 3
   nguon: { loai: quiz, chi_tiet: "Quiz 4, câu 6 (n++ ngoài vòng for)" }
@@ -114,7 +114,7 @@
 
 - id: c05-tn-gan-trong-dieu-kien
   loai: trac-nghiem
-  the: c05-bay-thuong-gap
+  the: c05-bay-gan-dieu-kien
   muc: "5.1"
   do_kho: 2
   nguon: { loai: quiz, chi_tiet: "Quiz 4, câu 2 (while (k = 1)); thêm break để chương trình dừng được" }
@@ -147,7 +147,7 @@
 
 - id: c05-tn-break-continue
   loai: trac-nghiem
-  the: c05-break-continue
+  the: c05-do-tay-break-continue
   muc: "5.4"
   do_kho: 3
   nguon: { loai: quiz, chi_tiet: "Quiz 4, câu 7 (cùng dạng đề HK171, câu 12-13)" }
@@ -207,7 +207,7 @@
 
 - id: c05-dien-cham-phay-sau-for
   loai: dien
-  the: c05-bay-thuong-gap
+  the: c05-bay-cham-phay
   muc: "5.2"
   do_kho: 2
   nguon: { loai: moi }
@@ -255,7 +255,7 @@
 
 - id: c05-dien-hai-vong-long-nhau
   loai: dien
-  the: c05-for-hai-bien
+  the: c05-bay-nho-hon-bang
   muc: "5.4"
   do_kho: 2
   nguon: { loai: quiz, chi_tiet: "Quiz 4, câu 5 (vòng for lồng nhau, j < 20)" }
