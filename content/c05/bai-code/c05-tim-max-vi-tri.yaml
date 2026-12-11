@@ -1,0 +1,51 @@
+id: "c05-tim-max-vi-tri"
+loai: "chuong-trinh"
+nhom: "luyen-tap"
+tieu_de: "Tìm số lớn nhất và vị trí xuất hiện đầu tiên"
+muc: "5.4"
+the: "c05-tim-max"
+do_kho: 2
+nguon: { loai: "de-cu", chi_tiet: "Dạng đề HK182, câu 21 và HK242, câu 15 (tìm max/min; không dùng mảng)" }
+de: |-
+  Nhập số nguyên n (n >= 1) rồi nhập n số nguyên. In ra giá trị lớn nhất và **vị trí đầu tiên** (đếm từ 1) mà giá trị đó xuất hiện, cách nhau một dấu cách. Các số có thể âm.
+
+  Ví dụ: n = 5, các số 3 9 2 9 1 cho kết quả `9 2`.
+
+  Đề không yêu cầu lưu các số vào mảng; chỉ cần đọc từng số rồi xử lý.
+khung: |-
+  #include <stdio.h>
+  int main() {
+      int n;
+      scanf("%d", &n);
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+  - "Đọc số đầu tiên vào biến `max` (không đặt max = 0, vì các số có thể âm) và gán `vt = 1`."
+  - "Với i từ 2 đến n, đọc số mới x; chỉ khi `x > max` (lớn hơn hẳn, không dùng >=) mới cập nhật max và vt = i. Nhờ vậy vt là vị trí xuất hiện đầu tiên."
+loi_giai: |-
+  #include <stdio.h>
+  int main() {
+      int n, x, max, vt, i;
+      scanf("%d", &n);
+      scanf("%d", &max);
+      vt = 1;
+      for (i = 2; i <= n; i++) {
+          scanf("%d", &x);
+          if (x > max) {
+              max = x;
+              vt = i;
+          }
+      }
+      printf("%d %d\n", max, vt);
+      return 0;
+  }
+giai_thich: "Lấy số đầu tiên làm max ban đầu (vị trí 1), rồi duyệt các số còn lại. Chỉ cập nhật khi gặp số lớn hơn hẳn, nên khi có nhiều số bằng max thì vị trí lưu lại là vị trí đầu tiên."
+test:
+  - { vao: "5\n3 9 2 9 1", ra: "9 2" }
+  - { vao: "4\n-5 0 7 2", ra: "7 3" }
+  - { vao: "1\n-4", ra: "-4 1", an: true, bien: "n = 1, số âm" }
+  - { vao: "3\n-5 -2 -9", ra: "-2 2", an: true, bien: "mọi số đều âm" }
+  - { vao: "4\n8 1 2 3", ra: "8 1", an: true, bien: "max ở vị trí đầu" }
+  - { vao: "4\n1 2 3 8", ra: "8 4", an: true, bien: "max ở vị trí cuối" }
+  - { vao: "3\n6 6 6", ra: "6 1", an: true, bien: "mọi số bằng nhau" }

@@ -1,0 +1,44 @@
+id: "c05-tong-binh-phuong-nhap-lai"
+loai: "chuong-trinh"
+nhom: "luyen-tap"
+tieu_de: "Nhập n hợp lệ rồi tính tổng bình phương"
+muc: "5.3"
+the: "c05-do-while-nhap-lai"
+do_kho: 1
+nguon: { loai: "de-cu", chi_tiet: "Đề HK171, câu 22 (nhập số nguyên dương n, nhập sai thì nhập lại; tính 1² + 2² + ... + n²)" }
+de: |-
+  Nhập một số nguyên dương n. **Nếu nhập sai (n <= 0) thì bắt nhập lại**, cho tới khi nhập đúng. Tính và in ra S = 1² + 2² + ... + n².
+
+  Ví dụ: nếu các số nhập lần lượt là -3, 0, 4 thì n = 4 và S = 1 + 4 + 9 + 16 = 30.
+
+  Trong các test, n hợp lệ đầu tiên luôn có S nhỏ hơn 2 tỉ.
+khung: |-
+  #include <stdio.h>
+  int main() {
+      int n;
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+  - "Việc nhập phải xảy ra ít nhất một lần trước khi kiểm tra đúng sai, nên dùng vòng do-while: `do { scanf(\"%d\", &n); } while (n <= 0);`."
+  - "Sau khi có n hợp lệ, dùng vòng for từ i = 1 đến n, mỗi vòng cộng `i * i` vào biến tổng S (khởi tạo bằng 0)."
+loi_giai: |-
+  #include <stdio.h>
+  int main() {
+      int n, i, s = 0;
+      do {
+          scanf("%d", &n);
+      } while (n <= 0);
+      for (i = 1; i <= n; i++)
+          s += i * i;
+      printf("%d\n", s);
+      return 0;
+  }
+giai_thich: "Vòng do-while đọc n ít nhất một lần và đọc lại khi n <= 0. Sau đó vòng for cộng i × i vào s với i từ 1 đến n. Biến s phải khởi tạo bằng 0 vì đây là phép cộng dồn."
+test:
+  - { vao: "5", ra: "55" }
+  - { vao: "-3 0 4", ra: "30" }
+  - { vao: "1", ra: "1", an: true, bien: "n = 1" }
+  - { vao: "0 -7 -1 2", ra: "5", an: true, bien: "nhiều lần nhập sai (0 và số âm) trước khi nhập đúng" }
+  - { vao: "-5 3", ra: "14", an: true, bien: "số đầu tiên là số âm" }
+  - { vao: "100", ra: "338350", an: true, bien: "n lớn (100)" }

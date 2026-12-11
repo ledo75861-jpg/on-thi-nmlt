@@ -1,0 +1,50 @@
+id: "c05-tam-giac-sao-can-phai"
+loai: "chuong-trinh"
+nhom: "luyen-tap"
+tieu_de: "In tam giác sao căn phải"
+muc: "5.4"
+the: "c05-long-nhau-tam-giac"
+do_kho: 2
+nguon: { loai: "quiz", chi_tiet: "Quiz 4, câu 10 (tam giác sao căn phải; mỗi dấu * in bằng printf riêng)" }
+de: |-
+  Nhập số nguyên n (1 <= n <= 20). In ra tam giác sao gồm n dòng, **căn phải**: dòng thứ i (i = 1..n) có n - i dấu cách đứng đầu, rồi i dấu `*`. Không in dấu cách ở cuối dòng. Mỗi dấu `*` hoặc dấu cách in bằng một lệnh printf riêng (dùng vòng lặp).
+
+  Ví dụ n = 3:
+  ```
+    *
+   **
+  ***
+  ```
+khung: |-
+  #include <stdio.h>
+  int main() {
+      int n;
+      scanf("%d", &n);
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+  - "Vòng for ngoài cho i từ 1 đến n (mỗi i là một dòng)."
+  - "Trong mỗi dòng: một vòng for in `n - i` dấu cách, rồi một vòng for khác in `i` dấu `*`. Cuối mỗi dòng in `\\n`."
+loi_giai: |-
+  #include <stdio.h>
+  int main() {
+      int n, i, j;
+      scanf("%d", &n);
+      for (i = 1; i <= n; i++) {
+          for (j = 1; j <= n - i; j++)
+              printf(" ");
+          for (j = 1; j <= i; j++)
+              printf("*");
+          printf("\n");
+      }
+      return 0;
+  }
+giai_thich: "Vòng ngoài duyệt từng dòng i. Với mỗi dòng, vòng trong thứ nhất in n - i dấu cách, vòng trong thứ hai in i dấu sao, sau đó xuống dòng. "
+test:
+  - { vao: "3", ra: "  *\n **\n***" }
+  - { vao: "5", ra: "    *\n   **\n  ***\n ****\n*****" }
+  - { vao: "1", ra: "*", an: true, bien: "n = 1 (nhỏ nhất)" }
+  - { vao: "2", ra: " *\n**", an: true, bien: "n = 2" }
+  - { vao: "10", ra: "         *\n        **\n       ***\n      ****\n     *****\n    ******\n   *******\n  ********\n *********\n**********", an: true, bien: "n = 10" }
+  - { vao: "20", ra: "                   *\n                  **\n                 ***\n                ****\n               *****\n              ******\n             *******\n            ********\n           *********\n          **********\n         ***********\n        ************\n       *************\n      **************\n     ***************\n    ****************\n   *****************\n  ******************\n *******************\n********************", an: true, bien: "n = 20 (lớn nhất)" }

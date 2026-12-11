@@ -1,8 +1,7 @@
-# ===== Thẻ 1: vòng lặp là gì =====
-- id: c05-vong-lap-tong-quan
+- id: "c05-vong-lap-tong-quan"
   muc: "5.1"
-  tieu_de: Vòng lặp là gì?
-  loai: khai-niem
+  tieu_de: "Vòng lặp là gì?"
+  loai: "khai-niem"
   khoi:
     - md: |
         **Muốn máy in "Xin chao" 100 lần mà không phải viết 100 dòng `printf` thì làm thế nào?**
@@ -13,27 +12,23 @@
         - **Khởi động**: gán giá trị đầu cho **biến điều khiển** (biến dùng để đếm hoặc theo dõi vòng lặp).
         - **Thân**: công việc cần lặp.
         - **Điều khiển**: kiểm tra **điều kiện lặp** để biết lặp tiếp hay dừng, và **thay đổi biến điều khiển** để vòng lặp có lúc dừng.
-
-# ===== Thẻ 2: while / do-while + Hình 5.1 =====
-- id: c05-while-do-while-hinh
+- id: "c05-while-do-while-hinh"
   muc: "5.1"
-  tieu_de: Điều kiện đặt trước hay sau thân?
-  loai: khai-niem
+  tieu_de: "Điều kiện đặt trước hay sau thân?"
+  loai: "khai-niem"
   khoi:
     - md: |
         **Nếu điều kiện lặp sai ngay từ đầu, thân vòng lặp có chạy lần nào không?** Còn tùy loại vòng lặp.
 
         C có ba loại: `while`, `for` và `do-while`. Chúng khác nhau ở **thời điểm kiểm tra điều kiện lặp**. `while` và `for` kiểm tra trước khi chạy thân. `do-while` chạy thân rồi mới kiểm tra. Hình 5.1 vẽ thứ tự chạy của `while` (bên trái) và `do-while` (bên phải); `for` có thứ tự giống `while`.
-    - hinh: hinh/while-do-while.svg
-      chu_thich: Hình 5.1. Lưu đồ của vòng lặp while (trái) và do-while (phải)
+    - hinh: "hinh/while-do-while.svg"
+      chu_thich: "Hình 5.1. Lưu đồ của vòng lặp while (trái) và do-while (phải)"
     - md: |
         Nhìn Hình 5.1: ở `while`, mũi tên đi qua "Điều kiện?" trước khi tới "Thân", nên khi điều kiện sai ngay thì thân chạy **0 lần**. Ở `do-while`, mũi tên đi qua "Thân" trước, nên thân luôn chạy **ít nhất 1 lần**.
-
-# ===== Thẻ 3: hai chương trình so sánh =====
-- id: c05-while-chay-0-lan
+- id: "c05-while-chay-0-lan"
   muc: "5.1"
-  tieu_de: Vòng while có thể chạy 0 lần
-  loai: code-mau
+  tieu_de: "Vòng while có thể chạy 0 lần"
+  loai: "code-mau"
   khoi:
     - md: |
         **Khi điều kiện lặp sai ngay từ đầu, `while` làm gì?** Ở chương trình dưới, điều kiện `i > 4` sai ngay vì i = 1.
@@ -52,16 +47,15 @@
       chay_thu: true
       dong:
         - dong: 3
-          y: s là tổng, i là biến điều khiển; i bắt đầu bằng 1.
+          y: "s là tổng, i là biến điều khiển; i bắt đầu bằng 1."
         - dong: 4
-          y: Kiểm tra trước. 1 > 4 là sai nên vòng lặp dừng ngay, thân không chạy lần nào.
+          y: "Kiểm tra trước. 1 > 4 là sai nên vòng lặp dừng ngay, thân không chạy lần nào."
         - dong: 8
-          y: s vẫn bằng 0 nên in "s = 0".
-
-- id: c05-do-while-chay-1-lan
+          y: "s vẫn bằng 0 nên in \"s = 0\"."
+- id: "c05-do-while-chay-1-lan"
   muc: "5.3"
-  tieu_de: Vòng do-while luôn chạy ít nhất 1 lần
-  loai: code-mau
+  tieu_de: "Vòng do-while luôn chạy ít nhất 1 lần"
+  loai: "code-mau"
   khoi:
     - md: |
         **Cùng thân và cùng điều kiện `i > 4` (sai ngay từ đầu), `do-while` cho kết quả thế nào?** Ở thẻ trước, `while` in `s = 0` vì thân chạy 0 lần. Bây giờ chỉ đổi loại vòng lặp:
@@ -80,17 +74,15 @@
       chay_thu: true
       dong:
         - dong: 4
-          y: do chạy thân trước, không kiểm tra gì cả. s thành 5, i thành 2.
+          y: "do chạy thân trước, không kiểm tra gì cả. s thành 5, i thành 2."
         - dong: 7
-          y: Bây giờ mới kiểm tra. 2 > 4 là sai nên dừng. Thân đã chạy đúng 1 lần, s = 5.
+          y: "Bây giờ mới kiểm tra. 2 > 4 là sai nên dừng. Thân đã chạy đúng 1 lần, s = 5."
         - dong: 8
-          y: In "s = 5". Dấu chấm phẩy sau `while (...)` của do-while là bắt buộc.
-
-# ===== Thẻ 4: tổng bằng while =====
-- id: c05-code-tong-while
+          y: "In \"s = 5\". Dấu chấm phẩy sau `while (...)` của do-while là bắt buộc."
+- id: "c05-code-tong-while"
   muc: "5.1"
   tieu_de: "Tính tổng 1 + 2 + ... + n bằng while"
-  loai: code-mau
+  loai: "code-mau"
   khoi:
     - md: |
         **Làm sao tính 1 + 2 + ... + n mà không phải viết n phép cộng?** Ta tính **từng bước**: sau khi cộng số i, tổng mới bằng tổng cũ cộng i. Nên chỉ cần **một biến s** giữ tổng và cập nhật nó mỗi vòng.
@@ -111,21 +103,182 @@
       chay_thu: true
       dong:
         - dong: 3
-          y: Khởi động. s = 0 (chưa cộng gì), i = 1 (số đầu tiên cần cộng), n = 5 là số cuối.
+          y: "Khởi động. s = 0 (chưa cộng gì), i = 1 (số đầu tiên cần cộng), n = 5 là số cuối."
         - dong: 4
-          y: Điều kiện lặp. Chừng nào i <= n thì còn cộng tiếp.
+          y: "Điều kiện lặp. Chừng nào i <= n thì còn cộng tiếp."
         - dong: 5
           y: "`s += i` là cách viết ngắn của `s = s + i`: cộng i vào tổng."
         - dong: 6
           y: "`i++` là cách viết ngắn của `i = i + 1`: chuyển sang số tiếp theo. Nếu quên dòng này, i không bao giờ đổi, điều kiện luôn đúng và vòng lặp chạy mãi (lặp vô hạn)."
         - dong: 8
-          y: Vòng lặp dừng khi i = 6 (vì 6 <= 5 là sai). Lúc đó s = 1 + 2 + 3 + 4 + 5 = 15.
+          y: "Vòng lặp dừng khi i = 6 (vì 6 <= 5 là sai). Lúc đó s = 1 + 2 + 3 + 4 + 5 = 15."
+- id: "c05-while-tach-chu-so"
+  muc: "5.1"
+  tieu_de: "Tách từng chữ số của một số bằng while"
+  loai: "code-mau"
+  khoi:
+    - md: |-
+        **Làm sao lấy từng chữ số của số 1234 để cộng chúng lại?** Ta cần hai phép tính:
+        - `n % 10` là **số dư** khi chia n cho 10, chính là chữ số hàng đơn vị. Ví dụ 1234 % 10 = 4.
+        - `n / 10` với số nguyên là **chia nguyên** (bỏ phần lẻ), cho ra số đã bỏ mất chữ số hàng đơn vị. Ví dụ 1234 / 10 = 123.
 
-# ===== Thẻ 5: cú pháp for =====
-- id: c05-for-cu-phap
+        Mỗi vòng: cộng chữ số cuối vào tổng rồi bỏ nó đi, tới khi n = 0.
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            int n = 1234, tong = 0;
+            while (n > 0) {
+                tong += n % 10;
+                n = n / 10;
+            }
+            printf("tong = %d", tong);
+            return 0;
+        }
+      output: "tong = 10"
+      chay_thu: true
+      dong:
+        - dong: 4
+          y: "Còn chữ số nào thì còn lặp. Ta không biết trước số vòng (tùy số có mấy chữ số), nên dùng while."
+        - dong: 5
+          y: "Cộng chữ số hàng đơn vị hiện tại vào tổng."
+        - dong: 6
+          y: "Bỏ chữ số hàng đơn vị. Nếu quên dòng này thì n không đổi và vòng lặp chạy mãi."
+        - dong: 8
+          y: "In ra tong = 10."
+    - md: "n đi 1234, 123, 12, 1, 0; các chữ số cộng vào là 4, 3, 2, 1, nên tong = 10."
+- id: "c05-while-vo-han-break"
+  muc: "5.1"
+  tieu_de: "while (1) và break"
+  loai: "code-mau"
+  khoi:
+    - md: |-
+        **Khi chưa biết lúc nào phải dừng, mà chỉ biết "dừng ngay khi gặp điều kiện này", viết thế nào?** Ta viết `while (1)`. Điều kiện 1 luôn đúng, nên đây là **vòng lặp vô hạn**: nó không tự dừng. Ta đặt một lệnh `if` bên trong, và khi gặp điều kiện cần dừng thì dùng `break` để thoát khỏi vòng lặp.
+
+        Ví dụ: tìm số nguyên dương i nhỏ nhất mà i × i lớn hơn 50.
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            int i = 1;
+            while (1) {
+                if (i * i > 50)
+                    break;
+                i++;
+            }
+            printf("i = %d", i);
+            return 0;
+        }
+      output: "i = 8"
+      chay_thu: true
+      dong:
+        - dong: 4
+          y: "Điều kiện luôn đúng. Vòng lặp này chỉ dừng nhờ lệnh break."
+        - dong: 5
+          y: "Khi i = 8 thì 8 × 8 = 64 lớn hơn 50. Với i = 7 thì 49, chưa đủ."
+        - dong: 6
+          y: "Thoát khỏi vòng lặp, nhảy tới dòng printf. Thiếu break thì chương trình chạy mãi."
+        - dong: 7
+          y: "Chưa gặp điều kiện dừng thì thử số kế tiếp."
+- id: "c05-while-gia-tri-canh"
+  muc: "5.1"
+  tieu_de: "Đọc dữ liệu cho đến khi gặp giá trị canh"
+  loai: "code-mau"
+  khoi:
+    - md: |-
+        **Người dùng nhập một dãy số, nhưng ta không biết trước họ nhập bao nhiêu số. Làm sao biết khi nào hết?** Ta thỏa thuận một **giá trị canh**: một giá trị đặc biệt (ở đây là -1) có nghĩa "hết dữ liệu", không phải số thật cần cộng. Vòng while lặp trong khi số vừa đọc **khác** giá trị canh.
+
+        Thứ tự quan trọng: đọc số đầu tiên **trước** vòng lặp, và đọc số kế tiếp ở **cuối** thân vòng lặp. Dữ liệu nhập vào là: 5 3 2 -1.
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            int sum = 0, score;
+            scanf("%d", &score);
+            while (score != -1) {
+                sum = sum + score;
+                scanf("%d", &score);
+            }
+            printf("sum = %d", sum);
+            return 0;
+        }
+      output: "sum = 10"
+      stdin: "5 3 2 -1"
+      chay_thu: true
+      dong:
+        - dong: 4
+          y: "Đọc số đầu tiên (5) trước khi kiểm tra điều kiện."
+        - dong: 5
+          y: "Còn khác -1 thì còn xử lý. Nếu số đầu đã là -1 thì thân chạy 0 lần và sum = 0."
+        - dong: 6
+          y: "Cộng số vừa đọc: sum lần lượt là 5, 8, 10."
+        - dong: 7
+          y: "Đọc số kế tiếp. Lần cuối đọc được -1 nên điều kiện sai và vòng lặp dừng; số -1 không được cộng."
+- id: "c05-bay-tang-truoc-khi-in"
+  muc: "5.1"
+  tieu_de: "Bẫy: i++ đặt trước hay sau dòng printf"
+  loai: "bay"
+  khoi:
+    - md: "**Điều kiện là `num <= 2`, vậy chương trình in 0; 1; 2; đúng không?** Hãy xem `num++` nằm ở đâu so với `printf`."
+    - bay: "Chạy thử để xem"
+      code: |-
+        #include <stdio.h>
+        int main() {
+            int num = 0;
+            while (num <= 2) {
+                num++;
+                printf("%d; ", num);
+            }
+            return 0;
+        }
+      output: "1; 2; 3; "
+      chay_thu: true
+      giai_thich: "Chương trình in `1; 2; 3; `. Mỗi vòng, `num++` chạy **trước** `printf`, nên số in ra đã được tăng. Vòng 1: num = 0 thỏa điều kiện, tăng thành 1 rồi in 1. Vòng 3: num = 2 vẫn thỏa điều kiện, tăng thành 3 rồi in 3. Sau đó num = 3 làm điều kiện sai. Đổi chỗ hai dòng thì in 0; 1; 2; ."
+      nguon: "Quiz 4, câu 3 (slide chương 5, ôn tập 2)"
+- id: "c05-bay-gan-dieu-kien"
+  muc: "5.1"
+  tieu_de: "Bẫy 3: một dấu = trong điều kiện lặp"
+  loai: "bay"
+  khoi:
+    - md: |
+        **Đề gốc (Quiz 4, câu 2) hỏi `while (k = 1) k++;` chạy mấy lần. Điều kiện này đúng hay sai?** Vòng lặp thật chạy mãi, nên ở đây ta thêm `break` sau 3 vòng chỉ để chương trình dừng được và bạn quan sát.
+    - bay: "Chạy thử để xem"
+      code: |
+        #include <stdio.h>
+        int main() {
+            int k = 0, dem = 0;
+            while (k = 1) {
+                dem++;
+                if (dem == 3) break;
+            }
+            printf("%d", dem);
+            return 0;
+        }
+      output: "3"
+      giai_thich: |
+        Chương trình in `3`, là giá trị của dem. `k = 1` là phép **gán**, không phải phép so sánh `k == 1`. Phép gán có giá trị chính là giá trị vừa gán, tức 1. Vì 1 khác 0 nên điều kiện luôn đúng, và vòng lặp chỉ dừng nhờ `break`. Nếu không có `break`, nó chạy vô số lần.
+      nguon: "Quiz 4, câu 2 (slide chương 5, câu ôn tập 1)"
+- id: "c05-bay-hau-to-dieu-kien"
+  muc: "5.1"
+  tieu_de: "Bẫy: b-- nằm ngay trong điều kiện while"
+  loai: "bay"
+  khoi:
+    - md: "**Biểu thức `b--` nghĩa là gì, và nó chạy lúc nào khi nằm trong điều kiện?** `b--` lấy giá trị **hiện tại** của b để dùng, rồi mới trừ b đi 1. Trong `while (b-- >= 0)`, máy so sánh giá trị cũ của b với 0, và b bị giảm 1 **dù phép so sánh đúng hay sai**."
+    - bay: "Chạy thử để xem"
+      code: |-
+        #include <stdio.h>
+        int main() {
+            int b = 1, k = 0;
+            while (b-- >= 0)
+                k++;
+            printf("%d %d", k, b);
+            return 0;
+        }
+      output: "2 -2"
+      chay_thu: true
+      giai_thich: "Chương trình in `2 -2`: số đầu là k, số sau là b. Ba lần kiểm tra điều kiện: b = 1 (1 >= 0 đúng, b thành 0, k = 1), b = 0 (0 >= 0 đúng, b thành -1, k = 2), b = -1 (-1 >= 0 sai, nhưng b vẫn bị giảm thành -2). Nên thân chạy 2 lần và b cuối cùng là -2, không phải -1."
+      nguon: "Đề HK242, câu 16 (dạng gốc có vòng for bên ngoài)"
+- id: "c05-for-cu-phap"
   muc: "5.2"
-  tieu_de: Vòng for gom ba phần vào một dòng
-  loai: khai-niem
+  tieu_de: "Vòng for gom ba phần vào một dòng"
+  loai: "khai-niem"
   khoi:
     - md: |
         **Có cách viết gọn hơn không, thay vì để khởi động, điều kiện và `i++` nằm ở ba chỗ khác nhau?** Có: vòng `for`.
@@ -152,13 +305,117 @@
         - dong: 4
           y: "Ba phần cách nhau bằng dấu chấm phẩy: khởi tạo `int i = 1`, điều kiện `i <= n`, thay đổi `i++`."
         - dong: 5
-          y: Thân vòng for chỉ có một lệnh nên không cần dấu { }.
-
-# ===== Thẻ 6: for hai biến =====
-- id: c05-for-hai-bien
+          y: "Thân vòng for chỉ có một lệnh nên không cần dấu { }."
+- id: "c05-for-doi-while"
   muc: "5.2"
-  tieu_de: Vòng for với hai biến điều khiển
-  loai: code-mau
+  tieu_de: "for và while làm cùng một việc"
+  loai: "code-mau"
+  khoi:
+    - md: "**Vòng for có làm được điều gì mà while không làm được không?** Không. `for (khởi tạo; điều kiện; thay đổi) thân` chỉ là cách viết gọn của: làm phần khởi tạo trước, rồi `while (điều kiện)` chạy thân và cuối thân làm phần thay đổi. Đoạn dưới dùng while để làm đúng việc của `for (int i = 1; i <= 4; i++) printf(\"%d \", i);`."
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            int i = 1;
+            while (i <= 4) {
+                printf("%d ", i);
+                i++;
+            }
+            return 0;
+        }
+      output: "1 2 3 4 "
+      chay_thu: true
+      dong:
+        - dong: 3
+          y: "Phần khởi tạo của for nằm trước vòng lặp."
+        - dong: 4
+          y: "Phần điều kiện của for."
+        - dong: 6
+          y: "Phần thay đổi của for nằm ở cuối thân."
+    - md: "Kết quả in ra `1 2 3 4 `, giống hệt vòng for. Thường dùng for khi biết trước số lần lặp, dùng while khi chưa biết trước."
+- id: "c05-for-giai-thua"
+  muc: "5.2"
+  tieu_de: "Tính n! bằng for"
+  loai: "code-mau"
+  khoi:
+    - md: |-
+        **Muốn tính 5! = 1 × 2 × 3 × 4 × 5 thì giữ kết quả ở đâu?** Tương tự cộng dồn, ta nhân dồn vào một biến `gt`: mỗi vòng nhân thêm i.
+
+        Một điều dễ sai: giá trị đầu của biến cộng dồn là 0 (cộng 0 không đổi gì), nhưng với **phép nhân** phải là **1**, vì nhân với 0 sẽ ra 0 mãi.
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            int n = 5, gt = 1;
+            for (int i = 1; i <= n; i++)
+                gt *= i;
+            printf("%d! = %d", n, gt);
+            return 0;
+        }
+      output: "5! = 120"
+      chay_thu: true
+      dong:
+        - dong: 3
+          y: "gt bắt đầu bằng 1, không phải 0."
+        - dong: 5
+          y: "`gt *= i` là viết gọn của `gt = gt * i`. Qua các vòng gt là 1, 2, 6, 24, 120."
+        - dong: 6
+          y: "In ra 5! = 120."
+    - md: "Lưu ý: kiểu `int` chỉ chứa được tới khoảng 2 tỉ, nên 13! đã vượt giới hạn. Bài nào cần giai thừa lớn thì đề sẽ ghi dùng `long long`."
+- id: "c05-for-lui"
+  muc: "5.2"
+  tieu_de: "Vòng for đếm lùi"
+  loai: "code-mau"
+  khoi:
+    - md: "**Muốn đếm ngược 5, 4, 3, 2, 1 thì sửa ba phần của for thế nào?** Ba phần đổi theo chiều ngược lại: khởi tạo ở số **lớn**, thay đổi là `i--` (viết gọn của `i = i - 1`), và điều kiện dùng `>=` để còn chạy tới số nhỏ nhất."
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            for (int i = 5; i >= 1; i--)
+                printf("%d ", i);
+            printf("Xuat phat!");
+            return 0;
+        }
+      output: "5 4 3 2 1 Xuat phat!"
+      chay_thu: true
+      dong:
+        - dong: 3
+          y: "Bắt đầu i = 5; còn i >= 1 thì còn chạy; mỗi vòng giảm i đi 1."
+        - dong: 5
+          y: "Dòng này nằm ngoài vòng lặp (thân for chỉ có một lệnh printf trên nó), nên chỉ chạy một lần khi vòng for dừng ở i = 0."
+    - md: "Nếu điều kiện viết là `i <= 1` thì sao? Lúc đầu i = 5, mà 5 <= 1 sai ngay, nên vòng lặp chạy 0 lần và không in số nào."
+- id: "c05-for-dem-so-lan"
+  muc: "5.2"
+  tieu_de: "Đếm số lần chạy của for với bước nhảy"
+  loai: "code-mau"
+  khoi:
+    - md: |-
+        **Vòng `for (i = 2; i <= 14; i += 3)` chạy mấy lần, mà không cần liệt kê từng giá trị?** `i += 3` là viết gọn của `i = i + 3`, nghĩa là i tăng 3 mỗi vòng ("bước nhảy" là 3).
+
+        Từ 2 tới 14 có khoảng cách 14 - 2 = 12. Mỗi bước nhảy dài 3, nên nhảy được 12 / 3 = 4 bước mà chưa vượt 14. Cộng thêm lần chạy đầu tiên (ngay tại i = 2) ta được 4 + 1 = 5 lần. Công thức tổng quát (chia nguyên): số lần = (b - a) / bước + 1, khi a <= b.
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            int dem = 0;
+            for (int i = 2; i <= 14; i += 3) {
+                printf("%d ", i);
+                dem++;
+            }
+            printf("-> %d lan", dem);
+            return 0;
+        }
+      output: "2 5 8 11 14 -> 5 lan"
+      chay_thu: true
+      dong:
+        - dong: 4
+          y: "i nhận các giá trị 2, 5, 8, 11, 14. Giá trị kế tiếp là 17 vượt quá 14 nên dừng."
+        - dong: 6
+          y: "Đếm mỗi lần thân chạy."
+        - dong: 8
+          y: "In 2 5 8 11 14 -> 5 lan, khớp với công thức."
+    - md: "Nếu ngay từ đầu a lớn hơn b (ví dụ a = 20, b = 14) thì điều kiện sai ngay và vòng lặp chạy **0 lần**. Công thức chỉ dùng khi a <= b."
+- id: "c05-for-hai-bien"
+  muc: "5.2"
+  tieu_de: "Vòng for với hai biến điều khiển"
+  loai: "code-mau"
   khoi:
     - md: |
         **Có thể điều khiển vòng lặp bằng hai biến cùng lúc không?** Có. Phần khởi tạo và phần thay đổi có thể chứa nhiều việc, cách nhau bằng **dấu phẩy**. Ví dụ dưới đây có i tăng từ 0 và k giảm từ 10, hai biến "đi vào gặp nhau". Vòng lặp dừng khi i không còn nhỏ hơn k.
@@ -179,38 +436,66 @@
           y: "`%2d` in số nguyên chiếm ít nhất 2 ký tự, nếu số ngắn hơn thì thêm dấu cách vào bên trái. Nhờ vậy các cột thẳng hàng."
     - md: |
         Vòng lặp chạy với (i, k) = (0, 10), (1, 9), (2, 8), (3, 7), (4, 6). Sau đó i = 5 và k = 5, điều kiện 5 < 5 sai nên dừng. Lý do: mỗi vòng khoảng cách k - i giảm 2, từ 10 xuống 0 sau 5 vòng.
-
-# ===== Thẻ 7-10: bốn bẫy =====
-- id: c05-bay-thieu-ngoac
-  muc: "5.4"
-  tieu_de: "Bẫy 1: thiếu dấu { } thì chỉ một lệnh nằm trong vòng lặp"
-  loai: bay
+- id: "c05-for-bo-trong"
+  muc: "5.2"
+  tieu_de: "Ba phần của for có thể để trống"
+  loai: "khai-niem"
   khoi:
-    - md: |
-        **Dòng `printf("B")` thụt lề giống dòng `printf("A")` ngay trên nó. Vậy nó có nằm trong vòng lặp không?**
-    - bay: Chạy thử để xem
-      code: |
+    - md: |-
+        **Nếu đã khởi tạo biến từ trước, thì phần khởi tạo trong for viết gì?** Để trống. Cả ba phần của for đều có thể để trống, nhưng **hai dấu chấm phẩy luôn phải có**. Viết `for ( )` là lỗi cú pháp, còn `for ( ; ; )` hợp lệ.
+
+        Điều kiện để trống nghĩa là luôn đúng, nên `for ( ; ; )` là vòng lặp vô hạn, giống `while (1)`; muốn dừng phải dùng `break`. Chương trình dưới để trống phần khởi tạo và phần thay đổi:
+    - code: |-
         #include <stdio.h>
         int main() {
-            int i;
-            for (i = 0; i < 3; i++)
-                printf("A");
-                printf("B");
+            int i = 1, s = 0;
+            for ( ; i <= 4; ) {
+                s += i;
+                i++;
+            }
+            printf("s = %d", s);
             return 0;
         }
-      output: "AAAB"
-      giai_thich: |
-        Không. Khi không có dấu `{ }`, thân vòng lặp chỉ là **một câu lệnh** ngay sau dấu ngoặc `)`. Dòng `printf("B")` tuy thụt lề giống dòng trên nhưng nằm ngoài vòng lặp, nên chỉ chạy một lần sau khi vòng lặp xong. Kết quả là `AAAB`, không phải `ABABAB`. Thụt lề chỉ để người đọc nhìn, trình biên dịch không quan tâm.
-      nguon: Quiz 4, câu 6 (n++ nằm ngoài hai vòng for)
-
-- id: c05-bay-cham-phay
+      output: "s = 10"
+      chay_thu: true
+      dong:
+        - dong: 4
+          y: "Phần khởi tạo trống vì i đã gán ở dòng 3; phần thay đổi trống vì i++ nằm trong thân."
+        - dong: 5
+          y: "Cộng 1, 2, 3, 4."
+        - dong: 8
+          y: "In s = 10."
+- id: "c05-for-bien-cuc-bo"
+  muc: "5.2"
+  tieu_de: "Biến khai báo trong for chỉ dùng được trong for"
+  loai: "code-mau"
+  khoi:
+    - md: "**Sau khi vòng for kết thúc, còn đọc được biến chạy i không?** Còn tùy nơi khai báo. Biến khai báo ngay trong ngoặc, như `for (int i = 1; ...)`, là **biến cục bộ** của vòng for: hết vòng lặp là không dùng được nữa, dùng thì lỗi biên dịch. Muốn dùng i sau vòng lặp thì khai báo i **trước** vòng for."
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            int i, tong = 0;
+            for (i = 1; i <= 3; i++)
+                tong += i;
+            printf("i = %d, tong = %d", i, tong);
+            return 0;
+        }
+      output: "i = 4, tong = 6"
+      chay_thu: true
+      dong:
+        - dong: 3
+          y: "i khai báo ở đây nên còn dùng được sau vòng for."
+        - dong: 6
+          y: "Khi vòng for dừng, i bằng **giá trị đầu tiên làm điều kiện sai**: i = 4 vì 4 <= 3 sai. Còn tong = 1 + 2 + 3 = 6."
+    - md: "Nhớ: i không dừng ở 3 (giá trị cuối cùng còn chạy) mà ở 4, vì lần cuối vẫn làm `i++` rồi mới kiểm tra điều kiện."
+- id: "c05-bay-cham-phay"
   muc: "5.2"
   tieu_de: "Bẫy 2: dấu chấm phẩy ngay sau ngoặc của for"
-  loai: bay
+  loai: "bay"
   khoi:
     - md: |
         **Vòng `for` dưới đây chạy 5 lần. Vậy `dem++` chạy mấy lần?** Hãy để ý dấu `;` ở cuối dòng `for`.
-    - bay: Chạy thử để xem
+    - bay: "Chạy thử để xem"
       code: |
         #include <stdio.h>
         int main() {
@@ -223,40 +508,15 @@
       output: "5 1"
       giai_thich: |
         Chương trình in `5 1`: số đầu là i, số sau là dem. Dấu `;` ngay sau `)` là một **lệnh rỗng** (không làm gì cả), và nó được coi là thân của vòng for. Vòng lặp chạy 5 lần nhưng chỉ lặp việc "không làm gì", lúc dừng i = 5. Sau đó `dem++` chạy đúng một lần, nên dem = 1.
-      nguon: Soạn mới, theo dạng bẫy hay ra trong đề
-
-- id: c05-bay-gan-dieu-kien
-  muc: "5.1"
-  tieu_de: "Bẫy 3: một dấu = trong điều kiện lặp"
-  loai: bay
-  khoi:
-    - md: |
-        **Đề gốc (Quiz 4, câu 2) hỏi `while (k = 1) k++;` chạy mấy lần. Điều kiện này đúng hay sai?** Vòng lặp thật chạy mãi, nên ở đây ta thêm `break` sau 3 vòng chỉ để chương trình dừng được và bạn quan sát.
-    - bay: Chạy thử để xem
-      code: |
-        #include <stdio.h>
-        int main() {
-            int k = 0, dem = 0;
-            while (k = 1) {
-                dem++;
-                if (dem == 3) break;
-            }
-            printf("%d", dem);
-            return 0;
-        }
-      output: "3"
-      giai_thich: |
-        Chương trình in `3`, là giá trị của dem. `k = 1` là phép **gán**, không phải phép so sánh `k == 1`. Phép gán có giá trị chính là giá trị vừa gán, tức 1. Vì 1 khác 0 nên điều kiện luôn đúng, và vòng lặp chỉ dừng nhờ `break`. Nếu không có `break`, nó chạy vô số lần.
-      nguon: Quiz 4, câu 2 (slide chương 5, câu ôn tập 1)
-
-- id: c05-bay-nho-hon-bang
+      nguon: "Soạn mới, theo dạng bẫy hay ra trong đề"
+- id: "c05-bay-nho-hon-bang"
   muc: "5.4"
   tieu_de: "Bẫy 4: dấu < hay <= quyết định có đếm thiếu một lần"
-  loai: bay
+  loai: "bay"
   khoi:
     - md: |
         **Vòng lặp `for (j = 1; j < 20; j++)` chạy 19 hay 20 lần?**
-    - bay: Chạy thử để xem
+    - bay: "Chạy thử để xem"
       code: |
         #include <stdio.h>
         int main() {
@@ -269,13 +529,94 @@
       output: "19"
       giai_thich: |
         Chương trình in `19`, là giá trị của dem. Với `j < 20`, j chạy 1, 2, ..., 19 rồi dừng khi j = 20 (vì 20 < 20 sai). Đó là **19 lần**, không phải 20. Muốn 20 lần thì viết `j <= 20`. Quy tắc nhớ: từ a đến b với bước 1, dùng `<=` thì có b - a + 1 lần, dùng `<` thì có b - a lần.
-      nguon: Quiz 4, câu 5 (vòng for lồng nhau có j < 20)
+      nguon: "Quiz 4, câu 5 (vòng for lồng nhau có j < 20)"
+- id: "c05-bay-so-thuc"
+  muc: "5.2"
+  tieu_de: "Bẫy: biến chạy kiểu số thực"
+  loai: "bay"
+  khoi:
+    - md: "**Vòng for với x đi từ 0 tới dưới 1, bước 0,1 thì chạy mấy lần?** Tính theo toán thì x = 0; 0,1; ...; 0,9: đúng 10 lần."
+    - bay: "Chạy thử để xem"
+      code: |-
+        #include <stdio.h>
+        int main() {
+            double x;
+            int dem = 0;
+            for (x = 0.0; x < 1.0; x += 0.1)
+                dem++;
+            printf("%d", dem);
+            return 0;
+        }
+      output: "11"
+      chay_thu: true
+      giai_thich: "Chương trình in `11`, không phải 10. Máy lưu 0,1 dưới dạng nhị phân gần đúng nên cộng 0,1 mười lần ra 0,9999999999999999 chứ không đúng 1. Giá trị này vẫn nhỏ hơn 1.0, nên vòng lặp chạy thêm một lần. Vì vậy với vòng lặp cần đếm chính xác, hãy dùng biến chạy kiểu `int` (ví dụ i từ 0 đến 9 rồi tính x = i / 10.0), đừng cộng dồn số thực."
+      nguon: "Soạn mới"
+- id: "c05-do-while-nhap-lai"
+  muc: "5.3"
+  tieu_de: "do-while để nhập lại cho đến khi hợp lệ"
+  loai: "code-mau"
+  khoi:
+    - md: "**Bắt người dùng nhập lại cho đến khi nhập đúng thì dùng vòng nào?** Dùng do-while, vì dù thế nào cũng phải nhập **ít nhất một lần** trước khi kiểm tra đúng hay sai. Ví dụ đề HK171, câu 22: nhập số nguyên dương n, nhập sai thì nhập lại. Dữ liệu nhập vào là: -5 0 7."
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            int n;
+            do {
+                scanf("%d", &n);
+            } while (n <= 0);
+            printf("n = %d", n);
+            return 0;
+        }
+      output: "n = 7"
+      stdin: "-5 0 7"
+      chay_thu: true
+      dong:
+        - dong: 5
+          y: "Lần lượt đọc -5, 0, 7."
+        - dong: 6
+          y: "Điều kiện lặp là \"nhập còn sai\". -5 và 0 đều <= 0 nên đọc lại; 7 thì điều kiện sai, vòng lặp dừng."
+        - dong: 7
+          y: "In n = 7."
+    - md: "Chú ý điều kiện lặp là điều kiện **sai** của dữ liệu (n <= 0), chứ không phải điều kiện đúng (n > 0)."
+- id: "c05-chon-vong-lap"
+  muc: "5.3"
+  tieu_de: "Khi nào dùng while, for, do-while?"
+  loai: "tom-tat"
+  khoi:
+    - md: |-
+        **Gặp một bài mới, chọn vòng lặp nào?** Hỏi hai câu:
 
-# ===== Thẻ 11-12: break / continue =====
-- id: c05-break-continue
+        1. **Biết trước số lần lặp không?** Biết (ví dụ "từ 1 đến n", "n lần") thì dùng `for`.
+        2. Không biết trước (lặp tới khi một điều kiện xảy ra), thì **thân có cần chạy ít nhất một lần không?**
+           - Không cần, có thể 0 lần: dùng `while` (ví dụ tách chữ số của n, vì n có thể là 0).
+           - Cần chạy ít nhất một lần: dùng `do-while` (ví dụ nhập rồi mới kiểm tra nhập đúng chưa).
+
+        Ba loại đều làm được mọi việc nếu viết khéo; chọn đúng loại chỉ để chương trình ngắn và dễ đọc.
+- id: "c05-bay-thieu-ngoac"
+  muc: "5.4"
+  tieu_de: "Bẫy 1: thiếu dấu { } thì chỉ một lệnh nằm trong vòng lặp"
+  loai: "bay"
+  khoi:
+    - md: |
+        **Dòng `printf("B")` thụt lề giống dòng `printf("A")` ngay trên nó. Vậy nó có nằm trong vòng lặp không?**
+    - bay: "Chạy thử để xem"
+      code: |
+        #include <stdio.h>
+        int main() {
+            int i;
+            for (i = 0; i < 3; i++)
+                printf("A");
+                printf("B");
+            return 0;
+        }
+      output: "AAAB"
+      giai_thich: |
+        Không. Khi không có dấu `{ }`, thân vòng lặp chỉ là **một câu lệnh** ngay sau dấu ngoặc `)`. Dòng `printf("B")` tuy thụt lề giống dòng trên nhưng nằm ngoài vòng lặp, nên chỉ chạy một lần sau khi vòng lặp xong. Kết quả là `AAAB`, không phải `ABABAB`. Thụt lề chỉ để người đọc nhìn, trình biên dịch không quan tâm.
+      nguon: "Quiz 4, câu 6 (n++ nằm ngoài hai vòng for)"
+- id: "c05-break-continue"
   muc: "5.4"
   tieu_de: "break và continue"
-  loai: mo-rong
+  loai: "mo-rong"
   khoi:
     - md: |
         **Muốn bỏ qua một lần lặp, hoặc dừng sớm khi gặp điều kiện đặc biệt, làm thế nào?** Dùng hai lệnh:
@@ -296,12 +637,11 @@
       chay_thu: true
       dong:
         - dong: 4
-          y: Khi i = 3, continue bỏ qua dòng printf bên dưới, nhưng vòng for vẫn làm i++ rồi lặp tiếp với i = 4.
-
-- id: c05-do-tay-break-continue
+          y: "Khi i = 3, continue bỏ qua dòng printf bên dưới, nhưng vòng for vẫn làm i++ rồi lặp tiếp với i = 4."
+- id: "c05-do-tay-break-continue"
   muc: "5.4"
   tieu_de: "Dò tay vòng for có break và continue"
-  loai: mo-rong
+  loai: "mo-rong"
   khoi:
     - md: |
         **Gặp vòng for có cả `break` và `continue`, làm sao biết giá trị cuối của a mà không cần chạy máy?** Dò từng bước (Quiz 4, câu 7).
@@ -330,3 +670,336 @@
         - Sau đó a++ làm a = 4. Kiểm tra b = 10 ≥ 10: break.
 
         Vậy a dừng ở **4**. Đáp án 101 chỉ đúng nếu break không bao giờ chạy.
+- id: "c05-bay-continue-while"
+  muc: "5.4"
+  tieu_de: "Bẫy: continue trong while bỏ qua i++"
+  loai: "bay"
+  khoi:
+    - md: "**Lệnh `continue` trong while và trong for khác nhau chỗ nào?** Trong for, `continue` vẫn chạy phần thay đổi (`i++`) rồi mới kiểm tra điều kiện. Trong while, **không có phần thay đổi riêng**: `i++` nằm trong thân, nên nếu `continue` nhảy qua nó thì i không bao giờ tăng và vòng lặp chạy mãi. Vì vậy phải đặt `i++` **trước** `continue`."
+    - bay: "Chạy thử để xem"
+      code: |-
+        #include <stdio.h>
+        int main() {
+            int i = 0, tong = 0;
+            while (i < 6) {
+                i++;
+                if (i % 2 == 0)
+                    continue;
+                tong += i;
+            }
+            printf("%d", tong);
+            return 0;
+        }
+      output: "9"
+      chay_thu: true
+      giai_thich: "Chương trình in `9`: các số lẻ 1, 3, 5 được cộng. Vì `i++` chạy trước `if`, mỗi vòng i đều tăng, kể cả vòng i chẵn bị `continue` bỏ qua dòng cộng. Nếu viết `i++` ở cuối thân (sau `tong += i`) thì lần i = 2 sẽ nhảy qua nó, i mãi bằng 2 và chương trình lặp vô hạn."
+      nguon: "Soạn mới, theo slide chương 5 (lệnh continue)"
+- id: "c05-long-nhau-hinh-chu-nhat"
+  muc: "5.4"
+  tieu_de: "Hai vòng for lồng nhau chạy thế nào"
+  loai: "khai-niem"
+  khoi:
+    - md: "**Muốn in một lưới 3 hàng, mỗi hàng 4 dấu `*` thì làm thế nào?** Dùng **vòng lặp lồng nhau**: một vòng lặp nằm trong thân của vòng lặp khác. Vòng ngoài (biến i) đếm số hàng. Với **mỗi** giá trị của i, vòng trong (biến j) chạy trọn từ đầu đến cuối để in 4 dấu `*`, rồi chương trình xuống dòng. Hình 5.2 minh họa thứ tự này."
+    - hinh: "hinh/long-nhau.svg"
+      chu_thich: "Hình 5.2. Vòng ngoài (biến i) đếm hàng, vòng trong (biến j) in từng dấu * trong hàng"
+- id: "c05-long-nhau-in-sao"
+  muc: "5.4"
+  tieu_de: "In lưới sao bằng hai vòng for"
+  loai: "code-mau"
+  khoi:
+    - md: "**Đoạn mã của lưới trong Hình 5.2 viết thế nào?** Vòng ngoài chạy i từ 1 đến 3 (3 hàng), vòng trong chạy j từ 1 đến 4 (4 dấu mỗi hàng)."
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            for (int i = 1; i <= 3; i++) {
+                for (int j = 1; j <= 4; j++)
+                    printf("* ");
+                printf("\n");
+            }
+            return 0;
+        }
+      output: |
+        * * * * 
+        * * * * 
+        * * * * 
+      chay_thu: true
+      dong:
+        - dong: 3
+          y: "Vòng ngoài: i = 1, 2, 3, tức 3 hàng."
+        - dong: 4
+          y: "Vòng trong: mỗi lần vòng ngoài chạy, j chạy lại từ 1 đến 4."
+        - dong: 5
+          y: "In một dấu * và một dấu cách. Chạy 3 × 4 = 12 lần tất cả."
+        - dong: 6
+          y: "Nằm trong vòng ngoài nhưng ngoài vòng trong: xuống dòng sau khi in xong một hàng."
+- id: "c05-long-nhau-tam-giac"
+  muc: "5.4"
+  tieu_de: "Vòng trong phụ thuộc vòng ngoài: tam giác sao"
+  loai: "code-mau"
+  khoi:
+    - md: "**Muốn hàng 1 có 1 dấu `*`, hàng 2 có 2 dấu, hàng 3 có 3 dấu, ... thì sửa gì?** Cho vòng trong chạy tới **i** thay vì một số cố định: hàng thứ i có i dấu `*`."
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            for (int i = 1; i <= 4; i++) {
+                for (int j = 1; j <= i; j++)
+                    printf("*");
+                printf("\n");
+            }
+            return 0;
+        }
+      output: |
+        *
+        **
+        ***
+        ****
+      chay_thu: true
+      dong:
+        - dong: 4
+          y: "Điều kiện của vòng trong dùng i, nên số lần lặp của vòng trong đổi theo hàng: 1, 2, 3, 4."
+    - md: "Nếu đổi `j <= i` thành `j < i` thì hàng 1 có 0 dấu (hàng trống), hàng 2 có 1 dấu, ... chỉ in được tam giác lệch một hàng."
+- id: "c05-long-nhau-dem-lan"
+  muc: "5.4"
+  tieu_de: "Đếm số lần chạy của hai vòng lồng nhau"
+  loai: "khai-niem"
+  khoi:
+    - md: |-
+        **Câu lệnh nằm trong cả hai vòng for chạy tất cả mấy lần?** Có hai trường hợp, và lý do đều là: với mỗi lần của vòng ngoài, vòng trong chạy trọn một lượt.
+
+        - Vòng trong **không phụ thuộc** vòng ngoài: số lần = (số lần vòng ngoài) × (số lần vòng trong). Hình chữ nhật 3 hàng 4 cột: 3 × 4 = 12.
+        - Vòng trong **phụ thuộc** vòng ngoài (như tam giác): phải cộng số lần của vòng trong ở từng vòng ngoài.
+
+        Chương trình dưới đếm với `j <= i`:
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            int dem = 0;
+            for (int i = 1; i <= 4; i++)
+                for (int j = 1; j <= i; j++)
+                    dem++;
+            printf("%d", dem);
+            return 0;
+        }
+      output: "10"
+      chay_thu: true
+      dong:
+        - dong: 6
+          y: "Vòng trong chạy 1 lần khi i = 1, 2 lần khi i = 2, 3 lần khi i = 3, 4 lần khi i = 4."
+        - dong: 7
+          y: "Tổng: 1 + 2 + 3 + 4 = 10."
+- id: "c05-for-loc-chia-het"
+  muc: "5.4"
+  tieu_de: "if bên trong for: lọc số theo điều kiện"
+  loai: "code-mau"
+  khoi:
+    - md: "**Muốn cộng các số từ 1 đến 50 chia hết cho 2 nhưng không chia hết cho 4 thì làm thế nào?** Cho vòng for duyệt từng số, và dùng `if` đặt trong thân để chọn số cần cộng. Số i chia hết cho 2 khi `i % 2 == 0` (số dư bằng 0). Hai điều kiện nối nhau bằng `&&` (\"và\", cả hai cùng đúng): `i % 2 == 0 && i % 4 != 0`. Đây là câu điền chỗ trống của đề HK171."
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            int sum = 0;
+            for (int i = 1; i <= 50; i++)
+                if (i % 2 == 0 && i % 4 != 0)
+                    sum = sum + i;
+            printf("sum = %d", sum);
+            return 0;
+        }
+      output: "sum = 338"
+      chay_thu: true
+      dong:
+        - dong: 5
+          y: "Chỉ khi cả hai điều kiện đúng thì mới chạy dòng cộng bên dưới. Các số được chọn: 2, 6, 10, ..., 50."
+        - dong: 6
+          y: "Cộng số được chọn vào tổng."
+        - dong: 7
+          y: "Có 13 số (2, 6, ..., 50), tổng là 338."
+- id: "c05-dem-uoc"
+  muc: "5.4"
+  tieu_de: "Đếm số ước của một số"
+  loai: "code-mau"
+  khoi:
+    - md: "**Làm sao biết số 12 có bao nhiêu ước?** Ước của n là số chia hết n, tức n chia cho nó dư 0. Ta thử **mọi** số i từ 1 đến n; số nào thỏa `n % i == 0` thì đếm thêm một."
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            int n = 12, dem = 0;
+            for (int i = 1; i <= n; i++)
+                if (n % i == 0)
+                    dem++;
+            printf("%d co %d uoc", n, dem);
+            return 0;
+        }
+      output: "12 co 6 uoc"
+      chay_thu: true
+      dong:
+        - dong: 4
+          y: "Thử từng i từ 1 đến n."
+        - dong: 5
+          y: "Các i thỏa là 1, 2, 3, 4, 6, 12."
+        - dong: 7
+          y: "In 12 co 6 uoc."
+- id: "c05-nguyen-to-co-break"
+  muc: "5.4"
+  tieu_de: "Kiểm tra số nguyên tố bằng biến cờ và break"
+  loai: "code-mau"
+  khoi:
+    - md: |-
+        **Làm sao biết 29 có phải số nguyên tố không?** Số nguyên tố là số lớn hơn 1 và chỉ chia hết cho 1 và chính nó. Ta thử các số i từ 2 tới n - 1: chỉ cần **một** số chia hết là kết luận không nguyên tố, nên dùng `break` để dừng sớm.
+
+        Ta dùng một **biến cờ** `laNT` (cờ = biến chỉ có hai giá trị 1 và 0 để nhớ "đã xảy ra chưa"). Bắt đầu cờ bằng 1 (giả sử là nguyên tố); gặp ước thì hạ cờ về 0.
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            int n = 29, laNT = 1;
+            for (int i = 2; i < n; i++)
+                if (n % i == 0) {
+                    laNT = 0;
+                    break;
+                }
+            if (laNT == 1)
+                printf("%d la so nguyen to", n);
+            else
+                printf("%d khong phai so nguyen to", n);
+            return 0;
+        }
+      output: "29 la so nguyen to"
+      chay_thu: true
+      dong:
+        - dong: 6
+          y: "Gặp một ước thì hạ cờ. Với n = 29 chưa bao giờ gặp, nên cờ vẫn là 1."
+        - dong: 7
+          y: "Không cần thử tiếp. Ví dụ n = 15 thì i = 3 đã dừng."
+        - dong: 9
+          y: "Xét cờ sau khi vòng lặp xong."
+- id: "c05-bay-nguyen-to-be"
+  muc: "5.4"
+  tieu_de: "Bẫy: số 1 có phải số nguyên tố không"
+  loai: "bay"
+  khoi:
+    - md: "**Chương trình kiểm tra nguyên tố ở thẻ trước chạy với n = 1 thì kết luận gì?** Số nguyên tố phải lớn hơn 1."
+    - bay: "Chạy thử để xem"
+      code: |-
+        #include <stdio.h>
+        int main() {
+            int n = 1, laNT = 1;
+            for (int i = 2; i < n; i++)
+                if (n % i == 0) {
+                    laNT = 0;
+                    break;
+                }
+            if (laNT == 1)
+                printf("%d la so nguyen to", n);
+            else
+                printf("%d khong phai so nguyen to", n);
+            return 0;
+        }
+      output: "1 la so nguyen to"
+      chay_thu: true
+      giai_thich: "Chương trình in `1 la so nguyen to`, sai: 1 không phải số nguyên tố. Với n = 1 (hoặc 0, hoặc số âm), vòng for không chạy lần nào (i = 2 < 1 sai ngay), nên cờ laNT vẫn là 1. Cách sửa: kiểm tra riêng `n < 2` và kết luận không phải số nguyên tố trước khi chạy vòng for."
+      nguon: "Soạn mới, dạng bẫy về giá trị biên"
+- id: "c05-fibonacci"
+  muc: "5.4"
+  tieu_de: "Dãy Fibonacci: cập nhật hai biến bằng biến tạm"
+  loai: "code-mau"
+  khoi:
+    - md: |-
+        **Dãy 1, 1, 2, 3, 5, 8, 13, ... mỗi số bằng tổng hai số đứng ngay trước. Làm sao giữ hai số trước đó?** Dùng hai biến a, b (hai số liên tiếp). Mỗi vòng tính số mới `c = a + b`, rồi **dời** cả hai biến: a nhận giá trị cũ của b, b nhận c.
+
+        Thứ tự dời rất quan trọng: nếu gán `a = b` rồi mới tính `a + b` thì a đã mất giá trị cũ. Vì vậy ta tính c trước (biến tạm), rồi mới gán.
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            int a = 1, b = 1, c;
+            for (int i = 3; i <= 7; i++) {
+                c = a + b;
+                a = b;
+                b = c;
+            }
+            printf("F7 = %d", b);
+            return 0;
+        }
+      output: "F7 = 13"
+      chay_thu: true
+      dong:
+        - dong: 5
+          y: "Số mới bằng tổng hai số trước."
+        - dong: 6
+          y: "a nhận giá trị b cũ."
+        - dong: 7
+          y: "b nhận số mới."
+        - dong: 9
+          y: "Sau vòng i = 3, 4, 5, 6, 7 thì b = F7 = 13 (dãy 1, 1, 2, 3, 5, 8, 13)."
+- id: "c05-tim-max"
+  muc: "5.4"
+  tieu_de: "Tìm số lớn nhất trong dãy nhập vào"
+  loai: "code-mau"
+  khoi:
+    - md: "**Cho n số nhập từ bàn phím, làm sao tìm số lớn nhất mà không cần nhớ hết n số?** Chỉ cần một biến `max` giữ \"số lớn nhất tính đến lúc này\". Lấy **số đầu tiên** làm giá trị khởi đầu của max, rồi mỗi số mới đọc vào, nếu lớn hơn max thì cập nhật max. Dữ liệu nhập vào: 4 số là 3, 9, -2, 7."
+    - code: |-
+        #include <stdio.h>
+        int main() {
+            int n, x, max;
+            scanf("%d", &n);
+            scanf("%d", &max);
+            for (int i = 2; i <= n; i++) {
+                scanf("%d", &x);
+                if (x > max)
+                    max = x;
+            }
+            printf("max = %d", max);
+            return 0;
+        }
+      output: "max = 9"
+      stdin: "4 3 9 -2 7"
+      chay_thu: true
+      dong:
+        - dong: 5
+          y: "Đọc số đầu tiên (3) vào max. max bắt đầu bằng một số có thật trong dãy."
+        - dong: 6
+          y: "Còn n - 1 = 3 số nữa nên i chạy từ 2 đến n."
+        - dong: 8
+          y: "Số mới lớn hơn thì thay max: 9 thay 3; -2 và 7 không lớn hơn 9."
+        - dong: 11
+          y: "In max = 9."
+- id: "c05-bay-khoi-tao-max"
+  muc: "5.4"
+  tieu_de: "Bẫy: khởi tạo max bằng 0"
+  loai: "bay"
+  khoi:
+    - md: "**Nếu thay vì lấy số đầu tiên, ta cho `max = 0` rồi so sánh từng số thì có sao không?** Thử với dãy toàn số âm: -5, -2, -9."
+    - bay: "Chạy thử để xem"
+      code: |-
+        #include <stdio.h>
+        int main() {
+            int n, x, max = 0;
+            scanf("%d", &n);
+            for (int i = 1; i <= n; i++) {
+                scanf("%d", &x);
+                if (x > max)
+                    max = x;
+            }
+            printf("max = %d", max);
+            return 0;
+        }
+      output: "max = 0"
+      stdin: "3 -5 -2 -9"
+      chay_thu: true
+      giai_thich: "Chương trình in `max = 0`, nhưng 0 không có trong dãy; số lớn nhất thật sự là -2. Mọi số âm đều không lớn hơn 0 nên max không bao giờ được cập nhật. Cách sửa: lấy chính số đầu tiên làm giá trị khởi đầu của max (hoặc dùng một số rất nhỏ như INT_MIN). Đây cũng là bẫy của hàm tìm số nhỏ nhất trong đề HK242, câu 15 (khởi tạo min = 0 với mảng toàn số âm)."
+      nguon: "Đề HK242, câu 15 (cùng dạng với HK182, câu 21)"
+- id: "c05-tom-tat-chuong"
+  muc: "5.4"
+  tieu_de: "Tóm tắt chương 5: những chỗ hay sai"
+  loai: "tom-tat"
+  khoi:
+    - md: |-
+        Trước khi làm câu hỏi, xem lại các bẫy đã gặp trong chương này:
+
+        - **Chọn vòng:** biết số lần thì for; while có thể chạy 0 lần; do-while chạy ít nhất 1 lần.
+        - **Dấu chấm phẩy:** `for (...);` và `while (...);` có `;` ngay sau ngoặc thì thân là lệnh rỗng.
+        - **Thiếu { }:** chỉ một câu lệnh ngay sau ngoặc thuộc vòng lặp; thụt lề không có tác dụng.
+        - **`=` và `==`:** `while (k = 1)` là phép gán, điều kiện luôn đúng.
+        - **Đếm lần lặp:** `<` và `<=` khác nhau một lần; số lần = (b - a) / bước + 1.
+        - **Giá trị cuối của biến chạy:** là giá trị đầu tiên làm điều kiện sai.
+        - **`i++` trước hay sau `printf`**, và `b--` trong điều kiện giảm cả khi điều kiện sai.
+        - **break / continue:** break thoát vòng gần nhất; trong while, `continue` bỏ qua `i++` nếu nó nằm sau.
+        - **Khởi tạo:** cộng dồn bắt đầu 0, nhân dồn bắt đầu 1, tìm max không bắt đầu bằng 0.
+        - **Số thực làm biến chạy** cho kết quả đếm lệch vì sai số.
