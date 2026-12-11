@@ -17,6 +17,7 @@ import { createHash } from 'node:crypto';
 import { docNoiDung } from './lib/noi-dung.mjs';
 import { bienDichVaChay, bienDich, cacCauHinhCoSan } from './lib/gcc.mjs';
 import { WasmNode } from './lib/wasm-node.mjs';
+import { CO_BIEN_DICH } from '../src/core/clang.js';
 import { khopOutput, khopGiaTri, chuanHoaOutput } from '../src/core/so-sanh.js';
 
 const args = process.argv.slice(2);
@@ -40,7 +41,7 @@ const DEM = '.cache/wasm';
 mkdirSync(DEM, { recursive: true });
 const web = new WasmNode();
 async function bienDichWeb(nguon) {
-  const k = createHash('sha1').update(nguon).digest('hex');
+  const k = createHash('sha1').update(JSON.stringify(CO_BIEN_DICH) + '\0' + nguon).digest('hex');
   const f = join(DEM, k + '.wasm');
   const fl = join(DEM, k + '.err');
   if (existsSync(f)) return { ok: true, wasm: readFileSync(f) };
