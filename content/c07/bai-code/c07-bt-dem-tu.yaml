@@ -1,0 +1,72 @@
+"id": "c07-bt-dem-tu"
+"loai": "chuong-trinh"
+"nhom": "luyen-tap"
+"tieu_de": "Đếm số từ trong một dòng"
+"muc": "7.4"
+"the": "c07-duyet-chuoi"
+"do_kho": 3
+"nguon":
+  "loai": "moi"
+"de": |-
+  Nhập một dòng chữ (dài tối đa 150 ký tự) rồi in ra **số từ** của dòng đó. Một **từ** là dãy ký tự liên tiếp không có dấu cách. Các từ cách nhau bởi một hay nhiều dấu cách; dòng có thể bắt đầu hoặc kết thúc bằng dấu cách, hoặc để trống.
+
+  Ví dụ: `  xin   chao ban ` có 3 từ.
+
+  Khung bài đã đọc dòng chữ vào mảng `s` (không còn ký tự xuống dòng ở cuối).
+"khung": |-
+  #include <stdio.h>
+  #include <string.h>
+  int main() {
+      char s[200];
+      s[0] = '\0';
+      fgets(s, 200, stdin);
+      s[strcspn(s, "\n")] = '\0';
+      // Viết code ở đây
+      return 0;
+  }
+"goi_y":
+- "Một từ bắt đầu ở vị trí i khi `s[i]` **không phải** dấu cách và (i = 0 hoặc `s[i - 1]` là dấu cách). Đếm số vị trí như vậy."
+- "Duyệt `for (i = 0; s[i] != '\\0'; i++)`. Chú ý điều kiện `i == 0 || s[i - 1] == ' '` phải kiểm tra `i == 0` trước để không đọc `s[-1]`."
+"loi_giai": |-
+  #include <stdio.h>
+  #include <string.h>
+  int main() {
+      char s[200];
+      s[0] = '\0';
+      fgets(s, 200, stdin);
+      s[strcspn(s, "\n")] = '\0';
+      int i, dem = 0;
+      for (i = 0; s[i] != '\0'; i++)
+          if (s[i] != ' ' && (i == 0 || s[i - 1] == ' '))
+              dem++;
+      printf("%d\n", dem);
+      return 0;
+  }
+"giai_thich": "Đếm số chỗ **bắt đầu** một từ, thay vì đếm dấu cách (cách đếm dấu cách sai khi có nhiều dấu cách liền nhau hoặc dấu cách ở đầu và cuối). `i == 0 ||` chặn việc đọc `s[-1]`."
+"test":
+- "vao": |
+    xin chao ban
+  "ra": "3"
+- "vao": |2
+      xin   chao ban
+  "ra": "3"
+- "vao": |2+
+
+  "ra": "0"
+  "an": true
+  "bien": "chuỗi rỗng"
+- "vao": |
+    hello
+  "ra": "1"
+  "an": true
+  "bien": "một từ"
+- "vao": |2+
+
+  "ra": "0"
+  "an": true
+  "bien": "toàn dấu cách"
+- "vao": |
+    a b c d e
+  "ra": "5"
+  "an": true
+  "bien": "mỗi từ một ký tự"

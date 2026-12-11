@@ -1,0 +1,1302 @@
+- "id": "c07-mang-la-gi"
+  "muc": "7.1"
+  "tieu_de": "Mảng là gì?"
+  "loai": "khai-niem"
+  "khoi":
+  - "md": |
+      **Muốn lưu điểm của 40 bạn mà không phải khai 40 biến `diem1`, `diem2`, ..., `diem40` thì làm thế nào?**
+
+      Dùng một **mảng** (array): một dãy các **phần tử** nằm **liền kề nhau** trong bộ nhớ. Các phần tử của mảng:
+      - có **cùng một tên** và **cùng một kiểu**, gọi là **kiểu cơ sở**;
+      - mỗi phần tử được gọi bằng tên mảng và **chỉ số** (số thứ tự) của nó, viết trong `[ ]`;
+      - phần tử đầu tiên **luôn có chỉ số 0**; mảng có N phần tử thì phần tử cuối có chỉ số **N - 1**.
+
+      Hình 7.1 vẽ mảng `a` gồm 5 số nguyên: hàng "Chỉ số" là số thứ tự, hàng "Phần tử" là các ô chứa giá trị, hàng "Địa chỉ" cho biết ô nằm ở đâu trong bộ nhớ.
+  - "hinh": "hinh/mang-1-chieu.svg"
+    "chu_thich": "Hình 7.1. Mảng a gồm 5 phần tử kiểu int, chỉ số từ 0 đến 4"
+- "id": "c07-khai-bao-mang"
+  "muc": "7.1"
+  "tieu_de": "Khai báo và khởi tạo mảng"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Làm sao nói với máy "cho tôi 6 ô số nguyên liền nhau, và ô đầu là 10, 20, 30"?**
+
+      Cú pháp khai báo: `<kiểu> <tên mảng>[<kích thước>];`. Có thể gán giá trị đầu cho các phần tử bằng cặp `{ }`. Chương trình dưới khai báo hai mảng rồi in từng mảng ra. Nếu không ghi kích thước, như `int d[] = {1, 2, 3, 4};`, máy tự đếm số giá trị trong `{ }` (ở đây 4 ô).
+  - "code": |
+      #include <stdio.h>
+      int main() {
+          int c[6] = {10, 20, 30, 40, 50, 60};
+          int b[6] = {10, 20, 30};
+          int i;
+          for (i = 0; i < 6; i++)
+              printf("%d ", c[i]);
+          printf("\n");
+          for (i = 0; i < 6; i++)
+              printf("%d ", b[i]);
+          return 0;
+      }
+    "output": |-
+      10 20 30 40 50 60
+      10 20 30 0 0 0
+    "chay_thu": true
+    "dong":
+    - "dong": 3
+      "y": "c có 6 ô và cho đủ 6 giá trị nên mỗi ô nhận đúng một giá trị."
+    - "dong": 4
+      "y": "b có 6 ô nhưng chỉ cho 3 giá trị. Ba ô đầu là 10, 20, 30; ba ô còn lại **tự bằng 0** (xem thẻ bẫy ngay sau thẻ này)."
+    - "dong": 6
+      "y": "Vòng for chạy i = 0, 1, ..., 5 để in đủ 6 phần tử của c, rồi xuống dòng."
+- "id": "c07-bay-khoi-tao-thieu"
+  "muc": "7.1"
+  "tieu_de": "Bẫy: cho thiếu giá trị thì các ô còn lại bằng bao nhiêu?"
+  "loai": "bay"
+  "khoi":
+  - "md": |
+      **Khai báo `int a[5] = {7};` chỉ cho một giá trị. Bốn ô còn lại là số rác hay là 0?**
+  - "bay": "Khai báo 5 ô nhưng chỉ cho giá trị 7"
+    "code": |
+      #include <stdio.h>
+      int main() {
+          int a[5] = {7};
+          int z[5] = {0};
+          int i;
+          for (i = 0; i < 5; i++)
+              printf("%d ", a[i]);
+          printf("\n");
+          for (i = 0; i < 5; i++)
+              printf("%d ", z[i]);
+          return 0;
+      }
+    "output": |-
+      7 0 0 0 0
+      0 0 0 0 0
+    "chay_thu": true
+    "giai_thich": |
+      Khi đã có dấu `=` và cặp `{ }`, các ô **không được cho giá trị tự bằng 0**. Vì vậy `a` là `7 0 0 0 0`, và `int z[5] = {0};` là cách ngắn nhất để đặt cả mảng bằng 0.
+
+      Slide ghi các ô sau "chưa xác định", nhưng đó chỉ đúng khi **không có** `{ }` (ví dụ `int a[5];`): lúc đó các ô chứa số rác. Có `{ }` thì phần còn lại luôn là 0.
+- "id": "c07-kich-thuoc-hang"
+  "muc": "7.1"
+  "tieu_de": "Kích thước mảng phải biết trước"
+  "loai": "khai-niem"
+  "khoi":
+  - "md": |
+      **Có thể để người dùng gõ n rồi khai báo mảng đúng n ô không?**
+
+      Theo slide, số phần tử của mảng phải **biết trước khi biên dịch** và là hằng số không âm. Hai cách viết hằng số:
+      - dùng macro `#define MAX_SIZE 6` (đặt tên hằng ở đầu chương trình);
+      - dùng một số trực tiếp, ví dụ `int a[100];`.
+
+      Vì vậy khi chưa biết n, ta khai báo mảng **đủ lớn** (ví dụ 100 ô) rồi chỉ dùng n ô đầu. Chương trình dưới đọc n, nhập n số và in tổng. Biến `n` cho biết bao nhiêu ô đang được dùng, còn `MAX` là số ô tối đa.
+  - "code": |
+      #include <stdio.h>
+      #define MAX 100
+      int main() {
+          int a[MAX], n, i, tong = 0;
+          scanf("%d", &n);
+          for (i = 0; i < n; i++) {
+              scanf("%d", &a[i]);
+              tong += a[i];
+          }
+          printf("tong = %d", tong);
+          return 0;
+      }
+    "output": "tong = 20"
+    "stdin": |
+      4
+      5 8 -3 10
+    "chay_thu": true
+    "dong":
+    - "dong": 2
+      "y": "Đặt tên hằng MAX = 100. Mảng không bao giờ cần hơn 100 ô."
+    - "dong": 4
+      "y": "Khai báo a có MAX ô. n là số ô thực sự dùng."
+    - "dong": 5
+      "y": "Đọc n từ bàn phím. Ở đây là 4."
+    - "dong": 6
+      "y": "Chỉ chạy i từ 0 đến n - 1, tức 4 ô đầu."
+    - "dong": 7
+      "y": "Đọc từng số vào ô a[i]. Có dấu `&` vì scanf cần địa chỉ của ô nhớ."
+    - "dong": 10
+      "y": "Tổng 5 + 8 + (-3) + 10 = 20."
+- "id": "c07-bo-nho-lien-ke"
+  "muc": "7.2"
+  "tieu_de": "Các phần tử nằm ở đâu trong bộ nhớ?"
+  "loai": "khai-niem"
+  "khoi":
+  - "md": |
+      **Vì sao máy tìm được phần tử thứ 1000 của mảng ngay lập tức mà không phải đếm từ đầu?**
+
+      Vì các phần tử nằm **liền nhau**, mỗi phần tử chiếm cùng số byte. Biết địa chỉ phần tử đầu thì tính được địa chỉ ô số k bằng một phép tính:
+
+      `địa chỉ ô k = địa chỉ phần tử đầu + k × kích thước một phần tử`
+
+      Ở Hình 7.1 (mảng `int`, mỗi ô 4 byte), phần tử đầu có địa chỉ 1000. Phần tử `a[3]` có k = 3 nên địa chỉ là 1000 + 3 × 4 = 1012, đúng như số ghi ở hàng "Địa chỉ" của hình.
+
+      Đây cũng là lý do **chỉ số bắt đầu từ 0**: phần tử đầu cách đầu mảng 0 ô, nên k = 0.
+  - "hinh": "hinh/mang-1-chieu.svg"
+    "chu_thich": "Hình 7.1. Mảng a gồm 5 phần tử kiểu int, chỉ số từ 0 đến 4"
+- "id": "c07-sizeof-mang"
+  "muc": "7.2"
+  "tieu_de": "Mảng chiếm bao nhiêu byte?"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Mảng 5 số nguyên chiếm bao nhiêu byte, và làm sao máy tính được số phần tử?**
+
+      Toán tử `sizeof` cho biết số byte mà một biến hoặc một kiểu chiếm. Với `int` là 4 byte (theo bảng kích thước kiểu trong slide chương 3), mảng 5 số `int` chiếm 5 × 4 = 20 byte. Chia tổng số byte cho số byte của một phần tử thì ra **số phần tử**.
+  - "code": |
+      #include <stdio.h>
+      int main() {
+          int a[5] = {10, 20, 30, 40, 50};
+          printf("%d\n", (int)sizeof(a));
+          printf("%d\n", (int)sizeof(a[0]));
+          printf("%d\n", (int)(sizeof(a) / sizeof(a[0])));
+          return 0;
+      }
+    "output": |
+      20
+      4
+      5
+    "chay_thu": true
+    "dong":
+    - "dong": 4
+      "y": "`sizeof(a)` là số byte của cả mảng: 5 × 4 = 20."
+    - "dong": 5
+      "y": "`sizeof(a[0])` là số byte của một phần tử, tức một `int`: 4."
+    - "dong": 6
+      "y": "Chia 20 cho 4 được 5, đúng bằng số phần tử. Chữ `(int)` chỉ đổi kết quả sang kiểu `int` để in bằng `%d`."
+- "id": "c07-dia-chi-phan-tu"
+  "muc": "7.2"
+  "tieu_de": "Kiểm tra công thức địa chỉ"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Có thể tự chứng minh các phần tử cách nhau đúng 4 byte không?**
+
+      Toán tử `&` lấy địa chỉ của một ô nhớ. Ta lấy địa chỉ của `a[0]` và `a[3]`, đổi cả hai sang kiểu `char *` (địa chỉ tính theo từng byte) rồi trừ nhau để ra **số byte giữa hai ô**.
+  - "code": |
+      #include <stdio.h>
+      int main() {
+          int a[5] = {10, 20, 30, 40, 50};
+          int khoang = (char *)&a[3] - (char *)&a[0];
+          printf("a[3] cach a[0] %d byte", khoang);
+          return 0;
+      }
+    "output": "a[3] cach a[0] 12 byte"
+    "chay_thu": true
+    "dong":
+    - "dong": 4
+      "y": "`&a[3]` và `&a[0]` là địa chỉ của hai ô. Đổi sang `char *` để phép trừ cho kết quả theo byte. Kết quả là 3 ô × 4 byte = 12."
+    - "dong": 5
+      "y": "In ra 12, khớp công thức: địa chỉ ô k = địa chỉ đầu + k × 4."
+- "id": "c07-chi-so-tu-0"
+  "muc": "7.3"
+  "tieu_de": "Chỉ số chạy từ 0 đến N - 1"
+  "loai": "khai-niem"
+  "khoi":
+  - "md": |
+      **Mảng 10 ô thì ô cuối là `a[10]` hay `a[9]`?**
+
+      Mảng `int a[10]` có 10 phần tử là `a[0]`, `a[1]`, ..., `a[9]`. **Không có `a[10]`.** Mảng N phần tử có chỉ số hợp lệ từ 0 đến N - 1.
+
+      Chỉ số có thể là một số, một biến hoặc một biểu thức nguyên, miễn kết quả nằm trong khoảng 0 đến N - 1. Chương trình dưới ghi vào ô bằng chỉ số là số (`c[3]`) và bằng biểu thức (`c[id + 1]`), rồi đọc lại để in.
+  - "code": |
+      #include <stdio.h>
+      int main() {
+          int c[6] = {10, 20, 30, 40, 50, 60};
+          int id = 0;
+          c[3] = 99;
+          c[id + 1] = 100;
+          printf("c[%d] = %d\n", 3, c[3]);
+          printf("c[%d] = %d\n", id + 1, c[id + 1]);
+          printf("cuoi: c[%d] = %d", 5, c[5]);
+          return 0;
+      }
+    "output": |-
+      c[3] = 99
+      c[1] = 100
+      cuoi: c[5] = 60
+    "chay_thu": true
+    "dong":
+    - "dong": 5
+      "y": "Ghi 99 vào ô có chỉ số 3 (ô thứ tư), đè lên giá trị 40."
+    - "dong": 6
+      "y": "Chỉ số là biểu thức `id + 1` = 1, nên ghi 100 vào `c[1]`, đè lên 20."
+    - "dong": 7
+      "y": "Đọc `c[3]` để in: 99."
+    - "dong": 8
+      "y": "Đọc `c[1]` để in: 100."
+    - "dong": 9
+      "y": "Mảng có 6 ô nên ô cuối là `c[5]` (N - 1 = 5), giá trị 60."
+- "id": "c07-vuot-mang"
+  "muc": "7.3"
+  "tieu_de": "Truy cập ngoài mảng: C không báo lỗi"
+  "loai": "khai-niem"
+  "khoi":
+  - "md": |
+      **Nếu viết `a[10]` cho mảng chỉ có 10 ô (chỉ số 0 đến 9), máy có báo lỗi không?**
+
+      Thường là **không báo lỗi lúc biên dịch**, và kết quả lúc chạy **không đoán trước được**. Chương trình có thể đọc một số rác, ghi đè lên biến khác hoặc bị dừng đột ngột. Đây là một **hành vi không xác định**: chuẩn C không quy định chuyện gì xảy ra.
+
+      Vì vậy chính người viết phải giữ chỉ số trong khoảng từ 0 đến N - 1. Quy tắc nhanh khi viết vòng for duyệt mảng n phần tử:
+
+      - đúng: `for (i = 0; i < n; i++)`
+      - sai (thừa một ô): `for (i = 0; i <= n; i++)`
+
+      Vì không có đáp án đúng duy nhất, các câu luyện tập trên trang này không hỏi "in ra gì" khi vượt mảng.
+- "id": "c07-nhap-in-mang"
+  "muc": "7.3"
+  "tieu_de": "Nhập và in mảng bằng vòng for"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Làm sao nhập 5 số từ bàn phím vào mảng mà không viết 5 lệnh `scanf`?**
+
+      Dùng một biến chỉ số `i` chạy từ 0 và vòng for để **duyệt** mảng, nghĩa là đi qua từng phần tử một. Mỗi vòng, `scanf` đọc một số vào ô `a[i]`; vòng thứ hai in lại các ô. Dưới đây nhập vào 5 số `3 -1 4 1 5`.
+  - "code": |
+      #include <stdio.h>
+      int main() {
+          int a[5], i;
+          for (i = 0; i < 5; i++)
+              scanf("%d", &a[i]);
+          for (i = 0; i < 5; i++)
+              printf("%d ", a[i]);
+          return 0;
+      }
+    "output": "3 -1 4 1 5 "
+    "stdin": |
+      3 -1 4 1 5
+    "chay_thu": true
+    "dong":
+    - "dong": 3
+      "y": "Mảng a có 5 ô và biến chỉ số i."
+    - "dong": 4
+      "y": "i chạy 0, 1, 2, 3, 4: đúng 5 lần, đúng 5 ô."
+    - "dong": 5
+      "y": "`&a[i]` là địa chỉ ô thứ i để `scanf` ghi số vừa gõ vào. Thiếu `&` là lỗi hay gặp."
+    - "dong": 7
+      "y": "Vòng thứ hai duyệt lại và in từng ô, cách nhau một dấu cách."
+- "id": "c07-duyet-tong-max"
+  "muc": "7.3"
+  "tieu_de": "Duyệt mảng: tổng và giá trị lớn nhất"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Hai việc làm nhiều nhất với một dãy số: cộng tất cả lại, và tìm số lớn nhất. Viết thế nào?**
+
+      Cả hai đều duyệt mảng một lần. Với **tổng**: biến `tong` bắt đầu từ 0 rồi cộng từng ô. Với **lớn nhất**: biến `max` bắt đầu bằng **chính phần tử đầu** `a[0]` (không phải 0, vì mảng có thể toàn số âm), rồi so từng ô còn lại, ô nào lớn hơn thì gán vào `max`.
+  - "code": |
+      #include <stdio.h>
+      int main() {
+          int a[6] = {4, -7, 9, 2, 9, -1};
+          int i, tong = 0, max = a[0];
+          for (i = 0; i < 6; i++) {
+              tong += a[i];
+              if (a[i] > max)
+                  max = a[i];
+          }
+          printf("tong = %d, max = %d", tong, max);
+          return 0;
+      }
+    "output": "tong = 16, max = 9"
+    "chay_thu": true
+    "dong":
+    - "dong": 4
+      "y": "`tong` bắt đầu bằng 0 (cộng dồn). `max` bắt đầu bằng a[0] = 4."
+    - "dong": 5
+      "y": "i chạy từ 0 đến 5, qua cả 6 ô."
+    - "dong": 6
+      "y": "Cộng ô hiện tại vào tổng: 4 - 7 + 9 + 2 + 9 - 1 = 16."
+    - "dong": 7
+      "y": "Nếu ô hiện tại lớn hơn max thì gán lại. max đổi 4 → 9 ở ô thứ ba. Ô cuối cũng bằng 9 nhưng không lớn hơn nên max giữ nguyên."
+- "id": "c07-rand"
+  "muc": "7.3"
+  "tieu_de": "Số ngẫu nhiên với rand"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Làm sao mô phỏng một con xúc xắc 6 mặt (kết quả từ 1 đến 6)?**
+
+      Hàm `rand()` (trong `<stdlib.h>`) trả về một số nguyên **ngẫu nhiên không âm**. Dùng phép chia dư để giới hạn: `rand() % 6` cho số từ **0 đến 5**, và `rand() % 6 + 1` cho số từ **1 đến 6**. Tổng quát, `rand() % n` cho số từ 0 đến n - 1.
+
+      Dòng `srand(time(NULL))` (cần `<time.h>`) chạy **một lần ở đầu chương trình** để mỗi lần chạy cho dãy số khác nhau. Ta không đoán được từng số, nhưng kiểm tra được khoảng: chương trình dưới tung 1000 lần và đếm số lần ra ngoài khoảng 1 đến 6.
+  - "code": |
+      #include <stdio.h>
+      #include <stdlib.h>
+      #include <time.h>
+      int main() {
+          int i, x, ngoai = 0;
+          srand(time(NULL));
+          for (i = 0; i < 1000; i++) {
+              x = rand() % 6 + 1;
+              ngoai += (x < 1 || x > 6);
+          }
+          printf("so lan ngoai khoang: %d", ngoai);
+          return 0;
+      }
+    "output": "so lan ngoai khoang: 0"
+    "chay_thu": true
+    "dong":
+    - "dong": 6
+      "y": "Đặt \"hạt giống\" theo giờ hiện tại để dãy số mỗi lần chạy khác nhau."
+    - "dong": 8
+      "y": "`rand() % 6` cho 0 đến 5, cộng 1 thành 1 đến 6."
+    - "dong": 9
+      "y": "Phép so sánh cho 1 nếu x ngoài khoảng 1 đến 6, nên `ngoai` đếm số lần ra ngoài khoảng."
+    - "dong": 11
+      "y": "Luôn là 0, dù mỗi lần chạy các số tung ra khác nhau."
+- "id": "c07-bay-chi-so-tu-1"
+  "muc": "7.3"
+  "tieu_de": "Bẫy: duyệt từ chỉ số 1 thì bỏ sót ô đầu"
+  "loai": "bay"
+  "khoi":
+  - "md": |
+      **Tổng 5 số là 1 + 2 + 3 + 4 + 5 = 15. Nếu vòng for bắt đầu từ `i = 1`, tổng in ra là bao nhiêu?**
+  - "bay": "Vòng for bắt đầu từ i = 1"
+    "code": |
+      #include <stdio.h>
+      int main() {
+          int a[5] = {1, 2, 3, 4, 5};
+          int i, tong = 0;
+          for (i = 1; i < 5; i++)
+              tong += a[i];
+          printf("tong = %d", tong);
+          return 0;
+      }
+    "output": "tong = 14"
+    "chay_thu": true
+    "giai_thich": |
+      Chương trình in `tong = 14`, thiếu `a[0] = 1`. Thói quen đếm "từ 1 đến n" như trong toán làm ta bắt đầu từ `i = 1`, nhưng chỉ số mảng bắt đầu từ **0**. Mảng n phần tử cần `i` chạy từ 0 đến n - 1, tức `for (i = 0; i < n; i++)`.
+
+      Nếu viết `for (i = 1; i <= n; i++)` thì lại vượt mảng ở ô `a[n]`, và vẫn bỏ sót `a[0]`.
+- "id": "c07-bay-gan-ca-mang"
+  "muc": "7.3"
+  "tieu_de": "Bẫy: không gán cả mảng bằng dấu ="
+  "loai": "bay"
+  "khoi":
+  - "md": |
+      **Có viết được `b = a;` để chép mảng `a` sang mảng `b` không?**
+
+      Không: `b = a;` **báo lỗi biên dịch**. Tên mảng không phải một biến thường mà là cả dãy ô, nên C không cho gán nguyên dãy bằng `=`. Muốn chép phải chép **từng phần tử**, ví dụ bằng vòng for như dưới đây.
+  - "bay": "Chép mảng a sang mảng b"
+    "code": |
+      #include <stdio.h>
+      int main() {
+          int a[4] = {1, 2, 3, 4};
+          int b[4], i;
+          for (i = 0; i < 4; i++)
+              b[i] = a[i];
+          b[0] = 99;
+          printf("a[0] = %d, b[0] = %d", a[0], b[0]);
+          return 0;
+      }
+    "output": "a[0] = 1, b[0] = 99"
+    "chay_thu": true
+    "giai_thich": |
+      Vòng for chép từng ô, nên `b` là một bản **riêng**. Đổi `b[0]` thành 99 không làm `a[0]` đổi: chương trình in `a[0] = 1, b[0] = 99`.
+
+      Ngoài ra, đừng so sánh hai mảng bằng `a == b`: kết quả chỉ so địa chỉ hai mảng chứ không so các giá trị. Muốn so thì so từng ô.
+- "id": "c07-chuoi-la-gi"
+  "muc": "7.4"
+  "tieu_de": "Chuỗi trong C là gì?"
+  "loai": "khai-niem"
+  "khoi":
+  - "md": |
+      **Máy chỉ có ô nhớ chứa số. Vậy làm sao lưu được cái tên "LAP TRINH"?**
+
+      Trong C, **chuỗi** (string) là một **mảng các ký tự** (`char`) và **kết thúc bằng ký tự đặc biệt `'\0'`** (ký tự null, mã số 0). Ký tự này báo cho các hàm biết "chuỗi hết ở đây".
+
+      Hình 7.2 vẽ chuỗi "LAP TRINH". Có 9 ký tự (kể cả dấu cách), cộng thêm `'\0'` thành **10 ô nhớ**. Do đó:
+      - **chiều dài chuỗi** (số ký tự có nghĩa) là 9, hàm `strlen` trả về số này;
+      - mảng cần **ít nhất 10 ô** để chứa chuỗi; mảng N ô chứa được tối đa **N - 1** ký tự.
+  - "hinh": "hinh/chuoi.svg"
+    "chu_thich": "Hình 7.2. Chuỗi \"LAP TRINH\": 9 ký tự và ký tự kết thúc, dùng 10 ô nhớ"
+- "id": "c07-khai-bao-chuoi"
+  "muc": "7.4"
+  "tieu_de": "Khai báo chuỗi"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Có cách nào viết chuỗi ngắn gọn thay vì liệt kê từng ký tự?**
+
+      Có: dùng dấu nháy kép `"..."`. Máy tự thêm `'\0'` ở cuối. Chương trình dưới khai báo hai mảng có **cùng nội dung** bằng hai cách rồi in chiều dài và kích thước.
+  - "code": |
+      #include <stdio.h>
+      #include <string.h>
+      int main() {
+          char s1[] = {'L', 'A', 'P', '\0'};
+          char s2[] = "LAP";
+          printf("%s %d %d\n", s1, (int)strlen(s1), (int)sizeof(s1));
+          printf("%s %d %d", s2, (int)strlen(s2), (int)sizeof(s2));
+          return 0;
+      }
+    "output": |-
+      LAP 3 4
+      LAP 3 4
+    "chay_thu": true
+    "dong":
+    - "dong": 2
+      "y": "`string.h` là thư viện chứa các hàm xử lý chuỗi, trong đó có `strlen`."
+    - "dong": 4
+      "y": "Cách dài: tự liệt kê từng ký tự và tự ghi `'\\0'` ở cuối. Mảng có 4 ô."
+    - "dong": 5
+      "y": "Cách ngắn: máy tự thêm `'\\0'`. Mảng cũng có 4 ô (3 chữ + 1 ký tự kết thúc)."
+    - "dong": 6
+      "y": "`%s` in chuỗi. `strlen` đếm ký tự trước `'\\0'`: 3. `sizeof` đếm số ô: 4."
+- "id": "c07-bay-strlen-sizeof"
+  "muc": "7.4"
+  "tieu_de": "Bẫy: strlen và sizeof khác nhau"
+  "loai": "bay"
+  "khoi":
+  - "md": |
+      **Mảng `char s[20] = "abc";` có chiều dài bao nhiêu: 3 hay 20?**
+  - "bay": "strlen và sizeof của cùng một mảng"
+    "code": |
+      #include <stdio.h>
+      #include <string.h>
+      int main() {
+          char s[20] = "abc";
+          printf("strlen = %d\n", (int)strlen(s));
+          printf("sizeof = %d", (int)sizeof(s));
+          return 0;
+      }
+    "output": |-
+      strlen = 3
+      sizeof = 20
+    "chay_thu": true
+    "giai_thich": |
+      `strlen(s)` cho **số ký tự trước `'\0'`**, tức 3: chiều dài của chuỗi. `sizeof(s)` cho **số byte của cả mảng**, tức 20: kích thước chỗ chứa. Một chuỗi ngắn có thể nằm trong mảng rất dài.
+
+      Dễ nhớ: `strlen` hỏi "chuỗi dài bao nhiêu?", `sizeof` hỏi "mảng to bao nhiêu?". Các ô sau `"abc\0"` trong ví dụ này đều bằng 0 do khởi tạo thiếu.
+    "nguon": "Đề HK242, câu 7 (dạng strlen và ký tự '\\0')"
+- "id": "c07-bay-null-giua"
+  "muc": "7.4"
+  "tieu_de": "Bẫy: ký tự '\\0' nằm giữa chuỗi"
+  "loai": "bay"
+  "khoi":
+  - "md": |
+      **Cho `char a[] = "ab\0cd";`. Chuỗi này có 5 chữ nhưng hàm `strlen` đếm được bao nhiêu?**
+  - "bay": "strlen gặp '\\0' ở giữa"
+    "code": |
+      #include <stdio.h>
+      #include <string.h>
+      int main() {
+          char a[] = "ab\0cd";
+          printf("strlen = %d\n", (int)strlen(a));
+          printf("sizeof = %d\n", (int)sizeof(a));
+          printf("chuoi: %s", a);
+          return 0;
+      }
+    "output": |-
+      strlen = 2
+      sizeof = 6
+      chuoi: ab
+    "chay_thu": true
+    "giai_thich": |
+      Các hàm xử lý chuỗi dừng ngay ở **`'\0'` đầu tiên**. `strlen` chỉ đếm `a` và `b` nên ra 2, và `printf("%s")` cũng chỉ in `ab`. Nhưng mảng vẫn có đủ 6 ô (a, b, `'\0'`, c, d, và `'\0'` cuối do máy tự thêm), nên `sizeof` ra 6.
+    "nguon": "Đề HK242, câu 7 (chuỗi có '\\0' ở giữa)"
+- "id": "c07-nhap-xuat-chuoi"
+  "muc": "7.4"
+  "tieu_de": "Nhập chuỗi: scanf và fgets"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Gõ "An Binh" rồi Enter. Chương trình đọc được "An" hay "An Binh"?**
+
+      Còn tùy hàm đọc. `scanf("%s", s)` chỉ đọc **một từ**, dừng ở dấu cách. `fgets(s, kích thước, stdin)` đọc **cả dòng**, kể cả dấu cách, và giữ luôn ký tự xuống dòng `'\n'` ở cuối. (Slide dùng `gets`, nhưng hàm này đã bị bỏ khỏi chuẩn C nên trang dùng `fgets`.) Với chuỗi, `scanf` **không có dấu `&`** vì tên mảng đã là địa chỉ của chuỗi.
+
+      Chương trình dưới dùng lần lượt cả hai hàm trên cùng một dòng nhập `An Binh`.
+  - "code": |
+      #include <stdio.h>
+      #include <string.h>
+      int main() {
+          char s[30];
+          scanf("%s", s);
+          printf("[%s]\n", s);
+          fgets(s, 30, stdin);
+          printf("[%s]", s);
+          return 0;
+      }
+    "output": |-
+      [An]
+      [ Binh
+      ]
+    "stdin": |
+      An Binh
+    "chay_thu": true
+    "dong":
+    - "dong": 5
+      "y": "`scanf(\"%s\")` đọc từ đầu dòng đến dấu cách đầu tiên: \"An\". Phần \" Binh\\n\" còn nằm lại trong vùng đệm."
+    - "dong": 6
+      "y": "In \"[An]\"."
+    - "dong": 7
+      "y": "`fgets` đọc phần còn lại của dòng: \" Binh\" và cả ký tự xuống dòng `'\\n'`. Nên chuỗi s lúc này là \" Binh\\n\"."
+    - "dong": 8
+      "y": "Vì có `'\\n'` ở cuối nên dấu `]` bị đẩy xuống dòng sau: [ Binh rồi xuống dòng, rồi ]."
+- "id": "c07-bay-gan-chuoi"
+  "muc": "7.4"
+  "tieu_de": "Bẫy: không gán chuỗi bằng dấu ="
+  "loai": "bay"
+  "khoi":
+  - "md": |
+      **Cho `char s[10];`. Viết `s = "hello";` có được không?**
+
+      **Không**, báo lỗi biên dịch: giống mảng thường, không gán cả mảng bằng `=` (chỉ khi **khai báo** mới viết được `char s[10] = "hello";`). Muốn đặt giá trị cho chuỗi **sau khi khai báo**, dùng `strcpy(đích, nguồn)`. Tương tự, không so hai chuỗi bằng `==` mà dùng `strcmp`.
+  - "bay": "Gán chuỗi bằng strcpy"
+    "code": |
+      #include <stdio.h>
+      #include <string.h>
+      int main() {
+          char s[10], t[10] = "hello";
+          strcpy(s, "hello");
+          printf("%s\n", s);
+          printf("strcmp bang 0: %d", strcmp(s, t) == 0);
+          return 0;
+      }
+    "output": |-
+      hello
+      strcmp bang 0: 1
+    "chay_thu": true
+    "giai_thich": |
+      `strcpy(s, "hello")` chép từng ký tự, kể cả `'\0'`, vào `s`. `strcmp(s, t)` trả về 0 khi hai chuỗi giống nhau nên phép so `== 0` cho 1 (đúng). Nếu viết `s == t` thì chỉ so địa chỉ của hai mảng, luôn khác nhau.
+    "nguon": "Đề HK242, câu 6 (gán chuỗi vào mảng char)"
+- "id": "c07-ham-string-h"
+  "muc": "7.4"
+  "tieu_de": "Các hàm trong string.h"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Đếm độ dài, chép, nối và so sánh chuỗi: có hàm làm sẵn không?**
+
+      Có, trong thư viện `<string.h>`:
+      - `strlen(s)`: số ký tự của s (không tính `'\0'`).
+      - `strcpy(đích, nguồn)`: chép nguồn vào đích.
+      - `strcat(đích, nguồn)`: nối nguồn vào **cuối** đích.
+      - `strcmp(a, b)`: so sánh theo thứ tự từ điển. Trả về 0 nếu hai chuỗi bằng nhau, số **âm** nếu a đứng trước b, số **dương** nếu a đứng sau b.
+
+      Mảng đích phải **đủ chỗ**, nếu không `strcpy` và `strcat` ghi ra ngoài mảng.
+  - "code": |
+      #include <stdio.h>
+      #include <string.h>
+      int main() {
+          char ten[20] = "An";
+          strcat(ten, "Binh");
+          printf("%s %d\n", ten, (int)strlen(ten));
+          printf("%d %d %d", strcmp("abc", "abd") < 0, strcmp("b", "a") > 0, strcmp("ab", "ab") == 0);
+          return 0;
+      }
+    "output": |-
+      AnBinh 6
+      1 1 1
+    "chay_thu": true
+    "dong":
+    - "dong": 4
+      "y": "Mảng 20 ô chứa \"An\" (2 ký tự), còn nhiều chỗ trống."
+    - "dong": 5
+      "y": "`strcat` nối \"Binh\" vào cuối: ten thành \"AnBinh\"."
+    - "dong": 6
+      "y": "In \"AnBinh\" và chiều dài 6."
+    - "dong": 7
+      "y": "\"abc\" so với \"abd\": hai chuỗi giống nhau đến chữ c và d; c đứng trước d nên strcmp < 0 (đúng: 1). \"b\" đứng sau \"a\" nên strcmp > 0 (đúng: 1). Hai chuỗi bằng nhau cho 0 nên `== 0` đúng: 1."
+- "id": "c07-duyet-chuoi"
+  "muc": "7.4"
+  "tieu_de": "Duyệt từng ký tự của chuỗi"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Đếm xem trong một dòng chữ có bao nhiêu chữ "a" thì làm sao?**
+
+      Duyệt chuỗi giống duyệt mảng, nhưng **không cần biết chiều dài trước**: dừng khi gặp `'\0'`. Ký tự cũng là số (mã ASCII), nên có thể so sánh `s[i] == 'a'` và tính toán như `s[i] - 'a'` (thứ tự của chữ trong bảng chữ cái, `'a'` là 0).
+  - "code": |
+      #include <stdio.h>
+      int main() {
+          char s[] = "banana split";
+          int i, dem = 0;
+          for (i = 0; s[i] != '\0'; i++)
+              if (s[i] == 'a')
+                  dem++;
+          printf("so chu a: %d\n", dem);
+          printf("thu tu cua chu d: %d", 'd' - 'a');
+          return 0;
+      }
+    "output": |-
+      so chu a: 3
+      thu tu cua chu d: 3
+    "chay_thu": true
+    "dong":
+    - "dong": 5
+      "y": "Điều kiện lặp là `s[i] != '\\0'`: còn ký tự thì còn lặp, gặp ký tự kết thúc thì dừng."
+    - "dong": 6
+      "y": "So từng ký tự với chữ a (dấu nháy **đơn** là một ký tự)."
+    - "dong": 9
+      "y": "`'d' - 'a'` = 3 vì d đứng sau a ba chữ cái."
+- "id": "c07-mang-2-chieu-la-gi"
+  "muc": "7.5"
+  "tieu_de": "Mảng hai chiều là gì?"
+  "loai": "khai-niem"
+  "khoi":
+  - "md": |
+      **Bảng điểm có 3 bạn, mỗi bạn 4 môn. Một mảng một chiều có đủ không?**
+
+      Dùng **mảng hai chiều**: mỗi phần tử của mảng lại là một mảng. `int a[3][4];` là bảng (ma trận) **3 hàng × 4 cột**. Phần tử `a[i][j]` nằm ở **hàng i, cột j**; cả hai chỉ số đều bắt đầu từ 0.
+
+      Trong bộ nhớ vẫn chỉ có một dãy ô liền nhau, và các phần tử được xếp **hết hàng này đến hàng kế**. Hình 7.3 vẽ lưới 3 hàng 4 cột ở phía trên, và dưới nó là thứ tự thật trong bộ nhớ.
+  - "hinh": "hinh/mang-2-chieu.svg"
+    "chu_thich": "Hình 7.3. Mảng a[3][4] và thứ tự lưu: hết hàng 0, hàng 1, rồi hàng 2"
+- "id": "c07-khai-bao-2-chieu"
+  "muc": "7.5"
+  "tieu_de": "Khai báo và khởi tạo mảng hai chiều"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Cho giá trị đầu từng hàng của bảng thế nào?**
+
+      Mỗi hàng viết trong một cặp `{ }` con. Hàng hoặc ô nào không được cho giá trị thì **bằng 0**, giống mảng một chiều. Dưới đây `m` cho đủ hàng 0 nhưng chỉ cho 2 giá trị ở hàng 1 và không cho hàng 2.
+  - "code": |
+      #include <stdio.h>
+      int main() {
+          int m[3][4] = {{10, 20, 30, 40}, {50, 60}};
+          int i, j;
+          for (i = 0; i < 3; i++) {
+              for (j = 0; j < 4; j++)
+                  printf("%4d", m[i][j]);
+              printf("\n");
+          }
+          return 0;
+      }
+    "output": |2
+        10  20  30  40
+        50  60   0   0
+         0   0   0   0
+    "chay_thu": true
+    "dong":
+    - "dong": 3
+      "y": "Hàng 0 = {10, 20, 30, 40}. Hàng 1 chỉ cho {50, 60}, hai ô sau bằng 0. Hàng 2 không cho gì nên cả hàng bằng 0."
+    - "dong": 5
+      "y": "Vòng ngoài i chọn hàng (0 đến 2)."
+    - "dong": 6
+      "y": "Vòng trong j chọn cột (0 đến 3)."
+    - "dong": 7
+      "y": "`%4d` in số chiếm 4 ký tự để các cột thẳng hàng."
+    - "dong": 8
+      "y": "In xong một hàng thì xuống dòng."
+- "id": "c07-nhap-in-ma-tran"
+  "muc": "7.5"
+  "tieu_de": "Nhập và in ma trận"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Nhập một bảng n hàng m cột từ bàn phím thế nào?**
+
+      Dùng **hai vòng for lồng nhau**: vòng ngoài chạy qua các hàng, vòng trong chạy qua các cột. Dưới đây nhập n = 2, m = 3 và sáu số theo thứ tự từng hàng.
+  - "code": |
+      #include <stdio.h>
+      int main() {
+          int A[20][20], n, m, i, j;
+          scanf("%d %d", &n, &m);
+          for (i = 0; i < n; i++)
+              for (j = 0; j < m; j++)
+                  scanf("%d", &A[i][j]);
+          printf("Ma tran da nhap:\n");
+          for (i = 0; i < n; i++) {
+              for (j = 0; j < m; j++)
+                  printf("%4d", A[i][j]);
+              printf("\n");
+          }
+          return 0;
+      }
+    "output": |
+      Ma tran da nhap:
+         1   2   3
+         4   5   6
+    "stdin": |
+      2 3
+      1 2 3
+      4 5 6
+    "chay_thu": true
+    "dong":
+    - "dong": 3
+      "y": "A có tối đa 20 hàng 20 cột. n và m là số hàng và số cột thực sự dùng."
+    - "dong": 5
+      "y": "Hàng i chạy từ 0 đến n - 1."
+    - "dong": 6
+      "y": "Cột j chạy từ 0 đến m - 1, nên ô (i, j) lần lượt đủ n × m ô."
+    - "dong": 7
+      "y": "Số vừa gõ được đưa vào ô `A[i][j]`; có dấu `&` như mảng một chiều."
+    - "dong": 11
+      "y": "In các ô cùng hàng trên một dòng."
+    - "dong": 12
+      "y": "Hết một hàng thì xuống dòng."
+- "id": "c07-dia-chi-2-chieu"
+  "muc": "7.5"
+  "tieu_de": "Địa chỉ của phần tử [hàng][cột]"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Phần tử `a[1][2]` của mảng 3 × 4 nằm cách phần tử đầu bao nhiêu byte?**
+
+      Vì máy xếp hết hàng này đến hàng kế (Hình 7.3), muốn tới hàng `i` phải bỏ qua `i` hàng, mỗi hàng có số cột phần tử:
+
+      `vị trí của a[i][j] tính từ đầu = i × (số cột) + j`
+
+      Với `a[1][2]` trong mảng 4 cột: 1 × 4 + 2 = 6, nghĩa là sau 6 phần tử. Mỗi `int` 4 byte nên cách đầu 6 × 4 = 24 byte. Chương trình dưới đo lại bằng cách trừ địa chỉ như ở thẻ trước.
+  - "code": |
+      #include <stdio.h>
+      int main() {
+          int a[3][4];
+          int khoang = (char *)&a[1][2] - (char *)&a[0][0];
+          printf("a[1][2] cach a[0][0] %d byte", khoang);
+          return 0;
+      }
+    "output": "a[1][2] cach a[0][0] 24 byte"
+    "chay_thu": true
+    "dong":
+    - "dong": 3
+      "y": "Mảng 3 hàng 4 cột, 12 ô, chưa cần có giá trị."
+    - "dong": 4
+      "y": "Hiệu địa chỉ theo byte = (1 × 4 + 2) × 4 = 24."
+- "id": "c07-bay-hang-cot"
+  "muc": "7.5"
+  "tieu_de": "Bẫy: a[i][j] là hàng i, cột j"
+  "loai": "bay"
+  "khoi":
+  - "md": |
+      **Với bảng dưới đây, `a[1][2]` và `a[2][1]` có phải cùng một ô không?**
+  - "bay": "Hoán đổi chỉ số hàng và cột"
+    "code": |
+      #include <stdio.h>
+      int main() {
+          int a[3][4] = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
+          printf("a[1][2] = %d\n", a[1][2]);
+          printf("a[2][1] = %d", a[2][1]);
+          return 0;
+      }
+    "output": |-
+      a[1][2] = 7
+      a[2][1] = 10
+    "chay_thu": true
+    "giai_thich": |
+      Chỉ số **thứ nhất là hàng**, **thứ hai là cột**. `a[1][2]` là hàng 1, cột 2, giá trị 7; còn `a[2][1]` là hàng 2, cột 1, giá trị 10. Hai ô khác nhau.
+
+      Đọc đề thì tập thói quen: "hàng trước, cột sau". Mảng khai báo `a[3][4]` thì chỉ số hàng chỉ đến 2 và chỉ số cột chỉ đến 3; `a[3][...]` hay `a[...][4]` là vượt mảng.
+- "id": "c07-duong-cheo"
+  "muc": "7.5"
+  "tieu_de": "Duyệt ma trận vuông: đường chéo"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Trong ma trận n × n, các ô nằm trên đường chéo chính có chỉ số thế nào?**
+
+      **Đường chéo chính** đi từ góc trên trái xuống góc dưới phải, gồm các ô có **hàng = cột** (`i == j`). **Đường chéo phụ** đi từ góc trên phải xuống góc dưới trái; ô ở hàng i nằm ở cột n - 1 - i, nên **i + j = n - 1**. Chỉ cần một vòng for cho mỗi đường.
+  - "code": |
+      #include <stdio.h>
+      int main() {
+          int a[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+          int n = 3, i, chinh = 0, phu = 0;
+          for (i = 0; i < n; i++) {
+              chinh += a[i][i];
+              phu += a[i][n - 1 - i];
+          }
+          printf("chinh = %d, phu = %d", chinh, phu);
+          return 0;
+      }
+    "output": "chinh = 15, phu = 15"
+    "chay_thu": true
+    "dong":
+    - "dong": 5
+      "y": "Một vòng for với i = 0, 1, 2 là đủ, vì mỗi đường chéo có đúng n ô."
+    - "dong": 6
+      "y": "Đường chéo chính: `a[0][0] + a[1][1] + a[2][2]` = 1 + 5 + 9 = 15."
+    - "dong": 7
+      "y": "Đường chéo phụ: `a[0][2] + a[1][1] + a[2][0]` = 3 + 5 + 7 = 15. Cột là n - 1 - i."
+- "id": "c07-bay-bo-chieu-cot"
+  "muc": "7.5"
+  "tieu_de": "Bẫy: bỏ trống kích thước chiều thứ hai"
+  "loai": "bay"
+  "khoi":
+  - "md": |
+      **Khi khai báo mảng hai chiều có cho sẵn giá trị, được bỏ chiều nào?**
+
+      Chỉ được bỏ **chiều thứ nhất** (số hàng), máy sẽ đếm. **Số cột phải ghi rõ**: `int a[][3] = {...}` hợp lệ còn `int a[3][] = {...}` hoặc `int a[][] = {...}` báo lỗi. Lý do: máy cần biết mỗi hàng dài bao nhiêu để tính địa chỉ ô `a[i][j]` theo công thức `i × (số cột) + j`.
+  - "bay": "Bỏ trống số hàng, ghi rõ số cột"
+    "code": |
+      #include <stdio.h>
+      int main() {
+          int a[][3] = {1, 2, 3, 4, 5, 6};
+          printf("a[1][0] = %d\n", a[1][0]);
+          printf("so hang = %d", (int)(sizeof(a) / sizeof(a[0])));
+          return 0;
+      }
+    "output": |-
+      a[1][0] = 4
+      so hang = 2
+    "chay_thu": true
+    "giai_thich": |
+      Máy chia 6 giá trị thành các hàng dài 3: hàng 0 là 1 2 3 và hàng 1 là 4 5 6, nên `a[1][0]` là 4 và có 2 hàng. Số hàng tính được bằng `sizeof(a) / sizeof(a[0])`: cả mảng là 24 byte, một hàng (`a[0]`) là 12 byte.
+- "id": "c07-truyen-mang-vao-ham"
+  "muc": "7.6"
+  "tieu_de": "Truyền mảng vào hàm"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Hàm có thể sửa các phần tử của mảng ở hàm `main` không?**
+
+      Có. Khi truyền **tên mảng** vào hàm, hàm **không nhận một bản sao** mà làm việc với chính mảng gốc (slide gọi là "truyền theo kiểu tham chiếu"). Vì vậy hàm sửa ô nào thì mảng ở nơi gọi đổi theo. Tham số mảng khai báo là `int b[]`; do hàm không tự biết mảng dài bao nhiêu nên thường truyền thêm **số phần tử** `n`.
+  - "code": |
+      #include <stdio.h>
+      void nhanDoi(int b[], int n) {
+          int j;
+          for (j = 0; j < n; j++)
+              b[j] *= 2;
+      }
+      int main() {
+          int a[5] = {0, 1, 2, 3, 4};
+          int i;
+          nhanDoi(a, 5);
+          for (i = 0; i < 5; i++)
+              printf("%d ", a[i]);
+          return 0;
+      }
+    "output": "0 2 4 6 8 "
+    "chay_thu": true
+    "dong":
+    - "dong": 2
+      "y": "Tham số `int b[]` nhận mảng. Tham số `n` là số phần tử cần xử lý."
+    - "dong": 5
+      "y": "Nhân đôi từng ô của `b`. Vì `b` chính là mảng `a`, ô của `a` đổi theo."
+    - "dong": 10
+      "y": "Truyền tên mảng `a` (không có `[ ]`) và số phần tử 5."
+    - "dong": 12
+      "y": "Mảng `a` đã bị hàm sửa: in ra `0 2 4 6 8`."
+- "id": "c07-bay-truyen-phan-tu"
+  "muc": "7.6"
+  "tieu_de": "Bẫy: truyền một phần tử thì chỉ truyền giá trị"
+  "loai": "bay"
+  "khoi":
+  - "md": |
+      **Hàm `nhanDoi(a[3])` nhân đôi tham số của nó. Sau khi gọi, ô `a[3]` có đổi không?**
+
+      Truyền **cả mảng** thì hàm sửa được mảng gốc, nhưng truyền **một phần tử** `a[3]` chỉ truyền **giá trị** của ô đó (truyền theo trị): hàm nhận một bản sao.
+  - "bay": "Truyền phần tử a[3] vào hàm"
+    "code": |
+      #include <stdio.h>
+      void nhanDoi(int e) {
+          e *= 2;
+          printf("trong ham: %d\n", e);
+      }
+      int main() {
+          int a[5] = {0, 1, 2, 3, 4};
+          nhanDoi(a[3]);
+          printf("sau khi goi: %d", a[3]);
+          return 0;
+      }
+    "output": |-
+      trong ham: 6
+      sau khi goi: 3
+    "chay_thu": true
+    "giai_thich": |
+      `e` là bản sao của giá trị 3. Hàm nhân đôi bản sao thành 6 (in `trong ham: 6`), còn `a[3]` vẫn là 3 (in `sau khi goi: 3`). Muốn hàm sửa được ô của mảng, phải truyền cả mảng và chỉ số.
+- "id": "c07-bay-sizeof-trong-ham"
+  "muc": "7.6"
+  "tieu_de": "Bẫy: hàm không biết mảng dài bao nhiêu"
+  "loai": "bay"
+  "khoi":
+  - "md": |
+      **Ở `main`, `sizeof(a) / sizeof(a[0])` ra số phần tử. Viết đúng câu đó trong hàm nhận `int b[]` có cho ra số phần tử không?**
+
+      **Không.** Tham số `int b[]` không chứa cả mảng mà chỉ chứa **địa chỉ** của mảng, nên `sizeof(b)` là kích thước của một địa chỉ, không phải kích thước mảng. Do đó phải truyền thêm `n`.
+  - "bay": "So sánh sizeof trong main và trong hàm"
+    "code": |
+      #include <stdio.h>
+      void kiemTra(int b[], int n) {
+          printf("sizeof(b) bang sizeof(a)? %d\n", sizeof(b) == 5 * sizeof(int));
+          printf("n = %d\n", n);
+      }
+      int main() {
+          int a[5] = {1, 2, 3, 4, 5};
+          printf("o main: %d phan tu\n", (int)(sizeof(a) / sizeof(a[0])));
+          kiemTra(a, 5);
+          return 0;
+      }
+    "output": |
+      o main: 5 phan tu
+      sizeof(b) bang sizeof(a)? 0
+      n = 5
+    "chay_thu": true
+    "giai_thich": |
+      Ở `main`, `a` là mảng thật nên `sizeof(a) / sizeof(a[0])` = 20 / 4 = 5. Trong hàm, `sizeof(b)` là kích thước một địa chỉ (không phải 20 byte) nên phép so sánh cho 0 (sai). Cách đúng: tính số phần tử ở nơi mảng được khai báo rồi truyền xuống bằng tham số `n`.
+- "id": "c07-const-mang"
+  "muc": "7.6"
+  "tieu_de": "Bảo vệ mảng bằng const"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Hàm chỉ cần đọc mảng (tính tổng). Làm sao đảm bảo nó lỡ tay không sửa mảng?**
+
+      Thêm từ khóa **`const`** trước tham số mảng: `int tong(const int b[], int n)`. Khi đó mọi lệnh ghi vào `b[...]` trong hàm đều bị báo **lỗi biên dịch** (ví dụ `b[0] = 5;`), còn đọc thì vẫn bình thường.
+  - "code": |
+      #include <stdio.h>
+      int tong(const int b[], int n) {
+          int i, s = 0;
+          for (i = 0; i < n; i++)
+              s += b[i];
+          return s;
+      }
+      int main() {
+          int a[4] = {3, 5, 7, 9};
+          printf("tong = %d", tong(a, 4));
+          return 0;
+      }
+    "output": "tong = 24"
+    "chay_thu": true
+    "dong":
+    - "dong": 2
+      "y": "`const` hứa với máy: hàm này chỉ đọc `b`, không ghi."
+    - "dong": 5
+      "y": "Đọc `b[i]` thì được. Nếu thêm `b[i] = 0;` vào hàm, trình biên dịch báo lỗi."
+    - "dong": 11
+      "y": "Gọi hàm: tổng 3 + 5 + 7 + 9 = 24."
+- "id": "c07-ham-gan-mang-ket-qua"
+  "muc": "7.6"
+  "tieu_de": "Hàm trả kết quả qua mảng"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Hàm `return` được một số. Vậy hàm muốn trả về cả một dãy kết quả thì sao?**
+
+      Hàm C **không trả về được mảng**. Cách làm: **truyền sẵn mảng kết quả** vào hàm làm một tham số; hàm điền kết quả vào đó, và nơi gọi đọc lại. Dưới đây hàm `binhPhuong` điền vào mảng `kq` bình phương của từng ô trong `a`, và `a` được khai báo `const` vì chỉ đọc.
+  - "code": |
+      #include <stdio.h>
+      void binhPhuong(const int a[], int kq[], int n) {
+          int i;
+          for (i = 0; i < n; i++)
+              kq[i] = a[i] * a[i];
+      }
+      int main() {
+          int a[4] = {1, -2, 3, 4}, kq[4], i;
+          binhPhuong(a, kq, 4);
+          for (i = 0; i < 4; i++)
+              printf("%d ", kq[i]);
+          return 0;
+      }
+    "output": "1 4 9 16 "
+    "chay_thu": true
+    "dong":
+    - "dong": 2
+      "y": "`a` là dữ liệu vào (chỉ đọc), `kq` là chỗ để hàm điền kết quả."
+    - "dong": 5
+      "y": "Ghi bình phương của ô thứ i vào `kq[i]`."
+    - "dong": 9
+      "y": "Truyền cả hai mảng. Sau lời gọi, `kq` đã chứa kết quả."
+    - "dong": 11
+      "y": "In `1 4 9 16`."
+- "id": "c07-truyen-mang-2-chieu"
+  "muc": "7.6"
+  "tieu_de": "Truyền mảng hai chiều vào hàm"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Hàm nhận mảng hai chiều thì khai báo tham số thế nào?**
+
+      Giống mục khai báo mảng hai chiều: **số cột phải ghi rõ**, số hàng thì truyền riêng. Ví dụ `int a[][4]` nghĩa là "mảng nhiều hàng, mỗi hàng 4 cột"; máy cần số cột để tính vị trí `a[i][j]` = `i × 4 + j`.
+  - "code": |
+      #include <stdio.h>
+      int tongHang(int a[][4], int hang) {
+          int j, s = 0;
+          for (j = 0; j < 4; j++)
+              s += a[hang][j];
+          return s;
+      }
+      int main() {
+          int m[2][4] = {{1, 2, 3, 4}, {5, 6, 7, 8}};
+          printf("hang 0: %d\n", tongHang(m, 0));
+          printf("hang 1: %d", tongHang(m, 1));
+          return 0;
+      }
+    "output": |-
+      hang 0: 10
+      hang 1: 26
+    "chay_thu": true
+    "dong":
+    - "dong": 2
+      "y": "`int a[][4]`: số cột ghi rõ là 4, số hàng bỏ trống. `hang` là hàng cần cộng."
+    - "dong": 5
+      "y": "Cộng bốn ô của hàng đó."
+    - "dong": 10
+      "y": "Hàng 0: 1 + 2 + 3 + 4 = 10."
+    - "dong": 11
+      "y": "Hàng 1: 5 + 6 + 7 + 8 = 26."
+- "id": "c07-typedef"
+  "muc": "7.7"
+  "tieu_de": "typedef: đặt tên mới cho kiểu"
+  "loai": "khai-niem"
+  "khoi":
+  - "md": |
+      **Kiểu `unsigned char` dài dòng quá. Có đặt cho nó cái tên ngắn dễ hiểu được không?**
+
+      Có, bằng `typedef`: tạo **tên mới** cho một kiểu dữ liệu đã có. Cú pháp: `typedef <tên kiểu cũ> <tên mới>;`. Tên mới giúp đoạn code ngắn hơn và dễ hiểu hơn theo ngữ cảnh bài toán. Chú ý: `typedef` **không tạo kiểu mới**, chỉ thêm một cách gọi.
+  - "code": |
+      #include <stdio.h>
+      typedef unsigned char BYTE;
+      int main() {
+          BYTE a = 200, b = 100;
+          int tong = a + b;
+          printf("%d", tong);
+          return 0;
+      }
+    "output": "300"
+    "chay_thu": true
+    "dong":
+    - "dong": 2
+      "y": "Từ giờ `BYTE` có nghĩa là `unsigned char` (số nguyên 1 byte, 0 đến 255)."
+    - "dong": 4
+      "y": "Khai báo hai biến kiểu BYTE."
+    - "dong": 5
+      "y": "`a + b` được tính bằng `int` nên không tràn 1 byte: 300."
+- "id": "c07-struct-la-gi"
+  "muc": "7.7"
+  "tieu_de": "Kiểu cấu trúc struct"
+  "loai": "khai-niem"
+  "khoi":
+  - "md": |
+      **Một sinh viên có mã số, họ tên và điểm trung bình, ba thứ khác kiểu. Gom chúng vào một biến được không?**
+
+      Mảng chỉ chứa các phần tử **cùng kiểu**. Muốn gom các thông tin **khác kiểu** liên quan nhau, dùng **struct** (kiểu cấu trúc): một kiểu dữ liệu phức hợp gồm nhiều **trường** (field). Các trường của một biến struct nằm **liền nhau** trong bộ nhớ, được cấp phát và hủy cùng lúc, nhưng vẫn **truy xuất độc lập** qua tên trường.
+
+      Khai báo: `struct sinhvien { char mssv[8]; char hoten[30]; float dtb; };`. Đây mới là **bản thiết kế** của kiểu. Khai báo biến: `struct sinhvien sv1;`. Truy xuất một trường: `sv1.dtb` (tên biến, dấu chấm, tên trường). Hình 7.4 vẽ biến `sv1` với ba trường.
+  - "hinh": "hinh/struct.svg"
+    "chu_thich": "Hình 7.4. Biến sv1 kiểu struct sinhvien gồm ba trường mssv, hoten, dtb"
+- "id": "c07-khai-bao-struct"
+  "muc": "7.7"
+  "tieu_de": "Khởi tạo và truy xuất trường của struct"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Cho giá trị đầu cho một biến struct thế nào, và đọc từng trường ra sao?**
+
+      Cho giá trị đầu trong cặp `{ }`, **theo đúng thứ tự các trường** khai báo. Trường nào không được cho thì bằng 0. Chuỗi là mảng nên **không gán bằng `=`** sau khi khai báo (dùng `strcpy`). Chương trình dưới có hai biến: `s3` cho đủ ba trường, `s2` chỉ cho hai trường đầu.
+  - "code": |
+      #include <stdio.h>
+      #include <string.h>
+      struct sinhvien {
+          char mssv[8];
+          char hoten[30];
+          float dtb;
+      };
+      int main() {
+          struct sinhvien s3 = {"001", "Nguyen Van An", 9.5f};
+          struct sinhvien s2 = {"002", "Le Binh"};
+          strcpy(s2.hoten, "Le Binh Minh");
+          printf("%s %s %.1f\n", s3.mssv, s3.hoten, s3.dtb);
+          printf("%s %s %.1f", s2.mssv, s2.hoten, s2.dtb);
+          return 0;
+      }
+    "output": |-
+      001 Nguyen Van An 9.5
+      002 Le Binh Minh 0.0
+    "chay_thu": true
+    "dong":
+    - "dong": 10
+      "y": "Cho đủ ba trường theo thứ tự: mssv, hoten, dtb. `9.5f` là số thực kiểu float."
+    - "dong": 11
+      "y": "Chỉ cho hai trường đầu, nên `dtb` của s2 bằng 0."
+    - "dong": 12
+      "y": "Muốn đổi họ tên sau khi khai báo phải dùng `strcpy`, không viết `s2.hoten = \"...\"`."
+    - "dong": 13
+      "y": "In ba trường của s3: `001 Nguyen Van An 9.5`."
+    - "dong": 14
+      "y": "In s2: dtb bằng 0 vì không được cho giá trị."
+- "id": "c07-struct-typedef"
+  "muc": "7.7"
+  "tieu_de": "Kết hợp typedef với struct"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Viết `struct sinhvien` mãi thì dài. Có cách bỏ chữ `struct` đi không?**
+
+      Có: kết hợp `typedef` với struct để đặt **tên kiểu mới**. Trong ví dụ dưới, `sPoint3D` là tên của struct (dùng được khi viết `struct sPoint3D`), còn `Point3D` là tên kiểu mới do `typedef` tạo ra, dùng **không cần** chữ `struct`. Hai cách khai báo cho cùng một kiểu.
+  - "code": |
+      #include <stdio.h>
+      typedef struct sPoint3D {
+          float x, y, z;
+      } Point3D;
+      int main() {
+          struct sPoint3D p1 = {1.0f, 2.0f, 3.0f};
+          Point3D p2 = {4.0f, 5.0f, 6.0f};
+          printf("p1 = (%.1f, %.1f, %.1f)\n", p1.x, p1.y, p1.z);
+          printf("p2 = (%.1f, %.1f, %.1f)", p2.x, p2.y, p2.z);
+          return 0;
+      }
+    "output": |-
+      p1 = (1.0, 2.0, 3.0)
+      p2 = (4.0, 5.0, 6.0)
+    "chay_thu": true
+    "dong":
+    - "dong": 2
+      "y": "Khai báo struct tên `sPoint3D` và đồng thời đặt tên kiểu mới `Point3D`."
+    - "dong": 7
+      "y": "Cách dài: có chữ `struct`."
+    - "dong": 8
+      "y": "Cách ngắn: dùng tên kiểu mới `Point3D`."
+    - "dong": 9
+      "y": "`%.1f` in số thực với 1 chữ số sau dấu chấm."
+- "id": "c07-bay-struct-copy"
+  "muc": "7.7"
+  "tieu_de": "Bẫy: gán struct là chép từng trường"
+  "loai": "bay"
+  "khoi":
+  - "md": |
+      **Mảng thì không gán bằng `=`. Còn struct: `s2 = s1;` có làm s2 và s1 dính nhau không?**
+
+      Với struct, `s2 = s1;` **được phép** và **chép toàn bộ các trường** sang `s2`, kể cả mảng nằm bên trong struct. Sau đó `s1` và `s2` là hai bản **độc lập**.
+  - "bay": "Gán s2 = s1 rồi sửa s2"
+    "code": |
+      #include <stdio.h>
+      struct diem {
+          int x, y;
+          char ten[10];
+      };
+      int main() {
+          struct diem s1 = {3, 4, "A"};
+          struct diem s2 = s1;
+          s2.x = 99;
+          s2.ten[0] = 'Z';
+          printf("s1: %d %d %s\n", s1.x, s1.y, s1.ten);
+          printf("s2: %d %d %s", s2.x, s2.y, s2.ten);
+          return 0;
+      }
+    "output": |-
+      s1: 3 4 A
+      s2: 99 4 Z
+    "chay_thu": true
+    "giai_thich": |
+      Sau khi chép, sửa `s2.x` và `s2.ten[0]` **không ảnh hưởng** `s1`: `s1` vẫn là `3 4 A`, còn `s2` là `99 4 Z`. Chú ý: mảng `ten` nằm **trong** struct nên cũng được chép theo (khác với việc gán trực tiếp hai mảng, vốn không được phép).
+- "id": "c07-struct-vao-ham"
+  "muc": "7.7"
+  "tieu_de": "Truyền struct vào hàm và trả về từ hàm"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Hàm nhận một điểm 3 chiều và trả về điểm khác được không? Hàm có sửa được điểm gốc không?**
+
+      Struct được truyền vào hàm **theo trị**: hàm nhận một **bản sao**, nên sửa trong hàm không đổi biến gốc (khác với mảng). Hàm cũng có thể **trả về** một struct. Dưới đây hàm `hinhChieu` nhận một điểm và trả về điểm chiếu của nó lên mặt phẳng Oxy (đặt z = 0).
+  - "code": |
+      #include <stdio.h>
+      typedef struct {
+          float x, y, z;
+      } Point;
+      Point hinhChieu(Point p) {
+          p.z = 0;
+          return p;
+      }
+      int main() {
+          Point a = {1.0f, 2.0f, 3.0f};
+          Point b = hinhChieu(a);
+          printf("a.z = %.1f, b.z = %.1f", a.z, b.z);
+          return 0;
+      }
+    "output": "a.z = 3.0, b.z = 0.0"
+    "chay_thu": true
+    "dong":
+    - "dong": 6
+      "y": "`p` là bản sao của điểm truyền vào."
+    - "dong": 7
+      "y": "Đổi z của bản sao thành 0. Điểm gốc không bị đụng tới."
+    - "dong": 8
+      "y": "Trả về bản sao đã đổi."
+    - "dong": 12
+      "y": "Gọi hàm, nhận điểm kết quả vào b."
+    - "dong": 13
+      "y": "`a.z` vẫn là 3.0, còn `b.z` là 0.0."
+- "id": "c07-mang-struct"
+  "muc": "7.7"
+  "tieu_de": "Mảng các struct"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Danh sách 3 sinh viên thì khai báo thế nào?**
+
+      Mảng có thể chứa các phần tử kiểu struct: `struct sv ds[3];`. Phần tử `ds[i]` là một struct, nên trường của nó là `ds[i].dtb`. Duyệt mảng struct giống duyệt mảng số; chỉ khác chỗ lấy giá trị so sánh là một trường. Dưới đây tìm sinh viên có điểm trung bình cao nhất bằng cách giữ **vị trí** của người đó.
+  - "code": |
+      #include <stdio.h>
+      struct sv {
+          char ten[10];
+          float dtb;
+      };
+      int main() {
+          struct sv ds[3] = {{"An", 7.5f}, {"Binh", 9.0f}, {"Chi", 8.5f}};
+          int i, vt = 0;
+          for (i = 1; i < 3; i++)
+              if (ds[i].dtb > ds[vt].dtb)
+                  vt = i;
+          printf("cao nhat: %s %.1f", ds[vt].ten, ds[vt].dtb);
+          return 0;
+      }
+    "output": "cao nhat: Binh 9.0"
+    "chay_thu": true
+    "dong":
+    - "dong": 8
+      "y": "Ba phần tử, mỗi phần tử cho hai trường."
+    - "dong": 9
+      "y": "`vt` là vị trí của người cao điểm nhất, tạm cho là người đầu (vị trí 0)."
+    - "dong": 10
+      "y": "So từ người thứ hai trở đi."
+    - "dong": 11
+      "y": "So trường `dtb` của người đang xét với người đang dẫn đầu."
+    - "dong": 12
+      "y": "Nếu cao hơn thì ghi nhớ vị trí mới."
+    - "dong": 13
+      "y": "In tên và điểm của người ở vị trí `vt`."
+- "id": "c07-struct-long"
+  "muc": "7.7"
+  "tieu_de": "Struct nằm trong struct"
+  "loai": "code-mau"
+  "khoi":
+  - "md": |
+      **Một lớp học có tên lớp và sĩ số, và có cả thông tin giáo viên chủ nhiệm. Gom thế nào?**
+
+      Một trường của struct có thể **lại là một struct**. Truy xuất đi **từ ngoài vào trong**, mỗi cấp một dấu chấm: `lop.gv.ten` là trường `ten` của trường `gv` của biến `lop`.
+  - "code": |
+      #include <stdio.h>
+      struct giaovien {
+          char ten[10];
+          int tuoi;
+      };
+      struct lop {
+          char ma[8];
+          struct giaovien gv;
+          int siso;
+      };
+      int main() {
+          struct lop l = {"L01", {"Hoa", 35}, 40};
+          printf("%s: %s, %d tuoi, %d sv", l.ma, l.gv.ten, l.gv.tuoi, l.siso);
+          return 0;
+      }
+    "output": "L01: Hoa, 35 tuoi, 40 sv"
+    "chay_thu": true
+    "dong":
+    - "dong": 8
+      "y": "Trường `gv` có kiểu `struct giaovien` (một struct nằm trong struct)."
+    - "dong": 13
+      "y": "Giá trị của trường `gv` cũng đặt trong `{ }` riêng."
+    - "dong": 14
+      "y": "`l.gv.ten`: đi từ biến `l`, vào trường `gv`, rồi vào trường `ten`."
+- "id": "c07-tom-tat-chuong"
+  "muc": "7.7"
+  "tieu_de": "Tóm tắt chương 7: những chỗ hay sai"
+  "loai": "tom-tat"
+  "khoi":
+  - "md": |
+      Trước khi làm câu hỏi, xem lại những chỗ đã gặp trong chương này:
+
+      - **Chỉ số mảng:** từ 0 đến N - 1; không có `a[N]`. Vượt mảng thì C không báo lỗi nhưng kết quả không đoán được.
+      - **Khởi tạo thiếu:** có `{ }` mà thiếu giá trị thì các ô còn lại bằng 0; không có `{ }` thì là số rác.
+      - **Gán mảng:** không gán cả mảng (`b = a;`) và không gán chuỗi (`s = "abc";`) bằng `=`; dùng vòng for hoặc `strcpy`.
+      - **Chuỗi:** kết thúc bằng `'\0'`; mảng N ô chứa tối đa N - 1 ký tự; `strlen` đếm trước `'\0'` còn `sizeof` đếm số ô.
+      - **So chuỗi:** `strcmp(a, b) == 0` là bằng nhau; không dùng `==`.
+      - **Mảng hai chiều:** `a[hàng][cột]`; xếp hết hàng này đến hàng kế; khi truyền hay khai báo phải ghi rõ số cột.
+      - **Truyền vào hàm:** mảng thì hàm sửa được mảng gốc, và hàm không biết độ dài nên truyền thêm n; một phần tử `a[i]` hoặc một struct thì chỉ truyền bản sao.
+      - **struct:** `s2 = s1` chép toàn bộ trường (kể cả mảng nằm trong struct); truy xuất bằng dấu chấm; `typedef` cho phép bỏ chữ `struct`.
+      - **rand:** `rand() % n` cho 0 đến n - 1; `srand` gọi một lần ở đầu chương trình.

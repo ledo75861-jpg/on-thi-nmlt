@@ -1,0 +1,98 @@
+"id": "c07-bt-tong-hang"
+"loai": "chuong-trinh"
+"nhom": "luyen-tap"
+"tieu_de": "Tổng từng hàng của ma trận"
+"muc": "7.5"
+"the": "c07-nhap-in-ma-tran"
+"do_kho": 2
+"nguon":
+  "loai": "moi"
+"de": |-
+  Nhập hai số nguyên n và m (1 <= n, m <= 20), rồi nhập ma trận n hàng m cột. In ra **n dòng**: dòng thứ i là tổng các phần tử của hàng i (đếm từ hàng 0).
+
+  Ví dụ: ma trận 2 hàng 3 cột
+  ```
+  1 2 3
+  4 5 6
+  ```
+  cho 6 rồi 15.
+"khung": |-
+  #include <stdio.h>
+  int main() {
+      int a[20][20], n, m, i, j;
+      scanf("%d %d", &n, &m);
+      for (i = 0; i < n; i++)
+          for (j = 0; j < m; j++)
+              scanf("%d", &a[i][j]);
+      // Viết code ở đây
+      return 0;
+  }
+"goi_y":
+- "Dùng hai vòng for lồng nhau: vòng ngoài chọn hàng i, vòng trong cộng các cột j của hàng đó."
+- "Biến tổng của hàng phải **đặt về 0 mỗi khi bắt đầu một hàng mới** (đặt trong vòng for ngoài, trước vòng for trong), rồi in ra sau khi vòng trong kết thúc."
+"loi_giai": |-
+  #include <stdio.h>
+  int main() {
+      int a[20][20], n, m, i, j;
+      scanf("%d %d", &n, &m);
+      for (i = 0; i < n; i++)
+          for (j = 0; j < m; j++)
+              scanf("%d", &a[i][j]);
+      for (i = 0; i < n; i++) {
+          int tong = 0;
+          for (j = 0; j < m; j++)
+              tong += a[i][j];
+          printf("%d\n", tong);
+      }
+      return 0;
+  }
+"giai_thich": "Mỗi hàng có tổng riêng nên `tong` được khai báo trong vòng for ngoài, mỗi vòng ngoài bắt đầu lại từ 0."
+"test":
+- "vao": |-
+    2 3
+    1 2 3
+    4 5 6
+  "ra": |-
+    6
+    15
+- "vao": |-
+    3 2
+    1 1
+    2 2
+    3 3
+  "ra": |-
+    2
+    4
+    6
+- "vao": |-
+    1 1
+    -5
+  "ra": "-5"
+  "an": true
+  "bien": "ma trận 1 × 1, số âm"
+- "vao": |-
+    1 4
+    1 2 3 4
+  "ra": "10"
+  "an": true
+  "bien": "một hàng"
+- "vao": |-
+    3 1
+    7
+    -7
+    0
+  "ra": |-
+    7
+    -7
+    0
+  "an": true
+  "bien": "một cột"
+- "vao": |-
+    2 2
+    -1 -2
+    3 4
+  "ra": |-
+    -3
+    7
+  "an": true
+  "bien": "số âm"

@@ -1,0 +1,83 @@
+"id": "c07-bt-vi-tri-dau"
+"loai": "ham"
+"nhom": "luyen-tap"
+"tieu_de": "Vị trí đầu tiên của một giá trị"
+"muc": "7.6"
+"the": "c07-truyen-mang-vao-ham"
+"do_kho": 2
+"nguon":
+  "loai": "moi"
+"de": |-
+  Viết hàm `int viTri(int a[], int n, int x)` trả về **chỉ số đầu tiên** (tính từ 0) của giá trị `x` trong mảng `a` có `n` phần tử; nếu `x` không có trong mảng thì trả về **-1**.
+
+  Ví dụ: mảng {4, 8, 15, 8}, x = 8 thì hàm trả về 1.
+"chuong_trinh": |-
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int n, i;
+      int a[100];
+      scanf("%d", &n);
+      for (i = 0; i < n; i++)
+          scanf("%d", &a[i]);
+      int x;
+      scanf("%d", &x);
+      printf("%d\n", viTri(a, n, x));
+      return 0;
+  }
+"khung": |-
+  int viTri(int a[], int n, int x) {
+      // Viết code ở đây
+      return -1;
+  }
+"goi_y":
+- "Duyệt i từ 0 đến n - 1; gặp `a[i] == x` thì **return i ngay**, không cần duyệt tiếp."
+- "Chỉ khi vòng for kết thúc mà chưa return nghĩa là không có x trong mảng: lúc đó `return -1`."
+"loi_giai": |-
+  int viTri(int a[], int n, int x) {
+      int i;
+      for (i = 0; i < n; i++)
+          if (a[i] == x)
+              return i;
+      return -1;
+  }
+"giai_thich": "`return` trong vòng for thoát khỏi hàm ngay khi tìm thấy lần đầu. Chỉ khi duyệt hết mà không thấy mới tới `return -1`."
+"test":
+- "vao": |-
+    4
+    4 8 15 8
+    8
+  "ra": "1"
+- "vao": |-
+    3
+    1 2 3
+    3
+  "ra": "2"
+- "vao": |-
+    1
+    5
+    5
+  "ra": "0"
+  "an": true
+  "bien": "n = 1, tìm thấy"
+- "vao": |-
+    4
+    4 8 15 8
+    9
+  "ra": "-1"
+  "an": true
+  "bien": "không có trong mảng"
+- "vao": |-
+    3
+    -5 0 -5
+    -5
+  "ra": "0"
+  "an": true
+  "bien": "x âm, xuất hiện nhiều lần"
+- "vao": |-
+    1
+    5
+    6
+  "ra": "-1"
+  "an": true
+  "bien": "n = 1, không thấy"

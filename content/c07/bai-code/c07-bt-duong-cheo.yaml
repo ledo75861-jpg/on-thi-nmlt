@@ -1,0 +1,101 @@
+"id": "c07-bt-duong-cheo"
+"loai": "chuong-trinh"
+"nhom": "luyen-tap"
+"tieu_de": "Tổng hai đường chéo"
+"muc": "7.5"
+"the": "c07-duong-cheo"
+"do_kho": 2
+"nguon":
+  "loai": "moi"
+"de": |-
+  Nhập số nguyên n (1 <= n <= 20), rồi nhập ma trận vuông n × n. In ra **hai dòng**: dòng 1 là tổng **đường chéo chính** (ô có hàng = cột), dòng 2 là tổng **đường chéo phụ** (ô ở hàng i, cột n - 1 - i).
+
+  Ví dụ: ma trận 3 × 3 gồm 1 2 3 / 4 5 6 / 7 8 9 có chéo chính 1 + 5 + 9 = 15 và chéo phụ 3 + 5 + 7 = 15.
+
+  Khi n = 1, cả hai đường chéo đều chỉ là một ô.
+"khung": |-
+  #include <stdio.h>
+  int main() {
+      int a[20][20], n, i, j;
+      scanf("%d", &n);
+      for (i = 0; i < n; i++)
+          for (j = 0; j < n; j++)
+              scanf("%d", &a[i][j]);
+      // Viết code ở đây
+      return 0;
+  }
+"goi_y":
+- "Chỉ cần **một** vòng for với i từ 0 đến n - 1, vì mỗi đường chéo có đúng n ô."
+- "Chéo chính cộng `a[i][i]`; chéo phụ cộng `a[i][n - 1 - i]`."
+"loi_giai": |-
+  #include <stdio.h>
+  int main() {
+      int a[20][20], n, i, j;
+      scanf("%d", &n);
+      for (i = 0; i < n; i++)
+          for (j = 0; j < n; j++)
+              scanf("%d", &a[i][j]);
+      int chinh = 0, phu = 0;
+      for (i = 0; i < n; i++) {
+          chinh += a[i][i];
+          phu += a[i][n - 1 - i];
+      }
+      printf("%d\n%d\n", chinh, phu);
+      return 0;
+  }
+"giai_thich": "Một vòng for là đủ: ô chéo chính ở cột i, ô chéo phụ ở cột n - 1 - i của hàng i. Với n lẻ, ô giữa nằm trên cả hai đường nên có mặt trong cả hai tổng."
+"test":
+- "vao": |-
+    3
+    1 2 3
+    4 5 6
+    7 8 9
+  "ra": |-
+    15
+    15
+- "vao": |-
+    2
+    1 2
+    3 4
+  "ra": |-
+    5
+    5
+- "vao": |-
+    1
+    -4
+  "ra": |-
+    -4
+    -4
+  "an": true
+  "bien": "n = 1"
+- "vao": |-
+    3
+    1 0 0
+    0 1 0
+    0 0 1
+  "ra": |-
+    3
+    1
+  "an": true
+  "bien": "ma trận đơn vị"
+- "vao": |-
+    4
+    1 2 3 4
+    5 6 7 8
+    9 10 11 12
+    13 14 15 16
+  "ra": |-
+    34
+    34
+  "an": true
+  "bien": "n chẵn"
+- "vao": |-
+    3
+    -1 2 3
+    4 -5 6
+    7 8 -9
+  "ra": |-
+    -15
+    5
+  "an": true
+  "bien": "số âm"

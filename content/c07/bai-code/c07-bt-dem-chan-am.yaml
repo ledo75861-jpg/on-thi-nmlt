@@ -1,0 +1,85 @@
+"id": "c07-bt-dem-chan-am"
+"loai": "chuong-trinh"
+"nhom": "luyen-tap"
+"tieu_de": "Đếm số chẵn và số âm"
+"muc": "7.3"
+"the": "c07-duyet-tong-max"
+"do_kho": 1
+"nguon":
+  "loai": "moi"
+"de": |-
+  Nhập số nguyên n (1 <= n <= 100), rồi nhập n số nguyên vào một mảng. In ra **hai dòng**: dòng 1 là số lượng phần tử **chẵn**, dòng 2 là số lượng phần tử **âm**.
+
+  Số 0 là số chẵn. Một số như -4 vừa chẵn vừa âm nên được đếm ở cả hai dòng.
+
+  Ví dụ: mảng {3, -4, 0, 7, -1} có 2 số chẵn (-4 và 0) và 2 số âm (-4 và -1): in 2 rồi 2.
+"khung": |-
+  #include <stdio.h>
+  int main() {
+      int n, i;
+      int a[100];
+      scanf("%d", &n);
+      for (i = 0; i < n; i++)
+          scanf("%d", &a[i]);
+      // Viết code ở đây
+      return 0;
+  }
+"goi_y":
+- "Dùng hai biến đếm, mỗi biến bắt đầu bằng 0. Trong một vòng for, dùng hai lệnh `if` **độc lập** (không dùng `else`), vì một số có thể thuộc cả hai nhóm."
+- "Số chẵn: `a[i] % 2 == 0`. Với số âm, `-4 % 2` vẫn bằng 0 nên cách kiểm tra này đúng cho cả số âm."
+"loi_giai": |-
+  #include <stdio.h>
+  int main() {
+      int n, i;
+      int a[100];
+      scanf("%d", &n);
+      for (i = 0; i < n; i++)
+          scanf("%d", &a[i]);
+      int chan = 0, am = 0;
+      for (i = 0; i < n; i++) {
+          if (a[i] % 2 == 0)
+              chan++;
+          if (a[i] < 0)
+              am++;
+      }
+      printf("%d\n%d\n", chan, am);
+      return 0;
+  }
+"giai_thich": "Hai lệnh if độc lập để số như -4 được đếm ở cả hai nhóm. Số 0 chia hết cho 2 nên là số chẵn."
+"test":
+- "vao": |-
+    5
+    3 -4 0 7 -1
+  "ra": |-
+    2
+    2
+- "vao": |-
+    4
+    2 4 6 8
+  "ra": |-
+    4
+    0
+- "vao": |-
+    1
+    0
+  "ra": |-
+    1
+    0
+  "an": true
+  "bien": "n = 1, số 0"
+- "vao": |-
+    3
+    -1 -3 -5
+  "ra": |-
+    0
+    3
+  "an": true
+  "bien": "toàn số âm lẻ"
+- "vao": |-
+    4
+    -2 -8 5 1
+  "ra": |-
+    2
+    2
+  "an": true
+  "bien": "số âm chẵn"
