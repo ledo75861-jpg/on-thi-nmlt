@@ -1,0 +1,57 @@
+id: c06-tl-dem-lon-hon-tb
+loai: ham
+nhom: thi-thu
+tieu_de: Đếm số phần tử lớn hơn trung bình cộng
+muc: '6.4'
+the: c06-mang-tham-so
+do_kho: 2
+nguon: {loai: moi}
+de: |
+  Viết hàm `int demLonHonTB(int a[], int n)` trả về số phần tử của mảng `a` (n phần tử) **lớn hơn** trung bình cộng của cả mảng. Chú ý trung bình cộng có thể là số thực.
+
+   Chương trình đọc `n` (1 <= n <= 100) và `n` số nguyên (|giá trị| <= 1000), gọi hàm và in kết quả.
+
+   Ví dụ: nhập `5` rồi `1 2 3 4 10` thì trung bình cộng là 4 và có 1 phần tử (số 10) lớn hơn 4, nên in `1`.
+chuong_trinh: |
+  #include <stdio.h>
+   {{BAI_LAM}}
+   int main() {
+       int a[100], n, i;
+       scanf("%d", &n);
+       for (i = 0; i < n; i++)
+           scanf("%d", &a[i]);
+       printf("%d\n", demLonHonTB(a, n));
+       return 0;
+   }
+khung: |
+  int demLonHonTB(int a[], int n) {
+       int dem = 0;
+       // Viết code ở đây
+       return dem;
+   }
+goi_y:
+- 'Vòng lặp thứ nhất: cộng các phần tử vào biến tổng.'
+- Trung bình cộng là tổng / n. Dùng kiểu double (ví dụ tong / (double)n) để không bị chia nguyên.
+- 'Vòng lặp thứ hai: phần tử a[i] > trung bình thì tăng biến đếm.'
+loi_giai: |
+  int demLonHonTB(int a[], int n) {
+       int dem = 0, tong = 0, i;
+       double tb;
+       for (i = 0; i < n; i++)
+           tong += a[i];
+       tb = (double)tong / n;
+       for (i = 0; i < n; i++)
+           if (a[i] > tb)
+               dem++;
+       return dem;
+   }
+giai_thich: |
+  Tính tổng, rồi trung bình cộng bằng phép chia số thực (ép tong sang double trước khi chia; nếu chia nguyên thì phần lẻ bị mất và kết quả có thể sai). Vòng lặp thứ hai đếm các phần tử lớn hơn trung bình.
+test:
+- {vao: "5\n1 2 3 4 10", ra: '1'}
+- {vao: "4\n1 2 3 4", ra: '2'}
+- {vao: "1\n5", ra: '0', an: true, bien: n = 1}
+- {vao: "3\n7 7 7", ra: '0', an: true, bien: mọi phần tử bằng trung bình}
+- {vao: "2\n1 2", ra: '1', an: true, bien: 'trung bình 1.5, chia nguyên sẽ sai'}
+- {vao: "4\n-5 -3 -2 -10", ra: '2', an: true, bien: toàn số âm}
+- {vao: "5\n0 0 0 0 1", ra: '1', an: true, bien: trung bình nhỏ hơn 1}

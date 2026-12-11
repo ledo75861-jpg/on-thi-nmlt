@@ -1,0 +1,12 @@
+ma: c06
+so: 6
+ten: Tổ chức chương trình
+trong_pham_vi_thi: true
+gioi_thieu: Viết và gọi hàm, truyền tham số bằng giá trị và bằng địa chỉ, biến static, đệ quy và cách chia chương trình thành nhiều tập tin.
+muc:
+  '6.1': Dùng các hàm thư viện
+  '6.2': Một hàm đơn giản
+  '6.3': Các thành phần của hàm
+  '6.4': Truyền tham số bằng trị
+  '6.5': Đệ quy
+  '6.6': Tổ chức chương trình

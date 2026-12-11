@@ -1,0 +1,60 @@
+id: c06-bai-so-doi-xung
+loai: ham
+nhom: luyen-tap
+tieu_de: Đảo ngược số và kiểm tra đối xứng
+muc: '6.3'
+the: c06-ham-return
+do_kho: 3
+nguon: {loai: moi}
+de: |
+  Viết hàm `int daoNguoc(int n)` trả về số đảo ngược các chữ số của số nguyên không âm n (ví dụ 120 đảo thành 21).
+
+   Chương trình đọc `n` (0 <= n <= 999999999) và in hai dòng:
+   - Dòng 1: số đảo ngược của n.
+   - Dòng 2: `Doi xung` nếu n bằng số đảo ngược của nó, ngược lại `Khong doi xung`.
+
+   Ví dụ: nhập `12321` thì in `12321` rồi `Doi xung`; nhập `120` thì in `21` rồi `Khong doi xung`.
+chuong_trinh: |
+  #include <stdio.h>
+   {{BAI_LAM}}
+   int main() {
+       int n, r;
+       scanf("%d", &n);
+       r = daoNguoc(n);
+       printf("%d\n", r);
+       if (r == n)
+           printf("Doi xung\n");
+       else
+           printf("Khong doi xung\n");
+       return 0;
+   }
+khung: |
+  int daoNguoc(int n) {
+       int kq = 0;
+       // Viết code ở đây
+       return kq;
+   }
+goi_y:
+- Lấy chữ số cuối bằng n % 10, bỏ chữ số cuối bằng n / 10.
+- 'Mỗi lần lặp: kq = kq * 10 + n % 10; n = n / 10; lặp cho tới khi n bằng 0.'
+- Với n = 0 vòng lặp không chạy và kq = 0, đúng.
+loi_giai: |
+  int daoNguoc(int n) {
+       int kq = 0;
+       while (n > 0) {
+           kq = kq * 10 + n % 10;
+           n = n / 10;
+       }
+       return kq;
+   }
+giai_thich: |
+  Mỗi vòng lặp lấy chữ số cuối của n gắn vào cuối kq (nhân kq với 10 rồi cộng chữ số), rồi bỏ chữ số cuối của n. Số tận cùng 0 thì khi đảo, các chữ số 0 ở đầu biến mất (120 thành 21), nên n không đối xứng. n <= 999999999 nên số đảo vẫn vừa kiểu int.
+test:
+- {vao: '12321', ra: "12321\nDoi xung"}
+- {vao: '120', ra: "21\nKhong doi xung"}
+- {vao: '0', ra: "0\nDoi xung", an: true, bien: n = 0}
+- {vao: '7', ra: "7\nDoi xung", an: true, bien: một chữ số}
+- {vao: '10', ra: "1\nKhong doi xung", an: true, bien: đảo thành 1}
+- {vao: '1221', ra: "1221\nDoi xung", an: true, bien: số chữ số chẵn}
+- {vao: '999999999', ra: "999999999\nDoi xung", an: true, bien: n lớn nhất}
+- {vao: '123456789', ra: "987654321\nKhong doi xung", an: true, bien: đảo thành số lớn}

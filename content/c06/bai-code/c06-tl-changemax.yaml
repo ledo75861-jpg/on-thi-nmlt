@@ -1,0 +1,65 @@
+id: c06-tl-changemax
+loai: ham
+nhom: thi-thu
+tieu_de: Thay giá trị lớn nhất của mảng
+muc: '6.4'
+the: c06-mang-tham-so
+do_kho: 3
+nguon: {loai: de-cu, chi_tiet: 'Đề HK182, câu 23'}
+de: |
+  Viết hàm `int changeMax(int array[], int n, int newMax)` thay **mọi** phần tử có giá trị bằng giá trị lớn nhất của mảng `array` (n phần tử) bằng giá trị `newMax`, và trả về số phần tử đã bị thay.
+
+   Chương trình đọc `n` (1 <= n <= 100), `n` số nguyên, rồi số `newMax`; gọi hàm và in hai dòng: dòng 1 là số phần tử đã thay, dòng 2 là mảng sau khi thay (cách nhau một dấu cách).
+
+   Ví dụ: nhập `10`, rồi `3 -2 5 0 1 8 0 9 4 9`, rồi `10` thì giá trị lớn nhất là 9 xuất hiện 2 lần, in `2` rồi `3 -2 5 0 1 8 0 10 4 10`.
+chuong_trinh: |
+  #include <stdio.h>
+   {{BAI_LAM}}
+   int main() {
+       int a[100], n, i, newMax;
+       scanf("%d", &n);
+       for (i = 0; i < n; i++)
+           scanf("%d", &a[i]);
+       scanf("%d", &newMax);
+       printf("%d\n", changeMax(a, n, newMax));
+       for (i = 0; i < n; i++) {
+           if (i > 0) printf(" ");
+           printf("%d", a[i]);
+       }
+       printf("\n");
+       return 0;
+   }
+khung: |
+  int changeMax(int array[], int n, int newMax) {
+       int dem = 0;
+       // Viết code ở đây
+       return dem;
+   }
+goi_y:
+- 'Bước 1: duyệt mảng để tìm giá trị lớn nhất (khởi tạo bằng array[0]).'
+- 'Bước 2: duyệt lại; phần tử nào bằng giá trị lớn nhất thì gán bằng newMax và tăng biến đếm.'
+- Phải tìm giá trị lớn nhất xong trước khi thay, nếu không giá trị lớn nhất đã thay đổi giữa chừng.
+loi_giai: |
+  int changeMax(int array[], int n, int newMax) {
+       int dem = 0, max = array[0], i;
+       for (i = 1; i < n; i++)
+           if (array[i] > max)
+               max = array[i];
+       for (i = 0; i < n; i++)
+           if (array[i] == max) {
+               array[i] = newMax;
+               dem++;
+           }
+       return dem;
+   }
+giai_thich: |
+  Vòng lặp thứ nhất tìm max. Vòng lặp thứ hai thay mọi phần tử bằng max và đếm. Hai vòng lặp phải tách riêng: nếu vừa tìm vừa thay thì max có thể thay đổi khi newMax lớn hơn. Mảng truyền như địa chỉ nên main thấy mảng đã bị sửa.
+test:
+- {vao: "10\n3 -2 5 0 1 8 0 9 4 9\n10", ra: "2\n3 -2 5 0 1 8 0 10 4 10"}
+- {vao: "5\n1 2 3 4 5\n0", ra: "1\n1 2 3 4 0"}
+- {vao: "1\n7\n3", ra: "1\n3", an: true, bien: n = 1}
+- {vao: "4\n6 6 6 6\n1", ra: "4\n1 1 1 1", an: true, bien: mọi phần tử bằng nhau}
+- {vao: "4\n-5 -3 -8 -3\n100", ra: "2\n-5 100 -8 100", an: true, bien: 'toàn số âm, max xuất hiện 2 lần'}
+- {vao: "3\n2 9 4\n9", ra: "1\n2 9 4", an: true, bien: newMax bằng giá trị lớn nhất}
+- {vao: "5\n9 1 2 3 4\n-1", ra: "1\n-1 1 2 3 4", an: true, bien: newMax nhỏ hơn mọi phần tử}
+- {vao: "6\n1 5 5 2 5 0\n20", ra: "3\n1 20 20 2 20 0", an: true, bien: 'newMax lớn hơn max, max xuất hiện 3 lần'}
