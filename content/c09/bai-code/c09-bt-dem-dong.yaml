@@ -1,0 +1,85 @@
+id: c09-bt-dem-dong
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: Đếm số dòng của file
+muc: "9.3"
+the: c09-fputs-fgets
+do_kho: 2
+nguon:
+  loai: moi
+de: Tập tin `input.txt` có nhiều dòng, mỗi dòng không quá 100 ký tự (có thể có dòng trống, dòng cuối có thể không có ký tự xuống dòng). Viết chương trình ghi vào `output.txt` **số dòng** của tập tin. Ví dụ file `xin chao` rồi xuống dòng rồi `ban` (không xuống dòng cuối) có 2 dòng.
+khung: |-
+  #include <stdio.h>
+  int main() {
+      FILE *in = fopen("input.txt", "r");
+      FILE *out = fopen("output.txt", "w");
+      char s[300];
+      // Viết code ở đây
+      fclose(in);
+      fclose(out);
+      return 0;
+  }
+goi_y:
+- Mỗi lần `fgets(s, 300, in)` đọc được một dòng thì trả về con trỏ khác `NULL`.
+- Dùng `while (fgets(s, 300, in) != NULL) dem++;` để đếm.
+- File rỗng thì `fgets` trả về `NULL` ngay lần đầu, nên đếm được 0.
+loi_giai: |-
+  #include <stdio.h>
+  int main() {
+      FILE *in = fopen("input.txt", "r");
+      FILE *out = fopen("output.txt", "w");
+      char s[300];
+      int dem = 0;
+      while (fgets(s, 300, in) != NULL)
+          dem++;
+      fprintf(out, "%d\n", dem);
+      fclose(in);
+      fclose(out);
+      return 0;
+  }
+giai_thich: '`fgets` trả về `NULL` khi hết file, nên mỗi lần nó trả về khác `NULL` là một dòng, kể cả dòng cuối không có ký tự xuống dòng và dòng trống.'
+test:
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "a\nb\nc\n"
+  tep_ra:
+    output.txt: "3"
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "xin chao\nban"
+  tep_ra:
+    output.txt: "2"
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: ""
+  tep_ra:
+    output.txt: "0"
+  an: true
+  bien: file rỗng
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "\n"
+  tep_ra:
+    output.txt: "1"
+  an: true
+  bien: một dòng trống
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "\n\n\n"
+  tep_ra:
+    output.txt: "3"
+  an: true
+  bien: toàn dòng trống
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "mot dong khong xuong dong"
+  tep_ra:
+    output.txt: "1"
+  an: true
+  bien: một dòng, không có xuống dòng

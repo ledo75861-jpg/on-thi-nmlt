@@ -1,0 +1,77 @@
+id: c09-bt-chu-hoa
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: Chép file và đổi sang chữ hoa
+muc: "9.3"
+the: c09-fputc-fgetc
+do_kho: 2
+nguon:
+  loai: moi
+de: Viết chương trình chép nội dung `input.txt` sang `output.txt`, đổi mọi **chữ cái thường** thành **chữ hoa**; các ký tự khác (chữ số, dấu, dấu cách, xuống dòng) giữ nguyên. File chỉ có ký tự ASCII. Ví dụ `Hello, World 123` thành `HELLO, WORLD 123`.
+khung: |-
+  #include <stdio.h>
+  #include <ctype.h>
+  int main() {
+      FILE *in = fopen("input.txt", "r");
+      FILE *out = fopen("output.txt", "w");
+      int c;
+      // Viết code ở đây
+      fclose(in);
+      fclose(out);
+      return 0;
+  }
+goi_y:
+- Biến lưu ký tự đọc phải là `int` để so sánh được với `EOF`.
+- Dùng `while ((c = fgetc(in)) != EOF)`.
+- Trong thân vòng, ghi `fputc(toupper(c), out);`. Hàm `toupper` (trong `ctype.h`) chỉ đổi chữ thường, giữ nguyên ký tự khác.
+loi_giai: |-
+  #include <stdio.h>
+  #include <ctype.h>
+  int main() {
+      FILE *in = fopen("input.txt", "r");
+      FILE *out = fopen("output.txt", "w");
+      int c;
+      while ((c = fgetc(in)) != EOF)
+          fputc(toupper(c), out);
+      fclose(in);
+      fclose(out);
+      return 0;
+  }
+giai_thich: Đọc từng ký tự cho tới EOF, ghi lại ký tự đã qua `toupper`. Không cần xử lý riêng dấu cách hay xuống dòng vì `toupper` giữ nguyên chúng.
+test:
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "Hello, World 123\n"
+  tep_ra:
+    output.txt: "HELLO, WORLD 123\n"
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "abc xyz\nmay tinh\n"
+  tep_ra:
+    output.txt: "ABC XYZ\nMAY TINH\n"
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: ""
+  tep_ra:
+    output.txt: ""
+  an: true
+  bien: file rỗng
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "abc"
+  tep_ra:
+    output.txt: "ABC"
+  an: true
+  bien: không có xuống dòng cuối
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "123 !?\n"
+  tep_ra:
+    output.txt: "123 !?\n"
+  an: true
+  bien: không có chữ cái nào
