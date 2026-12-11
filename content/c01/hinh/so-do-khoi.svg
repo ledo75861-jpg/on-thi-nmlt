@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 320" width="580" height="320" role="img" aria-label="Sơ đồ khối của máy tính: khối nhập, CPU gồm Control Unit và ALU, khối xuất, bộ nhớ chính, bộ nhớ thứ cấp" font-family="sans-serif"><style>
+.bg{fill:#f3f3f1}.s{stroke:#1a1a1a;fill:none;stroke-width:2}.sf{stroke:#1a1a1a;fill:#e4ebd6;stroke-width:2}.t{fill:#1a1a1a;stroke:none}
+.hl{stroke:#1f5fbf;fill:#dbe8fb;stroke-width:2}.th{fill:#1f5fbf;stroke:none}.ar{fill:#1a1a1a;stroke:none}.d{stroke-dasharray:6 4}
+.ln{stroke:#1a1a1a;fill:none;stroke-width:2}.lh{stroke:#1f5fbf;fill:none;stroke-width:2.5}
+@media (prefers-color-scheme: dark){.bg{fill:#1c1c1a}.s{stroke:#ececea}.sf{stroke:#ececea;fill:#2c3a22}.t{fill:#ececea}.hl{stroke:#7db4ff;fill:#1c2f4d}.th{fill:#7db4ff}.ar{fill:#ececea}.ln{stroke:#ececea}.lh{stroke:#7db4ff}}
+</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs><rect width="580" height="320" rx="10" class="bg"/>
+<rect x="18" y="60" width="130" height="60" rx="6" class="sf"/>
+<text x="83.0" y="85.25" text-anchor="middle" font-size="15" class="t">Khối nhập</text>
+<text x="83.0" y="105.25" text-anchor="middle" font-size="15" class="t">(Input)</text>
+<rect x="432" y="60" width="130" height="60" rx="6" class="sf"/>
+<text x="497.0" y="85.25" text-anchor="middle" font-size="15" class="t">Khối xuất</text>
+<text x="497.0" y="105.25" text-anchor="middle" font-size="15" class="t">(Output)</text>
+<rect x="188" y="20" width="204" height="140" rx="10" class="s"/>
+<text x="290" y="44" text-anchor="middle" font-size="15" font-weight="bold" class="t">CPU</text>
+<rect x="206" y="56" width="168" height="40" rx="6" class="hl"/>
+<text x="290.0" y="81.25" text-anchor="middle" font-size="15" class="t">Control Unit</text>
+<rect x="206" y="106" width="168" height="40" rx="6" class="hl"/>
+<text x="290.0" y="131.25" text-anchor="middle" font-size="15" class="t">ALU</text>
+<rect x="188" y="214" width="204" height="60" rx="6" class="sf"/>
+<text x="290.0" y="239.25" text-anchor="middle" font-size="15" class="t">Bộ nhớ chính (Memory)</text>
+<text x="290.0" y="259.25" text-anchor="middle" font-size="15" class="t">RAM / ROM</text>
+<rect x="18" y="214" width="130" height="60" rx="6" class="sf"/>
+<text x="83.0" y="239.25" text-anchor="middle" font-size="15" class="t">Bộ nhớ thứ cấp</text>
+<text x="83.0" y="259.25" text-anchor="middle" font-size="15" class="t">(Storage)</text>
+<path d="M148 90H186" class="ln" marker-end="url(#a)"/>
+<path d="M392 90H430" class="ln" marker-end="url(#a)"/>
+<path d="M290 162V212" class="ln" marker-end="url(#a)"/>
+<path d="M270 212V162" class="ln" marker-end="url(#a)"/>
+<path d="M310 162V212" class="ln" marker-end="url(#a)"/>
+<path d="M188 244H150" class="ln" marker-end="url(#a)"/>
+<path d="M150 256H188" class="ln" marker-end="url(#a)"/>
+<text x="290" y="304" text-anchor="middle" font-size="13" class="t">Mũi tên là chiều đi của dữ liệu</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" role="img" aria-label="Lưu đồ cấu trúc for" font-family="sans-serif"><style>
+.bg{fill:#f3f3f1}.s{stroke:#1a1a1a;fill:none;stroke-width:2}.sf{stroke:#1a1a1a;fill:#e4ebd6;stroke-width:2}.t{fill:#1a1a1a;stroke:none}
+.hl{stroke:#1f5fbf;fill:#dbe8fb;stroke-width:2}.th{fill:#1f5fbf;stroke:none}.ar{fill:#1a1a1a;stroke:none}.d{stroke-dasharray:6 4}
+.ln{stroke:#1a1a1a;fill:none;stroke-width:2}.lh{stroke:#1f5fbf;fill:none;stroke-width:2.5}
+@media (prefers-color-scheme: dark){.bg{fill:#1c1c1a}.s{stroke:#ececea}.sf{stroke:#ececea;fill:#2c3a22}.t{fill:#ececea}.hl{stroke:#7db4ff;fill:#1c2f4d}.th{fill:#7db4ff}.ar{fill:#ececea}.ln{stroke:#ececea}.lh{stroke:#7db4ff}}
+</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs><rect width="560" height="400" rx="10" class="bg"/>
+<rect x="155.0" y="20.0" width="170" height="40" rx="2" class="sf"/>
+<text x="240.0" y="45.25" text-anchor="middle" font-size="15" class="t">&lt;khởi tạo&gt;</text>
+<path d="M240 60V98" class="ln" marker-end="url(#a)"/>
+<polygon points="240,98.0 325.0,130 240,162.0 155.0,130" class="sf"/>
+<text x="240" y="135.0" text-anchor="middle" font-size="15" class="t">&lt;điều kiện&gt;</text>
+<rect x="155.0" y="210.0" width="170" height="40" rx="2" class="sf"/>
+<text x="240.0" y="235.25" text-anchor="middle" font-size="15" class="t">&lt;câu lệnh&gt;</text>
+<path d="M240 162V210" class="ln" marker-end="url(#a)"/>
+<text x="252" y="190" text-anchor="start" font-size="13" class="t">true</text>
+<rect x="145.0" y="290.0" width="190" height="40" rx="2" class="sf"/>
+<text x="240.0" y="315.25" text-anchor="middle" font-size="15" class="t">&lt;thay đổi giá trị&gt;</text>
+<path d="M240 250V290" class="ln" marker-end="url(#a)"/>
+<path d="M145 310H70V130H153" class="ln" marker-end="url(#a)"/>
+<path d="M325 130H430V170" class="ln" marker-end="url(#a)"/>
+<text x="335" y="122" text-anchor="start" font-size="13" class="t">false</text>
+<text x="430" y="190" text-anchor="middle" font-size="13" class="t">ra khỏi vòng lặp</text>
+</svg>

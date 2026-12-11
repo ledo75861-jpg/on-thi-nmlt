@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 330" width="620" height="330" role="img" aria-label="Bốn công việc: soạn thảo, tiền xử lý, biên dịch, liên kết và đầu ra của từng công việc" font-family="sans-serif"><style>
+.bg{fill:#f3f3f1}.s{stroke:#1a1a1a;fill:none;stroke-width:2}.sf{stroke:#1a1a1a;fill:#e4ebd6;stroke-width:2}.t{fill:#1a1a1a;stroke:none}
+.hl{stroke:#1f5fbf;fill:#dbe8fb;stroke-width:2}.th{fill:#1f5fbf;stroke:none}.ar{fill:#1a1a1a;stroke:none}.d{stroke-dasharray:6 4}
+.ln{stroke:#1a1a1a;fill:none;stroke-width:2}.lh{stroke:#1f5fbf;fill:none;stroke-width:2.5}
+@media (prefers-color-scheme: dark){.bg{fill:#1c1c1a}.s{stroke:#ececea}.sf{stroke:#ececea;fill:#2c3a22}.t{fill:#ececea}.hl{stroke:#7db4ff;fill:#1c2f4d}.th{fill:#7db4ff}.ar{fill:#ececea}.ln{stroke:#ececea}.lh{stroke:#7db4ff}}
+</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs><rect width="620" height="330" rx="10" class="bg"/>
+<rect x="13" y="30" width="124" height="60" rx="6" class="sf"/>
+<text x="75.0" y="55.25" text-anchor="middle" font-size="15" font-weight="bold" class="t">Soạn thảo</text>
+<text x="75.0" y="75.25" text-anchor="middle" font-size="15" font-weight="bold" class="t">mã nguồn</text>
+<path d="M137 60H161" class="ln" marker-end="url(#a)"/>
+<rect x="163" y="30" width="124" height="60" rx="6" class="sf"/>
+<text x="225.0" y="55.25" text-anchor="middle" font-size="15" font-weight="bold" class="t">Tiền xử lý</text>
+<text x="225.0" y="75.25" text-anchor="middle" font-size="15" font-weight="bold" class="t">(Preprocess)</text>
+<path d="M287 60H311" class="ln" marker-end="url(#a)"/>
+<rect x="313" y="30" width="124" height="60" rx="6" class="sf"/>
+<text x="375.0" y="55.25" text-anchor="middle" font-size="15" font-weight="bold" class="t">Biên dịch</text>
+<text x="375.0" y="75.25" text-anchor="middle" font-size="15" font-weight="bold" class="t">(Compile)</text>
+<path d="M437 60H461" class="ln" marker-end="url(#a)"/>
+<rect x="463" y="30" width="124" height="60" rx="6" class="hl"/>
+<text x="525.0" y="55.25" text-anchor="middle" font-size="15" font-weight="bold" class="t">Liên kết</text>
+<text x="525.0" y="75.25" text-anchor="middle" font-size="15" font-weight="bold" class="t">(Link)</text>
+<path d="M75 90V150" class="ln d" marker-end="url(#a)"/>
+<rect x="7" y="152" width="136" height="56" rx="6" class="s"/>
+<text x="75.0" y="175.55" text-anchor="middle" font-size="13" class="t">Tập tin mã nguồn</text>
+<text x="75.0" y="193.55" text-anchor="middle" font-size="13" class="t">(*.c, văn bản)</text>
+<path d="M225 90V150" class="ln d" marker-end="url(#a)"/>
+<rect x="157" y="152" width="136" height="56" rx="6" class="s"/>
+<text x="225.0" y="175.55" text-anchor="middle" font-size="13" class="t">Mã nguồn đã thay</text>
+<text x="225.0" y="193.55" text-anchor="middle" font-size="13" class="t">macro, chèn thư viện</text>
+<path d="M375 90V150" class="ln d" marker-end="url(#a)"/>
+<rect x="307" y="152" width="136" height="56" rx="6" class="s"/>
+<text x="375.0" y="175.55" text-anchor="middle" font-size="13" class="t">Mã đối tượng</text>
+<text x="375.0" y="193.55" text-anchor="middle" font-size="13" class="t">(cho từng file .c)</text>
+<path d="M525 90V150" class="ln d" marker-end="url(#a)"/>
+<rect x="457" y="152" width="136" height="56" rx="6" class="s"/>
+<text x="525.0" y="175.55" text-anchor="middle" font-size="13" class="t">Tập tin thực thi</text>
+<text x="525.0" y="193.55" text-anchor="middle" font-size="13" class="t">(*.exe)</text>
+<rect x="457" y="250" width="136" height="44" rx="6" class="s"/>
+<text x="525.0" y="277.25" text-anchor="middle" font-size="15" class="t">Thư viện C</text>
+<path d="M525 250V212" class="ln" marker-end="url(#a)"/>
+<text x="310" y="318" text-anchor="middle" font-size="13" class="t">Mũi tên nét đứt: đầu ra của mỗi công việc</text>
+</svg>

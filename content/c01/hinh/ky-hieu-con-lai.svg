@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 400" width="580" height="400" role="img" aria-label="Năm ký hiệu lưu đồ còn lại: Predefined process, On-page connector, Off-page connector, Preparation, Annotation" font-family="sans-serif"><style>
+.bg{fill:#f3f3f1}.s{stroke:#1a1a1a;fill:none;stroke-width:2}.sf{stroke:#1a1a1a;fill:#e4ebd6;stroke-width:2}.t{fill:#1a1a1a;stroke:none}
+.hl{stroke:#1f5fbf;fill:#dbe8fb;stroke-width:2}.th{fill:#1f5fbf;stroke:none}.ar{fill:#1a1a1a;stroke:none}.d{stroke-dasharray:6 4}
+.ln{stroke:#1a1a1a;fill:none;stroke-width:2}.lh{stroke:#1f5fbf;fill:none;stroke-width:2.5}
+@media (prefers-color-scheme: dark){.bg{fill:#1c1c1a}.s{stroke:#ececea}.sf{stroke:#ececea;fill:#2c3a22}.t{fill:#ececea}.hl{stroke:#7db4ff;fill:#1c2f4d}.th{fill:#7db4ff}.ar{fill:#ececea}.ln{stroke:#ececea}.lh{stroke:#7db4ff}}
+</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs><rect width="580" height="400" rx="10" class="bg"/>
+<rect x="35.0" y="20.0" width="130" height="40" rx="2" class="sf"/>
+<text x="100.0" y="45.25" text-anchor="middle" font-size="15" class="t"></text>
+<path d="M48 20V60" class="ln"/>
+<path d="M152 20V60" class="ln"/>
+<text x="100" y="45" text-anchor="middle" font-size="14" class="t">sort()</text>
+<text x="250" y="44" text-anchor="start" font-size="15" font-weight="bold" class="t">Predefined process</text>
+<text x="250" y="64" text-anchor="start" font-size="14" class="t">Khối xử lý tạo sẵn, flowchart khác cũng dùng được</text>
+<circle cx="100" cy="112" r="20" class="sf"/>
+<text x="100" y="117" text-anchor="middle" font-size="15" font-weight="bold" class="t">A</text>
+<text x="250" y="116" text-anchor="start" font-size="15" font-weight="bold" class="t">On-page connector</text>
+<text x="250" y="136" text-anchor="start" font-size="14" class="t">Điểm tập kết các dòng điều khiển trên một trang</text>
+<polygon points="70,163 130,163 130,193 100,209 70,193" class="sf"/>
+<text x="100" y="188" text-anchor="middle" font-size="15" font-weight="bold" class="t">B</text>
+<text x="250" y="189" text-anchor="start" font-size="15" font-weight="bold" class="t">Off-page connector</text>
+<text x="250" y="209" text-anchor="start" font-size="14" class="t">Điểm tập kết của dòng điều khiển từ trang khác</text>
+<polygon points="40,260 62,240 138,240 160,260 138,280 62,280" class="sf"/>
+<text x="100" y="265" text-anchor="middle" font-size="14" class="t">i = 1</text>
+<text x="250" y="264" text-anchor="start" font-size="15" font-weight="bold" class="t">Preparation</text>
+<text x="250" y="284" text-anchor="start" font-size="14" class="t">Các bước chuẩn bị, thiết lập điều kiện đầu</text>
+<path d="M70 313H52V357H70" class="ln"/>
+<path d="M52 335H30" class="ln d"/>
+<text x="130" y="340" text-anchor="middle" font-size="14" class="t">Ghi chú</text>
+<text x="250" y="339" text-anchor="start" font-size="15" font-weight="bold" class="t">Annotation</text>
+<text x="250" y="359" text-anchor="start" font-size="14" class="t">Chú thích</text>
+</svg>

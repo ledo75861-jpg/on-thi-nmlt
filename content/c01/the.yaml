@@ -1,0 +1,719 @@
+- id: c01-may-tinh-la-gi
+  muc: "1.1"
+  tieu_de: Máy tính là gì?
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Máy tính thông minh đến đâu? Nó tự nghĩ ra việc cần làm, hay chỉ làm theo lời mình dặn?**
+
+      Theo slide, **máy tính** là thiết bị có khả năng **thực hiện tính toán** và **ra quyết định**. Máy tính hoạt động bằng cách **chạy các chương trình đã được định sẵn**: nó không tự nghĩ ra việc, chỉ làm đúng từng bước mà chương trình ghi.
+
+      Slide tóm lại bằng một dòng: **Computer = Powerful + Stupid**, nghĩa là rất mạnh (tính nhanh, không mệt) nhưng "ngốc" (không làm gì ngoài lời dặn). Vì vậy người lập trình phải viết chương trình thật rõ ràng, đủ bước.
+
+      Ngày nay máy tính còn được "nhúng" vào xe hơi, đồng hồ, điện thoại, v.v. Máy tính nhúng cũng chạy chương trình như máy tính để bàn.
+- id: c01-phan-cung
+  muc: "1.1"
+  tieu_de: Phần cứng là gì?
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Cái gì trong máy tính mình sờ vào được, và cái gì chỉ là "lời dặn" chạy bên trong?**
+
+      **Phần cứng** (hardware) là các **bộ phận vật lý** dùng để lắp ráp thành máy tính, nhìn thấy và sờ được. Slide liệt kê:
+      - thùng máy (case), bo mạch chủ (mainboard);
+      - bộ xử lý trung tâm **CPU**, bộ nhớ (memory);
+      - bàn phím (keyboard), chuột (mouse), màn hình (display);
+      - ổ đĩa cứng **HDD** (Hard Disk Drive).
+
+      Phần còn lại, tức các chương trình chạy bên trong, là **phần mềm** (xem thẻ tiếp theo). Phần cứng không tự làm gì nếu không có phần mềm điều khiển.
+- id: c01-phan-mem
+  muc: "1.1"
+  tieu_de: Phần mềm và ba loại phần mềm
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Cùng một máy tính vừa soạn văn bản, vừa chơi game, vừa lập trình. Ai quyết định việc đó?**
+
+      **Phần mềm** (software) là các **chương trình cài đặt sẵn** giúp vận hành máy tính theo nhiều mục đích. Slide chia làm ba loại:
+      - **Hệ điều hành** (operating system): quản lý và khai thác các phần cứng có trong máy;
+      - **Công cụ lập trình** (programming tools): giúp người dùng tạo thêm phần mềm mới;
+      - **Phần mềm ứng dụng** (applications): khai thác máy tính cho một mục đích cụ thể (soạn văn bản, xem phim, ...).
+
+      Cách chia thứ hai: **phần mềm hệ thống** là nền cho các phần mềm khác (hệ điều hành là ví dụ), còn **phần mềm ứng dụng** được viết để giải quyết **một công việc cụ thể**.
+- id: c01-he-dieu-hanh
+  muc: "1.1"
+  tieu_de: Hệ điều hành
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Khi nhiều chương trình cùng muốn dùng màn hình, bàn phím và bộ nhớ, ai chia việc cho gọn?**
+
+      **Hệ điều hành** (Operating System, viết tắt OS) là phần mềm **quản lý mọi tài nguyên phần cứng** của máy tính và **cung cấp dịch vụ cho các phần mềm khác**. Các phần mềm khác không làm việc trực tiếp với phần cứng mà nhờ hệ điều hành.
+
+      Ví dụ trong slide:
+      - máy tính cá nhân: **Windows**, **Mac OS** (của Apple), **Ubuntu** (một bản phân phối của **Linux**);
+      - điện thoại di động: **Android**, **iOS**, **Windows Mobile**.
+
+      Nhớ: **Linux là một hệ điều hành**, không phải trình ứng dụng, không phải bộ nhớ hay ổ đĩa.
+- id: c01-bay-thieu-phan-nao
+  muc: "1.1"
+  tieu_de: 'Bẫy: thiếu phần nào thì máy vẫn chạy bình thường?'
+  loai: bay
+  khoi:
+  - md: '**Gỡ MS Word khỏi máy, máy còn chạy không? Gỡ hệ điều hành thì sao?**'
+  - bay: Máy mất MS Word khác với máy mất hệ điều hành hay bộ nhớ RAM
+    giai_thich: |-
+      MS Word là **phần mềm ứng dụng**: nó chỉ phục vụ một việc là soạn văn bản. Gỡ nó đi, máy vẫn khởi động và các phần mềm khác vẫn chạy bình thường.
+
+      Còn **hệ điều hành** là nền cho mọi phần mềm, **RAM** là nơi chứa chương trình đang chạy, **CPU** là nơi thực hiện lệnh. Thiếu một trong ba thì máy không làm việc bình thường được.
+
+      Quy tắc dễ nhớ: thứ gì chỉ phục vụ **một công việc cụ thể** thì thiếu nó máy vẫn chạy; thứ gì là **nền** cho mọi việc thì không thiếu được.
+    nguon: Slide Chương 1, phần Ôn tập, câu 4
+- id: c01-so-do-khoi
+  muc: "1.1"
+  tieu_de: Sơ đồ khối của máy tính
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Dữ liệu đi vào máy, được tính toán rồi đi ra như thế nào? Có những khối nào tham gia?**
+
+      Hình 1.1 vẽ năm khối chính của máy tính. Dữ liệu đi vào qua **khối nhập (Input)**; **CPU** tính toán, trong đó **Control Unit** điều khiển còn **ALU** làm phép tính; chương trình và dữ liệu đang dùng nằm ở **bộ nhớ chính (Memory)** gồm RAM và ROM; kết quả ra qua **khối xuất (Output)**. Ngoài ra có **bộ nhớ thứ cấp (Storage)** để lưu lâu dài.
+  - hinh: hinh/so-do-khoi.svg
+    chu_thich: Hình 1.1. Sơ đồ khối của máy tính
+- id: c01-nhap-xuat
+  muc: "1.1"
+  tieu_de: Khối nhập và khối xuất
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Bàn phím và màn hình, thiết bị nào đưa dữ liệu vào, thiết bị nào đưa kết quả ra?**
+
+      - **Khối nhập (Input Unit)**: các thiết bị cho phép người dùng **đưa dữ liệu vào** máy. Ví dụ: bàn phím, chuột, màn hình cảm ứng.
+      - **Khối xuất (Output Unit)**: các thiết bị giúp máy **trình bày kết quả** với người dùng hoặc **điều khiển thiết bị khác**. Ví dụ: màn hình, máy in, các cổng điều khiển USB.
+
+      Trong C, hai việc này tương ứng với `scanf` (nhập từ bàn phím) và `printf` (xuất ra màn hình). Màn hình cảm ứng vừa là thiết bị nhập (cảm nhận ngón tay) vừa là thiết bị xuất (hiện hình).
+- id: c01-bo-nho
+  muc: "1.1"
+  tieu_de: Bộ nhớ chính và bộ nhớ thứ cấp
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Tắt máy là mất bài đang gõ dở, còn bài đã lưu thì còn. Hai nơi chứa đó khác nhau thế nào?**
+
+      - **Bộ nhớ chính (Main memory)** lưu chương trình và dữ liệu **đang dùng trong lúc tính toán**. Có hai loại: **RAM** (Random Access Memory) và **ROM** (Read Only Memory). RAM đọc và ghi được, nhưng **mất dữ liệu khi tắt máy**; ROM chỉ đọc, giữ nội dung cố định.
+      - **Bộ nhớ thứ cấp (Secondary memory / storage)**: lưu **lượng lớn dữ liệu lâu dài**. Ví dụ: đĩa cứng HDD, SSD, USB drive, CD R/W.
+
+      Muốn dữ liệu của chương trình còn lại sau khi tắt máy, phải **ghi vào tập tin** trên bộ nhớ thứ cấp (đó là nội dung Chương 9).
+- id: c01-bay-ram-hay-cpu
+  muc: "1.1"
+  tieu_de: 'Bẫy: chương trình đang chạy nằm ở đâu, CPU hay RAM?'
+  loai: bay
+  khoi:
+  - md: '**Chương trình đang chạy và các biến của nó được cất ở đâu: trong CPU, trong RAM hay trong ổ cứng?**'
+  - bay: CPU tính toán nhưng không phải nơi chứa chương trình
+    giai_thich: |-
+      Chương trình đang chạy và dữ liệu của nó nằm trong **RAM** (bộ nhớ chính). **CPU** chỉ **lấy lệnh từ RAM ra, thực hiện, rồi trả kết quả về**; nó giám sát và tính toán chứ không phải kho chứa.
+
+      **Ổ cứng** cũng không phải nơi chương trình chạy. Ổ cứng chỉ lưu lâu dài; khi chạy, chương trình được nạp từ ổ cứng vào RAM.
+
+      Bàn phím và màn hình chỉ là thiết bị nhập, xuất.
+    nguon: Slide Chương 1, phần Ôn tập, câu 1
+- id: c01-cpu
+  muc: "1.1"
+  tieu_de: Bộ xử lý trung tâm CPU
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Ai là "bộ não" của máy tính, vừa điều khiển các khối khác vừa làm phép tính?**
+
+      **CPU** (Central Processing Unit, bộ xử lý trung tâm) **giám sát và điều hành mọi hoạt động** trong máy tính. Trong Hình 1.1, CPU gồm hai phần:
+      - **Control Unit** (bộ điều khiển): ra lệnh cho các khối khác làm việc;
+      - **ALU** (Arithmetic and Logic Unit, bộ số học luận lý): thực hiện phép tính **số học** (+, -, *, /, ...) và **luận lý** (Not, And, Or, Xor).
+
+      Mỗi kiểu CPU có **tập lệnh riêng**, vì vậy ngôn ngữ máy của CPU này có thể không chạy được trên CPU khác (xem phần 1.2).
+- id: c01-nhi-phan-thap-phan
+  muc: "1.1"
+  tieu_de: Đổi số nhị phân sang thập phân
+  loai: code-mau
+  khoi:
+  - md: |-
+      **Máy tính chỉ có hai trạng thái 0 và 1. Vậy số `110100010111` trong máy là số nào theo cách đếm của mình?**
+
+      Máy tính lưu mọi thứ bằng **hệ nhị phân** (cơ số 2): chỉ dùng chữ số 0 và 1. Đọc từ **phải sang trái**, mỗi chữ số có một **trọng số** là lũy thừa của 2: 1, 2, 4, 8, 16, ... Chữ số nào là 1 thì **cộng trọng số của nó** vào kết quả.
+
+      Với `110100010111` (12 chữ số), các chữ số 1 nằm ở trọng số 2048, 1024, 256, 16, 4, 2, 1. Cộng lại: 2048 + 1024 + 256 + 16 + 4 + 2 + 1 = **3351**. Chương trình dưới cho C làm giúp phép đổi này: `strtol(chuỗi, NULL, 2)` đọc một chuỗi chữ số theo cơ số 2.
+  - code: |-
+      #include <stdio.h>
+      #include <stdlib.h>
+      int main() {
+          long a = strtol("110100010111", NULL, 2);
+          printf("%ld\n", a);
+          return 0;
+      }
+    output: "3351"
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: '`strtol` đọc chuỗi `"110100010111"` như một số **cơ số 2** (tham số cuối là 2) và trả về giá trị thập phân.'
+    - dong: 5
+      y: In kết quả 3351, khớp với phép cộng trọng số ở trên.
+- id: c01-thap-luc-phan
+  muc: "1.1"
+  tieu_de: Đổi giữa hệ thập lục phân và nhị phân
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Số nhị phân dài rất khó đọc. Có cách viết ngắn hơn mà vẫn đổi qua lại dễ không?**
+
+      **Hệ thập lục phân** (cơ số 16) dùng 16 ký hiệu: 0 đến 9, rồi A, B, C, D, E, F (A = 10, B = 11, C = 12, D = 13, E = 14, F = 15). Điểm tiện lợi: **mỗi chữ số hex tương ứng đúng 4 chữ số nhị phân**, nên đổi từng chữ số một:
+
+      | Hex | A | 3 | C | 7 |
+      |---|---|---|---|---|
+      | Nhị phân | 1010 | 0011 | 1100 | 0111 |
+
+      Ghép lại: `A3C7` (hex) = `1010001111000111` (nhị phân). Ngược lại, muốn đổi nhị phân sang hex thì **cắt nhóm 4 chữ số từ phải sang trái** rồi đổi từng nhóm.
+
+      Slide viết ví dụ hợp ngữ `mov al, 061h` với `061h` là số hex 61, tức 97 thập phân (6 × 16 + 1 = 97).
+- id: c01-kiem-tra-hex
+  muc: "1.1"
+  tieu_de: Kiểm tra phép đổi hex bằng chương trình C
+  loai: code-mau
+  khoi:
+  - md: |-
+      **Làm sao biết mình đổi `A3C7` sang thập phân đúng hay sai?**
+
+      Chương trình dưới đọc chuỗi `"A3C7"` theo cơ số 16 rồi in hai lần: một lần ở dạng thập phân (`%ld`), một lần ở dạng hex (`%lX`). Số thập phân 41927 là: 10 × 4096 + 3 × 256 + 12 × 16 + 7 = 40960 + 768 + 192 + 7.
+  - code: |-
+      #include <stdio.h>
+      #include <stdlib.h>
+      int main() {
+          long b = strtol("A3C7", NULL, 16);
+          printf("%ld %lX\n", b, b);
+          return 0;
+      }
+    output: 41927 A3C7
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: Tham số cuối là 16, nên chuỗi được đọc theo cơ số 16.
+    - dong: 5
+      y: '`%ld` in dạng thập phân (41927); `%lX` in lại dạng hex bằng chữ hoa (A3C7).'
+- id: c01-ngon-ngu-lap-trinh
+  muc: "1.2"
+  tieu_de: Ngôn ngữ lập trình và ba cấp độ
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Máy chỉ hiểu 0 và 1, còn người thì quen chữ nghĩa. Làm sao hai bên hiểu nhau?**
+
+      **Ngôn ngữ lập trình** (programming language) là một **ngôn ngữ hình thức** (khác với ngôn ngữ tự nhiên như tiếng Việt), cho phép con người tạo ra chương trình máy tính. Có ba cấp độ:
+      - **ngôn ngữ máy** (machine language);
+      - **hợp ngữ** (assembly language);
+      - **ngôn ngữ cấp cao** (high-level language).
+
+      Hình 1.2 cho thấy cả hai loại trên đều phải được **chuyển ngữ** thành ngôn ngữ máy. Hợp ngữ được chuyển bởi **Assembler**; ngôn ngữ cấp cao được chuyển bởi **trình biên dịch** hay **trình thông dịch**.
+  - hinh: hinh/ba-cap-ngon-ngu.svg
+    chu_thich: Hình 1.2. Ba cấp độ ngôn ngữ lập trình và bộ chuyển ngữ
+- id: c01-ngon-ngu-may
+  muc: "1.2"
+  tieu_de: Ngôn ngữ máy
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Ngôn ngữ nào CPU hiểu ngay mà không cần ai dịch?**
+
+      **Ngôn ngữ máy** có dạng là **các con số** (dãy 0 và 1) đặc tả các lệnh của máy tính. Ví dụ trong slide: `01001101 11011010`.
+
+      Đặc điểm:
+      - **CPU chạy trực tiếp** ngôn ngữ máy, không cần dịch;
+      - **mỗi kiểu CPU có tập lệnh riêng**, nên mã máy của CPU này không dùng được cho CPU kia;
+      - ngày nay **rất khó** viết trực tiếp chương trình lớn bằng ngôn ngữ máy. Dãy lệnh số được **sinh ra từ chương trình dịch** (compiler) chuyển từ ngôn ngữ cấp cao sang.
+- id: c01-hop-ngu
+  muc: "1.2"
+  tieu_de: Hợp ngữ (assembly)
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Có cách viết lệnh máy dễ nhớ hơn dãy 0 và 1 không?**
+
+      **Hợp ngữ** (assembly) là ngôn ngữ lập trình **cấp thấp**, thực chất là dạng **gợi nhớ** (mnemonic, ký hiệu) của ngôn ngữ máy: dùng các từ viết tắt tiếng Anh để biểu diễn các tác vụ cơ bản. Bộ chuyển ngữ sang mã máy của hợp ngữ gọi là **Assembler**.
+
+      Ví dụ trong slide, với bộ vi xử lý x86:
+      - ngôn ngữ máy: `10110000 01100001` (hex `0xb061`);
+      - hợp ngữ tương đương: `mov al, 061h`, nghĩa là gán giá trị hex 61 (97 thập phân) cho thanh ghi có tên `al` của bộ vi xử lý.
+
+      Ngày nay hợp ngữ vẫn còn dùng, thường kết hợp với ngôn ngữ cấp cao, để **tối ưu một số khối xử lý** trong chương trình.
+- id: c01-ngon-ngu-cap-cao
+  muc: "1.2"
+  tieu_de: Ngôn ngữ cấp cao
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Viết `luong = luongCoBan + luongTangCa` có dễ hơn viết dãy mã máy không? Máy hiểu câu đó bằng cách nào?**
+
+      **Ngôn ngữ cấp cao** có mã **gần với ngôn ngữ tự nhiên** hơn các loại kia. Tên biến, hằng, hàm do người lập trình đặt, cú pháp dễ đọc; các cấu trúc điều khiển cũng dễ đọc hơn nhiều. Ví dụ trong slide: `grossPay = basePay + overTimePay`.
+
+      Các ngôn ngữ cấp cao: **C, C++, C#, Java**, ...
+
+      Máy không hiểu trực tiếp loại này. Bộ chuyển ngữ sang mã máy (hoặc mã trung gian) gọi là **trình biên dịch** (compiler) hay **trình thông dịch** (interpreter).
+- id: c01-bien-dich-thong-dich
+  muc: "1.2"
+  tieu_de: Trình biên dịch và trình thông dịch
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Dịch cả cuốn sách rồi mới đưa cho người đọc, hay vừa đọc vừa dịch từng câu: hai cách đó khác nhau thế nào?**
+
+      Slide cho biết ngôn ngữ cấp cao được chuyển ngữ bởi **trình biên dịch** (compiler) **hay** **trình thông dịch** (interpreter). Hai cách làm khác nhau (đây là kiến thức bổ sung ngoài slide):
+      - **Compiler** dịch **toàn bộ** chương trình ra mã máy một lần; sau đó chạy file đã dịch. Ngôn ngữ C dùng cách này.
+      - **Interpreter** đọc và thực hiện **từng lệnh** ngay khi chạy, không tạo sẵn file mã máy.
+
+      Điều cần nhớ để làm bài: **một ngôn ngữ cấp cao không nhất thiết chỉ dùng compiler**; compiler hay interpreter đều là bộ chuyển ngữ của ngôn ngữ cấp cao.
+- id: c01-bay-may-hieu-truc-tiep
+  muc: "1.2"
+  tieu_de: 'Bẫy: máy hiểu trực tiếp mã giả hoặc hợp ngữ?'
+  loai: bay
+  khoi:
+  - md: '**Viết xong chương trình bằng hợp ngữ hay mã giả, đưa thẳng cho CPU chạy được không?**'
+  - bay: Chỉ ngôn ngữ máy chạy được trực tiếp
+    giai_thich: |-
+      CPU chỉ chạy trực tiếp **ngôn ngữ máy**. Hợp ngữ phải qua **Assembler**, ngôn ngữ cấp cao phải qua **compiler hoặc interpreter**, còn **mã giả** thì chỉ để **người đọc**: nó không có cú pháp chặt chẽ nên **không có bộ chuyển ngữ nào** biến nó thành chương trình được.
+
+      Vì vậy, "máy hiểu trực tiếp hợp ngữ" và "trình biên dịch hiểu được mã giả" là hai phát biểu **sai** hay gặp trong đề.
+    nguon: Đề HK171, câu 4 và câu 15
+- id: c01-bay-chi-bien-dich
+  muc: "1.2"
+  tieu_de: 'Bẫy: ngôn ngữ cấp cao chỉ được chuyển ngữ bằng compiler?'
+  loai: bay
+  khoi:
+  - md: '**Câu hỏi: "Ngôn ngữ cấp cao chỉ được chuyển ngữ bởi trình biên dịch" đúng hay sai?**'
+  - bay: Từ "chỉ" làm câu thành sai
+    giai_thich: |-
+      Câu này **sai** vì chữ **"chỉ"**. Slide nói bộ chuyển ngữ của ngôn ngữ cấp cao là **trình biên dịch (compiler) hay trình thông dịch (interpreter)**; vẫn có ngôn ngữ cấp cao được thông dịch.
+
+      Mẹo làm trắc nghiệm: gặp các từ tuyệt đối như **"chỉ"**, **"luôn"**, **"không bao giờ"** thì hãy nghi ngờ, và kiểm xem có ví dụ ngược lại không.
+    nguon: Đề HK171, câu 4
+- id: c01-ngon-ngu-c
+  muc: "1.2"
+  tieu_de: Ngôn ngữ C
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Ngôn ngữ C của môn này ra đời khi nào, và người ta dùng nó vào việc gì?**
+
+      **Lịch sử:**
+      - C tiến hóa từ ngôn ngữ **B** và **BCPL**;
+      - **Traditional C** là bản tiến hóa của C vào khoảng **1970**; các biến thể của C có thể **không tương thích** nhau;
+      - **Standard C** xuất hiện khoảng **1989**, cập nhật lại khoảng **1999**.
+
+      **Ứng dụng quan trọng:**
+      - phát triển các hệ điều hành nổi tiếng như **UNIX** và **Linux**;
+      - phát triển các chương trình chạy trên **thiết bị nhúng** (xe hơi, máy móc y tế, ...).
+- id: c01-c-cpp
+  muc: "1.2"
+  tieu_de: C++ khác C ở đâu?
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Đã biết C rồi, học C++ có phải học lại từ đầu không?**
+
+      **C++ là ngôn ngữ mở rộng của C**: nó bổ sung những khả năng giúp tổ chức **chương trình lớn** dễ hơn. Vì vậy học C là nền tảng để học C++. Hai tính năng mới theo slide:
+      - **tham khảo** (reference): truy xuất một vùng nhớ qua một tên gọi khác;
+      - **hướng đối tượng** (object-oriented): bổ sung quan trọng nhất; chương trình là tập các đối tượng tương tác với nhau.
+
+      Môn này chỉ dùng **C**. Một ví dụ cho thấy sự khác nhau: slide có chỗ nói kiểu luận lý `bool` là bổ sung của C++, nên trong C ta dùng số nguyên (0 là sai, khác 0 là đúng).
+- id: c01-bon-cong-viec
+  muc: "1.3"
+  tieu_de: Từ mã nguồn đến chương trình chạy được
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Gõ xong file `.c` là chạy được ngay hay còn nhiều công đoạn nữa?**
+
+      Theo slide, quá trình phát triển một chương trình C có **bốn công việc nối tiếp**: **soạn thảo**, **tiền xử lý** (preprocess), **biên dịch** (compile), **liên kết** (link). Hình 1.3 cho thấy mỗi công việc nhận gì và cho ra gì. Ba công việc sau thường do **IDE** (môi trường phát triển tích hợp, ví dụ Code::Blocks) làm khi ta bấm nút Build.
+  - hinh: hinh/bon-cong-viec.svg
+    chu_thich: Hình 1.3. Bốn công việc trong lập trình và đầu ra của từng công việc
+- id: c01-soan-thao
+  muc: "1.3"
+  tieu_de: Soạn thảo mã nguồn
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Chương trình đầu tiên được viết ở đâu, và nó là file loại gì?**
+
+      **Soạn thảo mã nguồn** là việc gõ chương trình C. Công cụ dùng:
+      - **trình soạn thảo văn bản** như Notepad;
+      - hoặc **trình soạn thảo tích hợp (IDE)** như Code::Blocks.
+
+      **Đầu ra** là **tập tin mã nguồn**: một file **văn bản đọc được** (với C, đuôi `.c`). Đến bước này máy chưa kiểm tra gì cả, vì file mới chỉ là chữ.
+- id: c01-tien-xu-ly
+  muc: "1.3"
+  tieu_de: Tiền xử lý
+  loai: code-mau
+  khoi:
+  - md: |-
+      **Trước khi dịch, ai thay `SO_LAN` bằng số thật và "dán" nội dung thư viện vào chương trình?**
+
+      **Tiền xử lý** do **bộ tiền xử lý** của IDE làm, xử lý các dòng bắt đầu bằng `#`: **thay macro** bằng phần định nghĩa (`#define`) và **chèn tập tin khai báo thư viện** (`#include`).
+
+      Dưới đây, trước khi biên dịch, `SO_LAN` đã bị thay bằng `3`.
+  - code: |-
+      #include <stdio.h>
+      #define SO_LAN 3
+      int main() {
+          int i;
+          for (i = 0; i < SO_LAN; i++)
+              printf("Xin chao\n");
+          return 0;
+      }
+    output: |-
+      Xin chao
+      Xin chao
+      Xin chao
+    chay_thu: true
+    dong:
+    - dong: 1
+      y: Bộ tiền xử lý chèn nội dung của `stdio.h` vào đây, để `printf` được khai báo.
+    - dong: 2
+      y: 'Định nghĩa macro: từ đây mọi `SO_LAN` sẽ bị thay bằng `3`.'
+    - dong: 5-6
+      y: Sau khi thay, dòng 5 thành `for (i = 0; i < 3; i++)`, nên `printf` chạy 3 lần.
+- id: c01-bien-dich
+  muc: "1.3"
+  tieu_de: Biên dịch (Compile)
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Khi nào máy phát hiện mình viết sai cú pháp, và dịch xong ra cái gì?**
+
+      **Biên dịch** (compile) do **bộ biên dịch** thuộc IDE thực hiện: chuyển **mã C** sang **mã đối tượng** (object code), **cho từng tập tin mã nguồn**. Nếu một file `.c` viết sai cú pháp thì lỗi được báo ở bước này.
+
+      Mã đối tượng **chưa chạy được**: nó mới là phần dịch của một file, còn thiếu phần của các hàm thư viện (như `printf`) và của các file khác. Việc ghép các phần lại là công việc kế tiếp, **liên kết**.
+- id: c01-lien-ket
+  muc: "1.3"
+  tieu_de: Liên kết (Link)
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Chương trình gồm nhiều file cùng gọi `printf`. Ai ghép chúng thành một file chạy được?**
+
+      **Liên kết** (link) do **bộ liên kết** thuộc IDE thực hiện: **liên kết các tập tin mã đối tượng và thư viện C** để tạo **chương trình thực thi**.
+
+      **Đầu ra** là **tập tin thực thi**, với Windows có đuôi `*.exe`. Đây mới là file người dùng bấm vào để chạy.
+
+      Tóm lại thứ tự: `.c` → (tiền xử lý) → (biên dịch) → mã đối tượng → (liên kết cùng thư viện C) → `.exe`.
+- id: c01-bay-phan-cung-hay-phan-mem
+  muc: "1.3"
+  tieu_de: 'Bẫy: bộ tiền xử lý, trình biên dịch có phải phần cứng không?'
+  loai: bay
+  khoi:
+  - md: '**Preprocessor, Compiler, Assembler đều là "bộ" làm việc. Vậy chúng có phải thiết bị phần cứng không?**'
+  - bay: Tên có chữ "bộ" nhưng đây là phần mềm
+    giai_thich: |-
+      Bộ tiền xử lý (preprocessor), trình biên dịch (compiler) và bộ chuyển ngữ (assembler) đều là **chương trình**, tức **phần mềm** (thuộc nhóm **công cụ lập trình**). Chỉ có **CPU** trong danh sách này là **phần cứng**.
+
+      Cách nhận ra: phần cứng sờ được (CPU, RAM, bàn phím); thứ gì "chạy" trên máy để biến đổi chương trình là phần mềm.
+    nguon: Đề HK171, câu 16
+- id: c01-du-lieu-giai-thuat
+  muc: "1.4"
+  tieu_de: Chương trình gồm dữ liệu và giải thuật
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Một chương trình làm bài toán gồm hai thứ gì: cái đem ra xử lý và cách xử lý?**
+
+      Theo slide, **chương trình** là những **chuỗi lệnh**, được chọn lựa bởi các **cấu trúc điều khiển**, để **xử lý dữ liệu**. Do đó chương trình có hai yếu tố quan trọng:
+      - **dữ liệu** và cấu trúc để tổ chức dữ liệu;
+      - **giải thuật** xử lý: dãy các lệnh nào, và chọn lựa thực thi ra sao.
+
+      Ba cấu trúc điều khiển của lập trình có cấu trúc: **tuần tự**, **rẽ nhánh**, **lặp**. Chúng chính là nội dung Chương 4 và 5.
+- id: c01-kieu-du-lieu
+  muc: "1.4"
+  tieu_de: Các kiểu dữ liệu cơ bản
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Điểm là số, tên là chữ, đúng/sai là gì: mỗi loại dữ liệu cần một "khuôn" riêng. Có những khuôn nào?**
+
+      Slide liệt kê các kiểu dữ liệu:
+      - **số nguyên**: `int`;
+      - **số thực chấm động**: `float`, `double`;
+      - **ký tự / chuỗi**: `char`;
+      - **void** (không có kiểu);
+      - **luận lý** `bool`: slide ghi là **bổ sung bởi C++**;
+      - `enum`;
+      - kiểu **do người lập trình định nghĩa**: `struct`;
+      - **mảng** (array) và **con trỏ** (pointer).
+
+      Chương 3 sẽ học kỹ các kiểu này.
+- id: c01-giai-thuat
+  muc: "1.4"
+  tieu_de: Giải thuật và ba cách mô tả
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Muốn chỉ cho bạn cách pha cà phê thì mình kể bằng lời, vẽ sơ đồ hay đưa công thức?**
+
+      **Giải thuật** (algorithm) là **các bước để giải quyết một bài toán**. Slide nêu ba cách mô tả giải thuật:
+      - **mã giả** (pseudocode);
+      - **lưu đồ** (flowchart);
+      - **dùng chính mã lập trình**.
+
+      Ba thẻ tới là **mã giả**; sau đó là **lưu đồ**; cuối cùng là **mã lập trình**.
+- id: c01-ma-gia
+  muc: "1.4"
+  tieu_de: Mã giả (pseudocode)
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Có thể viết giải thuật bằng câu tiếng Việt xen vài từ khóa của code, không cần đúng cú pháp C không?**
+
+      **Mã giả** là ngôn ngữ **bắt chước** một ngôn ngữ lập trình nào đó nhưng **không bị ràng buộc bởi quy định nào của cú pháp**. Slide viết gọn: **Pseudocode = English/Vietnamese + Code**.
+
+      Ví dụ trong slide:
+      1. Nhập biến n cho đến khi n không nhỏ hơn 0;
+      2. Gọi hàm n giai thừa;
+      3. Hiện kết quả ra màn hình.
+
+      Cú pháp không cần quá chặt chẽ để **dễ đọc**. Mã giả có ba dạng lệnh điều khiển thực thi: **tuần tự**, **rẽ nhánh**, **lặp**. Máy **không chạy được** mã giả, nó dành cho người đọc.
+- id: c01-ma-gia-cau-truc
+  muc: "1.4"
+  tieu_de: Hai phần của một giải thuật viết bằng mã giả
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Khi viết giải thuật nghiêm túc, phần nào nói giải thuật dùng để làm gì, phần nào nói cách làm?**
+
+      Giải thuật bằng mã giả gồm hai phần:
+      - **Phần đầu** (header): **tên giải thuật**; thông số và kiểu của nó; **mục đích**; **điều kiện cần thỏa trước** khi chạy (precondition); **điều kiện cần thỏa sau** khi chạy (postcondition); giá trị trả về.
+      - **Phần thân** (body): các **phát biểu** đánh chỉ số, các **biến**, **chú thích**, và các **cấu trúc điều khiển**.
+
+      Ví dụ ở thẻ kế tiếp, giải thuật `average` có phần đầu gồm tên, thông số N, Precondition (N lớn hơn hay bằng 0) và Postcondition.
+- id: c01-ma-gia-average
+  muc: "1.4"
+  tieu_de: Ví dụ giải thuật average viết bằng mã giả
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Giải thuật tính trung bình N số viết bằng mã giả trông thế nào?**
+
+      Slide viết giải thuật `average` (N là số nguyên) như sau:
+      - **Precondition:** N lớn hơn hay bằng 0
+      - **Postcondition:** các số được đọc và giá trị trung bình của chúng được in ra màn hình
+      - `sum = 0`
+      - `for i = 1 to N do`: `number` = đọc một giá trị từ bàn phím; `sum = sum + number`
+      - `averaged = sum / N`
+      - xuất `averaged` ra màn hình
+
+      Phần Precondition và Postcondition thuộc **phần đầu**; các dòng còn lại là **phần thân**. Thẻ sau dịch giải thuật này sang C.
+- id: c01-ma-gia-vi-du
+  muc: "1.4"
+  tieu_de: Ví dụ mã giả và chương trình C tương ứng
+  loai: code-mau
+  khoi:
+  - md: |-
+      **Giải thuật `average` ở thẻ trước viết bằng C thì ra sao?**
+
+      Mã giả `for i = 1 to N` thành vòng `for`; `sum = sum + number` thành phép gán tương ứng. Chạy với dữ liệu nhập `3` rồi `4 5 9`: tổng 18, chia 3 được 6.00. Dùng `double` để phép chia có phần thập phân.
+  - code: |-
+      #include <stdio.h>
+      int main() {
+          int n, i, number, sum = 0;
+          double averaged;
+          scanf("%d", &n);
+          for (i = 1; i <= n; i++) {
+              scanf("%d", &number);
+              sum = sum + number;
+          }
+          averaged = (double)sum / n;
+          printf("%.2f\n", averaged);
+          return 0;
+      }
+    stdin: |-
+      3
+      4 5 9
+    output: "6.00"
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`sum = 0` của mã giả; khai báo thêm biến cho N, `i`, `number`.'
+    - dong: 5-9
+      y: 'Vòng `for i = 1 to N` của mã giả: mỗi vòng đọc một số rồi cộng vào `sum`.'
+    - dong: 10
+      y: '`(double)sum` ép tổng sang số thực trước khi chia, để không bị cắt phần thập phân.'
+    - dong: 11
+      y: Xuất kết quả ra màn hình, lấy hai chữ số sau dấu chấm.
+- id: c01-luu-do
+  muc: "1.4"
+  tieu_de: Lưu đồ và năm ký hiệu cơ bản
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Có cách "vẽ" giải thuật để nhìn một lần là thấy đường đi của chương trình không?**
+
+      **Lưu đồ** (flowchart) biểu diễn giải thuật bằng các **hình cơ bản**, mỗi hình có ý nghĩa **được quy định trước**. Hình 1.4 vẽ năm ký hiệu hay dùng nhất: **Terminal** (điểm đầu hay cuối), **Input/output** (nhập và xuất dữ liệu), **Flow line** (dòng điều khiển), **Decision** (kiểm tra một điều kiện), **Process** (khối xử lý công việc).
+  - hinh: hinh/ky-hieu-co-ban.svg
+    chu_thich: Hình 1.4. Năm ký hiệu cơ bản của lưu đồ
+- id: c01-luu-do-ky-hieu-con-lai
+  muc: "1.4"
+  tieu_de: Năm ký hiệu lưu đồ còn lại
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Ngoài năm hình cơ bản, lưu đồ còn hình nào khác, và khi nào dùng?**
+
+      Hình 1.5 vẽ năm ký hiệu còn lại trong slide, ít gặp hơn: **Predefined process** (khối xử lý tạo sẵn, flowchart khác cũng dùng được), **On-page connector** (điểm tập kết các dòng điều khiển trên một trang), **Off-page connector** (điểm tập kết của dòng điều khiển từ trang khác), **Preparation** (các bước chuẩn bị, thiết lập điều kiện đầu) và **Annotation** (chú thích).
+  - hinh: hinh/ky-hieu-con-lai.svg
+    chu_thich: Hình 1.5. Năm ký hiệu còn lại của lưu đồ
+- id: c01-luu-do-if
+  muc: "1.4"
+  tieu_de: Lưu đồ của if và if-else
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Khi chương trình phải chọn "làm hoặc bỏ qua" và "làm A hoặc làm B", lưu đồ vẽ ra sao?**
+
+      Hình 1.6 vẽ hai cấu trúc rẽ nhánh. Mỗi nhánh đi ra từ hình thoi **Decision** có nhãn `true` hoặc `false`:
+      - **if**: nếu biểu thức điều kiện **true** thì làm `<câu lệnh>`, nếu **false** thì bỏ qua; cả hai đường đi tiếp xuống dưới;
+      - **if-else**: **true** thì làm `<câu lệnh T>`, **false** thì làm `<câu lệnh F>`; xong một trong hai, hai đường nhập lại.
+  - hinh: hinh/luu-do-if.svg
+    chu_thich: Hình 1.6. Lưu đồ cấu trúc if và if-else
+- id: c01-luu-do-switch
+  muc: "1.4"
+  tieu_de: Lưu đồ của switch-case
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Khi có nhiều trường hợp để chọn (menu 1, 2, 3, ...), lưu đồ vẽ thế nào?**
+
+      Hình 1.7 vẽ **switch-case** như một chuỗi hình thoi nối nhau. Với mỗi `<case>`: nếu **true** thì làm câu lệnh của case đó, nếu **false** thì xuống kiểm tra case kế tiếp. Nếu mọi case đều false thì chạy khối `<mặc nhiên>` (default). Các nhánh cuối cùng nhập lại ở phía dưới.
+  - hinh: hinh/luu-do-switch.svg
+    chu_thich: Hình 1.7. Lưu đồ cấu trúc switch-case
+- id: c01-luu-do-while
+  muc: "1.4"
+  tieu_de: Lưu đồ của while và do-while
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Lưu đồ vòng lặp khác lưu đồ rẽ nhánh ở chỗ nào? Kiểm tra trước hay làm trước?**
+
+      Hình 1.8 so sánh hai vòng lặp. Điểm khác nhau là **vị trí** của khối `<điều kiện>`:
+      - **while**: kiểm tra `<điều kiện>` **trước**. Nếu **true** thì làm `<câu lệnh>` rồi **quay lại** kiểm tra; nếu **false** thì ra khỏi vòng. Điều kiện sai ngay từ đầu thì `<câu lệnh>` chạy **0 lần**;
+      - **do while**: làm `<câu lệnh>` **trước**, rồi mới kiểm tra `<điều kiện>`. Nếu **true** thì quay lên làm tiếp. Vì vậy `<câu lệnh>` chạy **ít nhất 1 lần**.
+  - hinh: hinh/luu-do-while.svg
+    chu_thich: Hình 1.8. Lưu đồ cấu trúc while và do while
+- id: c01-luu-do-for
+  muc: "1.4"
+  tieu_de: Lưu đồ của for
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Vòng for gom việc đặt giá trị đầu, kiểm tra và tăng biến vào một dòng. Lưu đồ tách chúng ra thế nào?**
+
+      Hình 1.9 cho thấy **for** có bốn khối chạy theo thứ tự: `<khởi tạo>` (chạy **một lần** lúc đầu), rồi kiểm tra `<điều kiện>`. Nếu **true** thì làm `<câu lệnh>`, rồi `<thay đổi giá trị>`, rồi quay lại kiểm tra điều kiện. Nếu **false** thì ra khỏi vòng.
+
+      Chú ý: `<thay đổi giá trị>` chạy **sau** `<câu lệnh>`, và `<khởi tạo>` chỉ chạy **một lần**, không chạy lại mỗi vòng.
+  - hinh: hinh/luu-do-for.svg
+    chu_thich: Hình 1.9. Lưu đồ cấu trúc for
+- id: c01-luu-do-vi-du-hinh
+  muc: "1.4"
+  tieu_de: Ví dụ lưu đồ vòng lặp
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Cho NUM chạy từ 4 đến 9, mỗi lần in NUM và bình phương của nó. Lưu đồ và chương trình C trông thế nào?**
+
+      Hình 1.10 là lưu đồ ví dụ trong slide (vòng **do while**): đặt NUM bằng 4; trong vòng, tính SQNUM là bình phương của NUM, in NUM và SQNUM, rồi tăng NUM thêm 1; lặp lại **trong lúc NUM <= 9**.
+  - hinh: hinh/luu-do-vong-lap.svg
+    chu_thich: Hình 1.10. Lưu đồ vòng lặp (NUM từ 4 đến 9, in NUM và SQNUM)
+- id: c01-luu-do-vi-du-lap
+  muc: "1.4"
+  tieu_de: Ví dụ lưu đồ vòng lặp và mã C tương ứng
+  loai: code-mau
+  khoi:
+  - md: |-
+      **Lưu đồ ở thẻ trước viết thành C thì từng khối ứng với dòng nào?**
+
+      Mỗi khối của Hình 1.10 thành một dòng lệnh; vòng **do while** của lưu đồ thành `do { ... } while (num <= 9);`.
+  - code: |-
+      #include <stdio.h>
+      int main() {
+          int num = 4, sqnum;
+          do {
+              sqnum = num * num;
+              printf("%d %d\n", num, sqnum);
+              num = num + 1;
+          } while (num <= 9);
+          return 0;
+      }
+    output: |-
+      4 16
+      5 25
+      6 36
+      7 49
+      8 64
+      9 81
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`num = 4` là khối `NUM ← 4` trong lưu đồ.'
+    - dong: 4-8
+      y: 'Thân `do`: ba khối `SQNUM ← NUM * NUM`, in, `NUM ← NUM + 1`; sau đó kiểm tra `num <= 9` (dòng 8).'
+    - dong: 6
+      y: Mỗi dòng in ra là `NUM` rồi `SQNUM` (4 và 16, 5 và 25, ...).
+- id: c01-bay-mui-ten-gan
+  muc: "1.4"
+  tieu_de: 'Bẫy: dấu mũi tên ← trong NUM ← NUM + 1 là phép gán'
+  loai: bay
+  khoi:
+  - md: '**Trong lưu đồ ghi `NUM ← NUM + 1`. NUM làm sao bằng chính nó cộng 1 được?**'
+  - bay: Mũi tên ← là gán, không phải so sánh bằng
+    code: |-
+      #include <stdio.h>
+      int main() {
+          int num = 4;
+          num = num + 1;
+          printf("%d\n", num);
+          printf("%d\n", num == num + 1);
+          return 0;
+      }
+    output: |-
+      5
+      0
+    chay_thu: true
+    giai_thich: |-
+      Slide giải thích: `NUM ← NUM + 1` nghĩa là **lấy NUM + 1 rồi gán cho NUM**. Mũi tên chỉ về biến nhận kết quả: **vế phải tính trước, kết quả cất vào biến bên trái**. Trong C viết là `num = num + 1;`, nên `num` từ 4 thành 5.
+
+      Đây **không** phải phép so sánh. Phép so sánh bằng trong C là `==`: dòng cuối cho kết quả **0** (sai) vì 5 không bằng 6. Nếu hiểu `NUM ← NUM + 1` là "NUM bằng NUM + 1" thì sẽ thấy nó vô lý, đó là dấu hiệu đã hiểu nhầm.
+    nguon: Slide Chương 1, ví dụ lưu đồ vòng lặp
+- id: c01-ma-lap-trinh
+  muc: "1.4"
+  tieu_de: Dùng chính mã lập trình để mô tả giải thuật
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Có nên đưa nguyên đoạn code C cho khách hàng xem để họ hiểu giải thuật không?**
+
+      **Mã lập trình** là mã viết bằng một ngôn ngữ lập trình như C. Đặc điểm:
+      - **chỉ dùng để trao đổi giữa những người có chuyên môn** với nhau;
+      - **dễ chuyển ngữ** và có thể thành chương trình chạy ngay.
+
+      Không nên dùng cách này để trình bày với người dùng **không chuyên**: họ sẽ hiểu bằng lưu đồ hay mã giả dễ hơn.
+
+      So sánh ba cách: **mã giả** (viết, dễ đọc, không chạy được), **lưu đồ** (vẽ, trực quan), **mã lập trình** (chạy được, nhưng khó đọc với người ngoài).
+- id: c01-tom-tat-chuong
+  muc: "1.4"
+  tieu_de: 'Tóm tắt chương 1: những chỗ hay sai'
+  loai: tom-tat
+  khoi:
+  - md: |-
+      Trước khi làm câu hỏi, xem lại những chỗ đã gặp trong chương này:
+
+      - **Phần cứng** sờ được (CPU, RAM, ổ cứng, bàn phím); **phần mềm** là chương trình (hệ điều hành, công cụ lập trình, ứng dụng). Compiler, preprocessor, assembler là phần mềm.
+      - **RAM** chứa chương trình và dữ liệu đang chạy, mất khi tắt máy; **bộ nhớ thứ cấp** (ổ cứng, SSD, USB) lưu lâu dài.
+      - **CPU** gồm Control Unit và ALU.
+      - **Ngôn ngữ máy** là thứ duy nhất CPU chạy trực tiếp; hợp ngữ cần Assembler; ngôn ngữ cấp cao cần compiler **hoặc** interpreter; mã giả máy không chạy được.
+      - **Thứ tự bốn công việc:** soạn thảo, tiền xử lý, biên dịch, liên kết. Biên dịch ra **mã đối tượng**; liên kết ra **tập tin thực thi (.exe)**.
+      - **Lưu đồ:** Decision kiểm tra điều kiện; while kiểm tra trước (có thể 0 lần); do while làm trước (ít nhất 1 lần); for chạy `<khởi tạo>` một lần.
+      - `←` là **phép gán**, không phải so sánh.
+      - **Đổi cơ số:** nhị phân cộng trọng số lũy thừa 2; mỗi chữ số hex bằng 4 chữ số nhị phân.
