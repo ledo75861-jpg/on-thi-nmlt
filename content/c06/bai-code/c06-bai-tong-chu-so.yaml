@@ -1,0 +1,47 @@
+id: c06-bai-tong-chu-so
+loai: ham
+nhom: luyen-tap
+tieu_de: Tổng các chữ số bằng đệ quy
+muc: '6.5'
+the: c06-dequy-ham-lam-gi
+do_kho: 2
+nguon: {loai: moi}
+de: |
+  Viết **hàm đệ quy** `int tongChuSo(int n)` trả về tổng các chữ số của số nguyên không âm n. Không dùng vòng lặp.
+
+   Chương trình đọc số nguyên `n` (0 <= n <= 999999999), gọi hàm và in kết quả.
+
+   Ví dụ: nhập `1234` thì in `10`.
+chuong_trinh: |
+  #include <stdio.h>
+   {{BAI_LAM}}
+   int main() {
+       int n;
+       scanf("%d", &n);
+       printf("%d\n", tongChuSo(n));
+       return 0;
+   }
+khung: |
+  int tongChuSo(int n) {
+       // Viết code ở đây
+       return 0;
+   }
+goi_y:
+- 'Điểm dừng: n == 0 thì tổng bằng 0.'
+- n % 10 là chữ số cuối, n / 10 là số còn lại sau khi bỏ chữ số cuối.
+- return n % 10 + tongChuSo(n / 10);
+loi_giai: |
+  int tongChuSo(int n) {
+       if (n == 0)
+           return 0;
+       return n % 10 + tongChuSo(n / 10);
+   }
+giai_thich: |
+  Tổng các chữ số của n bằng chữ số cuối (n % 10) cộng tổng các chữ số của phần còn lại (n / 10). Hết chữ số (n = 0) thì tổng là 0.
+test:
+- {vao: '1234', ra: '10'}
+- {vao: '0', ra: '0', an: true, bien: n = 0}
+- {vao: '7', ra: '7', an: true, bien: một chữ số}
+- {vao: '1000000', ra: '1', an: true, bien: nhiều chữ số 0}
+- {vao: '999999999', ra: '81', an: true, bien: n lớn nhất}
+- {vao: '100200300', ra: '6'}

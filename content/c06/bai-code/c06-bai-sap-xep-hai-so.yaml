@@ -1,0 +1,49 @@
+id: c06-bai-sap-xep-hai-so
+loai: ham
+nhom: luyen-tap
+tieu_de: Đưa số nhỏ lên trước bằng con trỏ
+muc: '6.4'
+the: c06-truyen-dia-chi
+do_kho: 2
+nguon: {loai: moi}
+de: |
+  Viết hàm `void sapXep2(int *a, int *b)` sao cho sau khi gọi, `*a` <= `*b`: nếu hai số sai thứ tự thì đổi chỗ chúng, ngược lại giữ nguyên.
+
+   Chương trình đọc hai số nguyên `x` và `y`, gọi `sapXep2(&x, &y)` rồi in `x` và `y` cách nhau một dấu cách.
+
+   Ví dụ: nhập `5 3` thì in `3 5`.
+chuong_trinh: |
+  #include <stdio.h>
+   {{BAI_LAM}}
+   int main() {
+       int x, y;
+       scanf("%d %d", &x, &y);
+       sapXep2(&x, &y);
+       printf("%d %d\n", x, y);
+       return 0;
+   }
+khung: |
+  void sapXep2(int *a, int *b) {
+       // Viết code ở đây
+   }
+goi_y:
+- Chỉ đổi chỗ khi *a > *b.
+- 'Đổi chỗ cần một biến tạm: int t = *a; *a = *b; *b = t;'
+- Dùng dấu * để đọc và ghi giá trị mà con trỏ trỏ tới.
+loi_giai: |
+  void sapXep2(int *a, int *b) {
+       if (*a > *b) {
+           int t = *a;
+           *a = *b;
+           *b = t;
+       }
+   }
+giai_thich: |
+  Hàm nhận địa chỉ của x và y nên sửa được chúng. Khi *a > *b ta đổi chỗ qua biến tạm t; khi đã đúng thứ tự thì không làm gì.
+test:
+- {vao: 5 3, ra: 3 5}
+- {vao: 3 5, ra: 3 5}
+- {vao: 4 4, ra: 4 4, an: true, bien: hai số bằng nhau}
+- {vao: -1 -9, ra: -9 -1, an: true, bien: hai số âm}
+- {vao: 0 -3, ra: -3 0, an: true, bien: có số 0}
+- {vao: 2147483647 -2147483647, ra: -2147483647 2147483647, an: true, bien: số lớn}

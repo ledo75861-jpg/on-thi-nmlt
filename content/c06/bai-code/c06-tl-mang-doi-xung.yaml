@@ -1,0 +1,56 @@
+id: c06-tl-mang-doi-xung
+loai: ham
+nhom: thi-thu
+tieu_de: Kiểm tra mảng đối xứng
+muc: '6.4'
+the: c06-mang-tham-so
+do_kho: 2
+nguon: {loai: moi}
+de: |
+  Mảng đối xứng là mảng đọc xuôi hay ngược đều giống nhau (a[0] = a[n - 1], a[1] = a[n - 2], ...). Viết hàm `int laDoiXung(int a[], int n)` trả về 1 nếu mảng `a` (n phần tử) đối xứng, ngược lại trả về 0.
+
+   Chương trình đọc `n` (1 <= n <= 100) và `n` số nguyên, gọi hàm và in `Doi xung` nếu hàm trả về 1, ngược lại in `Khong doi xung`.
+
+   Ví dụ: nhập `5` rồi `1 2 3 2 1` thì in `Doi xung`.
+chuong_trinh: |
+  #include <stdio.h>
+   {{BAI_LAM}}
+   int main() {
+       int a[100], n, i;
+       scanf("%d", &n);
+       for (i = 0; i < n; i++)
+           scanf("%d", &a[i]);
+       if (laDoiXung(a, n))
+           printf("Doi xung\n");
+       else
+           printf("Khong doi xung\n");
+       return 0;
+   }
+khung: |
+  int laDoiXung(int a[], int n) {
+       // Viết code ở đây
+       return 1;
+   }
+goi_y:
+- So sánh từng cặp a[i] và a[n - 1 - i] với i từ 0 đến n / 2 - 1.
+- Gặp một cặp khác nhau thì return 0 ngay (return thoát khỏi hàm).
+- Duyệt hết mà không có cặp nào khác nhau thì return 1.
+loi_giai: |
+  int laDoiXung(int a[], int n) {
+       int i;
+       for (i = 0; i < n / 2; i++)
+           if (a[i] != a[n - 1 - i])
+               return 0;
+       return 1;
+   }
+giai_thich: |
+  Chỉ cần so sánh các cặp đối xứng ở nửa đầu mảng. Một cặp khác nhau là đủ để kết luận không đối xứng, nên return 0 ngay. Nếu vòng lặp chạy hết thì mảng đối xứng. Mảng một phần tử luôn đối xứng.
+test:
+- {vao: "5\n1 2 3 2 1", ra: Doi xung}
+- {vao: "4\n1 2 3 4", ra: Khong doi xung}
+- {vao: "1\n8", ra: Doi xung, an: true, bien: n = 1}
+- {vao: "2\n5 5", ra: Doi xung, an: true, bien: 'n = 2, đối xứng'}
+- {vao: "2\n5 6", ra: Khong doi xung, an: true, bien: 'n = 2, không đối xứng'}
+- {vao: "4\n1 2 2 1", ra: Doi xung, an: true, bien: 'n chẵn, đối xứng'}
+- {vao: "5\n1 2 3 4 1", ra: Khong doi xung, an: true, bien: khác nhau ở cặp thứ hai}
+- {vao: "3\n-1 0 -1", ra: Doi xung, an: true, bien: có số âm}

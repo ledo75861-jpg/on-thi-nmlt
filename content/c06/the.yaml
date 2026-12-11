@@ -1,0 +1,1510 @@
+- id: c06-ham-la-gi
+  muc: '6.1'
+  tieu_de: Hàm là gì?
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn tính căn bậc hai của nhiều số khác nhau mà không phải tự viết lại cách tính mỗi lần thì làm thế nào?**
+
+      Dùng **hàm**: một đơn vị xử lý có sẵn tên. Hàm nhận **tham số đầu vào**, xử lý tính toán, rồi **trả về kết quả** ở đầu ra. Muốn dùng, ta chỉ cần gọi tên hàm và đưa dữ liệu vào.
+
+      Lợi ích: tránh lặp lại mã nguồn, chia chương trình rõ ràng hơn, dễ bảo trì và phát triển, có thể chia sẻ cho nhiều dự án.
+
+      Ví dụ dưới gọi hàm có sẵn `sqrt` hai lần. `%5.2f` in số thực rộng 5 ký tự, 2 chữ số thập phân.
+  - code: |
+      #include <stdio.h>
+      #include <math.h>
+      int main() {
+          printf("sqrt(25.0) = %5.2f\n", sqrt(25.0));
+          printf("sqrt(2.0) = %5.2f", sqrt(2.0));
+          return 0;
+      }
+    output: |-
+      sqrt(25.0) =  5.00
+      sqrt(2.0) =  1.41
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: Gọi sqrt với đầu vào 25.0. Hàm trả về 5.0 và printf in số đó.
+    - dong: 5
+      y: Gọi lại cùng hàm với đầu vào 2.0, không phải viết lại cách tính căn bậc hai.
+- id: c06-ham-thu-vien
+  muc: '6.1'
+  tieu_de: Dùng hàm thư viện cần biết gì?
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn dùng một hàm do người khác viết sẵn, ta có phải đọc hết mã nguồn của nó không?**
+
+      Không. Hàm có sẵn nằm trong các **thư viện** (stdio.h, stdlib.h, string.h, math.h...). Dòng `#include <tên thư viện>` ở đầu chương trình báo cho trình biên dịch biết ta dùng thư viện đó.
+
+      Khi gọi một hàm có sẵn, ta chỉ cần biết ba điều:
+      - **Tên hàm và công dụng** của hàm.
+      - **Các tham số đầu vào** cần gửi cho hàm.
+      - **Kiểu kết quả trả về** của hàm.
+
+      Ví dụ: hàm lấy căn bậc hai có dạng `double sqrt(double x)`. Tên là `sqrt`, nhận một tham số kiểu `double`, trả về kết quả kiểu `double`.
+  - code: |
+      #include <stdio.h>
+      #include <math.h>
+      int main() {
+          double kq = sqrt(81.0);
+          printf("sqrt(81.0) = %.1f", kq);
+          return 0;
+      }
+    output: sqrt(81.0) = 9.0
+    chay_thu: true
+    dong:
+    - dong: 1
+      y: Hàm printf nằm trong stdio.h.
+    - dong: 2
+      y: Hàm sqrt nằm trong math.h, nên phải include dòng này.
+    - dong: 4
+      y: Đưa 81.0 vào sqrt, nhận về kết quả kiểu double và lưu vào kq.
+- id: c06-ham-toan-hoc
+  muc: '6.1'
+  tieu_de: Các hàm toán học trong math.h
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn tính lũy thừa, logarit hay căn bậc hai thì có hàm sẵn nào không?** Có, trong `math.h`. Các hàm thường dùng (kết quả đều kiểu `double`):
+      - `sqrt(a)`: căn bậc hai của a.
+      - `pow(a1, a2)`: a1 mũ a2.
+      - `exp(a)`: e mũ a.
+      - `log(a)`: logarit cơ số tự nhiên; `log10(a)`: logarit cơ số 10.
+      - `sin(a)`, `cos(a)`, `tan(a)`: các hàm lượng giác.
+      - `abs(a)`: trị tuyệt đối của số nguyên (số thực dùng `fabs(a)`).
+
+      `%.0f` dưới đây in số thực không có phần thập phân.
+  - code: |
+      #include <stdio.h>
+      #include <math.h>
+      int main() {
+          printf("pow(2, 10) = %.0f\n", pow(2, 10));
+          printf("log10(1000) = %.0f\n", log10(1000));
+          printf("sqrt(2) = %.4f", sqrt(2));
+          return 0;
+      }
+    output: |-
+      pow(2, 10) = 1024
+      log10(1000) = 3
+      sqrt(2) = 1.4142
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: 2 mũ 10 = 1024.
+    - dong: 5
+      y: 1000 = 10 mũ 3 nên log10(1000) = 3.
+    - dong: 6
+      y: Căn bậc hai của 2, in bốn chữ số thập phân.
+- id: c06-bay-sqrt-gan-int
+  muc: '6.1'
+  tieu_de: 'Bẫy: gán kết quả của sqrt vào biến int'
+  loai: bay
+  khoi:
+  - md: |
+      **`sqrt(50)` ra 7.07... Nếu lưu vào biến kiểu `int` rồi in ra thì được số mấy?**
+  - bay: Chạy thử để xem
+    code: |
+      #include <stdio.h>
+      #include <math.h>
+      int main() {
+          int r = sqrt(50);
+          printf("%d", r);
+          return 0;
+      }
+    output: '7'
+    chay_thu: true
+    giai_thich: |
+      `sqrt` trả về `double` (7.0710...). Khi gán vào biến `int`, máy **cắt bỏ phần thập phân** chứ không làm tròn, nên r = 7. Muốn giữ phần lẻ thì khai báo `double r`.
+    nguon: Đề HK171, câu 14 (sqrt trả về kiểu double)
+- id: c06-ham-main
+  muc: '6.2'
+  tieu_de: Hàm main
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Máy bắt đầu chạy chương trình từ đâu?**
+
+      Từ hàm `main`. Một chương trình phải có **duy nhất một** hàm `main`, và nó luôn là hàm chạy đầu tiên. Các hàm khác chỉ chạy khi được gọi tới.
+
+      Kiểu trả về của `main` là `int`. Giá trị trả về báo cho hệ điều hành chương trình kết thúc thế nào:
+      - `0` (hoặc `EXIT_SUCCESS`): kết thúc thành công.
+      - `1` (hoặc `EXIT_FAILURE`): kết thúc có lỗi nào đó.
+
+      `EXIT_SUCCESS` và `EXIT_FAILURE` được định nghĩa trong `stdlib.h`.
+  - code: |
+      #include <stdio.h>
+      #include <stdlib.h>
+      int main() {
+          printf("Chao ban");
+          return EXIT_SUCCESS;
+      }
+    output: Chao ban
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: stdlib.h định nghĩa EXIT_SUCCESS.
+    - dong: 4
+      y: Máy bắt đầu chạy từ dòng đầu tiên trong main.
+    - dong: 5
+      y: 'Trả về EXIT_SUCCESS, tức 0: chương trình kết thúc thành công.'
+- id: c06-ham-dau-tien
+  muc: '6.2'
+  tieu_de: Viết một hàm đơn giản
+  loai: code-mau
+  khoi:
+  - md: |
+      **Nếu thư viện chưa có hàm mình cần (ví dụ cộng hai số) thì sao?** Ta tự viết hàm. Ví dụ dưới định nghĩa hàm `add` cộng hai số nguyên rồi gọi nó trong `main`.
+  - code: |
+      #include <stdio.h>
+
+      int add(int a, int b) {
+          int c;
+          c = a + b;
+          return c;
+      }
+
+      int main() {
+          printf("10 + 15 = %d", add(10, 15));
+          return 0;
+      }
+    output: 10 + 15 = 25
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: Hàm add nhận hai số nguyên a và b, trả về một số nguyên (chữ int đầu dòng).
+    - dong: 4
+      y: Biến c chỉ tồn tại trong hàm add.
+    - dong: 5
+      y: Cộng a và b rồi lưu vào c.
+    - dong: 6
+      y: return trả giá trị c về nơi gọi hàm và kết thúc add.
+    - dong: 10
+      y: 'Gọi add(10, 15): 10 truyền cho a, 15 truyền cho b. Kết quả 25 được đưa cho printf in ra.'
+- id: c06-ham-thanh-phan
+  muc: '6.3'
+  tieu_de: Các thành phần của một hàm
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Nhìn vào đâu để biết một hàm nhận những gì và trả về loại giá trị nào?**
+
+      Một hàm gồm hai phần. **Phần mô tả** (đầu hàm) có ba thứ: **kiểu giá trị trả về**, **tên hàm** và **danh sách tham số** đặt trong cặp ngoặc tròn. **Phần thân** là các câu lệnh đặt trong cặp dấu `{ }`.
+
+      Hình 6.1 tô màu từng phần của hàm `add`.
+  - hinh: hinh/cau-tao-ham.svg
+    chu_thich: Hình 6.1. Phần mô tả và phần thân của hàm add
+  - md: |
+      Nhìn Hình 6.1: dòng đầu `int add(int a, int b)` là phần mô tả. Chữ `int` đứng trước là kiểu giá trị trả về, `add` là tên hàm, `(int a, int b)` là danh sách tham số, trong đó mỗi tham số có kiểu riêng, cách nhau bằng dấu phẩy. Ba dòng trong `{ }` là phần thân.
+
+      Tên hàm và tên tham số đặt theo quy tắc đặt tên (danh hiệu) như tên biến.
+- id: c06-ham-return
+  muc: '6.3'
+  tieu_de: Câu lệnh return
+  loai: code-mau
+  khoi:
+  - md: |
+      **Khi nào một hàm dừng và đưa kết quả về?** Ngay khi gặp `return`. `return` chấm dứt hàm và trả điều khiển về nơi gọi, nên **các lệnh nằm sau nó trong hàm không bao giờ chạy**.
+  - code: |
+      #include <stdio.h>
+      int binhPhuong(int x) {
+          printf("vao ham\n");
+          return x * x;
+          printf("dong nay khong chay\n");
+      }
+      int main() {
+          printf("%d", binhPhuong(6));
+          return 0;
+      }
+    output: |-
+      vao ham
+      36
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: 'Chạy: in "vao ham".'
+    - dong: 4
+      y: return trả về 6 × 6 = 36 và kết thúc hàm ngay.
+    - dong: 5
+      y: Nằm sau return nên không bao giờ chạy.
+    - dong: 8
+      y: Lời gọi binhPhuong(6) chạy xong thì printf in giá trị 36 nhận được.
+- id: c06-ham-loi-goi
+  muc: '6.3'
+  tieu_de: Lời gọi hàm
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Đưa vào hàm mấy giá trị, theo thứ tự nào thì đúng?**
+
+      Lời gọi hàm có dạng `tên_hàm(danh sách tham số thực)`. Các giá trị đưa vào lúc gọi là **tham số thực**. Quy tắc:
+      - **Thứ tự quyết định**: giá trị thứ nhất truyền cho tham số thứ nhất, thứ hai cho tham số thứ hai...
+      - **Phải truyền đủ**, không thiếu, không thừa. Với `add(int a, int b)`, các lời gọi `add()`, `add(10)`, `add(10, 20, 30)` đều sai.
+      - **Kiểu tham số phải tương thích**. Truyền số thực `3.7` vào tham số `int` thì giá trị bị cắt thành 3.
+      - Phần mô tả hàm phải xuất hiện **trước** lời gọi, nếu không trình biên dịch báo tên chưa được định nghĩa.
+  - code: |
+      #include <stdio.h>
+      int hieu(int a, int b) {
+          return a - b;
+      }
+      int main() {
+          printf("%d %d", hieu(10, 3), hieu(3, 10));
+          return 0;
+      }
+    output: 7 -7
+    chay_thu: true
+    dong:
+    - dong: 6
+      y: 'hieu(10, 3): a = 10, b = 3 nên được 7. hieu(3, 10): a = 3, b = 10 nên được -7. Đổi thứ tự tham số thì kết quả đổi.'
+- id: c06-ham-luong-thuc-thi
+  muc: '6.3'
+  tieu_de: Khi gọi hàm, máy làm những gì?
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Khi `main` gọi `add(10, 15)`, máy nhớ cách quay về `main` bằng cách nào?**
+
+      Khi gọi hàm, máy làm bốn việc, đánh số 1 đến 4 trong Hình 6.2:
+      1. **Lưu vết** lệnh kế tiếp ngay sau lệnh gọi hàm, để biết chỗ quay về.
+      2. **Copy các tham số** từ lời gọi sang hàm được gọi.
+      3. **Chuyển điều khiển** cho hàm được gọi, bắt đầu từ lệnh đầu tiên của nó.
+      4. Khi hàm gặp `return`: **giải phóng các biến cục bộ** của hàm, rồi **trả điều khiển** về lệnh sau lệnh gọi hàm.
+  - hinh: hinh/luong-thuc-thi.svg
+    chu_thich: Hình 6.2. Bốn việc máy làm khi gọi hàm add
+  - md: |
+      Nhìn Hình 6.2: bước 1 và 2 xảy ra ở phía `main` trước khi nhảy sang `add`; bước 3 là mũi tên sang `add`; bước 4 là mũi tên quay lại `main`, sau đó biến cục bộ c của `add` không còn nữa.
+- id: c06-ham-luong-thuc-thi-code
+  muc: '6.3'
+  tieu_de: Dò thứ tự chạy khi gọi hàm
+  loai: code-mau
+  khoi:
+  - md: |
+      **Chương trình in ra theo thứ tự nào khi `main` gọi một hàm có lệnh in?** Chạy thử, nhớ bốn việc ở Hình 6.2: máy chuyển sang hàm, chạy hết hàm, rồi mới quay về lệnh kế tiếp.
+  - code: |
+      #include <stdio.h>
+      int add(int a, int b) {
+          int c;
+          printf("trong add: a = %d, b = %d\n", a, b);
+          c = a + b;
+          return c;
+      }
+      int main() {
+          int kq;
+          printf("truoc khi goi\n");
+          kq = add(10, 15);
+          printf("sau khi goi: kq = %d", kq);
+          return 0;
+      }
+    output: |-
+      truoc khi goi
+      trong add: a = 10, b = 15
+      sau khi goi: kq = 25
+    chay_thu: true
+    dong:
+    - dong: 10
+      y: In "truoc khi goi".
+    - dong: 11
+      y: 'Gọi add: 10 được copy cho a, 15 cho b, máy chuyển sang dòng 4.'
+    - dong: 4
+      y: 'Chạy trong add nên in "trong add: a = 10, b = 15".'
+    - dong: 6
+      y: return c trả 25 về, biến c bị giải phóng, máy quay lại dòng 11 để gán 25 vào kq.
+    - dong: 12
+      y: 'Tiếp tục dòng kế tiếp: in "sau khi goi: kq = 25".'
+- id: c06-ham-void
+  muc: '6.3'
+  tieu_de: 'Hàm không trả về giá trị: void'
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Nếu hàm chỉ cần làm một việc, như in một dòng kẻ, và không có kết quả nào để trả về thì sao?**
+
+      Khi đó kiểu trả về viết là **`void`** (nghĩa là "không có giá trị"). Hàm `void` không cần lệnh `return` mang giá trị, và lời gọi của nó **không dùng được như một giá trị** (không viết `x = inKe();`). Hàm có thể không có tham số: để trống cặp ngoặc hoặc ghi `void`.
+  - code: |
+      #include <stdio.h>
+      void inKe() {
+          printf("------\n");
+      }
+      int main() {
+          inKe();
+          printf("Xin chao\n");
+          inKe();
+          return 0;
+      }
+    output: |-
+      ------
+      Xin chao
+      ------
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: 'void: hàm không trả về giá trị; ngoặc để trống: không có tham số.'
+    - dong: 6
+      y: Gọi hàm như một câu lệnh riêng, in dòng kẻ.
+    - dong: 8
+      y: 'Gọi lần nữa: dùng lại hàm, không viết lại printf.'
+- id: c06-ham-goi-long
+  muc: '6.3'
+  tieu_de: Gọi hàm lồng nhau
+  loai: code-mau
+  khoi:
+  - md: |
+      **Kết quả của hàm này đưa thẳng vào hàm kia được không?** Được. Lời gọi hàm có giá trị, nên làm tham số thực cho hàm khác. Máy tính **lời gọi trong cùng trước**.
+  - code: |
+      #include <stdio.h>
+      int gapDoi(int x) {
+          return x * 2;
+      }
+      int truMot(int x) {
+          return x - 1;
+      }
+      int main() {
+          printf("%d %d", gapDoi(truMot(5)), truMot(gapDoi(5)));
+          return 0;
+      }
+    output: 8 9
+    chay_thu: true
+    dong:
+    - dong: 9
+      y: 'gapDoi(truMot(5)): truMot(5) = 4 trước, rồi gapDoi(4) = 8. truMot(gapDoi(5)): gapDoi(5) = 10 trước, rồi truMot(10) = 9. Thứ tự lồng khác nhau cho kết quả khác nhau.'
+- id: c06-bay-return-ep-kieu
+  muc: '6.3'
+  tieu_de: 'Bẫy: giá trị return bị đổi sang kiểu trả về'
+  loai: bay
+  khoi:
+  - md: |
+      **Hàm khai báo kiểu `int` nhưng `return` một số thực. Nó trả về số thực hay số nguyên?**
+  - bay: Chạy thử để xem
+    code: |
+      #include <stdio.h>
+      int nguyen(double x) {
+          return x;
+      }
+      int main() {
+          printf("%d", nguyen(8.6));
+          return 0;
+      }
+    output: '8'
+    chay_thu: true
+    giai_thich: |
+      Kiểu trả về do **phần mô tả hàm** quyết định (ở đây là `int`), không do biểu thức sau `return`. Giá trị 8.6 bị đổi sang `int` bằng cách cắt phần thập phân (không làm tròn), nên in 8, không phải 9 hay 8.6.
+- id: c06-bay-chia-nguyen
+  muc: '6.3'
+  tieu_de: 'Bẫy: chia hai số nguyên trong hàm kiểu double'
+  loai: bay
+  khoi:
+  - md: |
+      **Hàm có kiểu trả về `double` thì `return a / b` có cho kết quả lẻ không?**
+  - bay: Chạy thử để xem
+    code: |
+      #include <stdio.h>
+      double thuong(int a, int b) {
+          return a / b;
+      }
+      int main() {
+          printf("%.1f", thuong(7, 2));
+          return 0;
+      }
+    output: '3.0'
+    chay_thu: true
+    giai_thich: |
+      Không. Phép `a / b` với hai số nguyên là **phép chia nguyên**: 7 / 2 = 3 (bỏ phần lẻ). Chỉ sau đó giá trị 3 mới được đổi sang `double` thành 3.0. Muốn được 3.5 phải ép kiểu trước khi chia: `return (double)a / b;`.
+- id: c06-pham-vi-bien
+  muc: '6.3'
+  tieu_de: Biến cục bộ và biến toàn cục
+  loai: code-mau
+  khoi:
+  - md: |
+      **Một biến khai báo trong hàm và một biến khai báo ngoài mọi hàm khác nhau chỗ nào?**
+      - **Biến cục bộ**: khai báo trong hàm; chỉ dùng được trong hàm đó và bị giải phóng khi hàm kết thúc.
+      - **Biến toàn cục**: khai báo ngoài mọi hàm; mọi hàm viết sau nó đều dùng được và nó tồn tại suốt chương trình.
+  - code: |
+      #include <stdio.h>
+      int dem = 0;
+      void tang() {
+          int moi = 1;
+          dem = dem + moi;
+      }
+      int main() {
+          tang();
+          tang();
+          printf("%d", dem);
+          return 0;
+      }
+    output: '2'
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: dem là biến toàn cục, khai báo ngoài mọi hàm.
+    - dong: 4
+      y: 'moi là biến cục bộ: mỗi lần gọi tang được tạo lại bằng 1 và mất đi khi hàm kết thúc.'
+    - dong: 5
+      y: Hàm tang sửa được biến toàn cục dem.
+    - dong: 8
+      y: Sau hai lần gọi, dem tăng 1 + 1 = 2.
+- id: c06-bay-bien-cuc-bo-che
+  muc: '6.3'
+  tieu_de: 'Bẫy: biến cục bộ cùng tên che biến toàn cục'
+  loai: bay
+  khoi:
+  - md: |
+      **Hàm khai báo một biến trùng tên với biến toàn cục. Lệnh `x++` trong hàm tăng biến nào?**
+  - bay: Chạy thử để xem
+    code: |
+      #include <stdio.h>
+      int x = 10;
+      void f() {
+          int x = 1;
+          x++;
+          printf("%d ", x);
+      }
+      int main() {
+          f();
+          printf("%d", x);
+          return 0;
+      }
+    output: 2 10
+    chay_thu: true
+    giai_thich: |
+      Trong `f`, khai báo `int x = 1` tạo biến cục bộ cùng tên, **che** biến toàn cục: từ dòng đó trở đi, tên `x` trong `f` là biến cục bộ. `x++` làm biến cục bộ thành 2 (in "2 "). Khi `f` kết thúc, biến cục bộ mất. `main` in biến toàn cục x, vẫn là 10. Kết quả `2 10`.
+- id: c06-bien-static
+  muc: '6.3'
+  tieu_de: Biến static
+  loai: code-mau
+  khoi:
+  - md: |
+      **Muốn hàm nhớ được số lần đã được gọi thì lưu số đó ở đâu?** Biến thường trong hàm bị tạo lại và mất sau mỗi lần gọi. Khai báo thêm từ khóa **`static`** thì biến **giữ được giá trị qua các lần gọi hàm**. Dòng khai báo có `= giá trị` chỉ chạy một lần, ở lần gọi đầu.
+  - code: |
+      #include <stdio.h>
+      void laySo() {
+          static int a = 1;
+          printf("%d ", a++);
+      }
+      int main() {
+          laySo();
+          laySo();
+          laySo();
+          return 0;
+      }
+    output: 1 2 3
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: 'a là biến static: được khởi tạo bằng 1 một lần duy nhất và không mất đi khi hàm kết thúc.'
+    - dong: 4
+      y: In giá trị hiện tại của a rồi mới tăng 1 (a++ là hậu tố). Lần gọi 1 in 1, lần 2 in 2, lần 3 in 3.
+    - dong: 7
+      y: Nếu bỏ chữ static, a được tạo lại bằng 1 mỗi lần gọi và chương trình in "1 1 1".
+- id: c06-bay-static-khoi-tao
+  muc: '6.3'
+  tieu_de: 'Bẫy: static chỉ khởi tạo một lần'
+  loai: bay
+  khoi:
+  - md: |
+      **Dòng `static int tong = 0;` nằm trong hàm. Mỗi lần gọi hàm, `tong` có bị đặt lại về 0 không?**
+  - bay: Chạy thử để xem
+    code: |
+      #include <stdio.h>
+      int tichLuy(int n) {
+          static int tong = 0;
+          tong += n;
+          return tong;
+      }
+      int main() {
+          printf("%d ", tichLuy(5));
+          printf("%d ", tichLuy(5));
+          printf("%d", tichLuy(5));
+          return 0;
+      }
+    output: 5 10 15
+    chay_thu: true
+    giai_thich: |
+      Không. Với `static`, phép gán `= 0` chỉ chạy **một lần**, ở lần gọi đầu tiên; các lần sau `tong` giữ giá trị cũ. Nên `tong` lần lượt là 5, 10, 15. Nếu bỏ `static`, mỗi lần gọi `tong` bắt đầu lại từ 0 và in `5 5 5`.
+- id: c06-tham-so-hinh-thuc-thuc
+  muc: '6.4'
+  tieu_de: Tham số hình thức và tham số thực
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Trong hàm `nhan(int a, int b)`, rồi lời gọi `nhan(x, y)`, các tên a, b và x, y khác nhau thế nào?**
+      - **Tham số hình thức**: tên (kèm kiểu) khai báo ở phần mô tả hàm, như `a` và `b`. Chúng là biến cục bộ của hàm.
+      - **Tham số thực**: giá trị hoặc biểu thức đưa vào ở lời gọi, như `x` và `y`.
+
+      Khi gọi hàm, giá trị của tham số thực được đưa vào tham số hình thức theo đúng thứ tự.
+  - code: |
+      #include <stdio.h>
+      int nhan(int a, int b) {
+          return a * b;
+      }
+      int main() {
+          int x = 6, y = 7;
+          printf("%d %d", nhan(x, y), nhan(x + 1, 2));
+          return 0;
+      }
+    output: 42 14
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: a, b là tham số hình thức.
+    - dong: 6
+      y: x, y là biến của main.
+    - dong: 7
+      y: 'nhan(x, y): tham số thực là hai biến, a = 6, b = 7 nên được 42. nhan(x + 1, 2): tham số thực là biểu thức, a = 7, b = 2 nên được 14.'
+- id: c06-truyen-tri
+  muc: '6.4'
+  tieu_de: Truyền tham số bằng giá trị
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Hàm sửa tham số của nó thì biến ở nơi gọi có bị đổi theo không?**
+
+      Với **truyền bằng giá trị**, máy **sao chép** giá trị của tham số thực vào tham số hình thức. Hàm làm việc trên bản sao, nên biến gốc ở nơi gọi **không bị thay đổi** dù hàm sửa tham số thế nào. Cú pháp: tham số hình thức viết `kiểu tên`, tham số thực là một biểu thức.
+
+      Hình 6.3 vẽ hàm `swap(int a, int b)` được gọi bằng `swap(x, y)` với x = 10, y = 100.
+  - hinh: hinh/truyen-tri.svg
+    chu_thich: 'Hình 6.3. swap(x, y): a và b chỉ là bản sao của x và y'
+  - md: |
+      Nhìn Hình 6.3: khi gọi, máy copy 10 vào a và 100 vào b (hai ô mới, riêng biệt). Bên trong `swap`, a và b đổi chỗ thành 100 và 10. Nhưng hai ô x và y ở `main` vẫn là 10 và 100.
+- id: c06-truyen-tri-code
+  muc: '6.4'
+  tieu_de: Hàm swap truyền bằng giá trị
+  loai: code-mau
+  khoi:
+  - md: |
+      **Chạy `swap` truyền bằng giá trị để thấy nó không đổi được x và y.** (`%3d` in số nguyên rộng 3 ký tự.)
+  - code: |
+      #include <stdio.h>
+      void swap(int a, int b) {
+          int t = a;
+          a = b;
+          b = t;
+      }
+      int main() {
+          int x = 10, y = 100;
+          printf("Truoc: x = %3d; y = %3d\n", x, y);
+          swap(x, y);
+          printf("Sau: x = %3d; y = %3d", x, y);
+          return 0;
+      }
+    output: |-
+      Truoc: x =  10; y = 100
+      Sau: x =  10; y = 100
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: a và b là bản sao của x và y.
+    - dong: 3
+      y: Cất giá trị a (10) vào biến tạm t.
+    - dong: 4
+      y: 'Gán b (100) cho a: bản sao a thành 100.'
+    - dong: 5
+      y: 'Gán t (10) cho b: bản sao b thành 10.'
+    - dong: 10
+      y: Gọi swap, nhưng chỉ đổi chỗ hai bản sao.
+    - dong: 11
+      y: x và y trong main vẫn là 10 và 100.
+- id: c06-bay-quen-gan-ket-qua
+  muc: '6.4'
+  tieu_de: 'Bẫy: gọi hàm mà không dùng giá trị trả về'
+  loai: bay
+  khoi:
+  - md: |
+      **Dòng `tangMot(n);` đứng một mình. Biến `n` có tăng không?**
+  - bay: Chạy thử để xem
+    code: |
+      #include <stdio.h>
+      int tangMot(int x) {
+          x = x + 1;
+          return x;
+      }
+      int main() {
+          int n = 4;
+          tangMot(n);
+          printf("%d ", n);
+          n = tangMot(n);
+          printf("%d", n);
+          return 0;
+      }
+    output: 4 5
+    chay_thu: true
+    giai_thich: |
+      Không. `n` được truyền bằng giá trị, nên hàm chỉ tăng bản sao `x`. Kết quả 5 trả về nhưng lệnh `tangMot(n);` bỏ nó đi, nên n vẫn là 4. Chỉ khi viết `n = tangMot(n);` thì giá trị trả về mới được gán lại cho n. Kết quả `4 5`.
+- id: c06-truyen-dia-chi
+  muc: '6.4'
+  tieu_de: Truyền tham số bằng địa chỉ
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn hàm sửa được chính biến ở nơi gọi thì phải đưa cho hàm cái gì?** Phải đưa **địa chỉ** của biến, tức vị trí của ô nhớ chứa nó, chứ không chỉ giá trị. Có hai ký hiệu cần biết:
+      - `&x` là **địa chỉ** của biến x.
+      - Tham số khai báo `int *a` là biến chứa một địa chỉ (gọi là **con trỏ**); `*a` là ô nhớ nằm ở địa chỉ đó. Sửa `*a` chính là sửa biến gốc.
+
+      Tham số hình thức viết `kiểu *tên`, tham số thực viết `&tên`. Hình 6.4 vẽ `swap(&x, &y)`.
+  - hinh: hinh/truyen-dia-chi.svg
+    chu_thich: 'Hình 6.4. swap(&x, &y): a và b chứa địa chỉ của x và y'
+  - md: |
+      Nhìn Hình 6.4: a là ô chứa địa chỉ của x, b chứa địa chỉ của y (mũi tên). `*a` và `*b` là chính x và y, nên khi `swap` đổi `*a` với `*b`, giá trị của x và y trong `main` đổi theo.
+- id: c06-truyen-dia-chi-code
+  muc: '6.4'
+  tieu_de: Hàm swap truyền bằng địa chỉ
+  loai: code-mau
+  khoi:
+  - md: |
+      **Đổi `swap` sang truyền bằng địa chỉ thì x và y có đổi chỗ không?** Chạy thử.
+  - code: |
+      #include <stdio.h>
+      void swap(int *a, int *b) {
+          int t = *a;
+          *a = *b;
+          *b = t;
+      }
+      int main() {
+          int x = 10, y = 100;
+          printf("Truoc: x = %3d; y = %3d\n", x, y);
+          swap(&x, &y);
+          printf("Sau: x = %3d; y = %3d", x, y);
+          return 0;
+      }
+    output: |-
+      Truoc: x =  10; y = 100
+      Sau: x = 100; y =  10
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: a và b chứa địa chỉ của hai biến cần đổi chỗ.
+    - dong: 3
+      y: Cất giá trị tại địa chỉ a (chính là x = 10) vào biến tạm t.
+    - dong: 4
+      y: 'Chép giá trị tại b (y = 100) vào ô a trỏ tới: x thành 100.'
+    - dong: 5
+      y: 'Chép t (10) vào ô b trỏ tới: y thành 10.'
+    - dong: 10
+      y: Truyền &x và &y, tức địa chỉ của hai biến.
+    - dong: 11
+      y: 'Lần này x = 100 và y = 10: đã đổi chỗ.'
+- id: c06-dia-chi-phai-la-bien
+  muc: '6.4'
+  tieu_de: 'Truyền địa chỉ: tham số thực phải là biến'
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Có thể viết `swap(10, 100)` để đổi chỗ hai số 10 và 100 không?**
+
+      Không. Khi truyền bằng địa chỉ, tham số thực phải là **biến** và viết dạng `&biến`, vì hàm cần một ô nhớ để sửa. Hằng số hoặc biểu thức không có ô nhớ riêng:
+      - `swap(&x, &y)`: đúng.
+      - `swap(10, 100)`: sai, hằng không có địa chỉ.
+      - `swap(x + 10, y + 2)`: sai, `x + 10` chỉ là một giá trị tính ra.
+
+      Ngược lại, khi truyền bằng giá trị thì tham số thực có thể là hằng, biến hay biểu thức tùy ý.
+  - code: |
+      #include <stdio.h>
+      void datBang(int *p, int v) {
+          *p = v;
+      }
+      int main() {
+          int x = 3;
+          datBang(&x, 20);
+          printf("%d", x);
+          return 0;
+      }
+    output: '20'
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: p nhận địa chỉ (phải là biến); v nhận một giá trị, có thể là hằng.
+    - dong: 3
+      y: Ghi v vào ô nhớ mà p trỏ tới.
+    - dong: 7
+      y: Biến x được truyền bằng &x; hằng 20 được truyền bằng giá trị.
+    - dong: 8
+      y: x đã bị đổi thành 20.
+- id: c06-bay-hoan-doi-con-tro-cuc-bo
+  muc: '6.4'
+  tieu_de: 'Bẫy: đổi chỗ hai con trỏ cục bộ'
+  loai: bay
+  khoi:
+  - md: |
+      **Hàm nhận hai con trỏ rồi đổi chỗ hai con trỏ đó. Các giá trị ở `main` có đổi không?**
+  - bay: Chạy thử để xem
+    code: |
+      #include <stdio.h>
+      void doiCho(int *p, int *q) {
+          int *t = p;
+          p = q;
+          q = t;
+      }
+      int main() {
+          int a = 7, b = 3;
+          int *pa = &a, *pb = &b;
+          doiCho(pa, pb);
+          printf("%d %d", *pa, *pb);
+          return 0;
+      }
+    output: 7 3
+    chay_thu: true
+    giai_thich: |
+      Không. Bản thân con trỏ cũng được truyền **bằng giá trị**: p và q là hai bản sao của pa và pb. Hàm chỉ đổi chỗ hai bản sao, pa và pb ở `main` vẫn trỏ tới a và b. Muốn đổi giá trị a, b phải ghi vào ô nhớ qua `*p` và `*q` như hàm `swap` ở thẻ trước. Kết quả `7 3`.
+    nguon: Đề HK242, câu 8
+- id: c06-bay-tang-con-tro
+  muc: '6.4'
+  tieu_de: 'Bẫy: (*p)++ khác *p++'
+  loai: bay
+  khoi:
+  - md: |
+      **Hai hàm dưới chỉ khác nhau cặp ngoặc quanh `*p`. Hàm nào làm biến `x` ở `main` tăng?**
+  - bay: Chạy thử để xem
+    code: |
+      #include <stdio.h>
+      void tangA(int *p) {
+          (*p)++;
+      }
+      void tangB(int *p) {
+          *p++;
+      }
+      int main() {
+          int x = 5;
+          tangA(&x);
+          printf("%d ", x);
+          tangB(&x);
+          printf("%d", x);
+          return 0;
+      }
+    output: 6 6
+    chay_thu: true
+    giai_thich: |
+      `(*p)++` có ngoặc: lấy giá trị ở ô p trỏ tới rồi tăng 1, nên x tăng thành 6. `*p++` không ngoặc: toán tử `++` gắn với p, nên làm **p nhích sang ô kế tiếp** (bản sao cục bộ), còn x không đổi. Kết quả `6 6`.
+- id: c06-tra-nhieu-gia-tri
+  muc: '6.4'
+  tieu_de: Trả về nhiều hơn một giá trị
+  loai: code-mau
+  khoi:
+  - md: |
+      **`return` chỉ đưa về một giá trị. Muốn hàm cho ra cả thương lẫn số dư thì làm sao?** Truyền thêm địa chỉ của các biến sẽ chứa kết quả, rồi ghi vào đó qua dấu `*`.
+  - code: |
+      #include <stdio.h>
+      void chia(int a, int b, int *thuong, int *du) {
+          *thuong = a / b;
+          *du = a % b;
+      }
+      int main() {
+          int t, d;
+          chia(17, 5, &t, &d);
+          printf("17 / 5 = %d du %d", t, d);
+          return 0;
+      }
+    output: 17 / 5 = 3 du 2
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: a, b truyền bằng giá trị (đầu vào). thuong, du truyền bằng địa chỉ (đầu ra).
+    - dong: 3
+      y: Ghi thương nguyên 3 vào biến t của main.
+    - dong: 4
+      y: Ghi số dư 2 vào biến d của main.
+    - dong: 8
+      y: Truyền &t và &d để hàm ghi kết quả vào hai biến này.
+- id: c06-mang-tham-so
+  muc: '6.4'
+  tieu_de: Truyền mảng vào hàm
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Truyền cả một mảng vào hàm thì hàm nhận bản sao hay mảng thật?**
+
+      Mảng được truyền **như một địa chỉ** (địa chỉ phần tử đầu). Hàm làm việc trực tiếp trên mảng gốc, nên **sửa phần tử trong hàm là sửa mảng ở nơi gọi**. Vì hàm không biết mảng dài bao nhiêu, ta truyền thêm số phần tử `n`. (Chi tiết về mảng ở chương 7.)
+  - code: |
+      #include <stdio.h>
+      void nhanDoi(int a[], int n) {
+          int i;
+          for (i = 0; i < n; i++)
+              a[i] = a[i] * 2;
+      }
+      int main() {
+          int a[3] = {1, 2, 3};
+          nhanDoi(a, 3);
+          printf("%d %d %d", a[0], a[1], a[2]);
+          return 0;
+      }
+    output: 2 4 6
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: a[] nhận mảng, n nhận số phần tử.
+    - dong: 5
+      y: Sửa a[i] là sửa mảng của main.
+    - dong: 9
+      y: Chỉ cần viết tên mảng, không cần &.
+    - dong: 10
+      y: Mảng của main đã bị nhân đôi.
+- id: c06-mang-getmax-code
+  muc: '6.4'
+  tieu_de: Hàm tìm giá trị lớn nhất của mảng
+  loai: code-mau
+  khoi:
+  - md: |
+      **Làm sao tìm số lớn nhất trong mảng?** Giữ một biến `iMax` là số lớn nhất đã gặp, duyệt hết mảng và cập nhật khi gặp số lớn hơn. Đề HK182 (câu 21) cho hàm này với hai chỗ trống `iMax = ____` và `if ( ____ )`.
+  - code: |
+      #include <stdio.h>
+      int getMax(int array[], int n) {
+          int iMax = array[0];
+          int i;
+          for (i = 0; i < n; i++)
+              if (iMax < array[i])
+                  iMax = array[i];
+          return iMax;
+      }
+      int main() {
+          int a[6] = {4, 9, 2, 7, 9, 1};
+          printf("max = %d", getMax(a, 6));
+          return 0;
+      }
+    output: max = 9
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: 'Chỗ trống thứ nhất: khởi tạo iMax bằng phần tử đầu array[0], một giá trị chắc chắn có trong mảng.'
+    - dong: 6
+      y: 'Chỗ trống thứ hai: iMax < array[i], tức gặp phần tử lớn hơn iMax.'
+    - dong: 7
+      y: Cập nhật iMax thành phần tử đó.
+- id: c06-bay-khoi-tao-min-0
+  muc: '6.4'
+  tieu_de: 'Bẫy: khởi tạo min bằng 0'
+  loai: bay
+  khoi:
+  - md: |
+      **Hàm tìm số nhỏ nhất khởi tạo `min = 0` rồi so sánh. Với mảng toàn số âm, nó trả về gì?**
+  - bay: Chạy thử để xem
+    code: |
+      #include <stdio.h>
+      int timMin(int a[], int n) {
+          int min = 0;
+          int i;
+          for (i = 0; i < n; i++)
+              if (a[i] > min)
+                  min = a[i];
+          return min;
+      }
+      int main() {
+          int a[4] = {-3, -9, -1, -6};
+          printf("%d", timMin(a, 4));
+          return 0;
+      }
+    output: '0'
+    chay_thu: true
+    giai_thich: |
+      Hàm trả về 0, không có trong mảng. Có hai lỗi: `min` khởi tạo bằng 0 chứ không phải a[0], và điều kiện `a[i] > min` so sánh ngược dấu (đây là cách tìm số lớn nhất). Mọi phần tử đều âm, không phần tử nào lớn hơn 0, nên `min` không bao giờ đổi. Cách đúng: `int min = a[0];` và `if (a[i] < min)`.
+    nguon: Đề HK242, câu 15
+- id: c06-mang-thay-the-code
+  muc: '6.4'
+  tieu_de: Hàm sửa mảng và trả về số lần sửa
+  loai: code-mau
+  khoi:
+  - md: |
+      **Hàm vừa sửa mảng, vừa phải báo đã sửa bao nhiêu phần tử thì làm sao?** Sửa mảng trực tiếp (vì mảng truyền như địa chỉ) và đếm bằng một biến, rồi `return` biến đếm đó.
+  - code: |
+      #include <stdio.h>
+      int thayThe(int a[], int n, int cu, int moi) {
+          int i, dem = 0;
+          for (i = 0; i < n; i++)
+              if (a[i] == cu) {
+                  a[i] = moi;
+                  dem++;
+              }
+          return dem;
+      }
+      int main() {
+          int a[5] = {2, 7, 2, 9, 2};
+          int dem = thayThe(a, 5, 2, 0);
+          printf("%d: %d %d %d %d %d", dem, a[0], a[1], a[2], a[3], a[4]);
+          return 0;
+      }
+    output: '3: 0 7 0 9 0'
+    chay_thu: true
+    dong:
+    - dong: 5
+      y: Gặp phần tử bằng giá trị cần thay.
+    - dong: 6
+      y: Sửa thẳng vào mảng của main.
+    - dong: 7
+      y: Đếm số lần đã thay.
+    - dong: 9
+      y: Trả số lần thay về cho main.
+    - dong: 14
+      y: In số lần thay (3) rồi mảng sau khi sửa.
+- id: c06-dequy-la-gi
+  muc: '6.5'
+  tieu_de: Hàm đệ quy là gì?
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Nếu đã biết 4! thì tính 5! chỉ cần một phép nhân 5 × 4!. Vậy một hàm có thể giải bài toán bằng cách tự gọi lại chính nó không?**
+
+      Được. **Hàm đệ quy** là hàm mà trong thân có lệnh gọi lại chính nó.
+      - **Đệ quy trực tiếp**: `foo()` gọi `foo()` ngay trong thân.
+      - **Đệ quy gián tiếp**: `foo()` gọi `bar()`, rồi `bar()` gọi lại `foo()` (có thể qua nhiều hàm trung gian).
+
+      Hàm đệ quy luôn có hai phần: **điểm dừng** (trường hợp đủ đơn giản để trả kết quả ngay, không gọi nữa) và **phần đệ quy** (gọi lại chính nó với bài toán nhỏ hơn). Thiếu điểm dừng thì chương trình gọi mãi không thôi.
+- id: c06-dequy-dem-lui
+  muc: '6.5'
+  tieu_de: 'Ví dụ đệ quy đầu tiên: đếm lùi'
+  loai: code-mau
+  khoi:
+  - md: |
+      **Làm sao in 3 2 1 rồi "Xong" mà không dùng vòng lặp?** Hàm dưới in n rồi gọi lại chính nó với n - 1, tới n = 0 thì in "Xong" và dừng.
+  - code: |
+      #include <stdio.h>
+      void demLui(int n) {
+          if (n == 0) {
+              printf("Xong");
+              return;
+          }
+          printf("%d ", n);
+          demLui(n - 1);
+      }
+      int main() {
+          demLui(3);
+          return 0;
+      }
+    output: 3 2 1 Xong
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: 'Điểm dừng: khi n = 0 thì in "Xong" và không gọi nữa.'
+    - dong: 8
+      y: 'Phần đệ quy: in n rồi gọi lại chính hàm với n - 1 (bài toán nhỏ hơn).'
+    - dong: 12
+      y: 'Gọi demLui(3): in 3, 2, 1 rồi tới n = 0 thì dừng.'
+- id: c06-dequy-giai-thua
+  muc: '6.5'
+  tieu_de: 'Ví dụ: giai thừa bằng đệ quy'
+  loai: code-mau
+  khoi:
+  - md: |
+      **Giai thừa n! = n × (n - 1) × ... × 1. Viết bằng đệ quy ra sao?** Ta có n! = n × (n - 1)!, và 0! = 1. Ví dụ của slide, viết lại bằng `printf`. `%lu` in số kiểu `unsigned long`.
+  - code: |
+      #include <stdio.h>
+      unsigned long Factorial(unsigned long number) {
+          if (number < 1)
+              return 1;
+          else
+              return number * Factorial(number - 1);
+      }
+      int main() {
+          for (int i = 0; i <= 6; i++)
+              printf("%d! = %lu\n", i, Factorial(i));
+          return 0;
+      }
+    output: |-
+      0! = 1
+      1! = 1
+      2! = 2
+      3! = 6
+      4! = 24
+      5! = 120
+      6! = 720
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: 'Điểm dừng: number < 1 (tức 0) thì trả về 1.'
+    - dong: 6
+      y: 'Phần đệ quy: n! = n × (n - 1)!, nên nhân number với kết quả của Factorial(number - 1).'
+    - dong: 10
+      y: Gọi hàm với i = 0, 1, ..., 6 và in mỗi kết quả trên một dòng.
+- id: c06-dequy-phan-giai
+  muc: '6.5'
+  tieu_de: 'Đệ quy: phân giải rồi tổng hợp'
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Khi `Factorial(3)` gọi `Factorial(2)`, máy làm việc theo thứ tự nào?**
+
+      Đệ quy là quá trình **phân giải** bài toán (gọi hàm với bài toán nhỏ dần, cho tới điểm dừng) rồi **tổng hợp** lời giải (từ điểm dừng trở về, mỗi lời gọi tính xong kết quả của nó). Máy làm hai quá trình này tự động. Hình 6.5 vẽ cho `Factorial(3)`.
+  - hinh: hinh/dequy-phan-giai.svg
+    chu_thich: Hình 6.5. Phân giải rồi tổng hợp khi tính Factorial(3)
+  - md: |
+      Nhìn Hình 6.5, đi xuống để **phân giải**: Factorial(3) cần Factorial(2), cần Factorial(1), cần Factorial(0). Factorial(0) là điểm dừng, trả về 1. Rồi đi lên để **tổng hợp**: Factorial(1) = 1 × 1 = 1, Factorial(2) = 2 × 1 = 2, Factorial(3) = 3 × 2 = 6.
+- id: c06-dequy-tong
+  muc: '6.5'
+  tieu_de: Dò hàm đệ quy tính tổng 1 + 2 + ... + N
+  loai: code-mau
+  khoi:
+  - md: |
+      **Tổng 1 + 2 + ... + N có thể chia nhỏ thế nào?** Nếu N = 0 thì tổng bằng 0. Ngược lại, tổng bằng (1 + 2 + ... + (N - 1)) + N, tức tổng của N - 1 số đầu cộng thêm N.
+  - code: |
+      #include <stdio.h>
+      int tong(int N) {
+          if (N <= 0)
+              return 0;
+          else
+              return N + tong(N - 1);
+      }
+      int main() {
+          printf("tong(4) = %d", tong(4));
+          return 0;
+      }
+    output: tong(4) = 10
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: 'Điểm dừng: N <= 0 trả về 0.'
+    - dong: 6
+      y: 'Phần đệ quy: N cộng với tổng của N - 1 số trước.'
+    - dong: 9
+      y: 'Phân giải: tong(4) = 4 + tong(3) = 4 + 3 + tong(2) = 4 + 3 + 2 + tong(1) = 4 + 3 + 2 + 1 + tong(0). Tổng hợp: tong(0) = 0 nên tong(1) = 1, tong(2) = 3, tong(3) = 6, tong(4) = 10.'
+- id: c06-bay-dequy-thieu-diem-dung
+  muc: '6.5'
+  tieu_de: 'Bẫy: điểm dừng không bao phủ mọi trường hợp'
+  loai: bay
+  khoi:
+  - md: |
+      **Hàm dưới có điểm dừng `n == 0`. Gọi `tong(-1)` thì chuyện gì xảy ra?**
+  - bay: Dò từng lời gọi
+    code: |
+      int tong(int n) {
+          if (n == 0)
+              return 0;
+          return n + tong(n - 1);
+      }
+    giai_thich: |
+      `tong(-1)` gọi `tong(-2)`, rồi `tong(-3)`, ... n càng lúc càng âm và **không bao giờ bằng 0**, nên điểm dừng không bao giờ được chạm tới. Đây là **đệ quy vô hạn**: mỗi lời gọi chiếm thêm bộ nhớ cho đến khi hết, chương trình kết thúc bất thường. Sửa bằng điều kiện bao phủ hết các trường hợp: `if (n <= 0)`.
+    nguon: Quiz 6, câu 6 (đệ quy vô hạn)
+- id: c06-bay-dequy-diem-dung-sai
+  muc: '6.5'
+  tieu_de: 'Bẫy: giá trị trả về ở điểm dừng'
+  loai: bay
+  khoi:
+  - md: |
+      **Hàm đệ quy cộng N rồi gọi tiếp. Nếu điểm dừng trả về một số khác 0 thì kết quả có còn là tổng 1 + 2 + ... + N không?**
+  - bay: Chạy thử để xem
+    code: |
+      #include <stdio.h>
+      int tong(int N) {
+          if (N <= 2)
+              return 7;
+          else
+              return N + tong(N - 1);
+      }
+      int main() {
+          printf("%d", tong(5));
+          return 0;
+      }
+    output: '19'
+    chay_thu: true
+    giai_thich: |
+      Không. Giá trị ở điểm dừng được **cộng vào kết quả cuối cùng**. tong(5) = 5 + tong(4) = 5 + 4 + tong(3) = 5 + 4 + 3 + tong(2), mà tong(2) = 7 (điểm dừng, N <= 2). Tổng = 5 + 4 + 3 + 7 = 19, không phải 15. Phải đọc cả hai thứ: nơi dừng (N <= 2) và giá trị trả về ở đó (7).
+    nguon: Slide chương 6, ví dụ tong(N)
+- id: c06-dequy-in-truoc
+  muc: '6.5'
+  tieu_de: Lệnh in đặt trước lời gọi đệ quy
+  loai: code-mau
+  khoi:
+  - md: |
+      **Cùng một hàm đệ quy, đặt lệnh `printf` trước hay sau lời gọi đệ quy thì kết quả khác nhau thế nào?** Bắt đầu với trường hợp đặt **trước**: in ngay khi đi xuống (phân giải).
+  - code: |
+      #include <stdio.h>
+      void inTruoc(int n) {
+          if (n == 0)
+              return;
+          printf("%d ", n);
+          inTruoc(n - 1);
+      }
+      int main() {
+          inTruoc(3);
+          return 0;
+      }
+    output: 3 2 1
+    chay_thu: true
+    dong:
+    - dong: 5
+      y: 'In n trước rồi mới gọi sâu hơn: lần lượt in 3, 2, 1.'
+    - dong: 6
+      y: Tới n = 0 thì dừng; không còn lệnh nào chạy khi quay về.
+- id: c06-dequy-truoc-sau
+  muc: '6.5'
+  tieu_de: Lệnh in đặt sau lời gọi đệ quy
+  loai: code-mau
+  khoi:
+  - md: |
+      **Nếu đặt `printf` sau lời gọi đệ quy thì sao?** Lệnh in chỉ chạy khi quay lên (tổng hợp), nên thứ tự bị đảo. Ở thẻ trước, `inTruoc(3)` in `3 2 1`; hàm `inSau(3)` dưới đây in ngược lại.
+  - code: |
+      #include <stdio.h>
+      void inSau(int n) {
+          if (n == 0)
+              return;
+          inSau(n - 1);
+          printf("%d ", n);
+      }
+      int main() {
+          inSau(3);
+          return 0;
+      }
+    output: 1 2 3
+    chay_thu: true
+    dong:
+    - dong: 5
+      y: Gọi sâu hơn trước, xuống tới n = 0.
+    - dong: 6
+      y: Lệnh in chỉ chạy khi lời gọi sâu hơn đã xong. Lời gọi sâu nhất (n = 1) in trước nên được 1 2 3.
+- id: c06-bay-dequy-lenh-sau
+  muc: '6.5'
+  tieu_de: 'Bẫy: lệnh sau lời gọi đệ quy chạy khi quay về'
+  loai: bay
+  khoi:
+  - md: |
+      **Hàm có một `printf` trước và một `printf` sau lời gọi đệ quy. Mỗi giá trị n được in mấy lần, theo thứ tự nào?**
+  - bay: Chạy thử để xem
+    code: |
+      #include <stdio.h>
+      void f(int n) {
+          if (n <= 0)
+              return;
+          printf("<%d ", n);
+          f(n - 1);
+          printf("%d> ", n);
+      }
+      int main() {
+          f(3);
+          return 0;
+      }
+    output: <3 <2 <1 1> 2> 3>
+    chay_thu: true
+    giai_thich: |
+      Mỗi n được in **hai lần**: một lần `<n` lúc đi xuống và một lần `n>` lúc quay lên. Lúc đi xuống in <3 <2 <1. Tới n = 0 thì dừng. Lúc quay lên, lời gọi sâu nhất kết thúc trước nên in 1> rồi 2> rồi 3>. Kết quả `<3 <2 <1 1> 2> 3>`: lời gọi vào sau thì ra trước.
+    nguon: Quiz 6, câu 8 (dạng in hai chiều)
+- id: c06-dequy-fibonacci
+  muc: '6.5'
+  tieu_de: 'Đệ quy hai nhánh: dãy Fibonacci'
+  loai: code-mau
+  khoi:
+  - md: |
+      **Dãy 0, 1, 1, 2, 3, 5, 8, ... mỗi số bằng tổng hai số đứng ngay trước. Viết thành hàm thế nào?** Fibo(n) = Fibo(n - 1) + Fibo(n - 2), với hai điểm dừng Fibo(0) = 0 và Fibo(1) = 1. Mỗi lời gọi sinh ra **hai** lời gọi con.
+  - code: |
+      #include <stdio.h>
+      int fibo(int n) {
+          if (n < 2)
+              return n;
+          return fibo(n - 1) + fibo(n - 2);
+      }
+      int main() {
+          int i;
+          for (i = 0; i <= 7; i++)
+              printf("%d ", fibo(i));
+          return 0;
+      }
+    output: 0 1 1 2 3 5 8 13
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: 'Điểm dừng: n = 0 trả về 0, n = 1 trả về 1 (cả hai đều là n).'
+    - dong: 5
+      y: 'Phần đệ quy: tổng của hai số hạng đứng trước.'
+    - dong: 10
+      y: 'In fibo(0) đến fibo(7): 0 1 1 2 3 5 8 13.'
+- id: c06-dequy-ham-lam-gi
+  muc: '6.5'
+  tieu_de: Cách đoán một hàm đệ quy tính gì
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Đề cho một hàm đệ quy và hỏi "hàm này tính gì?". Làm sao đoán?** Tính tay với n nhỏ rồi nhìn quy luật. Với hàm `h` dưới đây: h(0) = 0 (điểm dừng), h(1) = h(0) + 2×1 - 1 = 1, h(2) = h(1) + 2×2 - 1 = 4, h(3) = h(2) + 2×3 - 1 = 9.
+
+      Các kết quả 1, 4, 9 là bình phương của 1, 2, 3, nên h(n) = n × n. Sau khi đoán, thử thêm một giá trị (như h(4) = 16) để chắc chắn.
+  - code: |
+      #include <stdio.h>
+      int h(int n) {
+          if (n == 0)
+              return 0;
+          return h(n - 1) + 2 * n - 1;
+      }
+      int main() {
+          int i;
+          for (i = 1; i <= 5; i++)
+              printf("%d ", h(i));
+          return 0;
+      }
+    output: 1 4 9 16 25
+    chay_thu: true
+    dong:
+    - dong: 5
+      y: Mỗi lần cộng thêm số lẻ thứ n là 2n - 1. Tổng n số lẻ đầu tiên bằng n × n.
+    - dong: 10
+      y: 'In h(1) đến h(5): 1 4 9 16 25, đúng là bình phương.'
+- id: c06-bay-dequy-dieu-kien-luon-dung
+  muc: '6.5'
+  tieu_de: 'Bẫy: điều kiện if luôn đúng'
+  loai: bay
+  khoi:
+  - md: |
+      **Hàm đệ quy có điều kiện `n % 2 == 0 || n % 4 != 0` để quyết định có cộng n không. Có số n nào bị bỏ qua không?**
+  - bay: Chạy thử để xem
+    code: |
+      #include <stdio.h>
+      int f(int n) {
+          if (n == 0)
+              return 0;
+          if (n % 2 == 0 || n % 4 != 0)
+              return n + f(n - 1);
+          return f(n - 1);
+      }
+      int main() {
+          printf("%d", f(8));
+          return 0;
+      }
+    output: '36'
+    chay_thu: true
+    giai_thich: |
+      Không có số nào bị bỏ qua: điều kiện **luôn đúng**. Nếu n chia hết cho 4 thì n chẵn, nên `n % 2 == 0` đúng. Nếu n không chia hết cho 4 thì `n % 4 != 0` đúng. Lệnh `return f(n - 1)` ở dưới không bao giờ chạy, nên f(8) = 8 + 7 + ... + 1 = 36. Gặp điều kiện phức tạp, hãy thử kiểm tra với vài giá trị n trước khi tin vào dáng vẻ của nó.
+    nguon: Đề HK182, câu 20 (dạng tương tự)
+- id: c06-dequy-gian-tiep
+  muc: '6.5'
+  tieu_de: Đệ quy gián tiếp
+  loai: code-mau
+  khoi:
+  - md: |
+      **Hai hàm gọi lẫn nhau thì có viết được không? Hàm nào phải xuất hiện trước?** Hàm nào cũng phải được mô tả trước khi được gọi, nên ta viết **mô tả hàm** (nguyên mẫu) của hàm thứ hai ở đầu. Ví dụ dưới kiểm tra chẵn lẻ bằng cách hai hàm `chan` và `le` gọi lẫn nhau.
+  - code: |
+      #include <stdio.h>
+      int chan(int n);
+      int le(int n) {
+          if (n == 0)
+              return 0;
+          return chan(n - 1);
+      }
+      int chan(int n) {
+          if (n == 0)
+              return 1;
+          return le(n - 1);
+      }
+      int main() {
+          printf("%d %d", chan(4), chan(7));
+          return 0;
+      }
+    output: 1 0
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: Mô tả trước hàm chan để le gọi được nó.
+    - dong: 4
+      y: 'Điểm dừng của le: 0 không phải số lẻ, trả về 0 (sai).'
+    - dong: 6
+      y: n là lẻ khi n - 1 là chẵn.
+    - dong: 10
+      y: 'Điểm dừng của chan: 0 là số chẵn, trả về 1 (đúng).'
+    - dong: 14
+      y: chan(4) = le(3) = chan(2) = le(1) = chan(0) = 1. chan(7) = ... = le(0) = 0.
+- id: c06-bay-static-trong-dequy
+  muc: '6.5'
+  tieu_de: 'Bẫy: biến static trong hàm đệ quy'
+  loai: bay
+  khoi:
+  - md: |
+      **Hàm đệ quy có biến `static`. Hai lần gọi từ `main` có dùng chung biến đó không?**
+  - bay: Chạy thử để xem
+    code: |
+      #include <stdio.h>
+      int dem(int n) {
+          static int lanGoi = 0;
+          lanGoi++;
+          if (n > 0)
+              dem(n - 1);
+          return lanGoi;
+      }
+      int main() {
+          printf("%d ", dem(2));
+          printf("%d", dem(2));
+          return 0;
+      }
+    output: 3 6
+    chay_thu: true
+    giai_thich: |
+      Có. Biến `static` chỉ có **một** bản duy nhất, dùng chung cho mọi lời gọi (kể cả các lời gọi đệ quy) và cả giữa hai lần gọi từ `main`. `dem(2)` gọi `dem(1)` rồi `dem(0)`, tổng 3 lần nên lanGoi = 3. Lần gọi `dem(2)` thứ hai tiếp tục từ 3, thêm 3 lần nữa thành 6. Kết quả `3 6`.
+    nguon: Đề HK242, câu 21 (dạng tương tự)
+- id: c06-dequy-hanoi
+  muc: '6.5'
+  tieu_de: Tháp Hà Nội
+  loai: mo-rong
+  khoi:
+  - md: |
+      **Có ba cọc A, B, C và chồng đĩa to dần ở cọc A. Mỗi lần chuyển một đĩa, đĩa to không được đặt lên đĩa nhỏ. Làm sao chuyển cả chồng sang cọc C?** Chuyển n - 1 đĩa trên cùng sang cọc phụ, chuyển đĩa to nhất sang đích, rồi chuyển n - 1 đĩa từ cọc phụ sang đích.
+  - code: |
+      #include <stdio.h>
+      void move(int count, char source, char dest, char aux) {
+          if (count > 0) {
+              move(count - 1, source, aux, dest);
+              printf("%c --> %c\n", source, dest);
+              move(count - 1, aux, dest, source);
+          }
+      }
+      int main() {
+          move(3, 'A', 'C', 'B');
+          return 0;
+      }
+    output: |-
+      A --> C
+      A --> B
+      C --> B
+      A --> C
+      B --> A
+      B --> C
+      A --> C
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: Còn đĩa thì mới làm; hết đĩa (count = 0) là điểm dừng.
+    - dong: 4
+      y: Chuyển count - 1 đĩa từ nguồn sang cọc phụ.
+    - dong: 5
+      y: 'Chuyển đĩa to nhất từ nguồn sang đích: một dòng in.'
+    - dong: 10
+      y: Với 3 đĩa có 7 dòng in (2 mũ 3 trừ 1).
+- id: c06-dequy-vs-lap
+  muc: '6.5'
+  tieu_de: Đệ quy là vòng lặp ở cấp độ hàm
+  loai: mo-rong
+  khoi:
+  - md: |
+      **Bài toán nào viết được bằng vòng lặp thì có viết lại bằng đệ quy được không?** Được. Bài toán có thể viết dạng "kết quả của n tính từ kết quả của n - 1": n! = (n - 1)! × n, S(n) = S(n - 1) + n, Fibo(n) = Fibo(n - 1) + Fibo(n - 2). Hai cách viết cho cùng kết quả.
+  - code: |
+      #include <stdio.h>
+      int tongLap(int n) {
+          int s = 0, i;
+          for (i = 1; i <= n; i++)
+              s += i;
+          return s;
+      }
+      int tongDeQuy(int n) {
+          if (n <= 0)
+              return 0;
+          return tongDeQuy(n - 1) + n;
+      }
+      int main() {
+          printf("%d %d", tongLap(5), tongDeQuy(5));
+          return 0;
+      }
+    output: 15 15
+    chay_thu: true
+    dong:
+    - dong: 5
+      y: Vòng lặp cộng i từ 1 đến n.
+    - dong: 11
+      y: 'Đệ quy: S(n) = S(n - 1) + n.'
+    - dong: 14
+      y: Cả hai cho 15.
+- id: c06-to-chuc-ct
+  muc: '6.6'
+  tieu_de: Cấu trúc một chương trình C
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Một chương trình có hàng chục dòng, nhiều hàm. Phần nào viết ở đâu?** Theo thứ tự từ trên xuống:
+      1. **Tiền xử lý**: các dòng `#include`, `#define`.
+      2. **Khai báo, định nghĩa**: hằng, biến toàn cục, hàm hoặc biến `extern`, mô tả hàm.
+      3. **Các hàm**: `main` chạy đầu tiên. Các hàm định nghĩa **ngang hàng** (không viết hàm này trong hàm kia) và chỉ chạy khi được gọi.
+
+      `#define TÊN giá trị` đặt tên cho hằng: mỗi chỗ viết TÊN được thay bằng giá trị.
+  - code: |
+      #include <stdio.h>
+      #define HE_SO 2
+      int tong = 0;
+      void ghi(int k);
+      int main() {
+          ghi(3);
+          ghi(4);
+          printf("%d", tong);
+          return 0;
+      }
+      void ghi(int k) {
+          tong += k * HE_SO;
+      }
+    output: '14'
+    chay_thu: true
+    dong:
+    - dong: 1
+      y: 'Tiền xử lý: nạp thư viện.'
+    - dong: 2
+      y: 'Tiền xử lý: HE_SO được thay bằng 2.'
+    - dong: 4
+      y: Mô tả hàm ghi (viết trước main).
+    - dong: 12
+      y: 'Thân hàm ghi nằm ngoài main, ngang cấp với main: tong += 3 × 2 rồi += 4 × 2, tổng 14.'
+- id: c06-nguyen-mau-ham
+  muc: '6.6'
+  tieu_de: Mô tả hàm trước main
+  loai: code-mau
+  khoi:
+  - md: |
+      **Muốn đặt `main` ở đầu cho dễ đọc, còn thân các hàm viết sau thì có được không?** Được: tách **phần mô tả hàm** (kiểu trả về, tên, tham số, kết thúc bằng dấu `;`) đặt trước `main`, và **phần thân** viết sau. Lúc `main` gọi hàm, trình biên dịch đã biết hàm tồn tại.
+  - code: |
+      #include <stdio.h>
+      int add(int a, int b);
+
+      int main() {
+          printf("10 + 15 = %d", add(10, 15));
+          return 0;
+      }
+
+      int add(int a, int b) {
+          int c;
+          c = a + b;
+          return c;
+      }
+    output: 10 + 15 = 25
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: Phần mô tả hàm add, kết thúc bằng dấu chấm phẩy, không có thân.
+    - dong: 5
+      y: 'Gọi add: trình biên dịch đã biết add nhờ dòng 2.'
+    - dong: 9
+      y: Phần thân của add cài đặt sau main.
+- id: c06-nhieu-tap-tin
+  muc: '6.6'
+  tieu_de: 'Chương trình lớn: chia thành nhiều tập tin'
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Chương trình rất lớn, nhiều người cùng viết thì dồn mọi thứ vào một tập tin có tiện không?** Không. Ta chia thành ba loại tập tin:
+      - **Tập tin header** (`*.h`): chứa phần mô tả hàm.
+      - **Tập tin hiện thực** (implementation, `*.c`): chứa phần thân các hàm.
+      - **Tập tin chứa hàm `main`**.
+
+      Hình 6.6 vẽ ba tập tin của ví dụ hàm `add`.
+  - hinh: hinh/nhieu-tap-tin.svg
+    chu_thich: 'Hình 6.6. Ba tập tin: my_math.h, my_math.c và program.c'
+  - md: |
+      Nhìn Hình 6.6: `my_math.h` mô tả hàm `add`; `my_math.c` cài đặt thân hàm `add`; `program.c` chứa `main` gọi `add(10, 15)`. Hai tập tin `.c` đều có dòng `#include "my_math.h"` (mũi tên về `my_math.h`) để biết mô tả của `add`. Tập tin header tự tạo được include bằng dấu nháy kép, còn thư viện chuẩn dùng dấu `< >`.
+- id: c06-header-guard
+  muc: '6.6'
+  tieu_de: 'Tập tin header và #if !defined'
+  loai: code-mau
+  khoi:
+  - md: |
+      **Nếu hai tập tin cùng include `my_math.h`, hàm `add` có bị khai báo hai lần và gây lỗi "định nghĩa lặp lại" không?** Không, nhờ **chỉ thị tiền xử lý** bao quanh nội dung header. Từ khóa `extern` ở đầu mô tả hàm cho biết hàm được định nghĩa ở tập tin khác (tập tin `.c`).
+  - code: |
+      #if !defined(MY_MATH_HEADER)
+      #define MY_MATH_HEADER
+      extern int add(int, int);
+      #endif
+    dong:
+    - dong: 1
+      y: 'Nếu chưa thấy tên MY_MATH_HEADER thì biên dịch tiếp phần bên dưới. Nếu đã có thì bỏ qua tới #endif.'
+    - dong: 2
+      y: Định nghĩa tên MY_MATH_HEADER. Lần include sau sẽ thấy tên này đã có và bỏ qua cả khối.
+    - dong: 3
+      y: 'Mô tả hàm add: nhận hai int, trả về int, thân hàm nằm ở tập tin khác (extern).'
+    - dong: 4
+      y: 'Kết thúc khối #if.'
+- id: c06-tom-tat
+  muc: '6.6'
+  tieu_de: Tóm tắt chương 6
+  loai: tom-tat
+  khoi:
+  - md: |
+      - Hàm gồm **phần mô tả** (kiểu trả về, tên, tham số) và **phần thân** trong `{ }`; `return` kết thúc hàm. Hàm `void` không trả về giá trị.
+      - Gọi hàm: truyền **đủ, đúng thứ tự, đúng kiểu** các tham số thực. Kiểu trả về do phần mô tả quyết định, không phải do biểu thức sau `return`.
+      - **Truyền bằng giá trị**: hàm chỉ sửa bản sao, biến gốc không đổi. **Truyền bằng địa chỉ** (`&x` ở nơi gọi, `int *a` trong hàm): hàm sửa được biến gốc; tham số thực phải là biến. Con trỏ cũng được truyền bằng giá trị, đổi chỗ hai con trỏ cục bộ không đổi gì ngoài hàm. Mảng truyền vào hàm thì hàm sửa được mảng gốc.
+      - Biến cục bộ mất khi hàm kết thúc; biến toàn cục tồn tại suốt chương trình; biến cục bộ cùng tên che biến toàn cục; biến `static` giữ giá trị qua các lần gọi và chỉ khởi tạo một lần.
+      - **Đệ quy**: có điểm dừng và phần đệ quy. Thiếu hoặc sai điểm dừng thì sai kết quả hoặc đệ quy vô hạn. Lệnh đặt sau lời gọi đệ quy chạy khi quay về, theo thứ tự ngược.
+      - Chương trình lớn chia thành tập tin header (`.h`, có `#if !defined`), tập tin hiện thực (`.c`) và tập tin có `main`.

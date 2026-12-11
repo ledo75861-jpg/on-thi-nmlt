@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="sans-serif" font-size="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 700 310" width="700" height="310" aria-label="Phần mô tả và phần thân của hàm add">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <g fill="currentColor" stroke="none" font-family="monospace" font-size="18">
+    <text x="40" y="158" textLength="227" lengthAdjust="spacingAndGlyphs" xml:space="preserve">int add(int a, int b)</text>
+    <text x="40" y="184">{</text>
+    <text x="83" y="210" textLength="65" lengthAdjust="spacingAndGlyphs">int c;</text>
+    <text x="83" y="236" textLength="119" lengthAdjust="spacingAndGlyphs">c = a + b;</text>
+    <text x="83" y="262" textLength="86" lengthAdjust="spacingAndGlyphs">return c;</text>
+    <text x="40" y="288">}</text>
+  </g>
+  <g stroke-width="1.5">
+    <path d="M56 40V138" marker-end="url(#m)"/>
+    <path d="M99 70V138" marker-end="url(#m)"/>
+    <path d="M190 40V138" marker-end="url(#m)"/>
+  </g>
+  <g fill="currentColor" stroke="none">
+    <text x="20" y="30">Kiểu giá trị trả về</text>
+    <text x="108" y="62">Tên hàm</text>
+    <text x="200" y="30">Danh sách tham số</text>
+  </g>
+  <path d="M300 136H312V166H300" stroke-width="2"/>
+  <path d="M300 172H312V296H300" stroke-width="2"/>
+  <g fill="currentColor" stroke="none"><text x="328" y="156">Phần mô tả (đầu hàm)</text><text x="328" y="238">Phần thân (các lệnh trong { })</text></g>
+</svg>

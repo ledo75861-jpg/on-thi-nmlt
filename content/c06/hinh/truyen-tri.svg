@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="sans-serif" font-size="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 720 290" width="720" height="290" aria-label="Truyền bằng giá trị: a và b là bản sao của x và y">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <g fill="currentColor" stroke="none" font-weight="bold"><text x="150" y="26" text-anchor="middle">Khi vào swap(x, y)</text><text x="150" y="190" text-anchor="middle">Sau khi swap đổi chỗ a và b</text></g>
+  <g fill="currentColor" stroke="none" font-size="14" text-anchor="middle">
+    <text x="60" y="52">main</text><text x="500" y="52">swap</text>
+    <text x="500" y="216">swap</text><text x="60" y="216">main</text>
+  </g>
+  <!-- trên -->
+  <rect x="20" y="62" width="80" height="40" rx="4"/><rect x="120" y="62" width="80" height="40" rx="4"/>
+  <rect x="440" y="62" width="80" height="40" rx="4"/><rect x="540" y="62" width="80" height="40" rx="4"/>
+  <path d="M200 76H436" marker-end="url(#m)" stroke-width="1.5"/><path d="M200 92C300 130 400 130 536 98" marker-end="url(#m)" stroke-width="1.5"/>
+  <!-- dưới -->
+  <rect x="20" y="226" width="80" height="40" rx="4"/><rect x="120" y="226" width="80" height="40" rx="4"/>
+  <rect x="440" y="226" width="80" height="40" rx="4"/><rect x="540" y="226" width="80" height="40" rx="4"/>
+  <g fill="currentColor" stroke="none" text-anchor="middle">
+    <text x="60" y="88">x = 10</text><text x="160" y="88">y = 100</text><text x="480" y="88">a = 10</text><text x="580" y="88">b = 100</text>
+    <text x="60" y="252">x = 10</text><text x="160" y="252">y = 100</text><text x="480" y="252">a = 100</text><text x="580" y="252">b = 10</text>
+    <text x="318" y="70" font-size="13">copy giá trị của x vào a</text><text x="330" y="136" font-size="13">copy giá trị của y vào b</text>
+    <text x="320" y="248" font-size="13">x và y không đổi</text>
+  </g>
+</svg>

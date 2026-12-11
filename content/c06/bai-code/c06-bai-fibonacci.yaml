@@ -1,0 +1,47 @@
+id: c06-bai-fibonacci
+loai: ham
+nhom: luyen-tap
+tieu_de: Số Fibonacci bằng đệ quy
+muc: '6.5'
+the: c06-dequy-fibonacci
+do_kho: 2
+nguon: {loai: moi}
+de: |
+  Dãy Fibonacci có fibo(0) = 0, fibo(1) = 1 và fibo(n) = fibo(n - 1) + fibo(n - 2) với n >= 2. Viết **hàm đệ quy** `int fibo(int n)` trả về số hạng thứ n.
+
+   Chương trình đọc số nguyên `n` (0 <= n <= 25), gọi hàm và in kết quả.
+
+   Ví dụ: nhập `10` thì in `55`.
+chuong_trinh: |
+  #include <stdio.h>
+   {{BAI_LAM}}
+   int main() {
+       int n;
+       scanf("%d", &n);
+       printf("%d\n", fibo(n));
+       return 0;
+   }
+khung: |
+  int fibo(int n) {
+       // Viết code ở đây
+       return 0;
+   }
+goi_y:
+- 'Có hai điểm dừng: fibo(0) = 0 và fibo(1) = 1. Cả hai đều là return n khi n < 2.'
+- 'Với n >= 2: return fibo(n - 1) + fibo(n - 2).'
+loi_giai: |
+  int fibo(int n) {
+       if (n < 2)
+           return n;
+       return fibo(n - 1) + fibo(n - 2);
+   }
+giai_thich: |
+  Hai điểm dừng fibo(0) = 0 và fibo(1) = 1 gộp thành n < 2 thì return n. Các số sau bằng tổng hai số đứng trước, hàm gọi lại chính nó hai lần.
+gioi_han_ms: 3000
+test:
+- {vao: '10', ra: '55'}
+- {vao: '5', ra: '5'}
+- {vao: '0', ra: '0', an: true, bien: n = 0}
+- {vao: '1', ra: '1', an: true, bien: n = 1}
+- {vao: '2', ra: '1'}
+- {vao: '25', ra: '75025', an: true, bien: n lớn nhất}
