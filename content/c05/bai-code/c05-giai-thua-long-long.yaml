@@ -1,0 +1,45 @@
+id: "c05-giai-thua-long-long"
+loai: "ham"
+nhom: "luyen-tap"
+tieu_de: "Tính n! bằng long long"
+muc: "5.2"
+the: "c05-for-giai-thua"
+do_kho: 1
+nguon: { loai: "moi" }
+de: |-
+  Viết hàm `long long giaiThua(int n)` trả về n! = 1 × 2 × ... × n, với 0 <= n <= 20. Quy ước 0! = 1.
+
+  Ví dụ: `giaiThua(5)` là 120. Vì 20! lớn hơn giới hạn của `int`, hàm trả về kiểu **long long**.
+chuong_trinh: |-
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int n;
+      scanf("%d", &n);
+      printf("%lld\n", giaiThua(n));
+      return 0;
+  }
+khung: |-
+  long long giaiThua(int n) {
+      long long gt = 1;
+      // Viết code ở đây
+      return gt;
+  }
+goi_y:
+  - "Biến gt bắt đầu bằng 1 (phép nhân dồn, không phải 0)."
+  - "Vòng for i từ 1 đến n, mỗi vòng `gt *= i`. Với n = 0 vòng for không chạy, gt vẫn là 1 đúng như quy ước."
+loi_giai: |-
+  long long giaiThua(int n) {
+      long long gt = 1;
+      for (int i = 1; i <= n; i++)
+          gt *= i;
+      return gt;
+  }
+giai_thich: "gt bắt đầu bằng 1; vòng for nhân gt với 1, 2, ..., n. Khi n = 0, vòng for không chạy và kết quả 1 đúng với 0! = 1. Dùng long long vì 20! vượt quá int."
+test:
+  - { vao: "5", ra: "120" }
+  - { vao: "10", ra: "3628800" }
+  - { vao: "0", ra: "1", an: true, bien: "n = 0" }
+  - { vao: "1", ra: "1", an: true, bien: "n = 1" }
+  - { vao: "12", ra: "479001600", an: true, bien: "n lớn nhất mà int còn chứa được" }
+  - { vao: "20", ra: "2432902008176640000", an: true, bien: "n lớn nhất (20! cần long long)" }

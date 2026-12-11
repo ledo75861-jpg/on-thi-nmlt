@@ -1,0 +1,56 @@
+id: "c05-tt-day-tang-dai-nhat"
+loai: "ham"
+nhom: "thi-thu"
+tieu_de: "Độ dài dãy tăng liên tiếp dài nhất"
+muc: "5.4"
+the: "c05-tim-max"
+do_kho: 3
+nguon: { loai: "de-cu", chi_tiet: "Dạng đề HK182, câu 17 và câu 23 (xử lý mảng bằng vòng lặp)" }
+de: |-
+  Viết hàm `int tangDaiNhat(int a[], int n)` trả về độ dài của **đoạn con liên tiếp tăng ngặt** dài nhất trong mảng a (n phần tử). Đoạn con tăng ngặt là đoạn mà mỗi phần tử lớn hơn phần tử đứng ngay trước nó. Mảng rỗng (n = 0) thì trả về 0; mảng có một phần tử thì trả về 1.
+
+  Ví dụ: a = {1, 2, 2, 3, 4, 5, 1} có đoạn 2, 3, 4, 5 dài 4 nên trả về 4.
+chuong_trinh: |-
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int n, i;
+      int a[100];
+      scanf("%d", &n);
+      for (i = 0; i < n; i++)
+          scanf("%d", &a[i]);
+      printf("%d\n", tangDaiNhat(a, n));
+      return 0;
+  }
+khung: |-
+  int tangDaiNhat(int a[], int n) {
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+  - "Xử lý n = 0 trước: trả về 0. Dùng hai biến: `hienTai` (độ dài đoạn tăng đang xét) và `max` (dài nhất đã thấy), cùng bắt đầu bằng 1."
+  - "Duyệt i từ 1 đến n - 1. Nếu `a[i] > a[i - 1]` thì tăng hienTai; ngược lại đặt hienTai về 1. Sau mỗi vòng, cập nhật max nếu hienTai lớn hơn."
+loi_giai: |-
+  int tangDaiNhat(int a[], int n) {
+      int hienTai = 1, max = 1;
+      if (n == 0)
+          return 0;
+      for (int i = 1; i < n; i++) {
+          if (a[i] > a[i - 1])
+              hienTai++;
+          else
+              hienTai = 1;
+          if (hienTai > max)
+              max = hienTai;
+      }
+      return max;
+  }
+giai_thich: "hienTai đếm độ dài đoạn tăng kết thúc ở phần tử i; khi gãy (a[i] không lớn hơn a[i - 1]) thì bắt đầu đoạn mới có độ dài 1. max ghi nhận giá trị lớn nhất của hienTai. Phải xét riêng n = 0 để không đọc a[0]."
+test:
+  - { vao: "7\n1 2 2 3 4 5 1", ra: "4" }
+  - { vao: "5\n5 4 3 2 1", ra: "1" }
+  - { vao: "0", ra: "0", an: true, bien: "n = 0 (mảng rỗng)" }
+  - { vao: "1\n-8", ra: "1", an: true, bien: "n = 1" }
+  - { vao: "4\n1 2 3 4", ra: "4", an: true, bien: "cả mảng là một đoạn tăng" }
+  - { vao: "4\n3 3 3 3", ra: "1", an: true, bien: "mọi số bằng nhau (không tăng ngặt)" }
+  - { vao: "6\n-5 -3 -1 -1 0 7", ra: "3", an: true, bien: "số âm, đoạn tăng ở cuối" }

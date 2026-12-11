@@ -1,0 +1,48 @@
+id: "c05-dao-so"
+loai: "ham"
+nhom: "luyen-tap"
+tieu_de: "Đảo ngược các chữ số của một số"
+muc: "5.1"
+the: "c05-while-tach-chu-so"
+do_kho: 2
+nguon: { loai: "moi" }
+de: |-
+  Viết hàm `int daoSo(int n)` trả về số có các chữ số của n viết theo thứ tự ngược lại, với n là số nguyên không âm và n <= 99999999.
+
+  Ví dụ: `daoSo(1234)` là 4321; `daoSo(1200)` là 21 (số 0 đứng đầu bị bỏ); `daoSo(0)` là 0.
+chuong_trinh: |-
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int n;
+      scanf("%d", &n);
+      printf("%d\n", daoSo(n));
+      return 0;
+  }
+khung: |-
+  int daoSo(int n) {
+      int r = 0;
+      // Viết code ở đây
+      return r;
+  }
+goi_y:
+  - "Mỗi vòng lấy chữ số cuối của n bằng `n % 10`."
+  - "Nối chữ số đó vào cuối r: `r = r * 10 + n % 10;` rồi bỏ chữ số cuối của n: `n = n / 10;`. Lặp trong khi n > 0."
+loi_giai: |-
+  int daoSo(int n) {
+      int r = 0;
+      while (n > 0) {
+          r = r * 10 + n % 10;
+          n = n / 10;
+      }
+      return r;
+  }
+giai_thich: "r nhân 10 để dời các chữ số đã có sang trái một hàng rồi cộng chữ số cuối của n. Vòng lặp dừng khi n = 0, nên n = 0 cho r = 0 và các chữ số 0 ở cuối n biến thành số 0 đứng đầu r (bị bỏ)."
+test:
+  - { vao: "1234", ra: "4321" }
+  - { vao: "1200", ra: "21" }
+  - { vao: "0", ra: "0", an: true, bien: "n = 0" }
+  - { vao: "5", ra: "5", an: true, bien: "một chữ số" }
+  - { vao: "100", ra: "1", an: true, bien: "nhiều chữ số 0 ở cuối" }
+  - { vao: "12321", ra: "12321", an: true, bien: "số đối xứng" }
+  - { vao: "99999999", ra: "99999999", an: true, bien: "n lớn nhất" }

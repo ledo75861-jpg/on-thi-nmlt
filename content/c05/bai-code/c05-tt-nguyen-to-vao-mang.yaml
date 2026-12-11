@@ -1,0 +1,68 @@
+id: "c05-tt-nguyen-to-vao-mang"
+loai: "chuong-trinh"
+nhom: "thi-thu"
+tieu_de: "Lưu các số nguyên tố không vượt quá N vào mảng"
+muc: "5.4"
+the: "c05-nguyen-to-co-break"
+do_kho: 2
+nguon: { loai: "moi" }
+de: |-
+  Nhập số nguyên N (N <= 500). Tìm tất cả các số nguyên tố từ 1 đến N, lưu vào một mảng theo thứ tự tăng dần. Số nguyên tố là số lớn hơn 1 chỉ chia hết cho 1 và chính nó.
+
+  In ra: dòng 1 là số lượng số nguyên tố; dòng 2 là tổng của chúng; dòng 3 là các số nguyên tố, cách nhau một dấu cách (không in dòng 3 nếu không có số nào).
+
+  Ví dụ: N = 10 cho 4, 17 và 2 3 5 7.
+khung: |-
+  #include <stdio.h>
+  int main() {
+      int n;
+      int a[500];
+      int dem = 0;
+      scanf("%d", &n);
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+  - "Hai vòng for lồng nhau: vòng ngoài thử từng số k từ 2 đến N; vòng trong thử các ước i từ 2 đến k - 1."
+  - "Dùng biến cờ: đặt `nt = 1` trước vòng trong (mỗi số k phải đặt lại), gặp `k % i == 0` thì `nt = 0` và break. Sau vòng trong, nếu `nt == 1` thì lưu k vào mảng."
+loi_giai: |-
+  #include <stdio.h>
+  int main() {
+      int n;
+      int a[500];
+      int dem = 0, tong = 0, i, k, nt;
+      scanf("%d", &n);
+      for (k = 2; k <= n; k++) {
+          nt = 1;
+          for (i = 2; i < k; i++) {
+              if (k % i == 0) {
+                  nt = 0;
+                  break;
+              }
+          }
+          if (nt == 1) {
+              a[dem] = k;
+              dem++;
+          }
+      }
+      for (i = 0; i < dem; i++)
+          tong += a[i];
+      printf("%d\n%d\n", dem, tong);
+      for (i = 0; i < dem; i++) {
+          if (i > 0)
+              printf(" ");
+          printf("%d", a[i]);
+      }
+      if (dem > 0)
+          printf("\n");
+      return 0;
+  }
+giai_thich: "Vòng ngoài thử từng k từ 2 đến N. Với mỗi k, biến cờ nt được đặt lại bằng 1; gặp một ước thì hạ cờ và break. Các k còn cờ bằng 1 được lưu vào mảng. Sau đó cộng và in mảng."
+test:
+  - { vao: "10", ra: "4\n17\n2 3 5 7" }
+  - { vao: "30", ra: "10\n129\n2 3 5 7 11 13 17 19 23 29" }
+  - { vao: "0", ra: "0\n0", an: true, bien: "N = 0" }
+  - { vao: "1", ra: "0\n0", an: true, bien: "N = 1" }
+  - { vao: "2", ra: "1\n2\n2", an: true, bien: "N = 2 (chỉ có số 2)" }
+  - { vao: "-5", ra: "0\n0", an: true, bien: "N âm" }
+  - { vao: "500", ra: "95\n21536\n2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97 101 103 107 109 113 127 131 137 139 149 151 157 163 167 173 179 181 191 193 197 199 211 223 227 229 233 239 241 251 257 263 269 271 277 281 283 293 307 311 313 317 331 337 347 349 353 359 367 373 379 383 389 397 401 409 419 421 431 433 439 443 449 457 461 463 467 479 487 491 499", an: true, bien: "N lớn nhất" }

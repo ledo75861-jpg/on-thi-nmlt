@@ -1,0 +1,50 @@
+id: "c05-so-nguyen-to"
+loai: "ham"
+nhom: "luyen-tap"
+tieu_de: "Kiểm tra số nguyên tố"
+muc: "5.4"
+the: "c05-nguyen-to-co-break"
+do_kho: 2
+nguon: { loai: "moi" }
+de: |-
+  Viết hàm `int laNguyenTo(int n)` trả về 1 nếu n là số nguyên tố, ngược lại trả về 0.
+
+  Số nguyên tố là số nguyên lớn hơn 1 và chỉ chia hết cho 1 và chính nó. Do đó 0, 1 và mọi số âm **không** phải số nguyên tố.
+
+  Ví dụ: `laNguyenTo(7)` là 1; `laNguyenTo(15)` là 0.
+chuong_trinh: |-
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int n;
+      scanf("%d", &n);
+      printf("%d\n", laNguyenTo(n));
+      return 0;
+  }
+khung: |-
+  int laNguyenTo(int n) {
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+  - "Xét riêng trước: nếu `n < 2` thì trả về 0."
+  - "Dùng vòng for i từ 2 tới n - 1; gặp `n % i == 0` thì n không là số nguyên tố, trả về 0 ngay. Hết vòng lặp mà không gặp ước nào thì trả về 1."
+loi_giai: |-
+  int laNguyenTo(int n) {
+      if (n < 2)
+          return 0;
+      for (int i = 2; i < n; i++)
+          if (n % i == 0)
+              return 0;
+      return 1;
+  }
+giai_thich: "Số nhỏ hơn 2 không phải số nguyên tố nên xử lý trước. Với n >= 2, chỉ cần có một ước i trong khoảng 2 đến n - 1 là kết luận không phải số nguyên tố và trả về luôn. Qua hết vòng lặp mà không có ước thì là số nguyên tố."
+test:
+  - { vao: "7", ra: "1" }
+  - { vao: "15", ra: "0" }
+  - { vao: "0", ra: "0", an: true, bien: "n = 0" }
+  - { vao: "1", ra: "0", an: true, bien: "n = 1" }
+  - { vao: "2", ra: "1", an: true, bien: "số nguyên tố nhỏ nhất" }
+  - { vao: "-7", ra: "0", an: true, bien: "số âm" }
+  - { vao: "97", ra: "1", an: true, bien: "số nguyên tố lớn" }
+  - { vao: "100", ra: "0", an: true, bien: "hợp số chẵn" }

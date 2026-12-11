@@ -1,28 +1,26 @@
-# ---------- TRẮC NGHIỆM ----------
-- id: c05-tn-while-do-while
-  loai: trac-nghiem
-  the: c05-while-do-while-hinh
+- id: "c05-tn-while-do-while"
+  loai: "trac-nghiem"
+  the: "c05-while-do-while-hinh"
   muc: "5.3"
   do_kho: 1
-  nguon: { loai: quiz, chi_tiet: "Quiz 4, câu 1" }
-  de: Phát biểu nào sau đây về while và do-while là đúng?
-  dap_an: Thân vòng do-while luôn chạy ít nhất một lần
+  nguon: { loai: "quiz", chi_tiet: "Quiz 4, câu 1" }
+  de: "Phát biểu nào sau đây về while và do-while là đúng?"
+  dap_an: "Thân vòng do-while luôn chạy ít nhất một lần"
   sai:
-    - chon: Thân vòng while luôn chạy ít nhất một lần
-      vi_sao: Sai, while kiểm tra điều kiện trước, nên điều kiện sai ngay từ đầu thì thân chạy 0 lần.
-    - chon: Hai vòng lặp này giống nhau hoàn toàn mọi lúc
-      vi_sao: Chúng chỉ giống nhau khi điều kiện đúng ngay từ đầu; khi điều kiện sai ngay, while chạy 0 lần còn do-while chạy 1 lần.
-    - chon: Điều kiện sai ngay từ đầu thì cả hai bỏ qua thân
-      vi_sao: Chỉ while bỏ qua thân; do-while chạy thân một lần rồi mới kiểm tra điều kiện.
-  giai_thich: do-while chạy thân trước rồi mới kiểm tra điều kiện, nên thân luôn chạy ít nhất 1 lần.
-
-- id: c05-tn-do-while-mot-lan
-  loai: trac-nghiem
-  the: c05-do-while-chay-1-lan
+    - chon: "Thân vòng while luôn chạy ít nhất một lần"
+      vi_sao: "Sai, while kiểm tra điều kiện trước, nên điều kiện sai ngay từ đầu thì thân chạy 0 lần."
+    - chon: "Hai vòng lặp này giống nhau hoàn toàn mọi lúc"
+      vi_sao: "Chúng chỉ giống nhau khi điều kiện đúng ngay từ đầu; khi điều kiện sai ngay, while chạy 0 lần còn do-while chạy 1 lần."
+    - chon: "Điều kiện sai ngay từ đầu thì cả hai bỏ qua thân"
+      vi_sao: "Chỉ while bỏ qua thân; do-while chạy thân một lần rồi mới kiểm tra điều kiện."
+  giai_thich: "do-while chạy thân trước rồi mới kiểm tra điều kiện, nên thân luôn chạy ít nhất 1 lần."
+- id: "c05-tn-do-while-mot-lan"
+  loai: "trac-nghiem"
+  the: "c05-do-while-chay-1-lan"
   muc: "5.3"
   do_kho: 1
-  nguon: { loai: moi }
-  de: Chương trình in ra gì?
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
   code: |
     #include <stdio.h>
     int main() {
@@ -37,25 +35,24 @@
   dap_an: "{{b}}"
   sai:
     - chon: "0"
-      vi_sao: Đây là kết quả nếu là vòng while; nhưng do-while chạy thân một lần trước khi kiểm tra điều kiện.
+      vi_sao: "Đây là kết quả nếu là vòng while; nhưng do-while chạy thân một lần trước khi kiểm tra điều kiện."
     - chon: "{{b2}}"
-      vi_sao: Thân chỉ chạy một lần chứ không phải hai; sau lần đó i = 2, và 2 > {{c}} là sai nên dừng.
+      vi_sao: "Thân chỉ chạy một lần chứ không phải hai; sau lần đó i = 2, và 2 > {{c}} là sai nên dừng."
     - chon: "2"
-      vi_sao: 2 là giá trị cuối của i, nhưng chương trình in s.
+      vi_sao: "2 là giá trị cuối của i, nhưng chương trình in s."
   giai_thich: |
     do-while chạy thân trước. Thân làm s thành {{b}} và i thành 2. Sau đó mới kiểm tra: 2 > {{c}} là sai nên dừng. Thân chạy đúng 1 lần, nên s = {{b}}.
   bien_the:
     - { b: 5, c: 4, b2: 10 }
     - { b: 3, c: 2, b2: 6 }
     - { b: 7, c: 6, b2: 14 }
-
-- id: c05-tn-dem-lan-for
-  loai: trac-nghiem
-  the: c05-for-cu-phap
+- id: "c05-tn-dem-lan-for"
+  loai: "trac-nghiem"
+  the: "c05-for-cu-phap"
   muc: "5.2"
   do_kho: 2
-  nguon: { loai: quiz, chi_tiet: "Quiz 4, câu 4 (for với bước nhảy 3)" }
-  de: Câu lệnh dem++ được thực hiện bao nhiêu lần?
+  nguon: { loai: "quiz", chi_tiet: "Quiz 4, câu 4 (for với bước nhảy 3)" }
+  de: "Câu lệnh dem++ được thực hiện bao nhiêu lần?"
   code: |
     #include <stdio.h>
     int main() {
@@ -68,25 +65,24 @@
   dap_an: "{{d}}"
   sai:
     - chon: "{{d1}}"
-      vi_sao: Đếm thiếu một lần. Giá trị đầu i = {{a}} cũng là một lần chạy, nên phải cộng thêm 1.
+      vi_sao: "Đếm thiếu một lần. Giá trị đầu i = {{a}} cũng là một lần chạy, nên phải cộng thêm 1."
     - chon: "{{d2}}"
-      vi_sao: Đếm thừa một lần. Giá trị i kế tiếp đã vượt {{b}} nên thân không chạy thêm.
+      vi_sao: "Đếm thừa một lần. Giá trị i kế tiếp đã vượt {{b}} nên thân không chạy thêm."
     - chon: "{{h}}"
-      vi_sao: Đây là {{b}} - {{a}}, tức khoảng cách, không phải số lần; i tăng mỗi lần {{c}} chứ không phải 1.
+      vi_sao: "Đây là {{b}} - {{a}}, tức khoảng cách, không phải số lần; i tăng mỗi lần {{c}} chứ không phải 1."
   giai_thich: |
     i nhận các giá trị {{a}}, {{a}} + {{c}}, {{a}} + 2×{{c}}, ... và thân chỉ chạy khi i <= {{b}}. Từ {{a}} đến {{b}} có thể "bước" {{q}} lần (lấy ({{b}} - {{a}}) chia {{c}}, bỏ phần lẻ), cộng với giá trị đầu tiên là {{q}} + 1 = {{d}} lần.
   bien_the:
     - { a: 2, b: 14, c: 3, q: 4, d: 5, d1: 4, d2: 6, h: 12 }
     - { a: 1, b: 19, c: 6, q: 3, d: 4, d1: 3, d2: 5, h: 18 }
     - { a: 4, b: 22, c: 3, q: 6, d: 7, d1: 6, d2: 8, h: 18 }
-
-- id: c05-tn-thieu-ngoac
-  loai: trac-nghiem
-  the: c05-bay-thieu-ngoac
+- id: "c05-tn-thieu-ngoac"
+  loai: "trac-nghiem"
+  the: "c05-bay-thieu-ngoac"
   muc: "5.4"
   do_kho: 3
-  nguon: { loai: quiz, chi_tiet: "Quiz 4, câu 6 (n++ ngoài vòng for)" }
-  de: Chương trình in ra gì?
+  nguon: { loai: "quiz", chi_tiet: "Quiz 4, câu 6 (n++ ngoài vòng for)" }
+  de: "Chương trình in ra gì?"
   code: |
     #include <stdio.h>
     int main() {
@@ -111,14 +107,13 @@
     - { n0: 0, a: 2, b: 2, n1: 1, ab: 4, dem: 3, ao: 2 }
     - { n0: 2, a: 3, b: 4, n1: 3, ab: 14, dem: 11, ao: 5 }
     - { n0: 5, a: 4, b: 3, n1: 6, ab: 17, dem: 11, ao: 9 }
-
-- id: c05-tn-gan-trong-dieu-kien
-  loai: trac-nghiem
-  the: c05-bay-gan-dieu-kien
+- id: "c05-tn-gan-trong-dieu-kien"
+  loai: "trac-nghiem"
+  the: "c05-bay-gan-dieu-kien"
   muc: "5.1"
   do_kho: 2
-  nguon: { loai: quiz, chi_tiet: "Quiz 4, câu 2 (while (k = 1)); thêm break để chương trình dừng được" }
-  de: Chương trình in ra gì?
+  nguon: { loai: "quiz", chi_tiet: "Quiz 4, câu 2 (while (k = 1)); thêm break để chương trình dừng được" }
+  de: "Chương trình in ra gì?"
   code: |
     #include <stdio.h>
     int main() {
@@ -133,25 +128,24 @@
   dap_an: "{{L}}"
   sai:
     - chon: "0"
-      vi_sao: Nhầm `k = {{v}}` là phép so sánh. Thực ra đó là phép gán, giá trị {{v}} khác 0 nên điều kiện đúng.
+      vi_sao: "Nhầm `k = {{v}}` là phép so sánh. Thực ra đó là phép gán, giá trị {{v}} khác 0 nên điều kiện đúng."
     - chon: "1"
-      vi_sao: Điều kiện đúng ở mọi vòng (k luôn được gán lại thành {{v}}), nên vòng lặp không dừng sau một lần.
+      vi_sao: "Điều kiện đúng ở mọi vòng (k luôn được gán lại thành {{v}}), nên vòng lặp không dừng sau một lần."
     - chon: "{{L1}}"
-      vi_sao: Đếm thừa một lần; break chạy ngay khi dem bằng {{L}}, trước khi vòng lặp thêm một lần nữa.
+      vi_sao: "Đếm thừa một lần; break chạy ngay khi dem bằng {{L}}, trước khi vòng lặp thêm một lần nữa."
   giai_thich: |
     `k = {{v}}` là phép gán, và giá trị của nó là {{v}}. Vì {{v}} khác 0 nên điều kiện luôn đúng, vòng lặp chỉ dừng nhờ lệnh break khi dem = {{L}}. Vậy in ra {{L}}.
   bien_the:
     - { k0: 0, v: 1, L: 3, L1: 4 }
     - { k0: 2, v: 7, L: 5, L1: 6 }
     - { k0: 9, v: 3, L: 4, L1: 5 }
-
-- id: c05-tn-break-continue
-  loai: trac-nghiem
-  the: c05-do-tay-break-continue
+- id: "c05-tn-break-continue"
+  loai: "trac-nghiem"
+  the: "c05-do-tay-break-continue"
   muc: "5.4"
   do_kho: 3
-  nguon: { loai: quiz, chi_tiet: "Quiz 4, câu 7 (cùng dạng đề HK171, câu 12-13)" }
-  de: Chương trình in ra gì?
+  nguon: { loai: "quiz", chi_tiet: "Quiz 4, câu 7 (cùng dạng đề HK171, câu 12-13)" }
+  de: "Chương trình in ra gì?"
   code: |
     #include <stdio.h>
     int main() {
@@ -166,26 +160,24 @@
   dap_an: "{{r}}"
   sai:
     - chon: "{{r1}}"
-      vi_sao: Đếm thiếu một vòng. Sau khi b đạt ngưỡng, vòng for còn làm a++ rồi mới kiểm tra và break.
+      vi_sao: "Đếm thiếu một vòng. Sau khi b đạt ngưỡng, vòng for còn làm a++ rồi mới kiểm tra và break."
     - chon: "{{r2}}"
-      vi_sao: Đếm thừa một vòng. break chạy ngay khi b đạt ngưỡng nên a không tăng thêm nữa.
+      vi_sao: "Đếm thừa một vòng. break chạy ngay khi b đạt ngưỡng nên a không tăng thêm nữa."
     - chon: "101"
-      vi_sao: Đáp án này chỉ đúng nếu break không bao giờ chạy. Nhưng b tăng 3 mỗi vòng nên sớm đạt ngưỡng.
+      vi_sao: "Đáp án này chỉ đúng nếu break không bao giờ chạy. Nhưng b tăng 3 mỗi vòng nên sớm đạt ngưỡng."
   giai_thich: |
     b = {{b0}} chia 3 dư 1; cộng 3 thì vẫn dư 1, nên mỗi vòng b tăng 3 cho đến khi b >= {{lim}}. Sau đó vòng for làm a++ và lần kiểm tra tiếp theo gặp break. Kết quả a = {{r}}.
   bien_the:
     - { b0: 1, lim: 10, r: 4, r1: 3, r2: 5 }
     - { b0: 4, lim: 10, r: 3, r1: 2, r2: 4 }
     - { b0: 1, lim: 16, r: 6, r1: 5, r2: 7 }
-
-# ---------- ĐIỀN KẾT QUẢ ----------
-- id: c05-dien-tong-nhan
-  loai: dien
-  the: c05-code-tong-while
+- id: "c05-dien-tong-nhan"
+  loai: "dien"
+  the: "c05-code-tong-while"
   muc: "5.2"
   do_kho: 2
-  nguon: { loai: de-cu, chi_tiet: "Đề HK171, câu 1 và 2 (gộp: in cả s và j)" }
-  de: Chương trình in ra hai số cách nhau một dấu cách. Điền kết quả.
+  nguon: { loai: "de-cu", chi_tiet: "Đề HK171, câu 1 và 2 (gộp: in cả s và j)" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách. Điền kết quả."
   code: |
     #include <stdio.h>
     int main() {
@@ -204,14 +196,13 @@
     - { n: 4, k: 3, s: 40, j: 81 }
     - { n: 3, k: 4, s: 21, j: 64 }
     - { n: 5, k: 2, s: 31, j: 32 }
-
-- id: c05-dien-cham-phay-sau-for
-  loai: dien
-  the: c05-bay-cham-phay
+- id: "c05-dien-cham-phay-sau-for"
+  loai: "dien"
+  the: "c05-bay-cham-phay"
   muc: "5.2"
   do_kho: 2
-  nguon: { loai: moi }
-  de: Chương trình in ra hai số cách nhau một dấu cách (i rồi dem). Điền kết quả.
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (i rồi dem). Điền kết quả."
   code: |
     #include <stdio.h>
     int main() {
@@ -228,14 +219,13 @@
     - { a: 0, n: 5, b: 1, i: 5 }
     - { a: 1, n: 10, b: 3, i: 10 }
     - { a: 2, n: 15, b: 4, i: 18 }
-
-- id: c05-dien-hai-bien
-  loai: dien
-  the: c05-for-hai-bien
+- id: "c05-dien-hai-bien"
+  loai: "dien"
+  the: "c05-for-hai-bien"
   muc: "5.2"
   do_kho: 2
-  nguon: { loai: moi }
-  de: Chương trình in ra hai số cách nhau một dấu cách (tong rồi i). Điền kết quả.
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (tong rồi i). Điền kết quả."
   code: |
     #include <stdio.h>
     int main() {
@@ -252,14 +242,13 @@
     - { k0: 10, tong: 70, i: 5 }
     - { k0: 8, tong: 34, i: 4 }
     - { k0: 12, tong: 125, i: 6 }
-
-- id: c05-dien-hai-vong-long-nhau
-  loai: dien
-  the: c05-bay-nho-hon-bang
+- id: "c05-dien-hai-vong-long-nhau"
+  loai: "dien"
+  the: "c05-bay-nho-hon-bang"
   muc: "5.4"
   do_kho: 2
-  nguon: { loai: quiz, chi_tiet: "Quiz 4, câu 5 (vòng for lồng nhau, j < 20)" }
-  de: Chương trình in ra số lần câu lệnh dem++ được thực hiện. Điền kết quả.
+  nguon: { loai: "quiz", chi_tiet: "Quiz 4, câu 5 (vòng for lồng nhau, j < 20)" }
+  de: "Chương trình in ra số lần câu lệnh dem++ được thực hiện. Điền kết quả."
   code: |
     #include <stdio.h>
     int main() {
@@ -277,3 +266,2190 @@
     - { a: 14, b: 4, s: 2, e: 20, vn: 6, vt: 19, dem: 114 }
     - { a: 15, b: 3, s: 3, e: 10, vn: 5, vt: 9, dem: 45 }
     - { a: 20, b: 5, s: 5, e: 8, vn: 4, vt: 7, dem: 28 }
+- id: "c05-tn-in-truoc-sau-tang"
+  loai: "trac-nghiem"
+  the: "c05-bay-tang-truoc-khi-in"
+  muc: "5.1"
+  do_kho: 1
+  nguon: { loai: "quiz", chi_tiet: "Quiz 4, câu 3 (num++ rồi mới printf)" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int num = 0;
+        while (num <= {{L}}) {
+            num++;
+            printf("%d ", num);
+        }
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Nhầm thứ tự. Đây là kết quả nếu printf nằm trước num++; nhưng ở đây num++ chạy trước printf nên số in ra đã được tăng."
+    - chon: "{{w2}}"
+      vi_sao: "Đếm thiếu một số. Khi num = {{L}} điều kiện num <= {{L}} vẫn đúng, nên vẫn tăng num lên {{L1}} rồi in {{L1}}."
+    - chon: "{{w3}}"
+      vi_sao: "Đếm thừa một số. Sau khi in {{L1}}, num = {{L1}} làm điều kiện sai nên vòng lặp dừng ngay."
+  giai_thich: "Mỗi vòng num tăng 1 trước rồi mới được in. Điều kiện num <= {{L}} còn đúng khi num = {{L}}, nên vòng cuối in {{L1}}. Kết quả: {{out}}."
+  bien_the:
+    - { L: 2, out: "1 2 3", L1: 3, w1: "0 1 2", w2: "1 2", w3: "1 2 3 4" }
+    - { L: 3, out: "1 2 3 4", L1: 4, w1: "0 1 2 3", w2: "1 2 3", w3: "1 2 3 4 5" }
+    - { L: 4, out: "1 2 3 4 5", L1: 5, w1: "0 1 2 3 4", w2: "1 2 3 4", w3: "1 2 3 4 5 6" }
+- id: "c05-tn-for-khong-chay"
+  loai: "trac-nghiem"
+  the: "c05-for-cu-phap"
+  muc: "5.2"
+  do_kho: 1
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì? (hai số là dem rồi i)"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i, dem = 0;
+        for (i = {{a}}; i < {{b}}; i++)
+            dem++;
+        printf("%d %d", dem, i);
+        return 0;
+    }
+  dap_an: "0 {{a}}"
+  sai:
+    - chon: "1 {{a1}}"
+      vi_sao: "Nhầm vòng for luôn chạy ít nhất một lần. Đó là do-while; for kiểm tra điều kiện trước nên điều kiện sai ngay thì thân chạy 0 lần."
+    - chon: "0 {{b}}"
+      vi_sao: "dem = 0 đúng, nhưng i không bao giờ được gán thành {{b}}: i giữ nguyên giá trị khởi tạo {{a}} vì vòng lặp không chạy."
+    - chon: "{{ab}} {{a}}"
+      vi_sao: "Số lần lặp không thể là {{a}} - {{b}}. Điều kiện {{a}} < {{b}} sai ngay từ đầu nên dem vẫn bằng 0."
+  giai_thich: "Lúc đầu i = {{a}}, điều kiện {{a}} < {{b}} sai ngay nên vòng for dừng, thân chạy 0 lần: dem = 0 và i vẫn là {{a}}."
+  bien_the:
+    - { a: 10, b: 5, out: "0 10", ab: 5, a1: 11 }
+    - { a: 8, b: 3, out: "0 8", ab: 5, a1: 9 }
+    - { a: 9, b: 4, out: "0 9", ab: 5, a1: 10 }
+- id: "c05-tn-for-lui-dem"
+  loai: "trac-nghiem"
+  the: "c05-for-lui"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Câu lệnh dem++ được thực hiện bao nhiêu lần?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i, dem = 0;
+        for (i = {{a}}; i >= {{b}}; i -= {{c}})
+            dem++;
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{q}}"
+      vi_sao: "Đếm thiếu một lần. {{q}} là số bước nhảy; còn phải cộng thêm lần chạy đầu tiên (i = {{a}})."
+    - chon: "{{o2}}"
+      vi_sao: "Đếm thừa một lần. Giá trị i kế tiếp đã nhỏ hơn {{b}} nên thân không chạy thêm."
+    - chon: "{{h}}"
+      vi_sao: "Đây là {{a}} - {{b}}, tức khoảng cách, không phải số lần; i giảm mỗi lần {{c}} chứ không phải 1."
+  giai_thich: "i nhận các giá trị {{a}}, {{a}} - {{c}}, ... và thân chỉ chạy khi i >= {{b}}. Khoảng cách {{a}} - {{b}} = {{h}} nên có {{h}} / {{c}} = {{q}} bước nhảy (chia nguyên), cộng với lần đầu là {{out}} lần."
+  bien_the:
+    - { a: 20, b: 4, c: 4, out: "5", q: 4, o2: 6, h: 16 }
+    - { a: 17, b: 2, c: 3, out: "6", q: 5, o2: 7, h: 15 }
+    - { a: 30, b: 6, c: 5, out: "5", q: 4, o2: 6, h: 24 }
+- id: "c05-tn-long-nhau-phu-thuoc"
+  loai: "trac-nghiem"
+  the: "c05-long-nhau-dem-lan"
+  muc: "5.4"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Câu lệnh dem++ được thực hiện bao nhiêu lần?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int dem = 0;
+        for (int i = 1; i <= {{n}}; i++)
+            for (int j = 1; j <= i; j++)
+                dem++;
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{nn}}"
+      vi_sao: "Đây là {{n}} × {{n}}, đúng khi vòng trong luôn chạy {{n}} lần. Ở đây vòng trong chạy i lần, ít hơn."
+    - chon: "{{t1}}"
+      vi_sao: "Đếm thiếu. Đây là kết quả nếu vòng trong là j < i; nhưng điều kiện là j <= i nên vòng trong chạy đủ i lần."
+    - chon: "{{g2}}"
+      vi_sao: "Đếm thừa gấp đôi. Tổng 1 + 2 + ... + {{n}} chỉ bằng một nửa {{n}} × ({{n}} + 1)."
+  giai_thich: "Vòng trong chạy i lần ứng với mỗi i, nên tổng số lần là 1 + 2 + ... + {{n}} = {{out}}."
+  bien_the:
+    - { n: 4, out: "10", nn: 16, t1: 6, g2: 20 }
+    - { n: 5, out: "15", nn: 25, t1: 10, g2: 30 }
+    - { n: 6, out: "21", nn: 36, t1: 15, g2: 42 }
+- id: "c05-tn-hau-to-trong-dieu-kien"
+  loai: "trac-nghiem"
+  the: "c05-bay-hau-to-dieu-kien"
+  muc: "5.1"
+  do_kho: 3
+  nguon: { loai: "de-cu", chi_tiet: "Đề HK242, câu 16 (đổi cận của vòng for ngoài)" }
+  de: "Chương trình in ra gì? (hai số là k rồi b)"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i, b, k = 0;
+        for (i = 1; i <= {{N}}; i++) {
+            b = i % 2;
+            while (b-- >= 0)
+                k++;
+        }
+        printf("%d, %d", k, b);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{pre}}"
+      vi_sao: "Kết quả này xảy ra nếu viết --b (giảm trước rồi mới so sánh). Ở đây là b-- nên so sánh bằng giá trị cũ của b."
+    - chon: "{{k}}, -1"
+      vi_sao: "Số lần k đúng, nhưng b cuối cùng không phải -1: lần kiểm tra cuối (b = -1 sai) vẫn làm b giảm thêm 1, thành -2."
+    - chon: "{{N}}, -2"
+      vi_sao: "Mỗi vòng for chạy while ít nhất 1 lần (b = 0 chạy 1 lần, b = 1 chạy 2 lần), nên k lớn hơn {{N}}."
+  giai_thich: "Mỗi vòng for: b = i % 2. Nếu b = 1, while chạy 2 lần (b = 1 rồi b = 0 đều >= 0); nếu b = 0 thì chạy 1 lần. Lần kiểm tra cuối luôn có b = -1 sai, nhưng b-- vẫn làm b thành -2. Vậy b cuối là -2 và k = {{k}}."
+  bien_the:
+    - { N: 5, out: "8, -2", pre: "3, -1", k: "8" }
+    - { N: 4, out: "6, -2", pre: "2, -1", k: "6" }
+    - { N: 6, out: "9, -2", pre: "3, -1", k: "9" }
+- id: "c05-tn-khong-phai-vo-han"
+  loai: "trac-nghiem"
+  the: "c05-for-bo-trong"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "quiz", chi_tiet: "Quiz 4, câu 8 (slide chương 5, ôn tập 7)" }
+  de: "Câu lệnh nào dưới đây KHÔNG phải vòng lặp vô hạn?"
+  dap_an: "for ( );"
+  sai:
+    - chon: "for ( ; ; );"
+      vi_sao: "Đây là vòng lặp vô hạn: ba phần đều trống, điều kiện trống nghĩa là luôn đúng."
+    - chon: "for (int i = 0; ; i++);"
+      vi_sao: "Đây là vòng lặp vô hạn: phần điều kiện trống nên luôn đúng, i chỉ tăng mãi."
+    - chon: "while (1);"
+      vi_sao: "Đây là vòng lặp vô hạn: điều kiện 1 luôn đúng và không có break."
+  giai_thich: "Vòng for phải có đúng hai dấu chấm phẩy trong ngoặc. for ( ); thiếu hai dấu chấm phẩy nên là lỗi cú pháp, không biên dịch được; nó không phải vòng lặp vô hạn (cũng không chạy được)."
+- id: "c05-tn-tong-chia-het-khong-chia-het"
+  loai: "trac-nghiem"
+  the: "c05-for-loc-chia-het"
+  muc: "5.4"
+  do_kho: 2
+  nguon: { loai: "de-cu", chi_tiet: "Đề HK171, câu 20 (đổi sang trắc nghiệm, đổi số)" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int sum = 0;
+        for (int i = 1; i <= {{n}}; i++)
+            if (i % {{a}} == 0 && i % {{b}} != 0)
+                sum = sum + i;
+        printf("%d", sum);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Quên điều kiện loại trừ. Đây là tổng mọi số chia hết cho {{a}}, kể cả các số cũng chia hết cho {{b}}."
+    - chon: "{{w2}}"
+      vi_sao: "Dùng \"hoặc\" thay vì \"và\". Với ||, số chia hết cho {{a}} hay số không chia hết cho {{b}} đều được cộng, nên tổng quá lớn."
+    - chon: "{{w3}}"
+      vi_sao: "Đây là số lượng các số thỏa điều kiện (cộng 1 mỗi lần), không phải tổng của chúng."
+  giai_thich: "Chỉ cộng các số i chia hết cho {{a}} và không chia hết cho {{b}} (cả hai điều kiện cùng đúng). Tổng các số đó là {{out}}."
+  bien_the:
+    - { n: 50, a: 2, b: 4, out: "338", w1: "650", w2: "1275", w3: "13" }
+    - { n: 30, a: 3, b: 9, out: "111", w1: "165", w2: "465", w3: "7" }
+    - { n: 40, a: 5, b: 10, out: "80", w1: "180", w2: "820", w3: "4" }
+- id: "c05-tn-break-vong-trong"
+  loai: "trac-nghiem"
+  the: "c05-break-continue"
+  muc: "5.4"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int dem = 0;
+        for (int i = 1; i <= {{a}}; i++)
+            for (int j = 1; j <= {{b}}; j++) {
+                if (j == {{k}})
+                    break;
+                dem++;
+            }
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{ab}}"
+      vi_sao: "Đây là {{a}} × {{b}}, đúng nếu break không bao giờ chạy. Nhưng khi j = {{k}} thì break làm vòng trong dừng."
+    - chon: "{{k1}}"
+      vi_sao: "Nhầm break thoát cả hai vòng. break chỉ thoát vòng gần nhất (vòng j); vòng i vẫn tiếp tục {{a}} lần."
+    - chon: "{{ak}}"
+      vi_sao: "Đếm thừa: khi j = {{k}}, break chạy trước dem++, nên giá trị j = {{k}} không được đếm."
+  giai_thich: "Mỗi lần vòng i chạy, vòng j đếm j = 1, ..., {{k1}} (dem++ được {{k1}} lần) rồi gặp j = {{k}} thì break, chỉ thoát vòng j. Vòng i chạy {{a}} lần nên dem = {{a}} × {{k1}} = {{out}}."
+  bien_the:
+    - { a: 4, b: 5, k: 3, out: "8", ab: 20, k1: 2, ak: 12 }
+    - { a: 3, b: 6, k: 4, out: "9", ab: 18, k1: 3, ak: 12 }
+    - { a: 5, b: 4, k: 2, out: "5", ab: 20, k1: 1, ak: 10 }
+- id: "c05-tn-continue-dem"
+  loai: "trac-nghiem"
+  the: "c05-break-continue"
+  muc: "5.4"
+  do_kho: 1
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int dem = 0;
+        for (int i = 1; i <= {{n}}; i++) {
+            if (i % {{k}} == 0)
+                continue;
+            dem++;
+        }
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{bo}}"
+      vi_sao: "Đây là số lượng các số bị bỏ qua (chia hết cho {{k}}); dem đếm các số còn lại."
+    - chon: "{{n}}"
+      vi_sao: "Nhầm continue không có tác dụng. continue bỏ qua dòng dem++ trong vòng đó, nên các số chia hết cho {{k}} không được đếm."
+    - chon: "{{it}}"
+      vi_sao: "Đếm thiếu một số. Trong các số từ 1 đến {{n}}, đúng {{bo}} số chia hết cho {{k}}, không phải {{bo1}}."
+  giai_thich: "Có {{bo}} số từ 1 đến {{n}} chia hết cho {{k}} (chạy continue, không đếm). Còn lại {{n}} - {{bo}} = {{out}} số được đếm."
+  bien_the:
+    - { n: 20, k: 4, out: "15", bo: 5, bo1: 6, it: 14 }
+    - { n: 25, k: 5, out: "20", bo: 5, bo1: 6, it: 19 }
+    - { n: 30, k: 3, out: "20", bo: 10, bo1: 11, it: 19 }
+- id: "c05-tn-giai-thua-khoi-tao-0"
+  loai: "trac-nghiem"
+  the: "c05-for-giai-thua"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int gt = 0;
+        for (int i = 1; i <= {{n}}; i++)
+            gt *= i;
+        printf("%d", gt);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{f}}"
+      vi_sao: "Đây là {{n}}! và chỉ đúng nếu gt bắt đầu bằng 1. Ở đây gt bắt đầu bằng 0 nên mọi phép nhân đều ra 0."
+    - chon: "{{s}}"
+      vi_sao: "Đây là tổng 1 + 2 + ... + {{n}}. Chương trình nhân chứ không cộng."
+    - chon: "{{n}}"
+      vi_sao: "Đây là số lần lặp, còn chương trình in giá trị của gt."
+  giai_thich: "gt bắt đầu bằng 0. Nhân 0 với bất kỳ số nào cũng là 0, nên sau {{n}} vòng gt vẫn là 0. Muốn tính giai thừa thì phải khởi tạo gt = 1."
+  bien_the:
+    - { n: 4, out: "0", f: "24", s: 10 }
+    - { n: 5, out: "0", f: "120", s: 15 }
+    - { n: 6, out: "0", f: "720", s: 21 }
+- id: "c05-tn-tach-chu-so"
+  loai: "trac-nghiem"
+  the: "c05-while-tach-chu-so"
+  muc: "5.1"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int n = {{n}}, s = 0;
+        while (n > 0) {
+            s += n % 10;
+            n = n / 10;
+        }
+        printf("%d", s);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{ld}}"
+      vi_sao: "Đây là chữ số cuối cùng, tức giá trị của vòng đầu tiên. Vòng lặp còn chạy tiếp cho đến khi n = 0."
+    - chon: "{{nd}}"
+      vi_sao: "Đây là số chữ số (số vòng lặp). Chương trình in tổng các chữ số."
+    - chon: "{{t}}"
+      vi_sao: "Đếm thiếu một vòng: bỏ sót chữ số đầu tiên. Vòng lặp chỉ dừng khi n = 0, tức đã xử lý hết mọi chữ số."
+  giai_thich: "Mỗi vòng lấy chữ số cuối (n % 10) cộng vào s, rồi bỏ nó đi (n / 10). Tổng các chữ số của {{n}} là {{out}}."
+  bien_the:
+    - { n: 3507, out: "15", ld: 7, nd: 4, t: 12 }
+    - { n: 8261, out: "17", ld: 1, nd: 4, t: 9 }
+    - { n: 4096, out: "19", ld: 6, nd: 4, t: 15 }
+- id: "c05-tn-dao-so"
+  loai: "trac-nghiem"
+  the: "c05-while-tach-chu-so"
+  muc: "5.1"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int n = {{n}}, r = 0;
+        while (n > 0) {
+            r = r * 10 + n % 10;
+            n = n / 10;
+        }
+        printf("%d", r);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{n}}"
+      vi_sao: "Đây là số ban đầu. Mỗi vòng r được nối thêm chữ số cuối của n nên số bị đảo thứ tự các chữ số."
+    - chon: "{{zero}}"
+      vi_sao: "r là số nguyên nên không giữ số 0 đứng đầu: chữ số 0 ở cuối n trở thành số 0 đứng đầu, bị bỏ đi."
+    - chon: "{{tong}}"
+      vi_sao: "Đây là tổng các chữ số. Chương trình nhân r với 10 mỗi vòng để nối chữ số, chứ không cộng dồn."
+  giai_thich: "Mỗi vòng, r nhân 10 (dời các chữ số đã có sang trái một hàng) rồi cộng chữ số cuối của n. Các chữ số của {{n}} được ghép theo thứ tự ngược, và số 0 ở cuối n biến thành số 0 đứng đầu nên mất đi: kết quả {{out}}."
+  bien_the:
+    - { n: 1230, out: "321", zero: "0321", tong: 6 }
+    - { n: 4500, out: "54", zero: "0054", tong: 9 }
+    - { n: 2060, out: "602", zero: "0602", tong: 8 }
+- id: "c05-tn-fibonacci"
+  loai: "trac-nghiem"
+  the: "c05-fibonacci"
+  muc: "5.4"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int a = 1, b = 1, c;
+        for (int i = 3; i <= {{n}}; i++) {
+            c = a + b;
+            a = b;
+            b = c;
+        }
+        printf("%d", b);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Đếm thiếu một vòng: điều kiện i <= {{n}} cho phép cả i = {{n}} chạy."
+    - chon: "{{w2}}"
+      vi_sao: "Đếm thừa một vòng: i chỉ chạy đến {{n}}, không chạy tới {{n1}}."
+    - chon: "{{w3}}"
+      vi_sao: "Đếm thiếu hai vòng; số vòng lặp là {{n}} - 2 (i = 3 đến {{n}}), không phải {{n}} - 3."
+  giai_thich: "Dãy 1, 1, 2, 3, 5, 8, 13, 21, 34, ... Vòng for chạy {{n}} - 2 lần (i = 3 đến {{n}}), mỗi vòng sinh thêm một số, và b là số mới nhất: số thứ {{n}} là {{out}}."
+  bien_the:
+    - { n: 6, out: "8", n1: 7, w1: "5", w2: "13", w3: "3" }
+    - { n: 8, out: "21", n1: 9, w1: "13", w2: "34", w3: "8" }
+    - { n: 9, out: "34", n1: 10, w1: "21", w2: "55", w3: "13" }
+- id: "c05-tn-dem-uoc"
+  loai: "trac-nghiem"
+  the: "c05-dem-uoc"
+  muc: "5.4"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int n = {{n}}, dem = 0;
+        for (int i = 1; i <= n; i++)
+            if (n % i == 0)
+                dem++;
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Bỏ sót ước là chính n. Điều kiện i <= n cho phép i = n, và n % n == 0 nên n cũng được đếm."
+    - chon: "{{w2}}"
+      vi_sao: "Bỏ sót hai ước 1 và n. Vòng lặp bắt đầu từ i = 1 và chạy tới n, không phải từ 2 tới n - 1."
+    - chon: "{{w3}}"
+      vi_sao: "Đây là số lượng số không phải ước của n (n % i != 0). Chương trình đếm khi n % i == 0."
+  giai_thich: "Mỗi i từ 1 đến {{n}} mà {{n}} chia hết cho i thì dem tăng 1. {{n}} có {{out}} ước."
+  bien_the:
+    - { n: 24, out: "8", w1: "7", w2: "6", w3: "16" }
+    - { n: 28, out: "6", w1: "5", w2: "4", w3: "22" }
+    - { n: 36, out: "9", w1: "8", w2: "7", w3: "27" }
+- id: "c05-tn-do-while-chia-doi"
+  loai: "trac-nghiem"
+  the: "c05-do-while-chay-1-lan"
+  muc: "5.3"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì? (hai số là dem rồi k)"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int k = {{k0}}, dem = 0;
+        do {
+            k = k / 2;
+            dem++;
+        } while (k > {{c}});
+        printf("%d %d", dem, k);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "0 {{k0}}"
+      vi_sao: "Đây là kết quả của vòng while: điều kiện {{kf}} > {{c}} sai nên không chạy. Nhưng do-while chạy thân một lần trước khi kiểm tra."
+    - chon: "1 {{k0}}"
+      vi_sao: "dem = 1 đúng, nhưng k đã bị chia cho 2 một lần (k = k / 2) nên không còn là {{k0}}."
+    - chon: "2 {{kf2}}"
+      vi_sao: "Thân chỉ chạy một lần. Sau lần đó k = {{kf}}, và {{kf}} > {{c}} sai nên vòng lặp dừng."
+  giai_thich: "do-while chạy thân trước: k = {{k0}} / 2 = {{kf}} và dem = 1. Rồi mới kiểm tra {{kf}} > {{c}}: sai nên dừng. Thân chạy đúng 1 lần dù điều kiện sai ngay từ đầu."
+  bien_the:
+    - { k0: 4, c: 9, out: "1 2", kf: 2, kf2: 1 }
+    - { k0: 3, c: 5, out: "1 1", kf: 1, kf2: 0 }
+    - { k0: 6, c: 8, out: "1 3", kf: 3, kf2: 1 }
+- id: "c05-tn-i-sau-vong-for"
+  loai: "trac-nghiem"
+  the: "c05-for-bien-cuc-bo"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i, s = 0;
+        for (i = {{a}}; i <= {{b}}; i += {{c}})
+            s += i;
+        printf("%d", i);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{last}}"
+      vi_sao: "Đây là giá trị cuối cùng mà thân vòng lặp còn chạy. Nhưng sau lần đó i vẫn tăng thêm {{c}} rồi mới kiểm tra điều kiện."
+    - chon: "{{b1}}"
+      vi_sao: "i không nhất thiết dừng ở {{b}} + 1. i tăng {{c}} mỗi lần nên chỉ nhận các giá trị {{a}}, {{a}} + {{c}}, ..."
+    - chon: "{{o2}}"
+      vi_sao: "Đếm thừa một bước nhảy. Giá trị đầu tiên vượt {{b}} làm điều kiện sai, vòng lặp dừng ngay ở giá trị đó."
+  giai_thich: "Khi vòng for dừng, i bằng giá trị đầu tiên làm điều kiện i <= {{b}} sai. i đi {{a}}, {{a}} + {{c}}, ...; giá trị đầu tiên lớn hơn {{b}} là {{out}}."
+  bien_the:
+    - { a: 1, b: 10, c: 3, out: "13", last: 10, b1: 11, o2: 16 }
+    - { a: 2, b: 14, c: 4, out: "18", last: 14, b1: 15, o2: 22 }
+    - { a: 0, b: 9, c: 4, out: "12", last: 8, b1: 10, o2: 16 }
+- id: "c05-tn-bien-trong-for-loi"
+  loai: "trac-nghiem"
+  the: "c05-for-bien-cuc-bo"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình dưới đây cho kết quả nào?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int s = 0;
+        for (int i = 1; i <= {{n}}; i++)
+            s += i;
+        printf("%d", i);
+        return 0;
+    }
+  kiem_tra:
+    kieu: "loi-bien-dich"
+  dap_an: "Lỗi biên dịch"
+  sai:
+    - chon: "{{n1}}"
+      vi_sao: "i = {{n1}} là giá trị i khi vòng for dừng, nhưng chỉ nếu i được khai báo bên ngoài vòng for. Ở đây i khai báo trong ngoặc for nên chương trình không biên dịch được."
+    - chon: "{{n}}"
+      vi_sao: "Đáp án này là giá trị cuối còn chạy, và i cũng không dùng được ngoài vòng for."
+    - chon: "{{s}}"
+      vi_sao: "Đây là giá trị của s, không phải của i; và i không dùng được ngoài vòng for."
+  giai_thich: "Biến i khai báo ngay trong ngoặc for (int i = 1; ...) chỉ tồn tại trong vòng for. Dòng printf nằm ngoài vòng for nên dùng i là lỗi biên dịch. Muốn dùng i sau vòng for thì khai báo i trước vòng for."
+  bien_the:
+    - { n: 3, n1: 4, s: 6 }
+    - { n: 4, n1: 5, s: 10 }
+    - { n: 5, n1: 6, s: 15 }
+- id: "c05-tn-else-if-loai-tru"
+  loai: "trac-nghiem"
+  the: "c05-for-loc-chia-het"
+  muc: "5.4"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int x = 0, y = 0;
+        for (int i = 1; i <= {{n}}; i++) {
+            if (i % {{a}} == 0)
+                x++;
+            else if (i % {{b}} == 0)
+                y++;
+        }
+        printf("%d", y);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Đây là số bội của {{b}} nếu hai điều kiện độc lập (if rời nhau). Có else if nên số chia hết cho cả {{a}} và {{b}} chỉ được đếm vào x."
+    - chon: "{{w2}}"
+      vi_sao: "Đây là giá trị của x (số bội của {{a}}); chương trình in y."
+    - chon: "{{both}}"
+      vi_sao: "Đây là số lượng các số chia hết cho cả {{a}} và {{b}}, những số này chỉ vào nhánh đầu và không được cộng vào y."
+  giai_thich: "else if chỉ xét khi điều kiện đầu sai. y chỉ đếm các số chia hết cho {{b}} mà không chia hết cho {{a}}. Kết quả: {{out}}."
+  bien_the:
+    - { n: 30, a: 3, b: 5, out: "4", w1: "6", w2: "10", both: 2 }
+    - { n: 45, a: 2, b: 3, out: "8", w1: "15", w2: "22", both: 7 }
+    - { n: 50, a: 5, b: 2, out: "20", w1: "25", w2: "10", both: 5 }
+- id: "c05-tn-vong-for-ky-tu"
+  loai: "trac-nghiem"
+  the: "c05-for-cu-phap"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        char c;
+        for (c = '{{x}}'; c <= '{{y}}'; c += {{s}})
+            printf("%c", c);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Thiếu ký tự cuối. Điều kiện là c <= '{{y}}' nên ký tự '{{y}}' cũng được in nếu c đi đúng tới đó."
+    - chon: "{{w2}}"
+      vi_sao: "Vòng lặp bắt đầu từ chính ký tự '{{x}}', không bắt đầu từ ký tự đứng sau nó."
+    - chon: "{{w3}}"
+      vi_sao: "Đây là các mã ASCII của ký tự. Chương trình in bằng %c nên in ra ký tự, không phải số."
+  giai_thich: "Ký tự cũng là số nguyên (mã ASCII), nên c += {{s}} dời c đi {{s}} chữ cái. Chương trình in lần lượt các ký tự từ '{{x}}' đến '{{y}}' cách nhau {{s}} chữ cái: {{out}}."
+  bien_the:
+    - { x: "a", y: "k", s: 2, out: "acegik", w1: "acegi", w2: "bdfhj", w3: "97 99 101 103 105 107" }
+    - { x: "b", y: "j", s: 4, out: "bfj", w1: "bf", w2: "cg", w3: "98 102 106" }
+    - { x: "c", y: "o", s: 3, out: "cfilo", w1: "cfil", w2: "dgjm", w3: "99 102 105 108 111" }
+- id: "c05-tn-printf-tang-i"
+  loai: "trac-nghiem"
+  the: "c05-bay-tang-truoc-khi-in"
+  muc: "5.1"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i;
+        for (i = 0; i < {{n}}; )
+            printf("%d ", {{op}});
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Nhầm giữa i++ và ++i. i++ in giá trị cũ rồi mới tăng, còn ++i tăng trước rồi mới in; hai cách cho dãy số lệch nhau một đơn vị."
+    - chon: "{{w2}}"
+      vi_sao: "Đếm thừa một số. i tăng sau mỗi lần in, và dừng ngay khi i đạt {{n}}."
+    - chon: "{{w3}}"
+      vi_sao: "Đếm thiếu một số. Vòng lặp chạy đủ {{n}} lần vì i tăng ngay trong lệnh printf, mỗi lần một đơn vị."
+  giai_thich: "Phần thay đổi của for để trống, i tăng ngay trong printf. Với {{op}}, giá trị in ra là giá trị {{op}} (cũ nếu i++, mới nếu ++i). Vòng lặp chạy {{n}} lần, in: {{out}}."
+  bien_the:
+    - { n: 4, op: "++i", out: "1 2 3 4", w1: "0 1 2 3", w2: "1 2 3 4 5", w3: "1 2 3" }
+    - { n: 3, op: "i++", out: "0 1 2", w1: "1 2 3", w2: "0 1 2 3", w3: "0 1" }
+    - { n: 5, op: "++i", out: "1 2 3 4 5", w1: "0 1 2 3 4", w2: "1 2 3 4 5 6", w3: "1 2 3 4" }
+- id: "c05-tn-hai-bien-dem"
+  loai: "trac-nghiem"
+  the: "c05-for-hai-bien"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Câu lệnh dem++ được thực hiện bao nhiêu lần?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i, j, dem = 0;
+        for (i = 0, j = {{n}}; i < j; i += 2, j--)
+            dem++;
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{h}}"
+      vi_sao: "Đây là kết quả nếu i và j mỗi vòng đều dịch 1 đơn vị. Ở đây i tăng 2 nên hai biến gặp nhau sớm hơn."
+    - chon: "{{o1}}"
+      vi_sao: "Đếm thừa một vòng. Sau vòng cuối, i đã không còn nhỏ hơn j."
+    - chon: "{{o2}}"
+      vi_sao: "Đếm thiếu một vòng. Giá trị đầu (i = 0) cũng là một lần chạy."
+  giai_thich: "Sau t vòng, i = 2t và j = {{n}} - t. Vòng lặp chạy khi 2t < {{n}} - t, tức t nhỏ hơn {{n}} / 3. Số giá trị t thỏa mãn (bắt đầu từ 0) là {{out}}."
+  bien_the:
+    - { n: 20, out: "7", h: 10, o1: 8, o2: 6 }
+    - { n: 15, out: "5", h: 7, o1: 6, o2: 4 }
+    - { n: 12, out: "4", h: 6, o1: 5, o2: 3 }
+- id: "c05-tn-dieu-kien-ghep"
+  loai: "trac-nghiem"
+  the: "c05-while-chay-0-lan"
+  muc: "5.1"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì? (hai số là i rồi s)"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i = 1, s = 0;
+        while (i <= {{n}} && s < {{lim}}) {
+            s += i;
+            i++;
+        }
+        printf("%d %d", i, s);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Bỏ qua điều kiện s < {{lim}}. Điều kiện ghép bằng && cần cả hai vế đúng, nên s đạt {{lim}} thì vòng lặp dừng."
+    - chon: "{{w2}}"
+      vi_sao: "Đây là giá trị trước vòng cuối cùng. Vòng cuối vẫn chạy (khi đó s còn nhỏ hơn {{lim}}) rồi mới dừng."
+    - chon: "{{w3}}"
+      vi_sao: "Đảo thứ tự hai số. Chương trình in i rồi mới tới s."
+  giai_thich: "Vòng lặp chạy khi cả hai điều kiện đều đúng. s tăng 1, 3, 6, ... và vòng dừng ngay khi s không còn nhỏ hơn {{lim}} (hoặc i vượt {{n}}). Kết quả i, s là: {{out}}."
+  bien_the:
+    - { n: 10, lim: 20, out: "7 21", w1: "11 55", w2: "6 15", w3: "21 7" }
+    - { n: 8, lim: 10, out: "5 10", w1: "9 36", w2: "4 6", w3: "10 5" }
+    - { n: 12, lim: 30, out: "9 36", w1: "13 78", w2: "8 28", w3: "36 9" }
+- id: "c05-tn-nhan-doi"
+  loai: "trac-nghiem"
+  the: "c05-chon-vong-lap"
+  muc: "5.3"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì? (hai số là x rồi dem)"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int x = 1, dem = 0;
+        while (x < {{lim}}) {
+            x *= 2;
+            dem++;
+        }
+        printf("%d %d", x, dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Đây là giá trị trước lần nhân cuối. Vòng lặp còn chạy thêm một lần khi x < {{lim}}, và x lúc dừng đã bằng hoặc vượt {{lim}}."
+    - chon: "{{w2}}"
+      vi_sao: "x chỉ nhận các lũy thừa của 2, nên không thể đúng bằng {{lim}} (trừ khi {{lim}} là lũy thừa của 2) và thường lớn hơn."
+    - chon: "{{w3}}"
+      vi_sao: "dem và x luôn đi cùng nhau: mỗi lần nhân x thì dem tăng 1, nên số lần dem tương ứng với x."
+  giai_thich: "x đi 1, 2, 4, 8, ... mỗi lần nhân 2 và dem tăng 1. Vòng dừng khi x không còn nhỏ hơn {{lim}}. Kết quả: {{out}}."
+  bien_the:
+    - { lim: 100, out: "128 7", w1: "64 6", w2: "100 7", w3: "128 6" }
+    - { lim: 20, out: "32 5", w1: "16 4", w2: "20 5", w3: "32 4" }
+    - { lim: 50, out: "64 6", w1: "32 5", w2: "50 6", w3: "64 5" }
+- id: "c05-tn-ucln-tru"
+  loai: "trac-nghiem"
+  the: "c05-chon-vong-lap"
+  muc: "5.1"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}};
+        while (a != b) {
+            if (a > b)
+                a -= b;
+            else
+                b -= a;
+        }
+        printf("%d", a);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{lcm}}"
+      vi_sao: "Đây là bội chung nhỏ nhất. Chương trình trừ lần lượt cho đến khi hai số bằng nhau và đó là ước chung lớn nhất."
+    - chon: "{{mn}}"
+      vi_sao: "Đây là số nhỏ hơn trong hai số ban đầu; nó chỉ là kết quả khi số nhỏ chia hết số lớn."
+    - chon: "{{st}}"
+      vi_sao: "Đây là số lần trừ (số vòng lặp), không phải giá trị của a."
+  giai_thich: "Mỗi vòng trừ số nhỏ khỏi số lớn cho tới khi hai số bằng nhau. Giá trị cuối cùng là ước chung lớn nhất của {{a}} và {{b}}: {{out}}."
+  bien_the:
+    - { a: 12, b: 18, out: "6", lcm: 36, mn: 12, st: 2 }
+    - { a: 35, b: 14, out: "7", lcm: 70, mn: 14, st: 3 }
+    - { a: 48, b: 36, out: "12", lcm: 144, mn: 36, st: 3 }
+- id: "c05-tn-tang-sau-trong-while"
+  loai: "trac-nghiem"
+  the: "c05-bay-hau-to-dieu-kien"
+  muc: "5.1"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i = 0;
+        while (i++ < {{n}})
+            ;
+        printf("%d", i);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{n}}"
+      vi_sao: "Nhầm giá trị cuối của i. Lần kiểm tra cuối cùng ({{n}} < {{n}} sai) vẫn làm i tăng thêm 1."
+    - chon: "{{n2}}"
+      vi_sao: "Đếm thừa. Ngay sau lần kiểm tra i = {{n}} (sai) vòng lặp dừng, i chỉ tăng thêm đúng 1 lần."
+    - chon: "Chương trình chạy mãi"
+      vi_sao: "i++ trong điều kiện làm i tăng ở mỗi lần kiểm tra, nên i sẽ đạt {{n}} và điều kiện sẽ sai; vòng lặp không vô hạn."
+  giai_thich: "Dấu ; là thân rỗng. Mỗi lần kiểm tra, i++ so sánh giá trị cũ của i với {{n}} rồi tăng i. Lần kiểm tra thứ {{n1}} có i = {{n}} (sai), nhưng i vẫn tăng thành {{n1}}."
+  bien_the:
+    - { n: 5, out: "6", n1: 6, n2: 7 }
+    - { n: 7, out: "8", n1: 8, n2: 9 }
+    - { n: 3, out: "4", n1: 4, n2: 5 }
+- id: "c05-tn-bien-j-khong-dat-lai"
+  loai: "trac-nghiem"
+  the: "c05-long-nhau-dem-lan"
+  muc: "5.4"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Câu lệnh dem++ được thực hiện bao nhiêu lần?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i, j = 1, dem = 0;
+        for (i = 0; i < {{a}}; i++)
+            while (j <= {{b}}) {
+                dem++;
+                j++;
+            }
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{ab}}"
+      vi_sao: "Đây là {{a}} × {{b}}, đúng nếu j được gán lại bằng 1 ở mỗi vòng ngoài. Nhưng j chỉ được gán một lần, trước cả hai vòng."
+    - chon: "{{a}}"
+      vi_sao: "Đây là số lần vòng for ngoài chạy. Câu hỏi là số lần dem++, nằm trong vòng while."
+    - chon: "{{b1}}"
+      vi_sao: "Đếm thừa một lần. j chạy từ 1 tới {{b}} thì dừng khi j = {{b1}}, nên dem++ chạy {{b}} lần."
+  giai_thich: "j chỉ gán bằng 1 một lần, ở đầu chương trình. Vòng ngoài lần đầu cho vòng while chạy j = 1, ..., {{b}} ({{b}} lần) và để j = {{b1}}. Từ lần ngoài thứ hai trở đi, j <= {{b}} đã sai ngay nên while không chạy nữa. Vậy dem = {{out}}."
+  bien_the:
+    - { a: 3, b: 4, out: "4", ab: 12, b1: 5 }
+    - { a: 4, b: 5, out: "5", ab: 20, b1: 6 }
+    - { a: 2, b: 6, out: "6", ab: 12, b1: 7 }
+- id: "c05-dien-giai-thua-i"
+  loai: "dien"
+  the: "c05-for-giai-thua"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (gt rồi i). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i, gt = 1;
+        for (i = 1; i <= {{n}}; i++)
+            gt *= i;
+        printf("%d %d", gt, i);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Vòng for nhân gt với 1, 2, ..., {{n}}, nên gt = {{n}}! = {{f}}. Khi vòng for dừng, i bằng giá trị đầu tiên làm điều kiện sai: i = {{n1}}."
+  bien_the:
+    - { n: 5, out: "120 6", n1: 6, f: "120" }
+    - { n: 4, out: "24 5", n1: 5, f: "24" }
+    - { n: 6, out: "720 7", n1: 7, f: "720" }
+- id: "c05-dien-day-binh-phuong"
+  loai: "dien"
+  the: "c05-for-dem-so-lan"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra các số cách nhau một dấu cách. Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        for (int i = {{a}}; i < {{b}}; i += {{c}})
+            printf("%d ", i * i);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "i nhận các giá trị {{is}} (dừng khi i >= {{b}}), và mỗi vòng in i × i. Kết quả: {{out}}."
+  bien_the:
+    - { a: 2, b: 12, c: 3, out: "4 25 64 121", is: "2, 5, 8, 11" }
+    - { a: 1, b: 10, c: 4, out: "1 25 81", is: "1, 5, 9" }
+    - { a: 3, b: 14, c: 5, out: "9 64 169", is: "3, 8, 13" }
+- id: "c05-dien-tong-chu-so-dem"
+  loai: "dien"
+  the: "c05-while-tach-chu-so"
+  muc: "5.1"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (tong rồi dem). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int n = {{n}}, tong = 0, dem = 0;
+        while (n > 0) {
+            tong += n % 10;
+            n /= 10;
+            dem++;
+        }
+        printf("%d %d", tong, dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Các chữ số lấy ra lần lượt (từ cuối về đầu): {{ds}}. Tổng và số vòng lặp (bằng số chữ số) là: {{out}}."
+  bien_the:
+    - { n: 7305, out: "15 4", ds: "5, 0, 3, 7" }
+    - { n: 918, out: "18 3", ds: "8, 1, 9" }
+    - { n: 60241, out: "13 5", ds: "1, 4, 2, 0, 6" }
+- id: "c05-dien-do-while-n-bang-0"
+  loai: "dien"
+  the: "c05-do-while-chay-1-lan"
+  muc: "5.3"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int n = {{n}}, dem = 0;
+        do {
+            n /= 10;
+            dem++;
+        } while (n > 0);
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "do-while chạy thân trước rồi mới kiểm tra, nên với n = {{n}} thân luôn chạy ít nhất một lần. Số lần chạy là số chữ số của {{n}} (số 0 tính là 1 chữ số): {{out}}."
+  bien_the:
+    - { n: 0, out: "1" }
+    - { n: 7, out: "1" }
+    - { n: 12345, out: "5" }
+- id: "c05-dien-fibonacci-day"
+  loai: "dien"
+  the: "c05-fibonacci"
+  muc: "5.4"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra các số cách nhau một dấu cách. Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int a = 1, b = 2, c;
+        printf("%d %d ", a, b);
+        for (int i = 3; i <= {{n}}; i++) {
+            c = a + b;
+            printf("%d ", c);
+            a = b;
+            b = c;
+        }
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Hai số đầu là 1 và 2. Mỗi vòng for in thêm tổng của hai số liền trước rồi dời a, b. Vòng for chạy {{n}} - 2 lần nên in tổng cộng {{n}} số: {{out}}."
+  bien_the:
+    - { n: 6, out: "1 2 3 5 8 13" }
+    - { n: 7, out: "1 2 3 5 8 13 21" }
+    - { n: 8, out: "1 2 3 5 8 13 21 34" }
+- id: "c05-dien-uoc-dem-tong"
+  loai: "dien"
+  the: "c05-dem-uoc"
+  muc: "5.4"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (dem rồi tong). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int n = {{n}}, dem = 0, tong = 0;
+        for (int i = 1; i <= n; i++)
+            if (n % i == 0) {
+                dem++;
+                tong += i;
+            }
+        printf("%d %d", dem, tong);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Các ước của {{n}} là {{u}}. dem là số ước, tong là tổng các ước: {{out}}."
+  bien_the:
+    - { n: 12, out: "6 28", u: "1, 2, 3, 4, 6, 12" }
+    - { n: 20, out: "6 42", u: "1, 2, 4, 5, 10, 20" }
+    - { n: 28, out: "6 56", u: "1, 2, 4, 7, 14, 28" }
+- id: "c05-dien-ucln-so-buoc"
+  loai: "dien"
+  the: "c05-while-do-while-hinh"
+  muc: "5.1"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (a rồi dem). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}}, dem = 0;
+        while (a != b) {
+            if (a > b)
+                a -= b;
+            else
+                b -= a;
+            dem++;
+        }
+        printf("%d %d", a, dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Mỗi vòng trừ số nhỏ khỏi số lớn và đếm một lần, cho tới khi hai số bằng nhau (chính là ước chung lớn nhất). Kết quả a và số lần trừ: {{out}}."
+  bien_the:
+    - { a: 12, b: 18, out: "6 2" }
+    - { a: 35, b: 14, out: "7 3" }
+    - { a: 48, b: 36, out: "12 3" }
+- id: "c05-dien-dem-le-trong-tam-giac"
+  loai: "dien"
+  the: "c05-long-nhau-dem-lan"
+  muc: "5.4"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int dem = 0;
+        for (int i = 1; i <= {{n}}; i++)
+            for (int j = 1; j <= i; j++)
+                if (j % 2 == 1)
+                    dem++;
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Với mỗi i, vòng trong đếm các j lẻ trong 1..i, tức (i + 1) / 2 số (chia nguyên). Cộng lại: {{r}} = {{out}}."
+  bien_the:
+    - { n: 4, out: "6", r: "1 + 1 + 2 + 2" }
+    - { n: 5, out: "9", r: "1 + 1 + 2 + 2 + 3" }
+    - { n: 6, out: "12", r: "1 + 1 + 2 + 2 + 3 + 3" }
+- id: "c05-dien-do-while-nhan-ba"
+  loai: "dien"
+  the: "c05-do-while-chay-1-lan"
+  muc: "5.3"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (x rồi dem). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int x = {{x}}, dem = 0;
+        do {
+            x = x * 3 + 1;
+            dem++;
+        } while (x < {{lim}});
+        printf("%d %d", x, dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Mỗi vòng x thành x × 3 + 1 rồi đếm. do-while kiểm tra x < {{lim}} sau mỗi lần; thân luôn chạy ít nhất một lần (kể cả khi x đã không nhỏ hơn {{lim}}). Kết quả: {{out}}."
+  bien_the:
+    - { x: 1, lim: 50, out: "121 4" }
+    - { x: 2, lim: 20, out: "22 2" }
+    - { x: 10, lim: 5, out: "31 1" }
+- id: "c05-dien-doi-cho-hai-bien"
+  loai: "dien"
+  the: "c05-fibonacci"
+  muc: "5.4"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (a rồi b). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}}, t;
+        for (int i = 0; i < {{n}}; i++) {
+            t = a;
+            a = b;
+            b = t + b;
+        }
+        printf("%d %d", a, b);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Mỗi vòng cặp (a, b) thành (b, a + b). Các cặp qua từng vòng: {{st}}. Cặp cuối là kết quả: {{out}}."
+  bien_the:
+    - { a: 1, b: 2, n: 3, out: "5 8", st: "(1, 2) → (2, 3) → (3, 5) → (5, 8)" }
+    - { a: 2, b: 3, n: 4, out: "13 21", st: "(2, 3) → (3, 5) → (5, 8) → (8, 13) → (13, 21)" }
+    - { a: 1, b: 1, n: 5, out: "8 13", st: "(1, 1) → (1, 2) → (2, 3) → (3, 5) → (5, 8) → (8, 13)" }
+- id: "c05-dien-while-1-break-lap-phuong"
+  loai: "dien"
+  the: "c05-while-vo-han-break"
+  muc: "5.1"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (i rồi s). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i = 1, s = 0;
+        while (1) {
+            s += i * i;
+            if (s > {{lim}})
+                break;
+            i++;
+        }
+        printf("%d %d", i, s);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Sau mỗi vòng s lần lượt là {{st}}. Vòng lặp thoát (break) ngay khi s lớn hơn {{lim}}, lúc đó i chưa kịp tăng. Kết quả: {{out}}."
+  bien_the:
+    - { lim: 30, out: "5 55", st: "1, 5, 14, 30, 55" }
+    - { lim: 100, out: "7 140", st: "1, 5, 14, 30, 55, 91, 140" }
+    - { lim: 10, out: "3 14", st: "1, 5, 14" }
+- id: "c05-dien-continue-break-ket-hop"
+  loai: "dien"
+  the: "c05-do-tay-break-continue"
+  muc: "5.4"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (i rồi s). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i, s = 0;
+        for (i = 1; i <= {{n}}; i++) {
+            if (i % 2 == 0)
+                continue;
+            if (s > {{lim}})
+                break;
+            s += i;
+        }
+        printf("%d %d", i, s);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "continue bỏ qua các i chẵn. Với i lẻ, s lần lượt là {{st}}. break chạy ở lần i lẻ đầu tiên mà s đã lớn hơn {{lim}} (nếu có); nếu không thì vòng lặp chạy hết tới i = {{n}} + 1. Kết quả: {{out}}."
+  bien_the:
+    - { n: 20, lim: 10, out: "9 16", st: "1, 4, 9, 16" }
+    - { n: 12, lim: 40, out: "13 36", st: "1, 4, 9, 16, 25, 36" }
+    - { n: 20, lim: 50, out: "17 64", st: "1, 4, 9, 16, 25, 36, 49, 64" }
+- id: "c05-dien-break-vong-trong-tong"
+  loai: "dien"
+  the: "c05-break-continue"
+  muc: "5.4"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int s = 0;
+        for (int i = 1; i <= {{n}}; i++) {
+            for (int j = 1; j <= {{n}}; j++) {
+                if (j > i)
+                    break;
+                if ((i + j) % 2 == 1)
+                    continue;
+                s += j;
+            }
+        }
+        printf("%d", s);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Với mỗi i, vòng trong chỉ xét j <= i (break chặn j > i) và bỏ qua các j khiến i + j là số lẻ. Phần cộng thêm ở từng i: {{r}} = {{out}}."
+  bien_the:
+    - { n: 4, out: "13", r: "1 + 2 + 4 + 6" }
+    - { n: 5, out: "22", r: "1 + 2 + 4 + 6 + 9" }
+    - { n: 6, out: "34", r: "1 + 2 + 4 + 6 + 9 + 12" }
+- id: "c05-dien-tien-to-trong-dieu-kien"
+  loai: "dien"
+  the: "c05-bay-hau-to-dieu-kien"
+  muc: "5.1"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (i rồi dem). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i = 0, dem = 0;
+        while (++i < {{n}})
+            dem++;
+        printf("%d %d", i, dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "++i tăng i trước rồi mới so sánh. Thân chạy khi i (đã tăng) vẫn nhỏ hơn {{n}}, tức {{n}} - 1 lần; lần kiểm tra cuối có i = {{n}} (sai). Kết quả: {{out}}."
+  bien_the:
+    - { n: 5, out: "5 4" }
+    - { n: 8, out: "8 7" }
+    - { n: 3, out: "3 2" }
+- id: "c05-dien-chia-doi-tong"
+  loai: "dien"
+  the: "c05-for-hai-bien"
+  muc: "5.2"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (s rồi i). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i, s = 0;
+        for (i = {{n}}; i > 0; i /= 2)
+            s += i;
+        printf("%d %d", s, i);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Mỗi vòng i giảm một nửa (chia nguyên): các giá trị cộng vào s là {{r}}. Vòng lặp dừng khi i = 0 (điều kiện i > 0 sai). Kết quả: {{out}}."
+  bien_the:
+    - { n: 20, out: "38 0", r: "20 + 10 + 5 + 2 + 1" }
+    - { n: 13, out: "23 0", r: "13 + 6 + 3 + 1" }
+    - { n: 100, out: "197 0", r: "100 + 50 + 25 + 12 + 6 + 3 + 1" }
+- id: "c05-dien-day-du-theo-mod"
+  loai: "dien"
+  the: "c05-for-loc-chia-het"
+  muc: "5.4"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra các số cách nhau một dấu cách. Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        for (int i = {{a}}; i <= {{b}}; i++)
+            printf("%d ", i % {{k}});
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Mỗi vòng in số dư của i khi chia cho {{k}}. Dãy số dư lặp lại sau mỗi {{k}} số: {{out}}."
+  bien_the:
+    - { a: 1, b: 8, k: 3, out: "1 2 0 1 2 0 1 2" }
+    - { a: 4, b: 11, k: 4, out: "0 1 2 3 0 1 2 3" }
+    - { a: 7, b: 14, k: 5, out: "2 3 4 0 1 2 3 4" }
+- id: "c05-dien-tong-doi-dau"
+  loai: "dien"
+  the: "c05-for-loc-chia-het"
+  muc: "5.4"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int s = 0;
+        for (int i = 1; i <= {{n}}; i++) {
+            if (i % {{k}} == 0)
+                s -= i;
+            else
+                s += i;
+        }
+        printf("%d", s);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Các số chia hết cho {{k}} bị trừ, các số còn lại được cộng: {{r}} = {{out}}."
+  bien_the:
+    - { n: 8, k: 2, out: "-4", r: "+1 -2 +3 -4 +5 -6 +7 -8" }
+    - { n: 10, k: 3, out: "19", r: "+1 +2 -3 +4 +5 -6 +7 +8 -9 +10" }
+    - { n: 9, k: 4, out: "21", r: "+1 +2 +3 -4 +5 +6 +7 -8 +9" }
+- id: "c05-dien-hai-bien-gap-nhau"
+  loai: "dien"
+  the: "c05-for-hai-bien"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra ba số cách nhau một dấu cách (i, j rồi dem). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i, j, dem = 0;
+        for (i = 0, j = {{n}}; i < j; i += {{p}}, j--)
+            dem++;
+        printf("%d %d %d", i, j, dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Các cặp (i, j) qua từng vòng: {{st}}. Vòng lặp dừng khi i không còn nhỏ hơn j. Kết quả: {{out}}."
+  bien_the:
+    - { n: 9, p: 2, out: "6 6 3", st: "(0, 9) → (2, 8) → (4, 7) → (6, 6)" }
+    - { n: 10, p: 3, out: "9 7 3", st: "(0, 10) → (3, 9) → (6, 8) → (9, 7)" }
+    - { n: 7, p: 1, out: "4 3 4", st: "(0, 7) → (1, 6) → (2, 5) → (3, 4) → (4, 3)" }
+- id: "c05-dien-chuoi-ky-tu"
+  loai: "dien"
+  the: "c05-for-cu-phap"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra một chuỗi ký tự. Điền kết quả (viết liền, không dấu cách)."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        for (char c = '{{x}}'; c <= '{{y}}'; c += {{s}})
+            printf("%c", c);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Ký tự là số nguyên (mã ASCII), nên c += {{s}} dời c đi {{s}} chữ cái. Các ký tự in ra, từ '{{x}}' đến '{{y}}': {{out}}."
+  bien_the:
+    - { x: "a", y: "m", s: 3, out: "adgjm" }
+    - { x: "c", y: "k", s: 2, out: "cegik" }
+    - { x: "b", y: "p", s: 5, out: "bgl" }
+- id: "c05-dien-i-sau-for-lui"
+  loai: "dien"
+  the: "c05-for-lui"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (i rồi dem). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i, dem = 0;
+        for (i = {{a}}; i > {{b}}; i -= {{c}})
+            dem++;
+        printf("%d %d", i, dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Thân chạy với i = {{r}} (điều kiện i > {{b}}), đó là dem lần. Sau lần cuối i giảm thêm {{c}} và điều kiện sai nên vòng dừng. Kết quả i, dem: {{out}}."
+  bien_the:
+    - { a: 20, b: 3, c: 4, out: "0 5", r: "20, 16, 12, 8, 4" }
+    - { a: 15, b: 0, c: 6, out: "-3 3", r: "15, 9, 3" }
+    - { a: 11, b: 2, c: 3, out: "2 3", r: "11, 8, 5" }
+- id: "c05-dien-tong-chay"
+  loai: "dien"
+  the: "c05-for-dem-so-lan"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra các số cách nhau một dấu cách. Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int s = 0;
+        for (int i = 1; i <= {{n}}; i++) {
+            s += i * i;
+            printf("%d ", s);
+        }
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "printf nằm trong thân vòng lặp nên in một số ở mỗi vòng: tổng bình phương tích lũy 1, 1 + 4, 1 + 4 + 9, ... Kết quả: {{out}}."
+  bien_the:
+    - { n: 4, out: "1 5 14 30" }
+    - { n: 5, out: "1 5 14 30 55" }
+    - { n: 6, out: "1 5 14 30 55 91" }
+- id: "c05-dien-lap-phuong-vuot"
+  loai: "dien"
+  the: "c05-while-vo-han-break"
+  muc: "5.1"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (i rồi i * i * i). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i = 0;
+        for ( ; ; i++)
+            if (i * i * i > {{n}})
+                break;
+        printf("%d %d", i, i * i * i);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "for ( ; ; i++) không có điều kiện nên chạy mãi, chỉ dừng nhờ break. i tăng cho tới khi i × i × i lớn hơn {{n}}; số i đầu tiên làm điều đó và lập phương của nó là: {{out}}."
+  bien_the:
+    - { n: 100, out: "5 125" }
+    - { n: 30, out: "4 64" }
+    - { n: 500, out: "8 512" }
+- id: "c05-dien-continue-bang-nhau"
+  loai: "dien"
+  the: "c05-long-nhau-hinh-chu-nhat"
+  muc: "5.4"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int s = 0;
+        for (int i = 1; i <= {{n}}; i++)
+            for (int j = 1; j <= {{n}}; j++) {
+                if (i == j)
+                    continue;
+                s += i * j;
+            }
+        printf("%d", s);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Nếu cộng mọi tích i × j thì được {{tong}}. continue bỏ qua các cặp i = j, tổng các tích đó là {{cheo}}. Còn lại {{tong}} - {{cheo}} = {{out}}."
+  bien_the:
+    - { n: 3, out: "22", tong: 36, cheo: 14 }
+    - { n: 4, out: "70", tong: 100, cheo: 30 }
+    - { n: 5, out: "170", tong: 225, cheo: 55 }
+- id: "c05-dien-dem-cap-tong"
+  loai: "dien"
+  the: "c05-long-nhau-dem-lan"
+  muc: "5.4"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int dem = 0;
+        for (int i = 1; i <= {{n}}; i++)
+            for (int j = 1; j <= {{n}}; j++)
+                if (i * j > {{lim}})
+                    dem++;
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Có {{n}} × {{n}} cặp (i, j); dem đếm các cặp có tích lớn hơn {{lim}}. Kết quả: {{out}}."
+  bien_the:
+    - { n: 4, lim: 6, out: "6" }
+    - { n: 5, lim: 10, out: "8" }
+    - { n: 6, lim: 20, out: "6" }
+- id: "c05-dien-chia-nguyen-so-thuc"
+  loai: "dien"
+  the: "c05-bay-so-thuc"
+  muc: "5.2"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai giá trị cách nhau một dấu cách (s rồi i). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i;
+        double s = 0;
+        for (i = 1; i <= {{n}}; i++)
+            s += 1 / i;
+        printf("%.2f %d", s, i);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "1 / i có cả hai vế là số nguyên nên là chia nguyên: 1 / 1 = 1 còn 1 / 2, 1 / 3, ... đều bằng 0. Vậy s = 1.00. Khi vòng for dừng, i = {{n1}}. Muốn chia thực phải viết 1.0 / i."
+  bien_the:
+    - { n: 3, out: "1.00 4", n1: 4 }
+    - { n: 4, out: "1.00 5", n1: 5 }
+    - { n: 5, out: "1.00 6", n1: 6 }
+- id: "c05-dien-n-giam-sau"
+  loai: "dien"
+  the: "c05-bay-hau-to-dieu-kien"
+  muc: "5.1"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (dem rồi n). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int n = {{n}}, dem = 0;
+        while (n--)
+            dem++;
+        printf("%d %d", dem, n);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "while (n--) dùng giá trị cũ của n làm điều kiện (khác 0 thì đúng) rồi giảm n. Thân chạy {{n}} lần. Lần kiểm tra cuối có n = 0 (sai), nhưng n vẫn giảm thành -1. Kết quả: {{out}}."
+  bien_the:
+    - { n: 5, out: "5 -1" }
+    - { n: 3, out: "3 -1" }
+    - { n: 8, out: "8 -1" }
+- id: "c05-tt-tn-do-while-continue"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-break-continue"
+  muc: "5.3"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì? (hai số là s rồi i)"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i = 0, s = 0;
+        do {
+            i++;
+            if (i % 2 == 0)
+                continue;
+            s += i;
+        } while (i < {{n}});
+        printf("%d %d", s, i);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{tong}} {{n}}"
+      vi_sao: "Đây là tổng mọi số từ 1 đến {{n}}. Các i chẵn gặp continue, bỏ qua dòng s += i nên không được cộng."
+    - chon: "{{s}} {{n1}}"
+      vi_sao: "Đếm thừa một vòng. Trong do-while, continue nhảy tới kiểm tra điều kiện i < {{n}}; khi i = {{n}} điều kiện sai nên dừng."
+    - chon: "1 2"
+      vi_sao: "Nhầm continue với break. continue chỉ bỏ qua phần còn lại của lần lặp này, rồi vẫn kiểm tra điều kiện và lặp tiếp."
+  giai_thich: "i tăng trước. Với i chẵn, continue nhảy tới phép kiểm tra i < {{n}} (không cộng). Vậy chỉ các i lẻ được cộng vào s. Vòng dừng khi i = {{n}}. Kết quả: {{out}}."
+  bien_the:
+    - { n: 6, out: "9 6", tong: 21, n1: 7, s: 9 }
+    - { n: 9, out: "25 9", tong: 45, n1: 10, s: 25 }
+    - { n: 8, out: "16 8", tong: 36, n1: 9, s: 16 }
+- id: "c05-tt-tn-hoac-chia-het"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-for-loc-chia-het"
+  muc: "5.4"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int dem = 0;
+        for (int i = 1; i <= {{n}}; i++)
+            if (i % {{a}} == 0 || i % {{b}} == 0)
+                dem++;
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{both}}"
+      vi_sao: "Đây là số các số chia hết cho cả {{a}} và {{b}} (điều kiện \"và\"). Dấu || nghĩa là chia hết cho một trong hai là đủ."
+    - chon: "{{hai}}"
+      vi_sao: "Cộng riêng hai nhóm nên các số chia hết cho cả hai bị đếm hai lần. Mỗi số chỉ được dem++ một lần."
+    - chon: "{{ma}}"
+      vi_sao: "Đây là số các số chia hết cho {{a}}; còn thiếu những số chia hết cho {{b}} mà không chia hết cho {{a}}."
+  giai_thich: "Số i được đếm nếu chia hết cho {{a}} hoặc chia hết cho {{b}}, mỗi số một lần. Có {{ma}} số chia hết cho {{a}}, thêm các số chia hết cho {{b}} mà chưa tính: tổng {{out}}."
+  bien_the:
+    - { n: 30, a: 3, b: 5, out: "14", both: 2, hai: 16, ma: 10 }
+    - { n: 40, a: 4, b: 6, out: "13", both: 3, hai: 16, ma: 10 }
+    - { n: 50, a: 2, b: 5, out: "30", both: 5, hai: 35, ma: 25 }
+- id: "c05-tt-tn-tru-den-am"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-while-chay-0-lan"
+  muc: "5.1"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int x = {{x0}};
+        while (x > 0)
+            x -= {{d}};
+        printf("%d", x);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "0"
+      vi_sao: "Vòng lặp dừng khi x không còn lớn hơn 0, nhưng x không nhất thiết đúng bằng 0: nó là kết quả của phép trừ {{d}} liên tiếp và có thể bị âm."
+    - chon: "{{r}}"
+      vi_sao: "Đây là giá trị của x ngay trước lần trừ cuối. Lần trừ cuối vẫn chạy vì lúc đó x còn lớn hơn 0."
+    - chon: "{{m}}"
+      vi_sao: "Trừ thừa một lần. Khi x không còn lớn hơn 0, vòng lặp dừng ngay."
+  giai_thich: "x giảm {{d}} mỗi vòng, vòng lặp dừng ngay khi x <= 0. Giá trị cuối là {{out}}."
+  bien_the:
+    - { x0: 10, d: 3, out: "-2", r: 1, m: -5 }
+    - { x0: 20, d: 6, out: "-4", r: 2, m: -10 }
+    - { x0: 15, d: 4, out: "-1", r: 3, m: -5 }
+- id: "c05-tt-tn-nhan-ba"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-for-dem-so-lan"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Câu lệnh dem++ được thực hiện bao nhiêu lần?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int dem = 0;
+        for (int i = 1; i <= {{n}}; i *= 3)
+            dem++;
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{ch}}"
+      vi_sao: "Đây là {{n}} / 3. Biến i không tăng 3 đơn vị mỗi lần mà được nhân với 3: 1, 3, 9, 27, ..."
+    - chon: "{{o1}}"
+      vi_sao: "Đếm thiếu một lần. Giá trị đầu i = 1 cũng là một lần chạy."
+    - chon: "{{o2}}"
+      vi_sao: "Đếm thừa một lần. Giá trị kế tiếp của i đã vượt {{n}} nên thân không chạy thêm."
+  giai_thich: "i nhận các giá trị 1, 3, 9, 27, ... (nhân 3 mỗi vòng) và thân chạy khi i <= {{n}}. Có {{out}} giá trị như vậy."
+  bien_the:
+    - { n: 100, out: "5", ch: 33, o1: 4, o2: 6 }
+    - { n: 30, out: "4", ch: 10, o1: 3, o2: 5 }
+    - { n: 243, out: "6", ch: 81, o1: 5, o2: 7 }
+- id: "c05-tt-tn-tim-dau-tien-break"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-break-continue"
+  muc: "5.4"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i;
+        for (i = 1; i <= {{n}}; i++)
+            if (i * i % {{m}} == {{r}})
+                break;
+        printf("%d", i);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{n}}"
+      vi_sao: "{{n}} chỉ là cận trên của vòng for. Nếu break chạy thì i dừng ở số đầu tiên thỏa điều kiện; nếu break không chạy thì i đi tới {{n1}}, không dừng ở {{n}}."
+    - chon: "0"
+      vi_sao: "i bắt đầu từ 1 và không bao giờ nhỏ hơn 1, nên không thể in 0."
+    - chon: "{{r}}"
+      vi_sao: "Đây là số dư cần tìm, không phải giá trị của i. Chương trình in i."
+  giai_thich: "Vòng for thử i từ 1 tới {{n}} và break ở số i đầu tiên có i × i chia {{m}} dư {{r}}. Nếu không có i nào thỏa thì vòng for chạy hết và i = {{n}} + 1. Kết quả: {{out}}."
+  bien_the:
+    - { n: 10, m: 7, r: 2, out: "3", n1: 11 }
+    - { n: 9, m: 10, r: 6, out: "4", n1: 10 }
+    - { n: 8, m: 5, r: 2, out: "9", n1: 9 }
+- id: "c05-tt-tn-dem-cap-tong"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-long-nhau-dem-lan"
+  muc: "5.4"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int dem = 0;
+        for (int i = 1; i <= {{n}}; i++)
+            for (int j = 1; j <= {{n}}; j++)
+                if (i + j == {{k}})
+                    dem++;
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Đây là số cặp có i + j không vượt quá {{k}} (dấu <=). Điều kiện đề cho là i + j == {{k}} (đúng bằng)."
+    - chon: "{{w2}}"
+      vi_sao: "Đây là số cặp có tích i × j bằng {{k}}, không phải tổng."
+    - chon: "{{nn}}"
+      vi_sao: "Đây là tổng số cặp (i, j), {{n}} × {{n}}. Chỉ những cặp có tổng bằng {{k}} mới được đếm."
+  giai_thich: "Đếm các cặp (i, j) với i và j trong khoảng 1 đến {{n}} và i + j = {{k}}. Có {{out}} cặp như vậy."
+  bien_the:
+    - { n: 5, k: 7, out: "4", w1: "19", w2: "0", nn: 25 }
+    - { n: 6, k: 8, out: "5", w1: "26", w2: "2", nn: 36 }
+    - { n: 4, k: 5, out: "4", w1: "10", w2: "0", nn: 16 }
+- id: "c05-tt-tn-dung-chung-bien-i"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-bay-thieu-ngoac"
+  muc: "5.4"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i, dem = 0;
+        for (i = 0; i < {{a}}; i++)
+            for (i = 0; i < {{b}}; i++)
+                dem++;
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{ab}}"
+      vi_sao: "Đây là {{a}} × {{b}}, đúng nếu hai vòng dùng hai biến khác nhau. Ở đây cả hai dùng chung i nên vòng trong làm i thay đổi cả vòng ngoài."
+    - chon: "{{a}}"
+      vi_sao: "Đây là số lần vòng ngoài được khai báo. Nhưng vòng trong đặt i = {{b}}, vượt {{a}}, nên vòng ngoài dừng sau một lần."
+    - chon: "{{tong}}"
+      vi_sao: "Không có phép cộng nào giữa số lần của hai vòng. Vòng ngoài chạy 1 lần, vòng trong chạy {{b}} lần."
+  giai_thich: "Vòng trong gán i = 0 rồi chạy tới i = {{b}}. Sau đó i++ của vòng ngoài làm i = {{b}} + 1, không còn nhỏ hơn {{a}} nên vòng ngoài dừng. Vòng trong chỉ chạy một lượt: dem = {{out}}."
+  bien_the:
+    - { a: 3, b: 4, out: "4", ab: 12, tong: 7 }
+    - { a: 2, b: 5, out: "5", ab: 10, tong: 7 }
+    - { a: 4, b: 6, out: "6", ab: 24, tong: 10 }
+- id: "c05-tt-tn-sua-bien-trong-than"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-bay-thieu-ngoac"
+  muc: "5.2"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i, dem = 0;
+        for (i = 0; i < {{n}}; i++) {
+            if (i % 2 == 0)
+                i++;
+            dem++;
+        }
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{n}}"
+      vi_sao: "Đây là số lần nếu thân không sửa i. Ở đây i++ trong if làm i nhảy thêm một bước, nên số vòng ít hơn."
+    - chon: "{{ch}}"
+      vi_sao: "Đếm thiếu một lần: với {{n}} lẻ, vòng cuối i = {{n1}} (chẵn) vẫn chạy rồi mới i nhảy qua {{n}}."
+    - chon: "{{n1}}"
+      vi_sao: "Mỗi vòng i có thể tăng hai lần (một lần trong if, một lần trong for), nên số vòng gần bằng một nửa {{n}}, không phải {{n}} - 1."
+  giai_thich: "Khi i chẵn, i++ trong if cộng thêm 1, rồi i++ của for cộng thêm 1 nữa: i nhảy 2 ({{out}} vòng cho {{n}} lẻ). Các giá trị i lúc bắt đầu vòng là 0, 2, 4, ...: có {{out}} giá trị nhỏ hơn {{n}}."
+  bien_the:
+    - { n: 7, out: "4", ch: 3, n1: 6 }
+    - { n: 9, out: "5", ch: 4, n1: 8 }
+    - { n: 11, out: "6", ch: 5, n1: 10 }
+- id: "c05-tt-tn-tong-chu-so-chan"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-while-tach-chu-so"
+  muc: "5.1"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int n = {{n}}, s = 0, d;
+        while (n > 0) {
+            d = n % 10;
+            if (d % 2 == 0)
+                s += d;
+            n /= 10;
+        }
+        printf("%d", s);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{all}}"
+      vi_sao: "Đây là tổng mọi chữ số. Chương trình chỉ cộng các chữ số chẵn."
+    - chon: "{{cnt}}"
+      vi_sao: "Đây là số lượng chữ số chẵn. Chương trình cộng giá trị của chúng, không đếm."
+    - chon: "{{odd}}"
+      vi_sao: "Đây là tổng các chữ số lẻ. Điều kiện d % 2 == 0 chọn các chữ số chẵn."
+  giai_thich: "Mỗi vòng tách chữ số cuối d; chỉ khi d chẵn mới cộng vào s. Tổng các chữ số chẵn của {{n}} là {{out}}."
+  bien_the:
+    - { n: 4827, out: "14", all: 21, cnt: 3, odd: 7 }
+    - { n: 9462, out: "12", all: 21, cnt: 3, odd: 9 }
+    - { n: 2681, out: "16", all: 17, cnt: 3, odd: 1 }
+- id: "c05-tt-tn-hoac-hai-bien"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-bay-gan-dieu-kien"
+  muc: "5.1"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì? (hai số là i rồi j)"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i = 0, j = 0;
+        while (i < {{a}} || j < {{b}}) {
+            i++;
+            j++;
+        }
+        printf("%d %d", i, j);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{mn}} {{mn}}"
+      vi_sao: "Đây là kết quả của \"&&\" (cả hai vế đúng mới lặp). Với \"||\", chỉ cần một vế đúng là còn lặp."
+    - chon: "{{a}} {{b}}"
+      vi_sao: "i và j cùng tăng 1 mỗi vòng, nên luôn bằng nhau khi dừng; chúng không dừng ở hai giá trị khác nhau."
+    - chon: "{{mx1}} {{mx1}}"
+      vi_sao: "Đếm thừa một vòng. Vòng lặp dừng ngay khi cả hai vế đều sai, tức khi i và j đạt giá trị lớn hơn trong hai cận."
+  giai_thich: "Điều kiện dùng || nên vòng lặp chạy chừng nào còn một trong hai vế đúng, tức cho tới khi cả i và j đạt cận lớn hơn. i và j luôn bằng nhau: {{out}}."
+  bien_the:
+    - { a: 5, b: 3, out: "5 5", mn: 3, mx1: 6 }
+    - { a: 2, b: 6, out: "6 6", mn: 2, mx1: 7 }
+    - { a: 4, b: 7, out: "7 7", mn: 4, mx1: 8 }
+- id: "c05-tt-tn-dem-nguyen-to"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-nguyen-to-co-break"
+  muc: "5.4"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int dem = 0;
+        for (int n = 2; n <= {{N}}; n++) {
+            int nt = 1;
+            for (int i = 2; i < n; i++)
+                if (n % i == 0) {
+                    nt = 0;
+                    break;
+                }
+            dem += nt;
+        }
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{o1}}"
+      vi_sao: "Đếm thừa một số: có một hợp số bị tính nhầm là số nguyên tố, hoặc một số không thỏa được đếm thêm."
+    - chon: "{{o2}}"
+      vi_sao: "Đếm thiếu một số nguyên tố. Hãy nhớ số 2 cũng là số nguyên tố: với n = 2 vòng trong không chạy, cờ nt vẫn bằng 1."
+    - chon: "{{hop}}"
+      vi_sao: "Đây là số hợp số trong khoảng 2 đến {{N}}, tức các số bị hạ cờ nt = 0."
+  giai_thich: "Với mỗi n từ 2 đến {{N}}, cờ nt được đặt lại bằng 1 rồi hạ về 0 nếu có ước. dem += nt đếm số nguyên tố. Từ 2 đến {{N}} có {{out}} số nguyên tố."
+  bien_the:
+    - { N: 20, out: "8", o1: 9, o2: 7, hop: 11 }
+    - { N: 30, out: "10", o1: 11, o2: 9, hop: 19 }
+    - { N: 15, out: "6", o1: 7, o2: 5, hop: 8 }
+- id: "c05-tt-tn-mang-so-cap-tang"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-for-cu-phap"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int a[] = {{arr}};
+        int n = {{n}}, dem = 0;
+        for (int i = 0; i < n - 1; i++)
+            if (a[i] < a[i + 1])
+                dem++;
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{giam}}"
+      vi_sao: "Đây là số cặp liền nhau giảm (a[i] > a[i + 1]). Chương trình đếm các cặp tăng."
+    - chon: "{{n}}"
+      vi_sao: "Đây là số phần tử của mảng. Chương trình đếm các cặp liền nhau thỏa a[i] < a[i + 1], và có tối đa {{n}} - 1 cặp."
+    - chon: "{{khac}}"
+      vi_sao: "Đây là số cặp liền nhau khác nhau (cả tăng và giảm). Hai phần tử bằng nhau hoặc đang giảm không được đếm."
+  giai_thich: "Vòng for xét từng cặp liền nhau (a[i], a[i + 1]) và đếm cặp tăng ngặt (a[i] < a[i + 1]). Hai số bằng nhau không tính. Có {{out}} cặp tăng."
+  bien_the:
+    - { arr: "{2, 7, 1, 8, 2, 8, 1, 8}", n: 8, out: "4", giam: "3", khac: "7" }
+    - { arr: "{5, 4, 3, 4, 5, 6, 7, 1}", n: 8, out: "4", giam: "3", khac: "7" }
+    - { arr: "{9, 9, 1, 2, 2, 3}", n: 6, out: "2", giam: "1", khac: "3" }
+- id: "c05-tt-tn-tong-phan-tu-chan"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-for-dem-so-lan"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int a[] = {{arr}};
+        int s = 0;
+        for (int i = 0; i < {{n}}; i += 2)
+            s += a[i];
+        printf("%d", s);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{le}}"
+      vi_sao: "Đây là tổng các phần tử ở vị trí lẻ (a[1], a[3], ...). Vòng lặp bắt đầu từ i = 0 nên lấy các vị trí 0, 2, 4, ..."
+    - chon: "{{tong}}"
+      vi_sao: "Đây là tổng cả mảng. i += 2 làm vòng lặp bỏ qua một phần tử sau mỗi lần cộng."
+    - chon: "{{chiso}}"
+      vi_sao: "Đây là tổng các chỉ số i, không phải tổng các giá trị a[i]."
+  giai_thich: "i đi 0, 2, 4, ... nên chỉ cộng các phần tử ở vị trí chẵn của mảng (đếm từ 0). Tổng là {{out}}."
+  bien_the:
+    - { arr: "{4, 7, 2, 9, 2, 6, 5}", n: 7, out: "13", le: "22", tong: "35", chiso: "12" }
+    - { arr: "{2, 5, 3, 8, 6, 1}", n: 6, out: "11", le: "14", tong: "25", chiso: "6" }
+    - { arr: "{9, 1, 4, 7, 3, 8, 2, 6}", n: 8, out: "18", le: "22", tong: "40", chiso: "12" }
+- id: "c05-tt-tn-min-khoi-tao-0"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-bay-khoi-tao-max"
+  muc: "5.4"
+  do_kho: 3
+  nguon: { loai: "de-cu", chi_tiet: "Đề HK242, câu 15 (đổi mảng toàn số âm)" }
+  de: "Hàm findMin dưới đây được gọi với mảng đã cho. Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int findMin(int A[], int n) {
+        int min = 0;
+        for (int i = 0; i < n; i++) {
+            if (A[i] > min) {
+                min = A[i];
+            }
+        }
+        return min;
+    }
+    int main() {
+        int A[] = {{arr}};
+        printf("%d", findMin(A, {{n}}));
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{mn}}"
+      vi_sao: "Đây là phần tử nhỏ nhất thật của mảng, nhưng hàm này không tìm đúng nó: min bắt đầu bằng 0 và điều kiện A[i] > min."
+    - chon: "{{mx}}"
+      vi_sao: "Đây là phần tử lớn nhất của mảng. Vì mọi phần tử đều âm nên không phần tử nào lớn hơn min = 0, min không được cập nhật."
+    - chon: "{{dau}}"
+      vi_sao: "Đây là phần tử đầu tiên. Hàm không bao giờ gán min bằng A[0] vì A[0] âm không lớn hơn 0."
+  giai_thich: "min khởi tạo bằng 0 và chỉ được cập nhật khi A[i] > min. Mảng toàn số âm nên không phần tử nào lớn hơn 0: hàm trả về 0 (không thuộc mảng). Hàm cũng sai về dấu so sánh (> tìm max chứ không tìm min)."
+  bien_the:
+    - { arr: "{-5, -3, -2, -10}", n: 4, out: "0", mn: -10, mx: -2, dau: -5 }
+    - { arr: "{-8, -1, -6, -4, -9}", n: 5, out: "0", mn: -9, mx: -1, dau: -8 }
+    - { arr: "{-7, -12, -3}", n: 3, out: "0", mn: -12, mx: -3, dau: -7 }
+- id: "c05-tt-tn-dao-mang-hai-lan"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-bay-thieu-ngoac"
+  muc: "5.2"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int a[] = {{arr}};
+        int n = {{n}}, t;
+        for (int i = 0; i < n; i++) {
+            t = a[i];
+            a[i] = a[n - 1 - i];
+            a[n - 1 - i] = t;
+        }
+        for (int i = 0; i < n; i++)
+            printf("%d ", a[i]);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{dao}}"
+      vi_sao: "Đây là mảng đảo ngược, đúng nếu vòng lặp chỉ chạy nửa mảng (i < n / 2). Ở đây vòng chạy cả n phần tử nên mỗi cặp bị hoán đổi hai lần."
+    - chon: "{{ghi}}"
+      vi_sao: "Đây là kết quả nếu chỉ gán a[i] = a[n - 1 - i] mà không hoán đổi (mất giá trị cũ). Chương trình có biến t giữ giá trị cũ."
+    - chon: "{{xoay}}"
+      vi_sao: "Đây là mảng xoay vòng, không phải kết quả của các phép hoán đổi đối xứng."
+  giai_thich: "Mỗi lần hoán đổi a[i] với a[n - 1 - i]. Vòng lặp chạy cả n lần nên mỗi cặp (i, n - 1 - i) bị hoán đổi hai lần (một lần khi i nhỏ, một lần khi i lớn) và trở về như cũ. Kết quả là mảng ban đầu: {{out}}."
+  bien_the:
+    - { arr: "{1, 2, 3, 4, 5}", n: 5, out: "1 2 3 4 5", dao: "5 4 3 2 1", ghi: "5 4 3 4 5", xoay: "2 3 4 5 1" }
+    - { arr: "{7, 2, 9, 4}", n: 4, out: "7 2 9 4", dao: "4 9 2 7", ghi: "4 9 9 4", xoay: "2 9 4 7" }
+    - { arr: "{6, 1, 8, 3, 5, 2}", n: 6, out: "6 1 8 3 5 2", dao: "2 5 3 8 1 6", ghi: "2 5 3 3 5 2", xoay: "1 8 3 5 2 6" }
+- id: "c05-tt-tn-giam-truoc-trong-dieu-kien"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-bay-hau-to-dieu-kien"
+  muc: "5.1"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int n = {{n}}, dem = 0;
+        while (--n)
+            dem++;
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{n}}"
+      vi_sao: "Đây là kết quả của while (n--). Với --n, n giảm trước rồi mới kiểm tra, nên lần kiểm tra đầu tiên đã dùng giá trị n - 1."
+    - chon: "{{n1}}"
+      vi_sao: "Đếm thừa: số lần chạy không thể lớn hơn {{n}}, vì n giảm mỗi lần kiểm tra và vòng lặp dừng khi n về 0."
+    - chon: "{{n2}}"
+      vi_sao: "Đếm thiếu một lần. Giá trị n sau lần giảm đầu là {{n0}}; từ {{n0}} xuống 1 có {{n0}} giá trị khác 0."
+  giai_thich: "--n giảm n trước rồi so sánh với 0. n lần lượt là {{n0}}, ..., 1 (khác 0, thân chạy), rồi 0 (dừng). Thân chạy {{out}} lần."
+  bien_the:
+    - { n: 5, out: "4", n2: 3, n1: 6, n0: 4 }
+    - { n: 3, out: "2", n2: 1, n1: 4, n0: 2 }
+    - { n: 7, out: "6", n2: 5, n1: 8, n0: 6 }
+- id: "c05-tt-tn-for-trong-break"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-for-bo-trong"
+  muc: "5.2"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i;
+        for (i = 0; ; i++)
+            if (i * i >= {{n}})
+                break;
+        printf("%d", i);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{i1}}"
+      vi_sao: "Đếm thiếu một. break chạy ngay tại số i đầu tiên thỏa i × i >= {{n}}, i không bị trừ đi 1."
+    - chon: "{{sq}}"
+      vi_sao: "Đây là i × i, còn chương trình in giá trị của i."
+    - chon: "{{i2}}"
+      vi_sao: "Đếm thừa một. Vòng lặp dừng ngay bằng break, i không tăng thêm sau đó."
+  giai_thich: "for (i = 0; ; i++) không có điều kiện nên chỉ dừng nhờ break. i tăng đến số nhỏ nhất có i × i >= {{n}}, đó là {{out}}."
+  bien_the:
+    - { n: 50, out: "8", i1: 7, sq: 64, i2: 9 }
+    - { n: 49, out: "7", i1: 6, sq: 49, i2: 8 }
+    - { n: 26, out: "6", i1: 5, sq: 36, i2: 7 }
+- id: "c05-tt-tn-thieu-cham-phay-do-while"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-do-while-chay-1-lan"
+  muc: "5.3"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình dưới đây cho kết quả nào?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i = 0, s = 0;
+        do {
+            s += i;
+            i++;
+        } while (i < {{n}})
+        printf("%d", s);
+        return 0;
+    }
+  kiem_tra:
+    kieu: "loi-bien-dich"
+  dap_an: "Lỗi biên dịch"
+  sai:
+    - chon: "{{s}}"
+      vi_sao: "Đây là tổng 0 + 1 + ... + {{n}} - 1, nhưng chương trình không biên dịch được nên không chạy ra kết quả."
+    - chon: "{{s1}}"
+      vi_sao: "Đây là tổng 1 + 2 + ... + {{n}}; và chương trình cũng không biên dịch được nên không có kết quả."
+    - chon: "{{n}}"
+      vi_sao: "Đây là giá trị cuối của i, và chương trình cũng không biên dịch được nên không in gì."
+  giai_thich: "Câu lệnh do-while phải kết thúc bằng dấu chấm phẩy sau ngoặc điều kiện: `while (i < {{n}});`. Dòng này thiếu dấu chấm phẩy nên chương trình báo lỗi biên dịch."
+  bien_the:
+    - { n: 4, s: 6, s1: 10 }
+    - { n: 5, s: 10, s1: 15 }
+    - { n: 6, s: 15, s1: 21 }
+- id: "c05-tt-tn-tong-nghich-dao"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-bay-so-thuc"
+  muc: "5.2"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        double s = 0;
+        for (int i = 1; i <= {{n}}; i++)
+            s += 1.0 / i;
+        printf("%.2f", s);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{nguyen}}"
+      vi_sao: "Đây là kết quả nếu viết 1 / i (chia nguyên): 1 / 1 = 1 nhưng 1 / 2 = 0 nên các số hạng sau bị mất. Ở đây 1.0 / i là chia số thực."
+    - chon: "{{cuoi}}"
+      vi_sao: "Đây là số hạng cuối 1.0 / {{n}}. Chương trình dùng s += (cộng dồn), không gán s = (ghi đè)."
+    - chon: "{{thieu}}"
+      vi_sao: "Thiếu số hạng cuối 1/{{n}}. Điều kiện i <= {{n}} cho phép i = {{n}} cũng chạy."
+  giai_thich: "Tổng 1 + 1/2 + ... + 1/{{n}} với 1.0 / i là chia số thực. Kết quả làm tròn hai chữ số thập phân: {{out}}."
+  bien_the:
+    - { n: 3, out: "1.83", nguyen: "1.00", cuoi: "0.33", thieu: "1.50" }
+    - { n: 4, out: "2.08", nguyen: "1.00", cuoi: "0.25", thieu: "1.83" }
+    - { n: 5, out: "2.28", nguyen: "1.00", cuoi: "0.20", thieu: "2.08" }
+- id: "c05-tt-tn-tong-uoc-lap"
+  loai: "trac-nghiem"
+  nhom: "thi-thu"
+  the: "c05-long-nhau-dem-lan"
+  muc: "5.4"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì?"
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int dem = 0;
+        for (int i = 1; i <= {{n}}; i++)
+            for (int j = i; j <= {{n}}; j += i)
+                dem++;
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  sai:
+    - chon: "{{nn}}"
+      vi_sao: "Đây là {{n}} × {{n}}, đúng nếu vòng trong luôn chạy {{n}} lần. Nhưng j nhảy mỗi lần i đơn vị nên vòng trong chạy ít hơn."
+    - chon: "{{t}}"
+      vi_sao: "Đây là 1 + 2 + ... + {{n}}, đúng nếu j tăng 1 mỗi lần. Ở đây j += i nên vòng trong chạy {{n}} / i lần (chia nguyên)."
+    - chon: "{{tu1}}"
+      vi_sao: "Đây là kết quả nếu j bắt đầu từ 1, không phải từ i. Vòng trong bắt đầu từ j = i nên bỏ qua các giá trị nhỏ hơn."
+  giai_thich: "Với mỗi i, j đi i, 2i, 3i, ... đến {{n}}, tức {{n}} / i lần (chia nguyên). Tổng các lượt qua i = 1..{{n}} là {{out}}."
+  bien_the:
+    - { n: 6, out: "14", nn: 36, t: 21, tu1: "16" }
+    - { n: 5, out: "10", nn: 25, t: 15, tu1: "13" }
+    - { n: 8, out: "20", nn: 64, t: 36, tu1: "24" }
+- id: "c05-tt-dien-kiemtra2"
+  loai: "dien"
+  nhom: "thi-thu"
+  the: "c05-do-tay-break-continue"
+  muc: "5.4"
+  do_kho: 3
+  nguon: { loai: "de-cu", chi_tiet: "Đề HK182, câu 17 (hàm kiemtra2: thêm main in mảng, đổi mảng)" }
+  de: "Hàm kiemtra2 được gọi với mảng đã cho. Chương trình in các phần tử của mảng sau khi gọi, cách nhau một dấu cách. Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    void kiemtra2(int a[], int n) {
+        int max, i, j, temp;
+        max = (n < 6) ? n - 1 : 5;
+        for (i = 0; i < max; i++)
+            for (j = i + 1; j < n; j++)
+                if (a[j] < a[i]) {
+                    temp = a[i];
+                    a[i] = a[j];
+                    a[j] = temp;
+                }
+    }
+    int main() {
+        int a[] = {{arr}};
+        int n = {{n}};
+        kiemtra2(a, n);
+        for (int i = 0; i < n; i++)
+            printf("%d ", a[i]);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Vòng ngoài chỉ chạy max lần (max = n - 1 nếu n < 6, ngược lại 5). Mỗi lần i đưa phần tử nhỏ nhất của đoạn còn lại về vị trí i. Nên 5 phần tử đầu (hoặc cả mảng nếu n < 6) được sắp tăng dần, phần còn lại có thể chưa sắp. Kết quả: {{out}}."
+  bien_the:
+    - { arr: "{7, 3, 9, 1, 5, 8, 2, 6}", n: 8, out: "1 2 3 5 6 9 8 7" }
+    - { arr: "{4, 2, 9, 1}", n: 4, out: "1 2 4 9" }
+    - { arr: "{9, 8, 7, 6, 5, 4, 3}", n: 7, out: "3 4 5 6 7 9 8" }
+- id: "c05-tt-dien-phan-le"
+  loai: "dien"
+  nhom: "thi-thu"
+  the: "c05-while-do-while-hinh"
+  muc: "5.1"
+  do_kho: 2
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (n rồi dem). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int n = {{n}}, dem = 0;
+        while (n % 2 == 0) {
+            n /= 2;
+            dem++;
+        }
+        printf("%d %d", n, dem);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Vòng lặp chia n cho 2 chừng nào n còn chẵn và đếm số lần chia. Khi n lẻ thì dừng (nếu n lẻ ngay từ đầu, vòng lặp chạy 0 lần). Kết quả n, dem: {{out}}."
+  bien_the:
+    - { n: 40, out: "5 3" }
+    - { n: 36, out: "9 2" }
+    - { n: 7, out: "7 0" }
+- id: "c05-tt-dien-while-long-continue"
+  loai: "dien"
+  nhom: "thi-thu"
+  the: "c05-bay-continue-while"
+  muc: "5.4"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int i = 0, s = 0;
+        while (i < {{n}}) {
+            i++;
+            int j = 0;
+            while (j < i) {
+                j++;
+                if (j % 3 == 0)
+                    continue;
+                s += j;
+            }
+        }
+        printf("%d", s);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "Với mỗi i từ 1 đến {{n}}, vòng trong cộng các j từ 1 đến i trừ các j chia hết cho 3 (continue bỏ qua). Từng phần: {{r}} = {{out}}."
+  bien_the:
+    - { n: 4, out: "14", r: "1 + 3 + 3 + 7" }
+    - { n: 5, out: "26", r: "1 + 3 + 3 + 7 + 12" }
+    - { n: 6, out: "38", r: "1 + 3 + 3 + 7 + 12 + 12" }
+- id: "c05-tt-dien-binh-phuong-le"
+  loai: "dien"
+  nhom: "thi-thu"
+  the: "c05-code-tong-while"
+  muc: "5.1"
+  do_kho: 2
+  nguon: { loai: "de-cu", chi_tiet: "Dạng đề HK171, câu 22 (tổng bình phương), giới hạn ở số lẻ" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (S rồi i). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int n = {{n}}, i = 1, S = 0;
+        while (i <= n) {
+            S += i * i;
+            i += 2;
+        }
+        printf("%d %d", S, i);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "i đi 1, 3, 5, ... (bước 2) và S cộng bình phương của các i lẻ không vượt quá {{n}}. Khi vòng lặp dừng, i là số lẻ đầu tiên lớn hơn {{n}}. Kết quả S, i: {{out}}."
+  bien_the:
+    - { n: 9, out: "165 11" }
+    - { n: 10, out: "165 11" }
+    - { n: 7, out: "84 9" }
+- id: "c05-tt-dien-ky-luc-max"
+  loai: "dien"
+  nhom: "thi-thu"
+  the: "c05-tim-max"
+  muc: "5.4"
+  do_kho: 3
+  nguon: { loai: "moi" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách (dem rồi max). Điền kết quả."
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int a[] = {{arr}};
+        int n = {{n}}, max = a[0], dem = 0;
+        for (int i = 1; i < n; i++)
+            if (a[i] > max) {
+                max = a[i];
+                dem++;
+            }
+        printf("%d %d", dem, max);
+        return 0;
+    }
+  dap_an: "{{out}}"
+  giai_thich: "max là số lớn nhất tính đến vị trí hiện tại; dem đếm số lần gặp một số lớn hơn hẳn max hiện tại (số bằng max không đếm). Kết quả dem, max: {{out}}."
+  bien_the:
+    - { arr: "{3, 1, 4, 1, 5, 9, 2, 6}", n: 8, out: "3 9" }
+    - { arr: "{5, 5, 5, 2}", n: 4, out: "0 5" }
+    - { arr: "{1, 2, 3, 4, 5}", n: 5, out: "4 5" }
