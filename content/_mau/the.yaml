@@ -1,5 +1,7 @@
 # Thẻ học, theo đúng thứ tự người học đi qua. Định dạng đầy đủ: docs/data-format.md, mục 4.
 # Thứ tự nên là: khái niệm -> code mẫu giải thích từng dòng -> bẫy hay gặp -> mở rộng.
+# Mỗi thẻ một ý, khoảng một màn hình laptop; mỗi bẫy một thẻ; code có output phải là chương trình đầy đủ (có printf).
+# Thẻ khái niệm mở đầu bằng một câu hỏi đời thường. Nhãn trong hình đúng tên như trong chữ.
 #
 # - id: cXX-ten-the
 #   muc: "X.1"

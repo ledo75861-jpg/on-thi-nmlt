@@ -22,7 +22,9 @@ const { chuong, loi } = docNoiDung(thuMucNoiDung);
 if (loi.loi.length) {
   for (const e of loi.loi) console.error('✗ ' + e);
   console.error(`\nNội dung có ${loi.loi.length} lỗi định dạng. Chạy "npm run kiem-tra" để xem chi tiết.`);
-  process.exit(1);
+  // --xem-thu: chỉ để xem trước trên máy khi nội dung đang sửa dở; CI không dùng cờ này.
+  if (!args.includes('--xem-thu')) process.exit(1);
+  console.error('(--xem-thu: vẫn build để xem trước, KHÔNG dùng để đăng trang)');
 }
 const iCauHinh = args.indexOf('--cau-hinh');
 const cauHinh = yaml.load(readFileSync(iCauHinh >= 0 ? args[iCauHinh + 1] : 'config/site.yaml', 'utf8'));

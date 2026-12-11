@@ -12,6 +12,9 @@ export function deCau(bt) {
   ];
 }
 
+// Nhãn phương án như đề thật. Dùng chữ thay vì số để không lẫn với đáp án là số (ví dụ "1 2").
+export const CHU = ['A', 'B', 'C', 'D', 'E', 'F'];
+
 export function chamDien(traLoi, bt) {
   return [bt.dap_an, ...(bt.dap_an_khac ?? [])].some((d) => khopGiaTri(traLoi, d));
 }
@@ -26,8 +29,8 @@ export function phuongAnTracNghiem(bt, onTraLoi) {
   const nut = ds.map((p, i) =>
     h(
       'button.pa',
-      { type: 'button', 'aria-keyshortcuts': String(i + 1), onclick: () => chon(i) },
-      h('span.phim', { 'aria-hidden': 'true' }, i + 1),
+      { type: 'button', 'aria-keyshortcuts': `${CHU[i]} ${i + 1}`, onclick: () => chon(i) },
+      h('span.phim', { 'aria-hidden': 'true' }, CHU[i]),
       h('span.nd', { html: mdDong(p.chon) }),
       h('span.dau-kq', { 'aria-hidden': 'true' }),
     ),

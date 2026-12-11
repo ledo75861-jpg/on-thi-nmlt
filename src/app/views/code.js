@@ -1,6 +1,6 @@
 // Phần Bài code: danh sách bài và trang làm bài (soạn code, chạy thử, nộp để chấm testcase).
 import { h, xoaVa } from '../ui.js';
-import { md } from '../md.js';
+import { md, mdDong } from '../md.js';
 import { khoiCode } from '../tomau.js';
 import { layChuong } from '../du-lieu.js';
 import { layBai, ghiBai } from '../tien-do.js';
@@ -26,7 +26,7 @@ export async function dsBai(main, { maChuong }) {
           'a.o',
           { href: `#/${maChuong}/code/${b.id}` },
           h('div.o-so', `Mục ${b.muc} · ${DO_KHO[b.do_kho] ?? ''}`),
-          h('div.o-ten', b.tieu_de),
+          h('div.o-ten', { html: mdDong(b.tieu_de) }),
           h('div.o-dem', tt?.qua ? '✓ Đã qua hết testcase' : tt ? `Đã thử, qua ${tt.soDung ?? 0}/${b.test.length}` : `${b.test.length} testcase`),
         );
       }),
@@ -52,7 +52,9 @@ export async function lamBai(main, { maChuong }, idBai) {
   const vungGoiY = h('div');
   const nutGoiY = h('button.nut', { type: 'button', onclick: () => moGoiY() }, 'Gợi ý 1');
   const vungLoiGiai = h('div');
-  const nutLoiGiai = h('button.nut.nut-nhat', { type: 'button', hidden: true, onclick: () => moLoiGiai() }, 'Xem lời giải mẫu');
+  // Nút lời giải luôn hiện để người học biết là có, nhưng chỉ bấm được sau khi đã mở hết gợi ý.
+  const nutLoiGiai = h('button.nut', { type: 'button', disabled: bai.goi_y.length > 0, onclick: () => moLoiGiai() }, 'Xem lời giải mẫu');
+  const ghiChuLoiGiai = h('p.phu.nho', { hidden: !bai.goi_y.length }, `Mở hết ${bai.goi_y.length} gợi ý thì xem được lời giải mẫu.`);
   function moGoiY() {
     if (soGoiY >= bai.goi_y.length) return;
     vungGoiY.append(h('div.thong-bao', h('strong', `Gợi ý ${soGoiY + 1}. `), h('span', { html: md(bai.goi_y[soGoiY]).replace(/^<p>|<\/p>\s*$/g, '') })));
@@ -60,11 +62,14 @@ export async function lamBai(main, { maChuong }, idBai) {
     if (soGoiY < bai.goi_y.length) nutGoiY.textContent = `Gợi ý ${soGoiY + 1}`;
     else {
       nutGoiY.hidden = true;
-      nutLoiGiai.hidden = false;
+      nutLoiGiai.disabled = false;
+      ghiChuLoiGiai.hidden = true;
     }
   }
+  if (!bai.goi_y.length) nutGoiY.hidden = true;
   function moLoiGiai() {
     nutLoiGiai.hidden = true;
+    ghiChuLoiGiai.hidden = true;
     xoaVa(vungLoiGiai, h('h3', 'Lời giải mẫu'), khoiCode(bai.loi_giai).el, h('div', { html: md(bai.giai_thich) }));
   }
 
@@ -128,14 +133,44 @@ export async function lamBai(main, { maChuong }, idBai) {
         veKetQuaTest(bai, r),
         qua ? h('p', 'Bạn có thể so với lời giải mẫu để xem cách làm khác.') : h('p', 'Chưa qua hết. Xem testcase sai ở trên, mở gợi ý hoặc ', h('button.nut.nut-nhat', { type: 'button', onclick: () => moTheTrongHop(bai.the) }, 'xem lại thẻ'), '.'),
       );
-      if (qua && nutLoiGiai.hidden && !vungLoiGiai.childElementCount) {
+      if (qua && !vungLoiGiai.childElementCount) {
         nutGoiY.hidden = true;
-        nutLoiGiai.hidden = false;
+        nutLoiGiai.disabled = false;
+        ghiChuLoiGiai.hidden = true;
       }
     } finally {
       datBan(false);
     }
   }
+
+  // "Làm lại từ đầu" xóa code đang viết, nên đặt xa nút Nộp và hỏi lại trước khi xóa.
+  const vungLamLai = h('div.lam-lai');
+  function veLamLai() {
+    xoaVa(
+      vungLamLai,
+      h('button.nut.nut-nhat.nho', { type: 'button', onclick: hoiLamLai }, 'Làm lại từ đầu…'),
+    );
+  }
+  function hoiLamLai() {
+    const nutXoa = h(
+      'button.nut.nut-nguy',
+      {
+        type: 'button',
+        onclick: () => {
+          tsoan ? tsoan.dat(bai.khung) : (oSoan.querySelector('textarea').value = bai.khung);
+          ghiBai(bai.id, { code: bai.khung });
+          veLamLai();
+        },
+      },
+      'Xóa và làm lại',
+    );
+    xoaVa(
+      vungLamLai,
+      h('div.thong-bao.canh', h('p', { style: { margin: '0 0 10px' } }, 'Xóa toàn bộ code bạn đang viết và quay về khung ban đầu? Không hoàn tác được.'), h('div.hang-nut', nutXoa, h('button.nut', { type: 'button', onclick: veLamLai }, 'Thôi, giữ code'))),
+    );
+    nutXoa.focus();
+  }
+  veLamLai();
 
   const testHien = bai.test.filter((t) => !t.an);
   main.append(
@@ -144,7 +179,7 @@ export async function lamBai(main, { maChuong }, idBai) {
       h(
         'div.bai-trai',
         h('a.phu.nho', { href: `#/${maChuong}/code` }, '← Danh sách bài'),
-        h('h1', bai.tieu_de),
+        h('h1', { html: mdDong(bai.tieu_de) }),
         h('div.hang-nut', h('span.chip', `Mục ${bai.muc}`), h('span.chip', DO_KHO[bai.do_kho] ?? ''), h('span.chip', bai.loai === 'ham' ? 'Viết hàm' : 'Viết chương trình')),
         h('div', { style: { marginTop: '12px' }, html: md(bai.de) }),
         h('h3', 'Ví dụ'),
@@ -159,9 +194,6 @@ export async function lamBai(main, { maChuong }, idBai) {
           ),
         ),
         h('p.phu.nho', `Ngoài ra còn ${bai.test.length - testHien.length} testcase ẩn, có các trường hợp biên.`),
-        h('div.hang-nut', nutGoiY, nutLoiGiai, h('button.nut.nut-nhat', { type: 'button', onclick: () => moTheTrongHop(bai.the) }, 'Xem lại thẻ')),
-        vungGoiY,
-        vungLoiGiai,
         h('p.nguon', 'Nguồn: ' + bai.nguon + ' · Mã bài: ' + bai.id),
       ),
       h(
@@ -170,9 +202,16 @@ export async function lamBai(main, { maChuong }, idBai) {
         vungNap,
         oSoan,
         bai.loai === 'ham' ? h('details.khuon-chi-doc', h('summary', 'Xem chương trình dùng để chấm (có sẵn hàm main)'), khoiCode(bai.chuong_trinh.replace('{{BAI_LAM}}', '/* ... code của bạn ... */')).el) : null,
-        h('div.khoi', { style: { marginTop: '12px' } }, stdin),
-        h('div.hang-nut', nutChay, nutNop, h('button.nut.nut-nhat', { type: 'button', onclick: () => tsoan?.dat(bai.khung), title: 'Xóa bài làm, quay về khung ban đầu' }, 'Làm lại từ đầu')),
+        h('div.khoi', { style: { marginTop: '12px' } }, h('div.output-nhan', 'Dữ liệu nhập khi chạy thử'), stdin),
+        h('div.hang-nut', nutChay, nutNop),
+        vungLamLai,
         h('div', { style: { marginTop: '16px' } }, vungKq),
+        // Gợi ý đặt ngay dưới nút chạy để luôn thấy trong màn hình đầu, không phải cuộn cột đề.
+        h('h3', 'Gợi ý và lời giải'),
+        h('div.hang-nut', nutGoiY, nutLoiGiai, h('button.nut.nut-nhat', { type: 'button', onclick: () => moTheTrongHop(bai.the) }, 'Xem lại thẻ')),
+        ghiChuLoiGiai,
+        vungGoiY,
+        vungLoiGiai,
       ),
     ),
   );
