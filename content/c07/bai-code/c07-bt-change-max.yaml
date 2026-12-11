@@ -1,0 +1,110 @@
+"id": "c07-bt-change-max"
+"loai": "ham"
+"nhom": "luyen-tap"
+"tieu_de": "Thay giá trị lớn nhất bằng giá trị mới"
+"muc": "7.6"
+"the": "c07-truyen-mang-vao-ham"
+"do_kho": 3
+"nguon":
+  "loai": "de-cu"
+  "chi_tiet": "Đề HK182, câu 23 (hàm changeMax)"
+"de": |-
+  Viết hàm `int changeMax(int array[], int n, int newMax)`: thay **mọi phần tử bằng giá trị lớn nhất** của mảng bằng `newMax`, và trả về **số lần đã thay**.
+
+  Ví dụ: mảng {3, -2, 5, 0, 1, 8, 0, 9, 4, 9}, newMax = 10: giá trị lớn nhất là 9 và xuất hiện 2 lần, nên hàm đổi mảng thành {3, -2, 5, 0, 1, 8, 0, 10, 4, 10} và trả về 2.
+
+  Mảng có thể có số âm.
+"chuong_trinh": |-
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int n, i;
+      int a[100];
+      scanf("%d", &n);
+      for (i = 0; i < n; i++)
+          scanf("%d", &a[i]);
+      int m, k;
+      scanf("%d", &m);
+      k = changeMax(a, n, m);
+      printf("%d\n", k);
+      for (i = 0; i < n; i++) {
+          printf("%d", a[i]);
+          if (i < n - 1)
+              printf(" ");
+      }
+      printf("\n");
+      return 0;
+  }
+"khung": |-
+  int changeMax(int array[], int n, int newMax) {
+      // Viết code ở đây
+      return 0;
+  }
+"goi_y":
+- "Làm hai bước. Bước 1: tìm giá trị lớn nhất `max`, bắt đầu từ `array[0]` (không dùng 0, vì mảng có thể toàn số âm)."
+- "Bước 2: duyệt lại mảng; ô nào `== max` thì gán `newMax` và tăng biến đếm. Trả về biến đếm. Vì hàm nhận mảng gốc nên `main` thấy các ô đã đổi."
+"loi_giai": |-
+  int changeMax(int array[], int n, int newMax) {
+      int i, max = array[0], dem = 0;
+      for (i = 1; i < n; i++)
+          if (array[i] > max)
+              max = array[i];
+      for (i = 0; i < n; i++)
+          if (array[i] == max) {
+              array[i] = newMax;
+              dem++;
+          }
+      return dem;
+  }
+"giai_thich": "Phải tìm xong giá trị lớn nhất rồi mới thay. Nếu thay ngay trong vòng tìm max thì có thể thay nhầm. Biến đếm cho số lần thay."
+"test":
+- "vao": |-
+    10
+    3 -2 5 0 1 8 0 9 4 9
+    10
+  "ra": |-
+    2
+    3 -2 5 0 1 8 0 10 4 10
+- "vao": |-
+    4
+    1 2 3 4
+    0
+  "ra": |-
+    1
+    1 2 3 0
+- "vao": |-
+    1
+    5
+    7
+  "ra": |-
+    1
+    7
+  "an": true
+  "bien": "n = 1"
+- "vao": |-
+    3
+    -5 -2 -9
+    -1
+  "ra": |-
+    1
+    -5 -1 -9
+  "an": true
+  "bien": "mọi số đều âm"
+- "vao": |-
+    4
+    6 6 6 6
+    1
+  "ra": |-
+    4
+    1 1 1 1
+  "an": true
+  "bien": "mọi số bằng nhau"
+- "vao": |-
+    3
+    9 1 9
+    9
+  "ra": |-
+    2
+    9 1 9
+  "an": true
+  "bien": "newMax bằng max"

@@ -1,0 +1,92 @@
+"id": "c07-bt-sinh-vien-cao-nhat"
+"loai": "chuong-trinh"
+"nhom": "luyen-tap"
+"tieu_de": "Sinh viên có điểm trung bình cao nhất"
+"muc": "7.7"
+"the": "c07-mang-struct"
+"do_kho": 3
+"nguon":
+  "loai": "moi"
+"de": |-
+  Cho kiểu `struct SinhVien` gồm tên (chuỗi không có dấu cách, tối đa 19 ký tự) và điểm trung bình `dtb` (kiểu `float`). Nhập số sinh viên n (1 <= n <= 50), rồi nhập n dòng, mỗi dòng gồm tên và điểm. In ra **tên và điểm** của sinh viên có điểm cao nhất, cách nhau một dấu cách, điểm in với 1 chữ số sau dấu chấm (`%.1f`). Nếu nhiều người cùng điểm cao nhất thì in người **đứng trước** trong danh sách.
+
+  Ví dụ: danh sách An 7.5, Binh 9.0, Chi 8.5 in ra `Binh 9.0`.
+"khung": |-
+  #include <stdio.h>
+  struct SinhVien {
+      char ten[20];
+      float dtb;
+  };
+  int main() {
+      struct SinhVien ds[50];
+      int n, i;
+      scanf("%d", &n);
+      for (i = 0; i < n; i++)
+          scanf("%s %f", ds[i].ten, &ds[i].dtb);
+      // Viết code ở đây
+      return 0;
+  }
+"goi_y":
+- "Nhớ **vị trí** của người cao điểm nhất: biến `vt` bắt đầu bằng 0 (người đầu tiên)."
+- "Duyệt i từ 1 đến n - 1; nếu `ds[i].dtb > ds[vt].dtb` (so **lớn hơn hẳn**, không dùng `>=`) thì `vt = i`. Cuối cùng in `ds[vt].ten` và `ds[vt].dtb`."
+"loi_giai": |-
+  #include <stdio.h>
+  struct SinhVien {
+      char ten[20];
+      float dtb;
+  };
+  int main() {
+      struct SinhVien ds[50];
+      int n, i, vt = 0;
+      scanf("%d", &n);
+      for (i = 0; i < n; i++)
+          scanf("%s %f", ds[i].ten, &ds[i].dtb);
+      for (i = 1; i < n; i++)
+          if (ds[i].dtb > ds[vt].dtb)
+              vt = i;
+      printf("%s %.1f\n", ds[vt].ten, ds[vt].dtb);
+      return 0;
+  }
+"giai_thich": "Giữ vị trí `vt` thay vì giữ điểm để lấy được cả tên. So `>` để khi bằng điểm vẫn giữ người đứng trước. Đọc chuỗi bằng `%s` không có dấu `&`; đọc `float` bằng `%f` có dấu `&`."
+"test":
+- "vao": |-
+    3
+    An 7.5
+    Binh 9.0
+    Chi 8.5
+  "ra": "Binh 9.0"
+- "vao": |-
+    2
+    Lan 6.0
+    Minh 6.5
+  "ra": "Minh 6.5"
+- "vao": |-
+    1
+    Hoa 5.5
+  "ra": "Hoa 5.5"
+  "an": true
+  "bien": "n = 1"
+- "vao": |-
+    3
+    A 8.0
+    B 8.0
+    C 7.0
+  "ra": "A 8.0"
+  "an": true
+  "bien": "hai người cùng điểm cao nhất"
+- "vao": |-
+    3
+    A 3.0
+    B 4.5
+    C 9.5
+  "ra": "C 9.5"
+  "an": true
+  "bien": "người cuối cao nhất"
+- "vao": |-
+    3
+    A 9.5
+    B 4.5
+    C 3.0
+  "ra": "A 9.5"
+  "an": true
+  "bien": "người đầu cao nhất"

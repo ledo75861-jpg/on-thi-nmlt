@@ -1,0 +1,78 @@
+"id": "c07-bt-doi-xung"
+"loai": "ham"
+"nhom": "luyen-tap"
+"tieu_de": "Chuỗi đối xứng"
+"muc": "7.4"
+"the": "c07-duyet-chuoi"
+"do_kho": 3
+"nguon":
+  "loai": "moi"
+"de": |-
+  Viết hàm `int doiXung(char s[])` trả về **1** nếu chuỗi `s` đọc xuôi và ngược giống nhau (chuỗi đối xứng, ví dụ "madam"), ngược lại trả về **0**. Phân biệt chữ hoa và chữ thường; chuỗi rỗng và chuỗi một ký tự đều đối xứng.
+
+  Chương trình mẫu đã đọc một dòng vào `s`, gọi hàm và in kết quả.
+"chuong_trinh": |-
+  #include <stdio.h>
+  #include <string.h>
+  {{BAI_LAM}}
+  int main() {
+      char s[200];
+      s[0] = '\0';
+      fgets(s, 200, stdin);
+      s[strcspn(s, "\n")] = '\0';
+      printf("%d\n", doiXung(s));
+      return 0;
+  }
+"khung": |-
+  #include <stdio.h>
+  #include <string.h>
+  int doiXung(char s[]) {
+      // Viết code ở đây
+      return 0;
+  }
+"goi_y":
+- "So sánh các cặp ký tự đối xứng: `s[i]` với `s[n - 1 - i]`, i chạy từ 0 đến nửa chuỗi."
+- "Gặp **một** cặp khác nhau thì `return 0` ngay. Duyệt hết mà không có cặp nào khác thì `return 1`."
+"loi_giai": |-
+  #include <stdio.h>
+  #include <string.h>
+  int doiXung(char s[]) {
+      int i, n = (int)strlen(s);
+      for (i = 0; i < n / 2; i++)
+          if (s[i] != s[n - 1 - i])
+              return 0;
+      return 1;
+  }
+"giai_thich": "Chỉ cần so các cặp ở nửa đầu. Một cặp khác nhau là đủ để kết luận không đối xứng. Chuỗi rỗng hoặc một ký tự không chạy vòng for nên trả về 1."
+"test":
+- "vao": |
+    madam
+  "ra": "1"
+- "vao": |
+    hello
+  "ra": "0"
+- "vao": |2+
+
+  "ra": "1"
+  "an": true
+  "bien": "chuỗi rỗng"
+- "vao": |
+    a
+  "ra": "1"
+  "an": true
+  "bien": "một ký tự"
+- "vao": |
+    abba
+  "ra": "1"
+  "an": true
+  "bien": "độ dài chẵn"
+- "vao": |
+    Aa
+  "ra": "0"
+  "an": true
+  "bien": "phân biệt hoa thường"
+- "vao": |
+    abca
+  "ra": "0"
+  "an": true
+  "bien": "khác nhau ở giữa"

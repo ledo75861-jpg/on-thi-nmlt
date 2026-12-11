@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" width="600" height="290" role="img" aria-label="Mảng a[3][4] có 3 hàng 4 cột, được lưu lần lượt hết hàng này đến hàng kế" font-family="sans-serif" font-size="15" fill="none" stroke="currentColor" stroke-width="2">
+<text x="300" y="22" text-anchor="middle" font-weight="bold" fill="currentColor" stroke="none">int a[3][4]: 3 hàng, 4 cột</text>
+<text x="142.0" y="50" text-anchor="middle" fill="currentColor" stroke="none">cột 0</text>
+<text x="206.0" y="50" text-anchor="middle" fill="currentColor" stroke="none">cột 1</text>
+<text x="270.0" y="50" text-anchor="middle" fill="currentColor" stroke="none">cột 2</text>
+<text x="334.0" y="50" text-anchor="middle" fill="currentColor" stroke="none">cột 3</text>
+<text x="102" y="84" text-anchor="end" fill="currentColor" stroke="none">hàng 0</text>
+<rect x="110" y="60" width="64" height="36" rx="4"/>
+<text x="142.0" y="83" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">a[0][0]</text>
+<rect x="174" y="60" width="64" height="36" rx="4"/>
+<text x="206.0" y="83" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">a[0][1]</text>
+<rect x="238" y="60" width="64" height="36" rx="4"/>
+<text x="270.0" y="83" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">a[0][2]</text>
+<rect x="302" y="60" width="64" height="36" rx="4"/>
+<text x="334.0" y="83" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">a[0][3]</text>
+<text x="102" y="120" text-anchor="end" fill="currentColor" stroke="none">hàng 1</text>
+<rect x="110" y="96" width="64" height="36" rx="4"/>
+<text x="142.0" y="119" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">a[1][0]</text>
+<rect x="174" y="96" width="64" height="36" rx="4"/>
+<text x="206.0" y="119" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">a[1][1]</text>
+<rect x="238" y="96" width="64" height="36" rx="4"/>
+<text x="270.0" y="119" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">a[1][2]</text>
+<rect x="302" y="96" width="64" height="36" rx="4"/>
+<text x="334.0" y="119" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">a[1][3]</text>
+<text x="102" y="156" text-anchor="end" fill="currentColor" stroke="none">hàng 2</text>
+<rect x="110" y="132" width="64" height="36" rx="4"/>
+<text x="142.0" y="155" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">a[2][0]</text>
+<rect x="174" y="132" width="64" height="36" rx="4"/>
+<text x="206.0" y="155" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">a[2][1]</text>
+<rect x="238" y="132" width="64" height="36" rx="4"/>
+<text x="270.0" y="155" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">a[2][2]</text>
+<rect x="302" y="132" width="64" height="36" rx="4"/>
+<text x="334.0" y="155" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">a[2][3]</text>
+<text x="300" y="188" text-anchor="middle" font-weight="bold" font-size="14" fill="currentColor" stroke="none">Thứ tự lưu trong bộ nhớ: hết hàng 0, rồi đến hàng 1, rồi hàng 2</text>
+<rect x="36" y="202" width="44" height="32" rx="4"/>
+<text x="58.0" y="223" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">00</text>
+<rect x="80" y="202" width="44" height="32" rx="4"/>
+<text x="102.0" y="223" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">01</text>
+<rect x="124" y="202" width="44" height="32" rx="4"/>
+<text x="146.0" y="223" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">02</text>
+<rect x="168" y="202" width="44" height="32" rx="4"/>
+<text x="190.0" y="223" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">03</text>
+<rect x="212" y="202" width="44" height="32" rx="4"/>
+<text x="234.0" y="223" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">10</text>
+<rect x="256" y="202" width="44" height="32" rx="4"/>
+<text x="278.0" y="223" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">11</text>
+<rect x="300" y="202" width="44" height="32" rx="4"/>
+<text x="322.0" y="223" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">12</text>
+<rect x="344" y="202" width="44" height="32" rx="4"/>
+<text x="366.0" y="223" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">13</text>
+<rect x="388" y="202" width="44" height="32" rx="4"/>
+<text x="410.0" y="223" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">20</text>
+<rect x="432" y="202" width="44" height="32" rx="4"/>
+<text x="454.0" y="223" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">21</text>
+<rect x="476" y="202" width="44" height="32" rx="4"/>
+<text x="498.0" y="223" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">22</text>
+<rect x="520" y="202" width="44" height="32" rx="4"/>
+<text x="542.0" y="223" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">23</text>
+<text x="124" y="254" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">hàng 0</text>
+<text x="300" y="254" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">hàng 1</text>
+<text x="476" y="254" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">hàng 2</text>
+<text x="300" y="280" text-anchor="middle" font-size="12" fill="currentColor" stroke="none">Ô ghi "ij" là phần tử a[i][j]</text>
+</svg>

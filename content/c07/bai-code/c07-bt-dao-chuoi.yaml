@@ -1,0 +1,75 @@
+"id": "c07-bt-dao-chuoi"
+"loai": "ham"
+"nhom": "luyen-tap"
+"tieu_de": "Đảo ngược chuỗi"
+"muc": "7.4"
+"the": "c07-duyet-chuoi"
+"do_kho": 2
+"nguon":
+  "loai": "moi"
+"de": |-
+  Viết hàm `void daoChuoi(char s[])` đảo ngược chuỗi `s` ngay trên mảng (sửa trực tiếp), ví dụ "abc" thành "cba".
+
+  Chương trình mẫu đã đọc một dòng chữ (không có dấu cách thừa quan trọng) vào `s`, gọi hàm của bạn rồi in `s` trong cặp dấu `[ ]` (ví dụ `[cba]`), để thấy rõ cả trường hợp chuỗi rỗng.
+"chuong_trinh": |-
+  #include <stdio.h>
+  #include <string.h>
+  {{BAI_LAM}}
+  int main() {
+      char s[200];
+      s[0] = '\0';
+      fgets(s, 200, stdin);
+      s[strcspn(s, "\n")] = '\0';
+      daoChuoi(s);
+      printf("[%s]\n", s);
+      return 0;
+  }
+"khung": |-
+  #include <stdio.h>
+  #include <string.h>
+  void daoChuoi(char s[]) {
+      // Viết code ở đây
+  }
+"goi_y":
+- "Dùng `strlen(s)` để biết chiều dài n. Ký tự cuối là `s[n - 1]`, **không phải** `s[n]` (đó là ký tự kết thúc)."
+- "Đổi chỗ `s[i]` với `s[n - 1 - i]` cho i từ 0 đến **nửa chuỗi** (`i < n / 2`). Nếu chạy hết cả chuỗi thì mỗi cặp bị đổi hai lần và chuỗi trở về như cũ."
+"loi_giai": |-
+  #include <stdio.h>
+  #include <string.h>
+  void daoChuoi(char s[]) {
+      int i, n = (int)strlen(s);
+      char t;
+      for (i = 0; i < n / 2; i++) {
+          t = s[i];
+          s[i] = s[n - 1 - i];
+          s[n - 1 - i] = t;
+      }
+  }
+"giai_thich": "Đổi chỗ các cặp đối xứng (0 với n - 1, 1 với n - 2, ...) chỉ trong nửa đầu. Chuỗi rỗng có n = 0 nên vòng for không chạy."
+"test":
+- "vao": |
+    abc
+  "ra": "[cba]"
+- "vao": |
+    Hello World
+  "ra": "[dlroW olleH]"
+- "vao": |2+
+
+  "ra": "[]"
+  "an": true
+  "bien": "chuỗi rỗng"
+- "vao": |
+    x
+  "ra": "[x]"
+  "an": true
+  "bien": "một ký tự"
+- "vao": |
+    ab
+  "ra": "[ba]"
+  "an": true
+  "bien": "hai ký tự"
+- "vao": |
+    abcd
+  "ra": "[dcba]"
+  "an": true
+  "bien": "độ dài chẵn"

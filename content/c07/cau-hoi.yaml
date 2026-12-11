@@ -1,0 +1,1535 @@
+- "id": "c07-tn-khai-bao-sai"
+  "loai": "trac-nghiem"
+  "the": "c07-khai-bao-chuoi"
+  "muc": "7.4"
+  "do_kho": 1
+  "nguon":
+    "loai": "de-cu"
+    "chi_tiet": "Đề HK242, câu 2, mã đề 4200"
+  "de": "Khai báo nào sau đây là sai (không hợp lệ)?"
+  "dap_an": "char[] str = \"string Contents\";"
+  "sai":
+  - "chon": "char *str = \"string Contents\";"
+    "vi_sao": "Hợp lệ: con trỏ str trỏ tới chuỗi hằng có sẵn."
+  - "chon": "char str[] = \"string Contents\";"
+    "vi_sao": "Hợp lệ: máy tự đếm 15 ký tự rồi cộng 1 ô cho ký tự kết thúc."
+  - "chon": "char str[20] = \"string Contents\";"
+    "vi_sao": "Hợp lệ: chuỗi cần 16 ô (15 ký tự và ký tự kết thúc), mảng có 20 ô là đủ."
+  "giai_thich": |
+    Trong C, cặp `[ ]` đứng **sau tên biến** (`char str[]`), không đứng sau kiểu. Viết `char[] str` là cú pháp của ngôn ngữ khác (Java, C#).
+- "id": "c07-tn-chi-so-cuoi"
+  "loai": "trac-nghiem"
+  "the": "c07-chi-so-tu-0"
+  "muc": "7.3"
+  "do_kho": 1
+  "nguon":
+    "loai": "moi"
+  "de": "Cho khai báo `int a[{{n}}];`. Phần tử cuối cùng của mảng là phần tử nào?"
+  "dap_an": "a[{{n1}}]"
+  "sai":
+  - "chon": "a[{{n}}]"
+    "vi_sao": "Mảng {{n}} phần tử có chỉ số từ 0 đến {{n1}}; không có phần tử `a[{{n}}]` (đó là ô nằm ngoài mảng)."
+  - "chon": "a[{{n2}}]"
+    "vi_sao": "Đây là phần tử kề cuối, còn phần tử cuối là `a[{{n1}}]`."
+  - "chon": "a[{{n3}}]"
+    "vi_sao": "Chỉ số {{n3}} vượt quá {{n1}}, tức nằm ngoài mảng."
+  "giai_thich": |
+    Chỉ số bắt đầu từ 0 nên {{n}} phần tử có chỉ số từ 0 đến {{n}} - 1 = {{n1}}.
+  "bien_the":
+  - "n": 10
+    "n1": 9
+    "n2": 8
+    "n3": 11
+  - "n": 25
+    "n1": 24
+    "n2": 23
+    "n3": 26
+  - "n": 100
+    "n1": 99
+    "n2": 98
+    "n3": 101
+- "id": "c07-tn-khoi-tao-thieu"
+  "loai": "trac-nghiem"
+  "the": "c07-bay-khoi-tao-thieu"
+  "muc": "7.1"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    int main() {
+        int a[{{n}}] = {{{x}}, {{y}}};
+        int i, tong = 0;
+        for (i = 0; i < {{n}}; i++)
+            tong += a[i];
+        printf("%d", tong);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "sai":
+  - "chon": "Không xác định (số rác)"
+    "vi_sao": "Khi đã có `{ }` thì các ô không được cho giá trị tự bằng 0; chỉ mảng không có `{ }` mới chứa số rác."
+  - "chon": "{{x}}"
+    "vi_sao": "Đây chỉ là giá trị của ô đầu; ô thứ hai là {{y}} cũng được cộng vào."
+  - "chon": "{{lap}}"
+    "vi_sao": "Đây là kết quả nếu ô còn lại được điền lặp lại giá trị {{y}}, nhưng các ô còn lại bằng 0."
+  "giai_thich": |
+    Mảng được cho hai giá trị {{x}} và {{y}}; {{n}} - 2 ô còn lại tự bằng 0. Tổng là {{x}} + {{y}} + 0 + ... = {{ans}}.
+  "bien_the":
+  - "n": 5
+    "x": 7
+    "y": 3
+    "ans": "10"
+    "lap": 19
+  - "n": 6
+    "x": 4
+    "y": 9
+    "ans": "13"
+    "lap": 49
+  - "n": 4
+    "x": 10
+    "y": 5
+    "ans": "15"
+    "lap": 25
+- "id": "c07-tn-sizeof-mang"
+  "loai": "trac-nghiem"
+  "the": "c07-sizeof-mang"
+  "muc": "7.2"
+  "do_kho": 1
+  "nguon":
+    "loai": "moi"
+  "de": "Biết kiểu `int` chiếm 4 byte. Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    int main() {
+        int a[] = {{{lst}}};
+        printf("%d", (int)sizeof(a));
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "sai":
+  - "chon": "{{n}}"
+    "vi_sao": "Đây là số phần tử. `sizeof` cho số byte, tức số phần tử nhân với 4."
+  - "chon": "{{b1}}"
+    "vi_sao": "Mảng không có thêm ô nào ngoài {{n}} phần tử (khác với chuỗi, mảng số không có ký tự kết thúc)."
+  - "chon": "4"
+    "vi_sao": "Đây là kích thước của một phần tử; `sizeof(a)` là của cả mảng."
+  "giai_thich": |
+    Mảng có {{n}} phần tử `int`, mỗi phần tử 4 byte nên `sizeof(a)` = {{n}} × 4 = {{ans}}.
+  "bien_the":
+  - "lst": "5, 8, 1, 9, 2, 6"
+    "n": 6
+    "ans": "24"
+    "b1": 28
+  - "lst": "3, 3, 3, 3, 3, 3, 3"
+    "n": 7
+    "ans": "28"
+    "b1": 32
+  - "lst": "10, 20, 30, 40, 50"
+    "n": 5
+    "ans": "20"
+    "b1": 24
+- "id": "c07-tn-strlen-sizeof"
+  "loai": "trac-nghiem"
+  "the": "c07-bay-strlen-sizeof"
+  "muc": "7.4"
+  "do_kho": 2
+  "nguon":
+    "loai": "de-cu"
+    "chi_tiet": "Đề HK242, câu 7 (dạng strlen và kích thước mảng)"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    #include <string.h>
+    int main() {
+        char s[{{N}}] = "{{w}}";
+        printf("%d", (int)strlen(s));
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "sai":
+  - "chon": "{{N}}"
+    "vi_sao": "Đây là kích thước mảng (`sizeof`), còn `strlen` đếm số ký tự trước ký tự kết thúc."
+  - "chon": "{{l1}}"
+    "vi_sao": "`strlen` không đếm ký tự kết thúc `'\\0'`, nên không cộng thêm 1."
+  - "chon": "{{N1}}"
+    "vi_sao": "Đây là số ký tự tối đa mảng chứa được, không phải chiều dài của chuỗi đang có."
+  "giai_thich": |
+    Chuỗi "{{w}}" có {{ans}} ký tự. `strlen` chỉ đếm tới `'\0'`, bất kể mảng to {{N}} ô.
+  "bien_the":
+  - "N": 20
+    "w": "hello"
+    "ans": "5"
+    "l1": 6
+    "N1": 19
+  - "N": 12
+    "w": "abcdefg"
+    "ans": "7"
+    "l1": 8
+    "N1": 11
+  - "N": 30
+    "w": "C language"
+    "ans": "10"
+    "l1": 11
+    "N1": 29
+- "id": "c07-tn-null-giua"
+  "loai": "trac-nghiem"
+  "the": "c07-bay-null-giua"
+  "muc": "7.4"
+  "do_kho": 2
+  "nguon":
+    "loai": "de-cu"
+    "chi_tiet": "Đề HK242, câu 7 (chuỗi có '\\0' ở giữa)"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    #include <string.h>
+    int main() {
+        char a[] = "{{p}}\0{{q}}";
+        printf("%d", (int)strlen(a));
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "sai":
+  - "chon": "{{t}}"
+    "vi_sao": "Đây là tổng số ký tự hai bên `'\\0'`, nhưng `strlen` dừng ngay ở `'\\0'` đầu tiên."
+  - "chon": "{{p1}}"
+    "vi_sao": "`strlen` không đếm cả ký tự `'\\0'`."
+  - "chon": "{{t1}}"
+    "vi_sao": "Đây là số ô của mảng (kể cả hai ký tự `'\\0'`), không phải kết quả của `strlen`."
+  "giai_thich": |
+    `strlen` đếm các ký tự trước `'\0'` đầu tiên, tức "{{p}}", nên bằng {{ans}}. Phần "{{q}}" sau đó bị bỏ qua.
+  "bien_the":
+  - "p": "ab"
+    "q": "cde"
+    "ans": "2"
+    "t": 5
+    "p1": 3
+    "t1": 7
+  - "p": "hello"
+    "q": "world"
+    "ans": "5"
+    "t": 10
+    "p1": 6
+    "t1": 12
+  - "p": "1 2 3 "
+    "q": " 4 5"
+    "ans": "6"
+    "t": 10
+    "p1": 7
+    "t1": 12
+- "id": "c07-tn-gan-chuoi"
+  "loai": "trac-nghiem"
+  "the": "c07-bay-gan-chuoi"
+  "muc": "7.4"
+  "do_kho": 1
+  "nguon":
+    "loai": "de-cu"
+    "chi_tiet": "Đề HK242, câu 6 (viết lại: gán chuỗi cho mảng char)"
+  "de": "Cho `char s[10];` đã khai báo. Lệnh nào đặt nội dung của s thành \"hello\" một cách hợp lệ?"
+  "dap_an": "strcpy(s, \"hello\");"
+  "sai":
+  - "chon": "s = \"hello\";"
+    "vi_sao": "Không gán cả mảng bằng `=`; lệnh này báo lỗi biên dịch."
+  - "chon": "s[] = \"hello\";"
+    "vi_sao": "Không được viết `[ ]` khi dùng tên mảng ở câu lệnh; cú pháp này chỉ dùng khi khai báo."
+  - "chon": "s == \"hello\";"
+    "vi_sao": "`==` là phép so sánh, và với mảng chỉ so địa chỉ; nó không gán gì cho s."
+  "giai_thich": |
+    `strcpy(đích, nguồn)` chép từng ký tự của "hello" (cả `'\0'`) vào s. Mảng 10 ô đủ chứa 5 ký tự và `'\0'`.
+- "id": "c07-tn-dia-chi-2-chieu"
+  "loai": "trac-nghiem"
+  "the": "c07-dia-chi-2-chieu"
+  "muc": "7.5"
+  "do_kho": 3
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình đo khoảng cách theo byte từ `a[0][0]` đến một phần tử khác (`int` 4 byte). Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    int main() {
+        int a[{{r}}][{{c}}];
+        int d = (char *)&a[{{i}}][{{j}}] - (char *)&a[0][0];
+        printf("%d", d);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "sai":
+  - "chon": "{{sai1}}"
+    "vi_sao": "Đây là vị trí theo số phần tử ({{i}} × {{c}} + {{j}}), chưa nhân với 4 byte mỗi phần tử."
+  - "chon": "{{sai2}}"
+    "vi_sao": "Đây là kết quả khi đảo vai trò hàng và cột: dùng {{j}} × {{c}} + {{i}} thay vì {{i}} × {{c}} + {{j}}."
+  - "chon": "{{sai3}}"
+    "vi_sao": "Mỗi hàng có {{c}} phần tử (số cột), không phải {{r}}; phải bỏ qua {{i}} hàng, mỗi hàng {{c}} phần tử."
+  "giai_thich": |
+    Muốn tới hàng {{i}} phải bỏ qua {{i}} hàng, mỗi hàng {{c}} phần tử, rồi đi thêm {{j}} phần tử: {{i}} × {{c}} + {{j}} = {{pos}} phần tử. Mỗi `int` 4 byte nên khoảng cách là {{pos}} × 4 = {{ans}} byte.
+  "bien_the":
+  - "r": 3
+    "c": 4
+    "i": 2
+    "j": 1
+    "ans": "36"
+    "pos": 9
+    "sai1": 9
+    "sai2": 24
+    "sai3": 28
+  - "r": 5
+    "c": 3
+    "i": 3
+    "j": 2
+    "ans": "44"
+    "pos": 11
+    "sai1": 11
+    "sai2": 36
+    "sai3": 68
+  - "r": 4
+    "c": 6
+    "i": 1
+    "j": 4
+    "ans": "40"
+    "pos": 10
+    "sai1": 10
+    "sai2": 100
+    "sai3": 32
+- "id": "c07-tn-hang-cot"
+  "loai": "trac-nghiem"
+  "the": "c07-bay-hang-cot"
+  "muc": "7.5"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    int main() {
+        int a[3][4] = {{m}};
+        printf("%d", a[{{i}}][{{j}}]);
+        return 0;
+    }
+  "dap_an": "{{x}}"
+  "sai":
+  - "chon": "{{tr}}"
+    "vi_sao": "Đây là phần tử `a[{{j}}][{{i}}]`: hàng và cột bị đảo. Chỉ số đầu là hàng, chỉ số sau là cột."
+  - "chon": "{{ngang}}"
+    "vi_sao": "Đây là phần tử cùng hàng nhưng ở cột kế bên (cột {{j}} + 1)."
+  - "chon": "{{doc}}"
+    "vi_sao": "Đây là phần tử cùng cột nhưng ở hàng kế bên (hàng {{i}} + 1)."
+  "giai_thich": |
+    `a[{{i}}][{{j}}]` là phần tử ở **hàng {{i}}, cột {{j}}**. Đếm từ 0, hàng {{i}} cột {{j}} có giá trị {{x}}.
+  "bien_the":
+  - "m": "{{5, 8, 2, 7}, {9, 1, 6, 3}, {4, 0, 11, 12}}"
+    "i": 1
+    "j": 2
+    "x": 6
+    "tr": 0
+    "ngang": 3
+    "doc": 11
+    "ans": "6"
+  - "m": "{{14, 2, 8, 6}, {3, 19, 5, 7}, {1, 10, 4, 13}}"
+    "i": 0
+    "j": 1
+    "x": 2
+    "tr": 3
+    "ngang": 8
+    "doc": 19
+    "ans": "2"
+  - "m": "{{21, 3, 9, 4}, {6, 17, 8, 2}, {15, 5, 12, 20}}"
+    "i": 1
+    "j": 0
+    "x": 6
+    "tr": 3
+    "ngang": 17
+    "doc": 15
+    "ans": "6"
+- "id": "c07-tn-ham-sua-mang"
+  "loai": "trac-nghiem"
+  "the": "c07-truyen-mang-vao-ham"
+  "muc": "7.6"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    void tang(int b[], int n, int d) {
+        int j;
+        for (j = 0; j < n; j++)
+            b[j] += d;
+    }
+    int main() {
+        int a[5] = {{{lst}}};
+        tang(a, 5, {{d}});
+        printf("%d", a[{{k}}]);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "sai":
+  - "chon": "{{g}}"
+    "vi_sao": "Đây là giá trị ban đầu. Hàm nhận chính mảng gốc chứ không phải bản sao, nên các ô đã được cộng thêm {{d}}."
+  - "chon": "{{g2}}"
+    "vi_sao": "Mỗi ô chỉ được cộng {{d}} một lần, không cộng nhiều lần."
+  - "chon": "{{d}}"
+    "vi_sao": "Đây là số được cộng vào mỗi ô, không phải giá trị của ô sau khi cộng."
+  "giai_thich": |
+    Mảng truyền vào hàm là mảng gốc, nên vòng for cộng {{d}} vào từng ô của `a`. Ô `a[{{k}}]` từ {{g}} thành {{ans}}.
+  "bien_the":
+  - "lst": "1, 2, 3, 4, 5"
+    "d": 10
+    "k": 2
+    "g": 3
+    "ans": "13"
+    "g2": 23
+  - "lst": "9, 8, 7, 6, 5"
+    "d": 4
+    "k": 1
+    "g": 8
+    "ans": "12"
+    "g2": 16
+  - "lst": "2, 4, 6, 8, 10"
+    "d": 7
+    "k": 3
+    "g": 8
+    "ans": "15"
+    "g2": 22
+- "id": "c07-tn-truyen-phan-tu"
+  "loai": "trac-nghiem"
+  "the": "c07-bay-truyen-phan-tu"
+  "muc": "7.6"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    void nhanDoi(int e) {
+        e *= 2;
+    }
+    int main() {
+        int a[5] = {{{lst}}};
+        nhanDoi(a[{{k}}]);
+        printf("%d", a[{{k}}]);
+        return 0;
+    }
+  "dap_an": "{{v}}"
+  "sai":
+  - "chon": "{{v2}}"
+    "vi_sao": "Đây là giá trị sau khi nhân đôi, nhưng hàm chỉ nhân đôi **bản sao** `e`."
+  - "chon": "{{v4}}"
+    "vi_sao": "Hàm chỉ nhân đôi một lần (và chỉ trên bản sao), không bình phương."
+  - "chon": "Lỗi biên dịch"
+    "vi_sao": "Chương trình hợp lệ: truyền một phần tử của mảng vào hàm nhận một số nguyên là được."
+  "giai_thich": |
+    Truyền `a[{{k}}]` là truyền giá trị {{v}} (một bản sao). Hàm sửa bản sao nên `a[{{k}}]` vẫn bằng {{v}}.
+  "bien_the":
+  - "lst": "3, 1, 4, 1, 5"
+    "k": 2
+    "v": 4
+    "ans": "4"
+    "v2": 8
+    "v4": 16
+  - "lst": "6, 2, 8, 3, 9"
+    "k": 3
+    "v": 3
+    "ans": "3"
+    "v2": 6
+    "v4": 9
+  - "lst": "7, 5, 2, 8, 1"
+    "k": 0
+    "v": 7
+    "ans": "7"
+    "v2": 14
+    "v4": 49
+- "id": "c07-tn-struct-gan"
+  "loai": "trac-nghiem"
+  "the": "c07-bay-struct-copy"
+  "muc": "7.7"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    struct diem {
+        int x, y;
+    };
+    int main() {
+        struct diem p = {{{x}}, {{y}}};
+        struct diem q = p;
+        q.x += {{d}};
+        printf("%d %d", p.x, q.x);
+        return 0;
+    }
+  "dap_an": "{{x}} {{qx}}"
+  "sai":
+  - "chon": "{{qx}} {{qx}}"
+    "vi_sao": "Sau `q = p` hai biến độc lập; đổi q không làm p đổi theo."
+  - "chon": "{{x}} {{x}}"
+    "vi_sao": "Đây là kết quả nếu q.x không được cộng; nhưng q.x đã cộng thêm {{d}}."
+  - "chon": "{{qx}} {{x}}"
+    "vi_sao": "Ngược thứ tự: `printf` in p.x trước (giá trị cũ), rồi q.x (giá trị mới)."
+  "giai_thich": |
+    `q = p` chép các trường của p sang q. Sau đó q.x = {{x}} + {{d}} = {{qx}}, còn p.x vẫn là {{x}}.
+  "bien_the":
+  - "x": 3
+    "y": 4
+    "d": 5
+    "ans": "3 8"
+    "qx": 8
+  - "x": 10
+    "y": 2
+    "d": 7
+    "ans": "10 17"
+    "qx": 17
+  - "x": 6
+    "y": 1
+    "d": 9
+    "ans": "6 15"
+    "qx": 15
+- "id": "c07-tn-struct-mang-ben-trong"
+  "loai": "trac-nghiem"
+  "the": "c07-bay-struct-copy"
+  "muc": "7.7"
+  "do_kho": 3
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    #include <string.h>
+    struct sv {
+        char ten[10];
+    };
+    int main() {
+        struct sv a;
+        struct sv b;
+        strcpy(a.ten, "{{w}}");
+        b = a;
+        b.ten[0] = '{{c}}';
+        printf("%s %s", a.ten, b.ten);
+        return 0;
+    }
+  "dap_an": "{{w}} {{w2}}"
+  "sai":
+  - "chon": "{{w2}} {{w2}}"
+    "vi_sao": "Mảng `ten` nằm trong struct nên được chép thành bản riêng; đổi b không đổi a."
+  - "chon": "{{w}} {{w}}"
+    "vi_sao": "b.ten[0] đã được đổi thành chữ mới nên b không còn giống a."
+  - "chon": "Lỗi biên dịch"
+    "vi_sao": "Không gán trực tiếp hai mảng, nhưng gán hai **struct** thì được, kể cả khi struct chứa mảng."
+  "giai_thich": |
+    `b = a` chép cả struct, kể cả mảng `ten` bên trong. Đổi chữ đầu của `b.ten` thành `{{c}}` biến "{{w}}" thành "{{w2}}" ở b; `a.ten` giữ nguyên.
+  "bien_the":
+  - "w": "Anh"
+    "c": "B"
+    "ans": "Anh Bnh"
+    "w2": "Bnh"
+  - "w": "Minh"
+    "c": "L"
+    "ans": "Minh Linh"
+    "w2": "Linh"
+  - "w": "Hoa"
+    "c": "T"
+    "ans": "Hoa Toa"
+    "w2": "Toa"
+- "id": "c07-tn-typedef-struct"
+  "loai": "trac-nghiem"
+  "the": "c07-struct-typedef"
+  "muc": "7.7"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Cho `typedef struct { int x, y; } Diem;`. Dòng nào khai báo biến p đúng?"
+  "dap_an": "Diem p;"
+  "sai":
+  - "chon": "struct Diem p;"
+    "vi_sao": "Struct ở trên không có tên (không có chữ nào sau `struct`), nên không có `struct Diem`; `Diem` chỉ là tên kiểu do `typedef` đặt."
+  - "chon": "Diem struct p;"
+    "vi_sao": "Sai thứ tự: tên kiểu đứng trước tên biến, và không có chữ `struct` ở đây."
+  - "chon": "typedef Diem p;"
+    "vi_sao": "Lệnh này tạo thêm một **tên kiểu** là p, không khai báo biến."
+  "giai_thich": |
+    `typedef` đã đặt tên kiểu `Diem`, nên khai báo biến chỉ cần `Diem p;` (không cần chữ `struct`).
+- "id": "c07-tn-findmin-khoi-tao-0"
+  "loai": "trac-nghiem"
+  "the": "c07-duyet-tong-max"
+  "muc": "7.3"
+  "do_kho": 3
+  "nguon":
+    "loai": "de-cu"
+    "chi_tiet": "Đề HK242, câu 15 (hàm findMin khởi tạo min = 0)"
+  "de": "Hàm sau định tìm giá trị nhỏ nhất của mảng. Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    int findMin(int A[], int n) {
+        int min = 0;
+        for (int i = 0; i < n; i++)
+            if (A[i] < min)
+                min = A[i];
+        return min;
+    }
+    int main() {
+        int A[] = {{{lst}}};
+        printf("%d", findMin(A, 4));
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "sai":
+  - "chon": "{{mn}}"
+    "vi_sao": "Đây là giá trị nhỏ nhất thật của mảng, nhưng min bắt đầu từ 0 và không có ô nào nhỏ hơn 0, nên min không bao giờ đổi."
+  - "chon": "{{mx}}"
+    "vi_sao": "Đây là giá trị lớn nhất; hàm không tìm số lớn nhất."
+  - "chon": "{{a0}}"
+    "vi_sao": "Đây là phần tử đầu a[0]; hàm không lấy a[0] làm giá trị khởi đầu."
+  "giai_thich": |
+    min được khởi tạo bằng 0 mà mọi phần tử đều dương, nên điều kiện `A[i] < min` không bao giờ đúng. Hàm trả về 0, một giá trị không thuộc mảng. Cách sửa: khởi tạo `min = A[0]`.
+  "bien_the":
+  - "lst": "5, 3, 2, 10"
+    "mn": 2
+    "mx": 10
+    "a0": 5
+    "ans": "0"
+  - "lst": "8, 4, 6, 9"
+    "mn": 4
+    "mx": 9
+    "a0": 8
+    "ans": "0"
+  - "lst": "7, 12, 3, 5"
+    "mn": 3
+    "mx": 12
+    "a0": 7
+    "ans": "0"
+- "id": "c07-tn-bat-dau-tu-1"
+  "loai": "trac-nghiem"
+  "the": "c07-bay-chi-so-tu-1"
+  "muc": "7.3"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    int main() {
+        int a[5] = {{{lst}}};
+        int i, tong = 0;
+        for (i = 1; i < 5; i++)
+            tong += a[i];
+        printf("%d", tong);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "sai":
+  - "chon": "{{full}}"
+    "vi_sao": "Đây là tổng cả 5 phần tử; nhưng vòng for bắt đầu từ i = 1 nên bỏ sót `a[0]` = {{a0}}."
+  - "chon": "{{m4}}"
+    "vi_sao": "Vòng for dừng khi i = 5, nên `a[4]` = {{a4}} vẫn được cộng (điều kiện `i < 5`)."
+  - "chon": "{{m04}}"
+    "vi_sao": "Chỉ `a[0]` bị bỏ sót; `a[4]` vẫn được cộng vì `i < 5` cho i chạy đến 4."
+  "giai_thich": |
+    i chạy từ 1 đến 4 nên cộng `a[1]` đến `a[4]`; `a[0]` = {{a0}} bị bỏ sót. Tổng cả 5 ô là {{full}}, trừ {{a0}} còn {{ans}}.
+  "bien_the":
+  - "lst": "4, 6, 2, 8, 5"
+    "a0": 4
+    "a4": 5
+    "full": 25
+    "ans": "21"
+    "m4": 20
+    "m04": 16
+  - "lst": "9, 1, 3, 7, 2"
+    "a0": 9
+    "a4": 2
+    "full": 22
+    "ans": "13"
+    "m4": 20
+    "m04": 11
+  - "lst": "3, 5, 7, 2, 8"
+    "a0": 3
+    "a4": 8
+    "full": 25
+    "ans": "22"
+    "m4": 17
+    "m04": 14
+- "id": "c07-tn-rand-khoang"
+  "loai": "trac-nghiem"
+  "the": "c07-rand"
+  "muc": "7.3"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Biểu thức `rand() % {{n}} + {{a}}` có thể cho giá trị trong khoảng nào?"
+  "dap_an": "từ {{a}} đến {{hi}}"
+  "sai":
+  - "chon": "từ {{a}} đến {{hi1}}"
+    "vi_sao": "`rand() % {{n}}` cho 0 đến {{n1}}, nên giá trị lớn nhất là {{n1}} + {{a}} = {{hi}}, không phải {{hi1}}."
+  - "chon": "từ 0 đến {{n1}}"
+    "vi_sao": "Đây là khoảng của `rand() % {{n}}`; chưa tính phần cộng {{a}}."
+  - "chon": "từ {{a}} đến {{n}}"
+    "vi_sao": "Cận trên là {{n1}} + {{a}} = {{hi}}, không phải {{n}}."
+  "giai_thich": |
+    `rand() % {{n}}` cho số từ 0 đến {{n}} - 1 = {{n1}}. Cộng {{a}} thì khoảng dịch thành từ {{a}} đến {{hi}}.
+  "bien_the":
+  - "n": 10
+    "a": 5
+    "hi": 14
+    "hi1": 15
+    "n1": 9
+  - "n": 6
+    "a": 2
+    "hi": 7
+    "hi1": 8
+    "n1": 5
+  - "n": 20
+    "a": 3
+    "hi": 22
+    "hi1": 23
+    "n1": 19
+- "id": "c07-tn-sizeof-struct"
+  "loai": "trac-nghiem"
+  "the": "c07-struct-la-gi"
+  "muc": "7.7"
+  "do_kho": 3
+  "nguon":
+    "loai": "moi"
+  "de": "Giả sử máy 64-bit, các kiểu `char`, `short`, `int` lần lượt chiếm 1, 2, 4 byte. Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    struct s {
+        {{t1}} a;
+        {{t2}} b;
+        {{t3}} c;
+    };
+    int main() {
+        printf("%d", (int)sizeof(struct s));
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "sai":
+  - "chon": "{{sum}}"
+    "vi_sao": "Đây là tổng kích thước các trường. Máy thường chèn thêm byte đệm để mỗi trường nằm ở địa chỉ chia hết cho kích thước của nó, nên kích thước struct lớn hơn tổng."
+  - "chon": "{{x1}}"
+    "vi_sao": "Không khớp bố trí thực tế: các trường được xếp đúng thứ tự khai báo (a, b, c) nên số byte đệm phụ thuộc thứ tự đó, và kết quả là {{ans}}."
+  - "chon": "{{x2}}"
+    "vi_sao": "Byte đệm chỉ chèn vừa đủ để mỗi trường thẳng hàng và để kích thước chia hết cho trường lớn nhất; kết quả là {{ans}}, không phải {{x2}}."
+  "giai_thich": |
+    Máy xếp các trường theo thứ tự và chèn byte đệm cho mỗi trường nằm đúng vị trí chia hết cho kích thước của nó, cuối cùng đệm thêm để kích thước struct chia hết cho trường lớn nhất. Kết quả đo bằng gcc là {{ans}} byte, lớn hơn tổng kích thước các trường ({{sum}}).
+  "bien_the":
+  - "t1": "char"
+    "t2": "int"
+    "t3": "char"
+    "sum": 6
+    "x1": 8
+    "x2": 16
+    "ans": "12"
+  - "t1": "char"
+    "t2": "short"
+    "t3": "char"
+    "sum": 4
+    "x1": 8
+    "x2": 12
+    "ans": "6"
+  - "t1": "short"
+    "t2": "int"
+    "t3": "char"
+    "sum": 7
+    "x1": 8
+    "x2": 16
+    "ans": "12"
+- "id": "c07-tn-const-loi"
+  "loai": "trac-nghiem"
+  "the": "c07-const-mang"
+  "muc": "7.6"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    void sua(const int b[]) {
+        b[0] = {{v}};
+    }
+    int main() {
+        int a[3] = {{{a0}}, 2, 3};
+        sua(a);
+        printf("%d", a[0]);
+        return 0;
+    }
+  "dap_an": "Lỗi biên dịch"
+  "sai":
+  - "chon": "{{v}}"
+    "vi_sao": "Hàm có ghi {{v}} vào `b[0]`, nhưng `b` khai báo `const` nên lệnh ghi bị chặn từ lúc biên dịch, chương trình không chạy."
+  - "chon": "{{a0}}"
+    "vi_sao": "Đây là giá trị cũ của `a[0]`. Chương trình không chạy được vì `b[0] = ...` ghi vào mảng `const`."
+  - "chon": "0"
+    "vi_sao": "Không có chuyện mảng bị đặt về 0; chương trình lỗi biên dịch nên không in gì."
+  "giai_thich": |
+    Tham số `const int b[]` cấm sửa các ô của b. Lệnh `b[0] = {{v}};` làm trình biên dịch báo lỗi, nên không có kết quả để in.
+  "kiem_tra":
+    "kieu": "loi-bien-dich"
+  "bien_the":
+  - "v": 50
+    "a0": 1
+  - "v": 7
+    "a0": 4
+  - "v": 99
+    "a0": 8
+- "id": "c07-tn-n-1-ky-tu"
+  "loai": "trac-nghiem"
+  "the": "c07-chuoi-la-gi"
+  "muc": "7.4"
+  "do_kho": 1
+  "nguon":
+    "loai": "quiz"
+    "chi_tiet": "Slide chương 7: chuỗi và ký tự kết thúc '\\0'"
+  "de": "Mảng `char s[{{n}}];` dùng để chứa chuỗi. Chuỗi dài nhất (không kể ký tự kết thúc) mà s chứa được có bao nhiêu ký tự?"
+  "dap_an": "{{n1}}"
+  "sai":
+  - "chon": "{{n}}"
+    "vi_sao": "Phải chừa một ô cho ký tự kết thúc `'\\0'`, nên chỉ còn {{n1}} ô cho ký tự thường."
+  - "chon": "{{n2}}"
+    "vi_sao": "Trừ quá tay: chỉ cần chừa **một** ô cho `'\\0'`."
+  - "chon": "{{n3}}"
+    "vi_sao": "Mảng chỉ có {{n}} ô, không thể chứa {{n3}} ký tự."
+  "giai_thich": |
+    Mảng {{n}} ô, một ô dành cho `'\0'`, nên chứa tối đa {{n}} - 1 = {{n1}} ký tự.
+  "bien_the":
+  - "n": 10
+    "n1": 9
+    "n2": 8
+    "n3": 11
+  - "n": 50
+    "n1": 49
+    "n2": 48
+    "n3": 51
+  - "n": 8
+    "n1": 7
+    "n2": 6
+    "n3": 9
+- "id": "c07-tn-tt-doi-cho-dau-cuoi"
+  "loai": "trac-nghiem"
+  "nhom": "thi-thu"
+  "the": "c07-truyen-mang-vao-ham"
+  "muc": "7.6"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    void doiCho(int a[], int n) {
+        int t = a[0];
+        a[0] = a[n - 1];
+        a[n - 1] = t;
+    }
+    int main() {
+        int b[4] = {{{lst}}};
+        doiCho(b, 4);
+        printf("%d %d", b[0], b[3]);
+        return 0;
+    }
+  "dap_an": "{{l}} {{f}}"
+  "sai":
+  - "chon": "{{f}} {{l}}"
+    "vi_sao": "Đây là thứ tự ban đầu. Hàm nhận chính mảng `b` chứ không phải bản sao, nên việc đổi chỗ có hiệu lực ở `main`."
+  - "chon": "{{l}} {{l}}"
+    "vi_sao": "Hàm dùng biến tạm `t` giữ giá trị đầu nên không mất {{f}}; `b[3]` nhận {{f}}."
+  - "chon": "{{f}} {{f}}"
+    "vi_sao": "Cả hai ô không thể cùng bằng {{f}}: `b[0]` nhận giá trị cuối {{l}}."
+  "giai_thich": |
+    Hàm đổi chỗ phần tử đầu và cuối của mảng gốc: `b[0]` thành {{l}}, `b[3]` thành {{f}}. In `{{l}} {{f}}`.
+  "bien_the":
+  - "lst": "1, 2, 3, 4"
+    "f": 1
+    "l": 4
+    "ans": "4 1"
+  - "lst": "7, 3, 5, 9"
+    "f": 7
+    "l": 9
+    "ans": "9 7"
+  - "lst": "2, 8, 6, 5"
+    "f": 2
+    "l": 5
+    "ans": "5 2"
+- "id": "c07-tn-tt-cat-chuoi"
+  "loai": "trac-nghiem"
+  "nhom": "thi-thu"
+  "the": "c07-bay-strlen-sizeof"
+  "muc": "7.4"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    #include <string.h>
+    int main() {
+        char s[] = "{{w}}";
+        s[{{k}}] = '\0';
+        printf("%d %d", (int)strlen(s), (int)sizeof(s));
+        return 0;
+    }
+  "dap_an": "{{k}} {{sz}}"
+  "sai":
+  - "chon": "{{k}} {{k1}}"
+    "vi_sao": "`sizeof` là số ô của mảng, không đổi khi ta đặt `'\\0'` vào giữa: mảng vẫn có {{sz}} ô."
+  - "chon": "{{l}} {{sz}}"
+    "vi_sao": "`strlen` dừng ở `'\\0'` mới đặt ở chỉ số {{k}}, nên ra {{k}}, không phải {{l}}."
+  - "chon": "{{l}} {{k1}}"
+    "vi_sao": "Hai giá trị đều ngược: `strlen` ra {{k}} còn `sizeof` vẫn {{sz}}."
+  "giai_thich": |
+    Đặt `'\0'` vào `s[{{k}}]` cắt chuỗi ngắn lại còn {{k}} ký tự, nên `strlen` là {{k}}. Mảng vẫn là {{sz}} ô nên `sizeof` là {{sz}}.
+  "bien_the":
+  - "w": "computer"
+    "k": 3
+    "ans": "3 9"
+    "l": 8
+    "sz": 9
+    "k1": 4
+  - "w": "language"
+    "k": 5
+    "ans": "5 9"
+    "l": 8
+    "sz": 9
+    "k1": 6
+  - "w": "program"
+    "k": 2
+    "ans": "2 8"
+    "l": 7
+    "sz": 8
+    "k1": 3
+- "id": "c07-tn-tt-tong-cot"
+  "loai": "trac-nghiem"
+  "nhom": "thi-thu"
+  "the": "c07-nhap-in-ma-tran"
+  "muc": "7.5"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    int main() {
+        int a[3][3] = {{ {{r0}} }, { {{r1}} }, { {{r2}} }};
+        int i, s = 0;
+        for (i = 0; i < 3; i++)
+            s += a[i][{{c}}];
+        printf("%d", s);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "sai":
+  - "chon": "{{hang}}"
+    "vi_sao": "Đây là tổng **hàng** {{c}} (`a[{{c}}][j]`). Ở chương trình, chỉ số thứ hai cố định là {{c}} và chỉ số hàng i thay đổi, nên là tổng **cột** {{c}}."
+  - "chon": "{{cheo}}"
+    "vi_sao": "Đây là tổng đường chéo chính. Chương trình cộng các ô cùng một cột."
+  - "chon": "{{tong}}"
+    "vi_sao": "Đây là tổng cả 9 ô; vòng for chỉ cộng 3 ô của một cột."
+  "giai_thich": |
+    i chạy qua các hàng còn cột cố định là {{c}}, nên s là tổng cột {{c}} của ma trận: {{ans}}.
+  "bien_the":
+  - "r0": "1, 2, 3"
+    "r1": "4, 5, 6"
+    "r2": "7, 8, 9"
+    "c": 2
+    "ans": "18"
+    "hang": 24
+    "cheo": 15
+    "tong": 45
+  - "r0": "2, 9, 4"
+    "r1": "7, 5, 3"
+    "r2": "6, 2, 10"
+    "c": 1
+    "ans": "16"
+    "hang": 15
+    "cheo": 17
+    "tong": 48
+  - "r0": "3, 1, 6"
+    "r1": "2, 8, 4"
+    "r2": "5, 7, 9"
+    "c": 2
+    "ans": "19"
+    "hang": 21
+    "cheo": 20
+    "tong": 45
+- "id": "c07-tn-tt-struct-hai-ham"
+  "loai": "trac-nghiem"
+  "nhom": "thi-thu"
+  "the": "c07-struct-vao-ham"
+  "muc": "7.7"
+  "do_kho": 3
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    struct hs {
+        int d;
+    };
+    void tangMot(struct hs s) {
+        s.d += {{k}};
+    }
+    void tangMang(struct hs ds[], int n) {
+        int i;
+        for (i = 0; i < n; i++)
+            ds[i].d += {{k}};
+    }
+    int main() {
+        struct hs ds[2] = { { {{x}} }, { {{y}} } };
+        tangMot(ds[0]);
+        tangMang(ds, 2);
+        printf("%d %d", ds[0].d, ds[1].d);
+        return 0;
+    }
+  "dap_an": "{{a}} {{b}}"
+  "sai":
+  - "chon": "{{a2}} {{b}}"
+    "vi_sao": "`tangMot(ds[0])` truyền một struct theo trị: hàm sửa bản sao nên không thêm {{k}} nào vào `ds[0]`."
+  - "chon": "{{x}} {{y}}"
+    "vi_sao": "`tangMang` nhận cả mảng nên sửa được mảng gốc: mỗi phần tử tăng {{k}}."
+  - "chon": "{{a}} {{y}}"
+    "vi_sao": "`tangMang` tăng **cả hai** phần tử, kể cả `ds[1]`."
+  "giai_thich": |
+    `tangMot(ds[0])` chỉ sửa bản sao nên không tác dụng. `tangMang(ds, 2)` sửa mảng gốc, thêm {{k}} vào cả hai phần tử: `ds[0].d` = {{x}} + {{k}} = {{a}}, `ds[1].d` = {{y}} + {{k}} = {{b}}.
+  "bien_the":
+  - "k": 1
+    "x": 5
+    "y": 7
+    "ans": "6 8"
+    "a": 6
+    "b": 8
+    "a2": 7
+  - "k": 2
+    "x": 3
+    "y": 8
+    "ans": "5 10"
+    "a": 5
+    "b": 10
+    "a2": 7
+  - "k": 3
+    "x": 6
+    "y": 4
+    "ans": "9 7"
+    "a": 9
+    "b": 7
+    "a2": 12
+- "id": "c07-dien-tong-buoc-2"
+  "loai": "dien"
+  "the": "c07-nhap-in-mang"
+  "muc": "7.3"
+  "do_kho": 1
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    int main() {
+        int a[6] = {{{lst}}};
+        int i, s = 0;
+        for (i = 0; i < 6; i += 2)
+            s += a[i];
+        printf("%d", s);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "giai_thich": |
+    i nhận các giá trị 0, 2, 4 (bước nhảy 2) nên chỉ cộng `a[0]`, `a[2]`, `a[4]`: kết quả {{ans}}.
+  "bien_the":
+  - "lst": "1, 2, 3, 4, 5, 6"
+    "ans": "9"
+  - "lst": "10, 20, 30, 40, 50, 60"
+    "ans": "90"
+  - "lst": "7, 1, 8, 2, 9, 3"
+    "ans": "24"
+- "id": "c07-dien-dao-mang"
+  "loai": "dien"
+  "the": "c07-duyet-tong-max"
+  "muc": "7.3"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    int main() {
+        int a[6] = {{{lst}}};
+        int i, t;
+        for (i = 0; i < 3; i++) {
+            t = a[i];
+            a[i] = a[5 - i];
+            a[5 - i] = t;
+        }
+        printf("%d", a[{{k}}]);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "giai_thich": |
+    Vòng for đổi chỗ các cặp ô đối xứng (0 với 5, 1 với 4, 2 với 3), tức đảo ngược mảng. Phần tử `a[{{k}}]` sau khi đảo bằng phần tử ban đầu ở vị trí {{kk}}: {{ans}}.
+  "bien_the":
+  - "lst": "1, 2, 3, 4, 5, 6"
+    "k": 1
+    "ans": "5"
+    "kk": 4
+  - "lst": "9, 8, 7, 6, 5, 4"
+    "k": 4
+    "ans": "8"
+    "kk": 1
+  - "lst": "5, 1, 7, 3, 8, 2"
+    "k": 0
+    "ans": "2"
+    "kk": 5
+- "id": "c07-dien-mot-luot-noi-bot"
+  "loai": "dien"
+  "the": "c07-duyet-tong-max"
+  "muc": "7.3"
+  "do_kho": 3
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    int main() {
+        int a[5] = {{{lst}}};
+        int j, t;
+        for (j = 0; j < 4; j++)
+            if (a[j] > a[j + 1]) {
+                t = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = t;
+            }
+        printf("%d", a[{{k}}]);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "giai_thich": |
+    Một lượt so sánh hai ô kề nhau và đổi chỗ khi sai thứ tự đẩy giá trị lớn dần về cuối mảng. Sau một lượt, `a[{{k}}]` = {{ans}}. (Mảng chưa được sắp xếp hoàn toàn sau một lượt.)
+  "bien_the":
+  - "lst": "5, 1, 4, 2, 3"
+    "k": 3
+    "ans": "3"
+  - "lst": "3, 6, 2, 8, 1"
+    "k": 2
+    "ans": "6"
+  - "lst": "9, 4, 7, 1, 6"
+    "k": 0
+    "ans": "4"
+- "id": "c07-dien-changemax"
+  "loai": "dien"
+  "the": "c07-truyen-mang-vao-ham"
+  "muc": "7.6"
+  "do_kho": 3
+  "nguon":
+    "loai": "de-cu"
+    "chi_tiet": "Đề HK182, câu 23 (hàm changeMax)"
+  "de": "Hàm changeMax thay mọi phần tử bằng giá trị lớn nhất bằng một giá trị mới và trả về số lần thay. Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    int changeMax(int array[], int n, int newMax) {
+        int i, max = array[0], dem = 0;
+        for (i = 1; i < n; i++)
+            if (array[i] > max)
+                max = array[i];
+        for (i = 0; i < n; i++)
+            if (array[i] == max) {
+                array[i] = newMax;
+                dem++;
+            }
+        return dem;
+    }
+    int main() {
+        int a[8] = {{{lst}}};
+        printf("%d", changeMax(a, 8, 100));
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "giai_thich": |
+    Giá trị lớn nhất của mảng xuất hiện {{ans}} lần, nên hàm thay {{ans}} ô và trả về {{ans}}.
+  "bien_the":
+  - "lst": "3, -2, 5, 0, 5, 8, 0, 8"
+    "ans": "2"
+  - "lst": "9, 1, 9, 4, 2, 9, 3, 7"
+    "ans": "3"
+  - "lst": "-4, -9, -4, -7, -1, -8, -1, -3"
+    "ans": "2"
+- "id": "c07-dien-kiemtra2"
+  "loai": "dien"
+  "the": "c07-truyen-mang-vao-ham"
+  "muc": "7.6"
+  "do_kho": 3
+  "nguon":
+    "loai": "de-cu"
+    "chi_tiet": "Đề HK182, câu 17 (hàm kiemtra2: chặn vòng ngoài ở 5)"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    void kiemtra2(int a[], int n) {
+        int max, i, j, temp;
+        max = (n < 6) ? n - 1 : 5;
+        for (i = 0; i < max; i++)
+            for (j = i + 1; j < n; j++)
+                if (a[j] < a[i]) {
+                    temp = a[i];
+                    a[i] = a[j];
+                    a[j] = temp;
+                }
+    }
+    int main() {
+        int a[8] = {{{lst}}};
+        kiemtra2(a, 8);
+        printf("%d", a[{{k}}]);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "giai_thich": |
+    Vòng ngoài chỉ chạy i = 0 đến 4 (max = 5), nên chỉ đưa 5 phần tử nhỏ nhất, theo thứ tự tăng dần, lên 5 vị trí đầu. Các ô sau đó không được sắp xếp đầy đủ. Kết quả `a[{{k}}]` = {{ans}}.
+  "bien_the":
+  - "lst": "8, 3, 7, 1, 9, 2, 6, 4"
+    "k": 4
+    "ans": "6"
+  - "lst": "15, 12, 18, 11, 14, 10, 16, 13"
+    "k": 6
+    "ans": "16"
+  - "lst": "5, 9, 2, 8, 1, 7, 3, 6"
+    "k": 7
+    "ans": "7"
+- "id": "c07-dien-strcat-cat"
+  "loai": "dien"
+  "the": "c07-ham-string-h"
+  "muc": "7.4"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    #include <string.h>
+    int main() {
+        char s[30] = "{{a}}";
+        s[{{k}}] = '\0';
+        strcat(s, "{{b}}");
+        printf("%d", (int)strlen(s));
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "giai_thich": |
+    Đặt `'\0'` ở chỉ số {{k}} cắt s còn {{k}} ký tự. `strcat` nối thêm {{lb}} ký tự của "{{b}}" ngay sau ký tự đã cắt: {{k}} + {{lb}} = {{ans}}.
+  "bien_the":
+  - "a": "hello"
+    "k": 2
+    "b": "abcd"
+    "ans": "6"
+    "lb": 4
+  - "a": "language"
+    "k": 4
+    "b": "xy"
+    "ans": "6"
+    "lb": 2
+  - "a": "string"
+    "k": 3
+    "b": "program"
+    "ans": "10"
+    "lb": 7
+- "id": "c07-dien-dem-nguyen-am"
+  "loai": "dien"
+  "the": "c07-duyet-chuoi"
+  "muc": "7.4"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    #include <string.h>
+    int main() {
+        char s[] = "{{w}}";
+        int i, dem = 0;
+        for (i = 0; s[i] != '\0'; i++)
+            if (strchr("aeiou", s[i]) != NULL)
+                dem++;
+        printf("%d", dem);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "giai_thich": |
+    `strchr("aeiou", c)` khác NULL khi ký tự c là một trong năm nguyên âm. Chuỗi "{{w}}" có {{ans}} nguyên âm (dấu cách không tính).
+  "bien_the":
+  - "w": "programming language"
+    "ans": "7"
+  - "w": "introduction"
+    "ans": "5"
+  - "w": "rhythm and syntax"
+    "ans": "2"
+- "id": "c07-dien-strcmp-chu-hoa"
+  "loai": "dien"
+  "the": "c07-ham-string-h"
+  "muc": "7.4"
+  "do_kho": 3
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì? (strcmp so sánh theo mã ASCII: chữ in hoa có mã nhỏ hơn chữ thường)"
+  "code": |
+    #include <stdio.h>
+    #include <string.h>
+    int main() {
+        char a[] = "{{x}}", b[] = "{{y}}";
+        printf("%d", strcmp(a, b) < 0);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "giai_thich": |
+    `strcmp` so từng ký tự theo mã ASCII; chữ in hoa (mã từ 65) đứng trước chữ thường (mã từ 97). Với "{{x}}" và "{{y}}", điều kiện `strcmp(a, b) < 0` cho {{ans}} (1 là đúng, 0 là sai).
+  "bien_the":
+  - "x": "Zebra"
+    "y": "apple"
+    "ans": "1"
+  - "x": "apple"
+    "y": "Apple"
+    "ans": "0"
+  - "x": "abc"
+    "y": "abcd"
+    "ans": "1"
+- "id": "c07-dien-chenh-lech-duong-cheo"
+  "loai": "dien"
+  "the": "c07-duong-cheo"
+  "muc": "7.5"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    int main() {
+        int a[3][3] = {{ {{r0}} }, { {{r1}} }, { {{r2}} }};
+        int i, chinh = 0, phu = 0;
+        for (i = 0; i < 3; i++) {
+            chinh += a[i][i];
+            phu += a[i][2 - i];
+        }
+        printf("%d", chinh - phu);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "giai_thich": |
+    Đường chéo chính cộng `a[i][i]`, đường chéo phụ cộng `a[i][2 - i]`. Hiệu hai tổng là {{ans}}.
+  "bien_the":
+  - "r0": "1, 2, 3"
+    "r1": "4, 5, 6"
+    "r2": "7, 8, 10"
+    "ans": "1"
+  - "r0": "9, 1, 2"
+    "r1": "3, 4, 5"
+    "r2": "6, 7, 8"
+    "ans": "9"
+  - "r0": "2, 0, 7"
+    "r1": "1, 3, 1"
+    "r2": "5, 2, 4"
+    "ans": "-6"
+- "id": "c07-dien-chuyen-vi"
+  "loai": "dien"
+  "the": "c07-nhap-in-ma-tran"
+  "muc": "7.5"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    int main() {
+        int a[2][3] = {{ {{r0}} }, { {{r1}} }};
+        int b[3][2], i, j;
+        for (i = 0; i < 2; i++)
+            for (j = 0; j < 3; j++)
+                b[j][i] = a[i][j];
+        printf("%d", b[{{p}}][{{q}}]);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "giai_thich": |
+    Chương trình ghi `b[j][i] = a[i][j]`, tức đổi hàng thành cột (ma trận chuyển vị). Ô `b[{{p}}][{{q}}]` bằng `a[{{q}}][{{p}}]` = {{ans}}.
+  "bien_the":
+  - "r0": "1, 2, 3"
+    "r1": "4, 5, 6"
+    "p": 2
+    "q": 0
+    "ans": "3"
+  - "r0": "7, 8, 9"
+    "r1": "10, 11, 12"
+    "p": 1
+    "q": 1
+    "ans": "11"
+  - "r0": "3, 1, 4"
+    "r1": "1, 5, 9"
+    "p": 2
+    "q": 1
+    "ans": "9"
+- "id": "c07-dien-tan-suat"
+  "loai": "dien"
+  "the": "c07-duyet-tong-max"
+  "muc": "7.3"
+  "do_kho": 3
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    int main() {
+        int a[8] = {{{lst}}};
+        int dem[6] = {0};
+        int i;
+        for (i = 0; i < 8; i++)
+            dem[a[i]]++;
+        printf("%d", dem[{{v}}]);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "giai_thich": |
+    Mỗi giá trị `a[i]` được dùng làm chỉ số của mảng đếm `dem`, nên `dem[v]` đếm số lần v xuất hiện. Giá trị {{v}} xuất hiện {{ans}} lần.
+  "bien_the":
+  - "lst": "1, 3, 3, 5, 1, 3, 2, 5"
+    "v": 3
+    "ans": "3"
+  - "lst": "2, 2, 4, 0, 4, 4, 1, 4"
+    "v": 4
+    "ans": "4"
+  - "lst": "5, 1, 5, 2, 5, 5, 3, 0"
+    "v": 5
+    "ans": "4"
+- "id": "c07-dien-tong-struct"
+  "loai": "dien"
+  "the": "c07-mang-struct"
+  "muc": "7.7"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    struct hang {
+        int sl;
+        int gia;
+    };
+    int main() {
+        struct hang ds[3] = {{ {{sl0}} }, { {{sl1}} }, { {{sl2}} }};
+        int i, tong = 0;
+        for (i = 0; i < 3; i++)
+            tong += ds[i].sl * ds[i].gia;
+        printf("%d", tong);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "giai_thich": |
+    Mỗi phần tử có thành tiền `sl * gia`; cộng ba phần tử được {{ans}}.
+  "bien_the":
+  - "sl0": "2, 10"
+    "sl1": "1, 25"
+    "sl2": "4, 5"
+    "ans": "65"
+  - "sl0": "3, 7"
+    "sl1": "5, 2"
+    "sl2": "1, 40"
+    "ans": "71"
+  - "sl0": "6, 3"
+    "sl1": "2, 15"
+    "sl2": "3, 9"
+    "ans": "75"
+- "id": "c07-dien-struct-truyen-tri"
+  "loai": "dien"
+  "the": "c07-struct-vao-ham"
+  "muc": "7.7"
+  "do_kho": 3
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    struct diem {
+        int x, y;
+    };
+    struct diem dich(struct diem p, int dx) {
+        p.x += dx;
+        return p;
+    }
+    int main() {
+        struct diem a = {{{x}}, {{y}}};
+        struct diem b = dich(a, {{dx}});
+        dich(b, {{dx}});
+        printf("%d", a.x + b.x);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "giai_thich": |
+    `dich(a, dx)` trả về bản sao đã dịch, gán vào `b`: `b.x` = {{x}} + {{dx}}. Lệnh `dich(b, dx);` không gán kết quả đi đâu nên `b` không đổi, và `a` cũng không đổi. Tổng `a.x + b.x` = {{x}} + {{bx}} = {{ans}}.
+  "bien_the":
+  - "x": 1
+    "y": 2
+    "dx": 5
+    "ans": "7"
+    "bx": 6
+  - "x": 4
+    "y": 0
+    "dx": 3
+    "ans": "11"
+    "bx": 7
+  - "x": 10
+    "y": 7
+    "dx": 2
+    "ans": "22"
+    "bx": 12
+- "id": "c07-dien-tim-vi-tri"
+  "loai": "dien"
+  "the": "c07-duyet-tong-max"
+  "muc": "7.3"
+  "do_kho": 3
+  "nguon":
+    "loai": "moi"
+  "de": "Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    int main() {
+        int a[6] = {{{lst}}};
+        int i;
+        for (i = 0; i < 6; i++)
+            if (a[i] == {{x}})
+                break;
+        printf("%d", i);
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "giai_thich": |
+    Vòng for dừng khi gặp ô đầu tiên bằng {{x}} và in chỉ số ô đó. Nếu không có ô nào bằng {{x}}, vòng chạy hết và `i` bằng 6. Ở đây kết quả là {{ans}}.
+  "bien_the":
+  - "lst": "4, 8, 15, 16, 23, 42"
+    "x": 15
+    "ans": "2"
+  - "lst": "3, 5, 7, 9, 11, 13"
+    "x": 8
+    "ans": "6"
+  - "lst": "2, 6, 2, 6, 2, 6"
+    "x": 6
+    "ans": "1"
+- "id": "c07-dien-sizeof-2-chieu"
+  "loai": "dien"
+  "the": "c07-dia-chi-2-chieu"
+  "muc": "7.5"
+  "do_kho": 2
+  "nguon":
+    "loai": "moi"
+  "de": "Biết `int` chiếm 4 byte. Chương trình in ra gì?"
+  "code": |
+    #include <stdio.h>
+    int main() {
+        int a[{{r}}][{{c}}];
+        printf("%d", (int)sizeof(a[0]));
+        return 0;
+    }
+  "dap_an": "{{ans}}"
+  "giai_thich": |
+    `a[0]` là hàng đầu tiên: một mảng {{c}} số `int`, chiếm {{c}} × 4 = {{ans}} byte. (Cả mảng `a` mới là {{r}} × {{c}} × 4 byte.)
+  "bien_the":
+  - "r": 3
+    "c": 4
+    "ans": "16"
+  - "r": 5
+    "c": 6
+    "ans": "24"
+  - "r": 2
+    "c": 10
+    "ans": "40"
