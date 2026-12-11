@@ -1,0 +1,71 @@
+id: c02-bai-doi-giay
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: Đổi giây ra giờ, phút, giây
+muc: '2.5'
+the: c02-chia-du
+do_kho: 1
+nguon:
+  loai: moi
+de: |
+  Nhập một số nguyên không âm `n` là số giây (n < 360000). Đổi `n` ra giờ, phút, giây và in theo dạng `hh:mm:ss`, mỗi phần có đúng hai chữ số (thêm số 0 phía trước nếu cần).
+
+  Ví dụ: nhập `3725` thì in `01:02:05`. Nhập `59` thì in `00:00:59`.
+khung: |
+  #include <stdio.h>
+  int main() {
+      int n;
+      scanf("%d", &n);
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+- Một giờ có 3600 giây. Số giờ là `n / 3600` (phép chia nguyên cắt phần lẻ).
+- Số giây còn lại sau khi bỏ các giờ là `n % 3600`. Từ số này, số phút là `/ 60`, số giây còn lại là `% 60`.
+- In bằng `printf("%02d:%02d:%02d", gio, phut, giay);`. Chữ `0` trước độ rộng làm thêm số 0 phía trước.
+loi_giai: |
+  #include <stdio.h>
+  int main() {
+      int n;
+      scanf("%d", &n);
+      int gio = n / 3600;
+      int phut = n % 3600 / 60;
+      int giay = n % 60;
+      printf("%02d:%02d:%02d", gio, phut, giay);
+      return 0;
+  }
+giai_thich: |
+  Phép `/` giữa hai số nguyên cho phần thương nên `n / 3600` là số giờ tròn. `n % 3600` là số giây còn lại sau khi trừ hết các giờ, chia 60 được số phút tròn. Số giây lẻ là `n % 60`. Chỉ thị `%02d` in số nguyên rộng hai vị trí, lấp chỗ trống bằng 0.
+test:
+- vao: '3725'
+  ra: 01:02:05
+- vao: '59'
+  ra: 00:00:59
+- vao: '0'
+  ra: 00:00:00
+  an: true
+  bien: n = 0
+- vao: '1'
+  ra: 00:00:01
+  an: true
+  bien: n = 1
+- vao: '3600'
+  ra: 01:00:00
+  an: true
+  bien: đúng một giờ
+- vao: '86399'
+  ra: '23:59:59'
+  an: true
+  bien: một ngày trừ một giây
+- vao: '359999'
+  ra: '99:59:59'
+  an: true
+  bien: lớn nhất
+- vao: '60'
+  ra: 00:01:00
+  an: true
+  bien: đúng một phút
+- vao: '7322'
+  ra: 02:02:02
+  an: true
+  bien: giờ, phút, giây đều khác 0

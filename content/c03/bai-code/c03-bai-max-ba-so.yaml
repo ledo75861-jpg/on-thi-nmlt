@@ -1,0 +1,71 @@
+id: c03-bai-max-ba-so
+loai: ham
+nhom: luyen-tap
+tieu_de: Số lớn nhất trong ba số
+muc: '3.5'
+the: c03-toan-tu-dieu-kien
+do_kho: 2
+nguon:
+  loai: moi
+de: |
+  Viết hàm `int lonNhat(int a, int b, int c)` trả về số lớn nhất trong ba số nguyên `a`, `b`, `c`. **Chỉ dùng toán tử điều kiện `?:`**, không dùng `if`.
+
+  Ví dụ: `lonNhat(1, 9, 4)` trả về 9. `lonNhat(-5, -2, -9)` trả về -2.
+chuong_trinh: |
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int a, b, c;
+      scanf("%d %d %d", &a, &b, &c);
+      printf("%d", lonNhat(a, b, c));
+      return 0;
+  }
+khung: |
+  int lonNhat(int a, int b, int c) {
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+- 'Số lớn hơn trong hai số a và b là `a > b ? a : b`. Lưu vào một biến `m`.'
+- 'Số lớn nhất trong ba số là số lớn hơn giữa `m` và `c`: `m > c ? m : c`.'
+- 'Chú ý: `a > b ? a : b > c ? b : c` KHÔNG đúng, vì khi a > b nó trả về a mà không so với c.'
+loi_giai: |
+  int lonNhat(int a, int b, int c) {
+      int m = a > b ? a : b;
+      return m > c ? m : c;
+  }
+giai_thich: |
+  Chọn số lớn hơn trong cặp (a, b), rồi so số đó với c. Hai lần dùng `?:` là đủ. Cách viết dồn `a > b ? a : b > c ? b : c` sai vì khi a > b nó trả về ngay a, không bao giờ so a với c.
+test:
+- vao: 1 9 4
+  ra: '9'
+- vao: -5 -2 -9
+  ra: '-2'
+- vao: 7 7 7
+  ra: '7'
+  an: true
+  bien: ba số bằng nhau
+- vao: 0 0 -1
+  ra: '0'
+  an: true
+  bien: số 0
+- vao: 5 9 9
+  ra: '9'
+  an: true
+  bien: hai số lớn nhất bằng nhau
+- vao: 9 1 4
+  ra: '9'
+  an: true
+  bien: a lớn nhất
+- vao: 3 1 8
+  ra: '8'
+  an: true
+  bien: c lớn nhất
+- vao: 1 1 1000
+  ra: '1000'
+  an: true
+  bien: c lớn nhất, hai số kia bằng nhau
+- vao: -3 -3 -4
+  ra: '-3'
+  an: true
+  bien: số âm, hai số lớn nhất bằng nhau

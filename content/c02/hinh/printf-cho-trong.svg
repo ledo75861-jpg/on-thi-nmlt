@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 245" width="520" height="245" role="img" aria-label="Mỗi chỗ trong chuỗi định dạng nhận một tham số theo thứ tự" font-family="sans-serif" font-size="15" fill="none" stroke="currentColor" stroke-width="2">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <g fill="currentColor" stroke="none" text-anchor="middle">
+    <text x="350" y="64" font-weight="bold" text-anchor="start">Chuỗi định dạng</text>
+    <text x="350" y="204" font-weight="bold" text-anchor="start">Danh sách tham số</text>
+    <text x="68" y="64" font-family="monospace" font-size="20">"</text>
+    <text x="125" y="64" font-family="monospace" font-size="20">+</text>
+    <text x="196" y="64" font-family="monospace" font-size="20">=</text>
+    <text x="262" y="64" font-family="monospace" font-size="20">"</text>
+    <text x="90" y="64" font-family="monospace" font-size="20">%d</text>
+    <text x="90" y="96" font-size="13">chỗ 1</text>
+    <text x="160" y="64" font-family="monospace" font-size="20">%d</text>
+    <text x="160" y="96" font-size="13">chỗ 2</text>
+    <text x="232" y="64" font-family="monospace" font-size="20">%d</text>
+    <text x="232" y="96" font-size="13">chỗ 3</text>
+    <text x="90" y="204" font-family="monospace" font-size="20">a</text>
+    <text x="90" y="230" font-size="13">tham số 1</text>
+    <text x="160" y="204" font-family="monospace" font-size="20">b</text>
+    <text x="160" y="230" font-size="13">tham số 2</text>
+    <text x="232" y="204" font-family="monospace" font-size="20">a+b</text>
+    <text x="232" y="230" font-size="13">tham số 3</text>
+  </g>
+  <rect x="73" y="40" width="34" height="32" rx="4"/>
+  <path d="M90 104V172" marker-end="url(#m)"/>
+  <rect x="143" y="40" width="34" height="32" rx="4"/>
+  <path d="M160 104V172" marker-end="url(#m)"/>
+  <rect x="215" y="40" width="34" height="32" rx="4"/>
+  <path d="M232 104V172" marker-end="url(#m)"/>
+</svg>

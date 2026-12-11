@@ -1,0 +1,72 @@
+id: c03-bai-lay-bit
+loai: ham
+nhom: luyen-tap
+tieu_de: Lấy bit thứ k của một số
+muc: '3.5'
+the: c03-dich-bit-not
+do_kho: 2
+nguon:
+  loai: moi
+de: |
+  Các bit của một số nguyên được đánh số từ phải sang trái, bắt đầu từ bit 0 (bit ngoài cùng bên phải).
+
+  Viết hàm `int layBit(int n, int k)` trả về giá trị (0 hoặc 1) của bit thứ `k` của `n`, với n ≥ 0 và 0 ≤ k ≤ 30.
+
+  Ví dụ: `5` là `101` trong hệ nhị phân nên `layBit(5, 0)` trả về 1, `layBit(5, 1)` trả về 0, `layBit(5, 2)` trả về 1.
+chuong_trinh: |
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int n, k;
+      scanf("%d %d", &n, &k);
+      printf("%d", layBit(n, k));
+      return 0;
+  }
+khung: |
+  int layBit(int n, int k) {
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+- 'Dịch `n` sang phải `k` bit để bit cần lấy nằm ở vị trí ngoài cùng bên phải: `n >> k`.'
+- 'Giữ lại đúng bit ngoài cùng bên phải bằng phép `& 1`: `x & 1` cho 1 nếu bit cuối là 1, ngược lại 0.'
+- 'Ghép lại: `return (n >> k) & 1;`. Ngoặc quanh `n >> k` giúp dễ đọc.'
+loi_giai: |
+  int layBit(int n, int k) {
+      return (n >> k) & 1;
+  }
+giai_thich: |
+  `n >> k` đẩy bit thứ k về vị trí 0. Phép `& 1` giữ lại đúng bit 0 và xóa mọi bit còn lại, nên kết quả chỉ là 0 hoặc 1. Ví dụ n = 5 (101), k = 2: 5 >> 2 = 1, rồi 1 & 1 = 1.
+test:
+- vao: 5 0
+  ra: '1'
+- vao: 5 1
+  ra: '0'
+- vao: 0 0
+  ra: '0'
+  an: true
+  bien: n = 0
+- vao: 1 0
+  ra: '1'
+  an: true
+  bien: n = 1, bit 0
+- vao: 1 5
+  ra: '0'
+  an: true
+  bien: bit cao hơn số bit của n
+- vao: 1024 10
+  ra: '1'
+  an: true
+  bien: bit 10 của 2^10
+- vao: 1023 9
+  ra: '1'
+  an: true
+  bien: toàn bit 1
+- vao: 8 2
+  ra: '0'
+  an: true
+  bien: bit 0 ở giữa các bit 1
+- vao: 2147483647 30
+  ra: '1'
+  an: true
+  bien: số lớn nhất, bit cao nhất
