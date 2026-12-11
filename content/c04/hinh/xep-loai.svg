@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Lưu đồ xếp loại bằng if-else lồng nhau" font-family="sans-serif" font-size="14" fill="none" stroke="currentColor" stroke-width="2">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <g id="d">
+    <path d="M110 6V20" marker-end="url(#m)"/>
+    <path d="M110 20L200 46L110 72L20 46Z"/>
+    <path d="M200 46H300" marker-end="url(#m)"/><rect x="300" y="28" width="130" height="36" rx="6"/>
+    <path d="M110 72V94" marker-end="url(#m)"/>
+    <path d="M110 94L200 120L110 146L20 120Z"/>
+    <path d="M200 120H300" marker-end="url(#m)"/><rect x="300" y="102" width="130" height="36" rx="6"/>
+    <path d="M110 146V168" marker-end="url(#m)"/>
+    <path d="M110 168L200 194L110 220L20 194Z"/>
+    <path d="M200 194H300" marker-end="url(#m)"/><rect x="300" y="176" width="130" height="36" rx="6"/>
+    <path d="M110 220V242" marker-end="url(#m)"/>
+    <path d="M110 242L200 268L110 294L20 268Z"/>
+    <path d="M200 268H300" marker-end="url(#m)"/><rect x="300" y="250" width="130" height="36" rx="6"/>
+    <path d="M110 294V320" marker-end="url(#m)"/>
+    <rect x="30" y="320" width="160" height="36" rx="6"/>
+  </g>
+  <g fill="currentColor" stroke="none" text-anchor="middle">
+    <text x="110" y="51">diem &lt; 5.0?</text><text x="110" y="125">diem &lt; 6.5?</text><text x="110" y="199">diem &lt; 8.0?</text><text x="110" y="273">diem &lt; 9.5?</text>
+    <text x="365" y="51">Yếu</text><text x="365" y="125">Trung bình</text><text x="365" y="199">Khá</text><text x="365" y="273">Giỏi</text><text x="110" y="344">Xuất sắc</text>
+    <text x="230" y="38" text-anchor="start">Đúng</text><text x="230" y="112" text-anchor="start">Đúng</text><text x="230" y="186" text-anchor="start">Đúng</text><text x="230" y="260" text-anchor="start">Đúng</text>
+    <text x="118" y="88" text-anchor="start">Sai</text><text x="118" y="162" text-anchor="start">Sai</text><text x="118" y="236" text-anchor="start">Sai</text><text x="118" y="310" text-anchor="start">Sai</text>
+  </g>
+</svg>

@@ -1,0 +1,68 @@
+id: c04-bai-so-ngay-trong-thang
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: "Số ngày trong tháng (dùng switch)"
+muc: "4.3"
+the: c04-case-gop
+do_kho: 2
+nguon: { loai: moi }
+de: |
+  Nhập hai số nguyên `thang` và `nam` trên cùng một dòng. In ra số ngày của tháng đó trong năm đó. Nếu `thang` không nằm trong khoảng từ 1 đến 12 thì in `0`.
+
+  Tháng 1, 3, 5, 7, 8, 10, 12 có 31 ngày; tháng 4, 6, 9, 11 có 30 ngày; tháng 2 có 29 ngày nếu là năm nhuận, ngược lại 28 ngày. Năm nhuận là năm chia hết cho 4 nhưng không chia hết cho 100, hoặc chia hết cho 400.
+
+  Hãy dùng `switch` để chọn theo tháng.
+
+  Ví dụ: nhập `2 2024` thì in `29`.
+khung: |
+  #include <stdio.h>
+  int main() {
+      int thang, nam, ngay = 0;
+      scanf("%d %d", &thang, &nam);
+      switch (thang) {
+          // Viết các case ở đây
+      }
+      printf("%d", ngay);
+      return 0;
+  }
+goi_y:
+  - "Gom các tháng có 31 ngày vào các case liền nhau, không có break giữa chúng, rồi gán ngay = 31 và break."
+  - "Làm tương tự cho các tháng 30 ngày. Tháng 2: dùng if-else bên trong case để chọn 29 hoặc 28 dựa vào năm nhuận."
+  - "Tháng ngoài 1 đến 12 rơi vào default. Biến ngay đã được gán 0 từ đầu nên có thể để default trống."
+loi_giai: |
+  #include <stdio.h>
+  int main() {
+      int thang, nam, ngay = 0;
+      scanf("%d %d", &thang, &nam);
+      switch (thang) {
+          case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+              ngay = 31;
+              break;
+          case 4: case 6: case 9: case 11:
+              ngay = 30;
+              break;
+          case 2:
+              if ((nam % 4 == 0 && nam % 100 != 0) || nam % 400 == 0)
+                  ngay = 29;
+              else
+                  ngay = 28;
+              break;
+          default:
+              ngay = 0;
+      }
+      printf("%d", ngay);
+      return 0;
+  }
+giai_thich: |
+  Các case liền nhau không có lệnh sẽ rơi xuống cùng một việc nên gom được nhiều tháng. Tháng 2 cần thêm if-else để xét năm nhuận. Tháng không hợp lệ rơi vào default.
+test:
+  - { vao: "1 2023", ra: "31" }
+  - { vao: "2 2024", ra: "29" }
+  - { vao: "4 2023", ra: "30", an: true, bien: "tháng 30 ngày" }
+  - { vao: "2 2023", ra: "28", an: true, bien: "tháng 2 năm thường" }
+  - { vao: "2 1900", ra: "28", an: true, bien: "năm chia hết cho 100 không nhuận" }
+  - { vao: "2 2000", ra: "29", an: true, bien: "năm chia hết cho 400 nhuận" }
+  - { vao: "12 2023", ra: "31", an: true, bien: "tháng cuối" }
+  - { vao: "0 2023", ra: "0", an: true, bien: "tháng 0" }
+  - { vao: "13 2023", ra: "0", an: true, bien: "tháng lớn hơn 12" }
+  - { vao: "-1 2024", ra: "0", an: true, bien: "tháng âm" }

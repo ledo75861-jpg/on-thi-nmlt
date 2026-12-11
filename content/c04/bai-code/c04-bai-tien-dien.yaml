@@ -1,0 +1,59 @@
+id: c04-bai-tien-dien
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: "Tính tiền điện theo bậc thang"
+muc: "4.2"
+the: c04-xep-loai-code
+do_kho: 2
+nguon: { loai: moi }
+de: |
+  Tiền điện được tính theo bậc thang:
+  - 100 kWh đầu tiên: 1800 đồng mỗi kWh.
+  - Từ kWh thứ 101 đến thứ 200: 2500 đồng mỗi kWh.
+  - Từ kWh thứ 201 trở đi: 3000 đồng mỗi kWh.
+
+  Nhập số kWh `n` (số nguyên). Nếu `n < 0` thì in `Khong hop le`. Ngược lại in tổng tiền điện (số nguyên, đơn vị đồng).
+
+  Ví dụ: `150` kWh thì tiền là 100 × 1800 + 50 × 2500 = 305000, in `305000`.
+khung: |
+  #include <stdio.h>
+  int main() {
+      int n, tien = 0;
+      scanf("%d", &n);
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+  - "Xét n < 0 trước, in \"Khong hop le\" rồi dừng (dùng else cho các trường hợp còn lại)."
+  - "Nếu n <= 100 thì tiền = n * 1800. Nếu n <= 200 thì tiền = 100 * 1800 + (n - 100) * 2500."
+  - "Nếu n > 200 thì tiền = 100 * 1800 + 100 * 2500 + (n - 200) * 3000. Dùng else if để mỗi n chỉ rơi vào một bậc."
+loi_giai: |
+  #include <stdio.h>
+  int main() {
+      int n, tien = 0;
+      scanf("%d", &n);
+      if (n < 0) {
+          printf("Khong hop le");
+          return 0;
+      }
+      if (n <= 100)
+          tien = n * 1800;
+      else if (n <= 200)
+          tien = 100 * 1800 + (n - 100) * 2500;
+      else
+          tien = 100 * 1800 + 100 * 2500 + (n - 200) * 3000;
+      printf("%d", tien);
+      return 0;
+  }
+giai_thich: |
+  Dùng chuỗi else if để chọn bậc. Mỗi bậc chỉ tính phần kWh nằm trong bậc đó, cộng thêm tiền của các bậc đầy phía trước. Số âm được loại trước tiên.
+test:
+  - { vao: "150", ra: "305000" }
+  - { vao: "50", ra: "90000" }
+  - { vao: "100", ra: "180000", an: true, bien: "đúng bằng mốc bậc 1" }
+  - { vao: "101", ra: "182500", an: true, bien: "vừa qua mốc bậc 1" }
+  - { vao: "200", ra: "430000", an: true, bien: "đúng bằng mốc bậc 2" }
+  - { vao: "201", ra: "433000", an: true, bien: "vừa qua mốc bậc 2" }
+  - { vao: "0", ra: "0", an: true, bien: "n = 0" }
+  - { vao: "-5", ra: "Khong hop le", an: true, bien: "số âm" }
+  - { vao: "100000", ra: "299830000", an: true, bien: "n lớn" }

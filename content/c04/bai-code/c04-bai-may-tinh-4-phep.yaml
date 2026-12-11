@@ -1,0 +1,72 @@
+id: c04-bai-may-tinh-4-phep
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: "Máy tính bốn phép toán (dùng switch)"
+muc: "4.3"
+the: c04-switch-code-break
+do_kho: 2
+nguon: { loai: moi }
+de: |
+  Nhập một phép tính gồm số nguyên `a`, một ký tự phép toán `op` và số nguyên `b`, cách nhau bằng dấu cách, ví dụ `7 + 5`. Phép toán là một trong `+`, `-`, `*`, `/`. In ra kết quả (số nguyên).
+  - Phép chia `/` là phép chia hai số nguyên trong C (bỏ phần lẻ).
+  - Chia cho 0 thì in `Loi chia cho 0`.
+  - Phép toán khác bốn ký tự trên thì in `Phep toan khong hop le`.
+
+  Giá trị |a|, |b| không quá 10000.
+
+  Ví dụ: nhập `7 / 2` thì in `3`.
+khung: |
+  #include <stdio.h>
+  int main() {
+      int a, b;
+      char op;
+      scanf("%d %c %d", &a, &op, &b);
+      switch (op) {
+          // Viết các case ở đây
+      }
+      return 0;
+  }
+goi_y:
+  - "Mỗi phép toán là một case, ví dụ case '+': in a + b rồi break. Ký tự viết trong dấu nháy đơn."
+  - "Ở case '/': dùng if để kiểm tra b == 0, in \"Loi chia cho 0\"; ngược lại in a / b."
+  - "Các ký tự khác rơi vào default, in \"Phep toan khong hop le\". Đừng quên break sau mỗi case."
+loi_giai: |
+  #include <stdio.h>
+  int main() {
+      int a, b;
+      char op;
+      scanf("%d %c %d", &a, &op, &b);
+      switch (op) {
+          case '+':
+              printf("%d", a + b);
+              break;
+          case '-':
+              printf("%d", a - b);
+              break;
+          case '*':
+              printf("%d", a * b);
+              break;
+          case '/':
+              if (b == 0)
+                  printf("Loi chia cho 0");
+              else
+                  printf("%d", a / b);
+              break;
+          default:
+              printf("Phep toan khong hop le");
+      }
+      return 0;
+  }
+giai_thich: |
+  switch chọn theo ký tự phép toán, mỗi case có break để chỉ làm đúng một việc. Riêng phép chia cần if để tránh chia cho 0. Ký tự lạ rơi vào default.
+test:
+  - { vao: "7 + 5", ra: "12" }
+  - { vao: "7 / 2", ra: "3" }
+  - { vao: "6 * 7", ra: "42", an: true, bien: "phép nhân" }
+  - { vao: "3 - 10", ra: "-7", an: true, bien: "kết quả âm" }
+  - { vao: "-7 / 2", ra: "-3", an: true, bien: "chia số âm" }
+  - { vao: "7 / 0", ra: "Loi chia cho 0", an: true, bien: "chia cho 0" }
+  - { vao: "0 / 5", ra: "0", an: true, bien: "số bị chia bằng 0" }
+  - { vao: "3 ^ 4", ra: "Phep toan khong hop le", an: true, bien: "phép toán không hợp lệ" }
+  - { vao: "-8 - -2", ra: "-6", an: true, bien: "số âm ở cả hai vế" }
+  - { vao: "10000 * -10000", ra: "-100000000", an: true, bien: "giá trị lớn nhất" }

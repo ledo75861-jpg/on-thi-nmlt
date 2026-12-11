@@ -1,0 +1,942 @@
+# ===== 4.1: if và if-else =====
+- id: c04-re-nhanh-la-gi
+  muc: "4.1"
+  tieu_de: Rẽ nhánh là gì?
+  loai: khai-niem
+  khoi:
+    - md: |
+        **Nếu người dùng nhập tháng là 13, làm sao để máy biết đường báo lỗi, thay vì cứ xử lý tiếp như bình thường?**
+
+        Mặc định máy chạy các câu lệnh lần lượt từ trên xuống dưới. **Cấu trúc rẽ nhánh** là cấu trúc điều khiển cho máy **chọn đường đi**: điều kiện đúng thì làm việc này, điều kiện sai thì bỏ qua hoặc làm việc khác.
+
+        Trong C có ba cách rẽ nhánh: `if`, `if-else` và `switch`. Chương này đi lần lượt qua từng cách, cùng toán tử `?:` (một cách viết gọn của if-else).
+
+        Ví dụ dưới kiểm tra tháng. Ký hiệu `||` đọc là **hoặc**: điều kiện ghép đúng khi ít nhất một vế đúng.
+    - code: |
+        #include <stdio.h>
+        int main() {
+            int thang = 13;
+            if (thang < 1 || thang > 12)
+                printf("Thang %d khong hop le", thang);
+            return 0;
+        }
+      output: "Thang 13 khong hop le"
+      chay_thu: true
+      dong:
+        - dong: 3
+          y: Biến thang nhận giá trị 13, giống như người dùng gõ vào 13.
+        - dong: 4
+          y: "Điều kiện: `thang < 1` sai, nhưng `thang > 12` đúng. Có một vế đúng nên cả điều kiện đúng."
+        - dong: 5
+          y: Dòng này chỉ chạy khi điều kiện ở dòng 4 đúng. Nếu thang = 6 thì chương trình không in gì.
+
+- id: c04-cau-lenh-don-phuc
+  muc: "4.1"
+  tieu_de: Câu lệnh đơn, câu lệnh phức, câu lệnh rỗng
+  loai: khai-niem
+  khoi:
+    - md: |
+        **Khi điều kiện đúng mà muốn máy làm hai việc (in một dòng và đổi một biến), viết thế nào?**
+
+        Sau `if` chỉ có chỗ cho **một** câu lệnh. Muốn làm nhiều việc thì gom chúng lại. Theo slide, có ba loại câu lệnh:
+        - **Câu lệnh đơn**: một câu kết thúc bằng dấu `;`, ví dụ khai báo biến, phép gán, lệnh `printf`.
+        - **Câu lệnh phức** (còn gọi là khối): nhiều câu lệnh đặt trong cặp dấu `{ }`. Với `if`, cả khối được tính là một câu lệnh.
+        - **Câu lệnh rỗng**: chỉ có một dấu `;`, không làm gì cả.
+    - code: |
+        #include <stdio.h>
+        int main() {
+            int x = 8, y = 0;
+            if (x > 5) {
+                printf("x lon hon 5\n");
+                y = x * 2;
+            }
+            printf("y = %d", y);
+            return 0;
+        }
+      output: "x lon hon 5\ny = 16"
+      chay_thu: true
+      dong:
+        - dong: 4
+          y: "Điều kiện `x > 5` đúng (8 > 5). Dấu `{` mở một câu lệnh phức."
+        - dong: "5-6"
+          y: Hai câu lệnh đơn nằm trong khối, nên cả hai chỉ chạy khi điều kiện đúng.
+        - dong: 7
+          y: Dấu `}` đóng khối. Từ dòng này trở đi là lệnh bình thường, chạy dù điều kiện đúng hay sai.
+        - dong: 8
+          y: y đã được gán 8 * 2 = 16 nên in "y = 16".
+
+- id: c04-if-if-else-hinh
+  muc: "4.1"
+  tieu_de: if và if-else
+  loai: khai-niem
+  khoi:
+    - md: |
+        **Làm sao nói với máy "nếu ... thì ..., ngược lại thì ..."?** Dùng `if` và `if-else`:
+        - `if (biểu thức điều kiện) câu lệnh`: điều kiện đúng thì chạy câu lệnh, sai thì bỏ qua.
+        - `if (biểu thức điều kiện) câu lệnh 1 else câu lệnh 2`: đúng thì chạy câu lệnh 1, sai thì chạy câu lệnh 2.
+
+        **Biểu thức điều kiện** là biểu thức cho kết quả đúng hoặc sai, ví dụ `x > 5`. Hình 4.1 vẽ thứ tự chạy của hai cấu trúc.
+    - hinh: hinh/if-if-else.svg
+      chu_thich: Hình 4.1. Lưu đồ của if (trái) và if-else (phải)
+    - md: |
+        Nhìn Hình 4.1: ở `if`, khi "Biểu thức điều kiện?" sai, mũi tên đi thẳng tới "Lệnh kế tiếp" mà không qua "Câu lệnh khi đúng". Ở `if-else`, mỗi nhánh có một câu lệnh riêng ("Câu lệnh khi đúng" hoặc "Câu lệnh khi sai"), rồi cả hai nhánh gặp nhau ở "Lệnh kế tiếp". Vì vậy `if-else` **luôn chạy đúng một** trong hai câu lệnh.
+
+- id: c04-if-code-mau
+  muc: "4.1"
+  tieu_de: "Ví dụ if: giá trị tuyệt đối"
+  loai: code-mau
+  khoi:
+    - md: |
+        **Làm sao đổi một số âm thành số dương, còn số dương thì giữ nguyên?** Chỉ cần đổi dấu khi số đó âm, nên dùng `if` không cần else.
+    - code: |
+        #include <stdio.h>
+        int main() {
+            int x = -7;
+            if (x < 0)
+                x = -x;
+            printf("|x| = %d", x);
+            return 0;
+        }
+      output: "|x| = 7"
+      chay_thu: true
+      dong:
+        - dong: 3
+          y: x bắt đầu bằng -7.
+        - dong: 4
+          y: "`x < 0` đúng (-7 < 0) nên chạy câu lệnh ở dòng 5."
+        - dong: 5
+          y: "`x = -x` gán x bằng số đối của chính nó: -(-7) = 7."
+        - dong: 6
+          y: In "|x| = 7". Nếu đổi x thành 4 thì điều kiện sai, dòng 5 bị bỏ qua và in "|x| = 4".
+
+- id: c04-if-else-code-mau
+  muc: "4.1"
+  tieu_de: "Ví dụ if-else: số chẵn hay số lẻ"
+  loai: code-mau
+  khoi:
+    - md: |
+        **Làm sao biết một số là chẵn hay lẻ?** Số chẵn là số chia hết cho 2. Phép `%` cho **số dư** của phép chia: `9 % 2` là 1 vì 9 chia 2 được 4 dư 1. Vậy `n % 2 == 0` nghĩa là "n chia 2 dư 0". Đây là việc chọn **một trong hai**, nên dùng if-else.
+    - code: |
+        #include <stdio.h>
+        int main() {
+            int n = 9;
+            if (n % 2 == 0)
+                printf("%d la so chan", n);
+            else
+                printf("%d la so le", n);
+            return 0;
+        }
+      output: "9 la so le"
+      chay_thu: true
+      dong:
+        - dong: 4
+          y: "`9 % 2` là 1, và `1 == 0` sai. Dấu `==` là phép **so sánh bằng**, khác với `=` là phép gán."
+        - dong: 5
+          y: Nhánh khi đúng, bị bỏ qua vì điều kiện sai.
+        - dong: "6-7"
+          y: Nhánh else chạy vì điều kiện sai. In "9 la so le".
+
+- id: c04-dieu-kien-la-so
+  muc: "4.1"
+  tieu_de: "Điều kiện trong C là một con số"
+  loai: khai-niem
+  khoi:
+    - md: |
+        **C có kiểu "đúng/sai" riêng không?** Không. Trong C, điều kiện là một **số**: bằng 0 thì **sai**, khác 0 (kể cả số âm) thì **đúng**. Phép so sánh như `a > b` cho ra số 1 nếu đúng và số 0 nếu sai. Vì vậy `if (-7)` được tính là đúng, còn `if (0)` là sai.
+    - code: |
+        #include <stdio.h>
+        int main() {
+            int a = 5, b = 3;
+            printf("a > b: %d\n", a > b);
+            printf("a < b: %d\n", a < b);
+            if (-7)
+                printf("-7 la dung\n");
+            if (0)
+                printf("0 la dung\n");
+            return 0;
+        }
+      output: "a > b: 1\na < b: 0\n-7 la dung\n"
+      chay_thu: true
+      dong:
+        - dong: 4
+          y: "5 > 3 đúng nên biểu thức `a > b` có giá trị 1."
+        - dong: 5
+          y: "5 < 3 sai nên `a < b` có giá trị 0."
+        - dong: "6-7"
+          y: -7 khác 0 nên điều kiện đúng, dòng 7 chạy.
+        - dong: "8-9"
+          y: 0 là sai nên dòng 9 bị bỏ qua.
+
+- id: c04-ket-hop-dieu-kien
+  muc: "4.1"
+  tieu_de: "Ghép điều kiện bằng &&, || và !"
+  loai: khai-niem
+  khoi:
+    - md: |
+        **Muốn kiểm tra điểm hợp lệ, tức nằm từ 0 đến 10, thì viết một điều kiện thế nào?** Ghép hai điều kiện nhỏ bằng phép toán logic:
+        - `&&` đọc là **và**: đúng khi **cả hai** vế đúng.
+        - `||` đọc là **hoặc**: đúng khi **ít nhất một** vế đúng.
+        - `!` đọc là **không**: đổi đúng thành sai và ngược lại.
+
+        Khi viết lẫn nhiều phép, `!` tính trước, rồi đến `&&`, cuối cùng là `||`.
+    - code: |
+        #include <stdio.h>
+        int main() {
+            int diem = 12;
+            if (diem >= 0 && diem <= 10)
+                printf("Hop le");
+            else
+                printf("Khong hop le");
+            return 0;
+        }
+      output: "Khong hop le"
+      chay_thu: true
+      dong:
+        - dong: 4
+          y: "`diem >= 0` đúng (12 >= 0) nhưng `diem <= 10` sai (12 <= 10 sai). Phép `&&` cần cả hai vế đúng nên cả điều kiện sai."
+        - dong: "5-7"
+          y: Điều kiện sai nên chạy nhánh else, in "Khong hop le".
+
+- id: c04-bay-gan-thay-so-sanh
+  muc: "4.1"
+  tieu_de: "Bẫy 1: một dấu = trong điều kiện if"
+  loai: bay
+  khoi:
+    - md: |
+        **Đoạn `if (x = 3)` kiểm tra x có bằng 3 không. Đúng hay sai?** Đoán trước kết quả, x ban đầu là 7.
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        int main() {
+            int x = 7;
+            if (x = 3)
+                x = x * 3 + 1;
+            printf("x = %d", x);
+            return 0;
+        }
+      output: "x = 10"
+      chay_thu: true
+      giai_thich: |
+        `x = 3` là phép **gán**, không phải phép so sánh `x == 3`. Phép gán có giá trị chính là giá trị vừa gán, tức 3. Vì 3 khác 0 nên điều kiện đúng, x bị gán thành 3 rồi `x = x * 3 + 1` cho 3 × 3 + 1 = 10. Kết quả `x = 10`. Muốn so sánh phải viết `x == 3`.
+      nguon: Đề HK171, câu 11
+
+- id: c04-bay-cham-phay-sau-if
+  muc: "4.1"
+  tieu_de: "Bẫy 2: dấu chấm phẩy ngay sau ngoặc của if"
+  loai: bay
+  khoi:
+    - md: |
+        **Ở đây x = 2, điều kiện `x > 5` sai. Vậy dòng `printf` có chạy không?** Hãy để ý dấu `;` ở cuối dòng `if`.
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        int main() {
+            int x = 2;
+            if (x > 5);
+                printf("x lon hon 5");
+            return 0;
+        }
+      output: "x lon hon 5"
+      chay_thu: true
+      giai_thich: |
+        Chương trình in `x lon hon 5` dù x = 2. Dấu `;` ngay sau `)` là một **câu lệnh rỗng** và nó chính là câu lệnh của `if`. Điều kiện đúng hay sai thì máy cũng chỉ "không làm gì". Dòng `printf` đứng riêng bên dưới, luôn chạy. Thụt lề chỉ để người nhìn, máy không quan tâm.
+      nguon: Soạn mới, theo dạng bẫy hay ra trong đề
+
+- id: c04-bay-thieu-ngoac-if
+  muc: "4.1"
+  tieu_de: "Bẫy 3: thiếu dấu { } thì chỉ một lệnh thuộc về if"
+  loai: bay
+  khoi:
+    - md: |
+        **Hai dòng `y = 1;` và `x = 100;` cùng thụt lề dưới `if`. Vậy cả hai đều bị bỏ qua khi điều kiện sai?**
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        int main() {
+            int x = 2, y = 0;
+            if (x > 5)
+                y = 1;
+                x = 100;
+            printf("x = %d, y = %d", x, y);
+            return 0;
+        }
+      output: "x = 100, y = 0"
+      chay_thu: true
+      giai_thich: |
+        In `x = 100, y = 0`. Không có dấu `{ }` thì thân của `if` chỉ là **một câu lệnh** ngay sau `)`, tức `y = 1;`. Điều kiện `x > 5` sai nên y vẫn bằng 0. Dòng `x = 100;` nằm ngoài `if`, chạy bình thường nên x thành 100. Muốn cả hai dòng thuộc về `if` phải đặt trong `{ }`.
+      nguon: Soạn mới, theo dạng bẫy hay ra trong đề
+
+- id: c04-bay-so-sanh-day
+  muc: "4.1"
+  tieu_de: "Bẫy 4: viết x == y == z như trong toán"
+  loai: bay
+  khoi:
+    - md: |
+        **Ba biến x, y, z đều bằng 3. Điều kiện `x == y == z`, đọc như trong toán "x bằng y bằng z", đúng hay sai?**
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        int main() {
+            int x = 3, y = 3, z = 3;
+            if (x == y == z)
+                printf("ca ba bang nhau");
+            else
+                printf("khong bang nhau");
+            return 0;
+        }
+      output: "khong bang nhau"
+      chay_thu: true
+      giai_thich: |
+        In `khong bang nhau`, dù cả ba bằng 3. C không có phép so sánh "dây chuyền": nó tính từ trái sang phải, từng phép một. Trước hết `x == y` tức `3 == 3` đúng, có giá trị **1**. Rồi tới `1 == z` tức `1 == 3` sai. Cách viết đúng là ghép hai điều kiện bằng `&&`: `x == y && y == z`.
+      nguon: Soạn mới, theo dạng bẫy hay ra trong đề
+
+- id: c04-bay-xor
+  muc: "4.1"
+  tieu_de: "Bẫy 5: dấu ^ không phải lũy thừa"
+  loai: bay
+  khoi:
+    - md: |
+        **Trong điều kiện `x > 2^3`, nhiều bạn đọc `2^3` là 2 mũ 3 bằng 8.** Với x = 4 thì x > 8 sai, nên đi vào else? Hãy chạy thử.
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        int main() {
+            int x = 4;
+            if (x > 2^3)
+                x += 5;
+            else
+                x -= 2;
+            printf("x = %d", x);
+            return 0;
+        }
+      output: "x = 9"
+      chay_thu: true
+      giai_thich: |
+        Kết quả `x = 9`, tức nhánh if chạy. Có hai điểm: (1) Dấu `^` trong C là phép **XOR** (so sánh từng bit của hai số nhị phân, bit nào khác nhau thì ra 1), không phải lũy thừa. (2) Phép `>` được tính **trước** `^`, nên điều kiện là `(x > 2) ^ 3`. Ở đây `x > 2` đúng nên có giá trị 1. Số 1 là `01`, số 3 là `11`, XOR cho `10`, tức 2. Khác 0 nên điều kiện đúng và x = 4 + 5 = 9.
+      nguon: Đề HK182, câu 19
+
+- id: c04-bay-chia-nguyen
+  muc: "4.1"
+  tieu_de: "Bẫy 6: phép chia hai số nguyên"
+  loai: bay
+  khoi:
+    - md: |
+        **Với a = 7 và b = 2, điều kiện `a / b == 3.5` đúng hay sai?**
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        int main() {
+            int a = 7, b = 2;
+            if (a / b == 3.5)
+                printf("bang 3.5");
+            else
+                printf("khong bang 3.5, a / b = %d", a / b);
+            return 0;
+        }
+      output: "khong bang 3.5, a / b = 3"
+      chay_thu: true
+      giai_thich: |
+        In `khong bang 3.5, a / b = 3`. Khi **cả hai** toán hạng là số nguyên, `/` là **phép chia nguyên**: 7 chia 2 được 3, bỏ phần lẻ .5. Số 3 không bằng 3.5 nên điều kiện sai. Muốn có 3.5, ít nhất một toán hạng phải là số thực, ví dụ `a / 2.0`.
+      nguon: Soạn mới, theo dạng bẫy hay ra trong đề
+
+- id: c04-bay-so-thuc-bang
+  muc: "4.1"
+  tieu_de: "Bẫy 7: so sánh bằng hai số thực"
+  loai: bay
+  khoi:
+    - md: |
+        **Toán học nói 0.1 + 0.2 = 0.3. Máy tính cũng nói vậy không?** Dòng cuối in `a + b` với 17 chữ số sau dấu chấm (`%.17f`) để bạn thấy giá trị thật.
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        int main() {
+            double a = 0.1, b = 0.2;
+            if (a + b == 0.3)
+                printf("bang");
+            else
+                printf("khac");
+            printf(" %.17f", a + b);
+            return 0;
+        }
+      output: "khac 0.30000000000000004"
+      chay_thu: true
+      giai_thich: |
+        In `khac 0.30000000000000004`. Máy lưu số thực bằng hệ nhị phân nên 0.1 và 0.2 chỉ được lưu **gần đúng**, cộng lại lệch một chút so với 0.3. Vì vậy `==` giữa hai số thực hay sai. Khi cần so sánh, người ta kiểm tra hiệu của chúng đủ nhỏ, không dùng `==`.
+      nguon: Soạn mới, theo dạng bẫy hay ra trong đề
+
+- id: c04-bay-ngan-mach
+  muc: "4.1"
+  tieu_de: "Bẫy 8: vế sau của && có thể không được tính"
+  loai: bay
+  khoi:
+    - md: |
+        **Điều kiện có hai vế, `x > 0` và `++y > 0`. Cả hai vế đều được tính phải không?** Ký hiệu `++y` nghĩa là tăng y thêm 1 **trước**, rồi dùng giá trị mới.
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        int main() {
+            int x = 0, y = 5;
+            if (x > 0 && ++y > 0)
+                printf("vao if\n");
+            printf("y = %d", y);
+            return 0;
+        }
+      output: "y = 5"
+      chay_thu: true
+      giai_thich: |
+        In `y = 5`, y không tăng. Với `&&`, nếu vế trái **sai** thì cả điều kiện chắc chắn sai, nên C **không tính vế phải** nữa. Ở đây `x > 0` sai (x = 0) nên `++y` không bao giờ chạy. Phép `||` làm ngược lại: vế trái **đúng** thì bỏ qua vế phải.
+      nguon: Soạn mới, theo dạng bẫy hay ra trong đề
+
+# ===== 4.2: if lồng nhau và toán tử ?: =====
+- id: c04-if-long-nhau-hinh
+  muc: "4.2"
+  tieu_de: if-else lồng nhau
+  loai: khai-niem
+  khoi:
+    - md: |
+        **Xếp loại học lực có tới năm loại, mà if-else chỉ có hai nhánh. Làm thế nào?**
+
+        Đặt một if-else **bên trong nhánh else** của if-else khác. Cách này gọi là **if-else lồng nhau**, và thường viết gọn thành `else if`. Theo slide, điểm xếp loại như sau: Yếu từ 0 đến dưới 5, Trung bình từ 5 đến dưới 6.5, Khá từ 6.5 đến dưới 8, Giỏi từ 8 đến dưới 9.5, Xuất sắc từ 9.5 đến 10.
+
+        Máy kiểm tra các điều kiện **từ trên xuống**. Điều kiện nào đúng trước thì chạy nhánh đó, rồi bỏ qua toàn bộ phần còn lại. Hình 4.2 vẽ chuỗi kiểm tra này.
+    - hinh: hinh/xep-loai.svg
+      chu_thich: Hình 4.2. Lưu đồ xếp loại bằng if-else lồng nhau
+    - md: |
+        Nhìn Hình 4.2: điểm 7.0 qua "diem < 5.0?" sai, qua "diem < 6.5?" sai, rồi "diem < 8.0?" đúng nên ra **Khá** và dừng. Máy không cần kiểm tra thêm "diem >= 6.5", vì đã tới được dòng này nghĩa là các điều kiện trước đều sai.
+
+- id: c04-xep-loai-code
+  muc: "4.2"
+  tieu_de: "Ví dụ: xếp loại điểm bằng else if"
+  loai: code-mau
+  khoi:
+    - md: |
+        **Hình 4.2 viết thành code thế nào?** Mỗi mũi tên "Sai" là một `else if`. Chữ `f` ở cuối `7.0f` báo đây là số kiểu `float`.
+    - code: |
+        #include <stdio.h>
+        int main() {
+            float diem = 7.0f;
+            if (diem < 5.0f)
+                printf("Yeu");
+            else if (diem < 6.5f)
+                printf("Trung binh");
+            else if (diem < 8.0f)
+                printf("Kha");
+            else if (diem < 9.5f)
+                printf("Gioi");
+            else
+                printf("Xuat sac");
+            return 0;
+        }
+      output: "Kha"
+      chay_thu: true
+      dong:
+        - dong: 3
+          y: Điểm là 7.0. Thử đổi thành 9.5 hoặc 4.0 để xem kết quả khác đi.
+        - dong: "4-5"
+          y: 7.0 < 5.0 sai, bỏ qua "Yeu".
+        - dong: "6-7"
+          y: 7.0 < 6.5 sai, bỏ qua "Trung binh".
+        - dong: "8-9"
+          y: 7.0 < 8.0 đúng nên in "Kha". Máy bỏ qua mọi `else` còn lại.
+        - dong: "12-13"
+          y: Nhánh else cuối chỉ chạy khi cả bốn điều kiện đều sai, tức điểm từ 9.5 trở lên.
+
+- id: c04-bay-else-if-thu-tu
+  muc: "4.2"
+  tieu_de: "Bẫy 9: điều kiện rộng đặt trước điều kiện hẹp"
+  loai: bay
+  khoi:
+    - md: |
+        **Điểm 9 là Giỏi (từ 8 trở lên). Vì sao chương trình dưới lại không in "Gioi"?**
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        int main() {
+            int diem = 9;
+            if (diem >= 5)
+                printf("Dat");
+            else if (diem >= 8)
+                printf("Gioi");
+            else
+                printf("Khong dat");
+            return 0;
+        }
+      output: "Dat"
+      chay_thu: true
+      giai_thich: |
+        In `Dat`. Máy kiểm tra từ trên xuống và dừng ở điều kiện đúng **đầu tiên**. Điểm 9 thỏa `diem >= 5` ngay, nên chạy "Dat" rồi bỏ qua cả phần `else if (diem >= 8)`. Mọi điểm từ 8 trở lên đã bị điều kiện thứ nhất "lấy hết". Muốn đúng, đặt điều kiện **hẹp** (`diem >= 8`) lên trước điều kiện rộng (`diem >= 5`).
+      nguon: Soạn mới, theo dạng bẫy hay ra trong đề
+
+- id: c04-bay-nhieu-if-roi
+  muc: "4.2"
+  tieu_de: "Bẫy 10: các if đứng riêng khác với else if"
+  loai: bay
+  khoi:
+    - md: |
+        **Hai câu `if` viết liền nhau có giống một chuỗi `else if` không?** Với điểm 9, dưới đây có in cả "Dat" lẫn "Gioi" không?
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        int main() {
+            int diem = 9;
+            if (diem >= 5)
+                printf("Dat ");
+            if (diem >= 8)
+                printf("Gioi");
+            else
+                printf("Kha");
+            return 0;
+        }
+      output: "Dat Gioi"
+      chay_thu: true
+      giai_thich: |
+        In `Dat Gioi`. Đây là **hai** cấu trúc độc lập: câu `if` thứ nhất không có else, câu `if-else` thứ hai tự kiểm tra điều kiện của riêng nó. Cả hai điều kiện đều đúng nên cả hai printf chạy. Nếu đổi dòng 6 thành `else if (diem >= 8)` thì chỉ in `Dat`.
+      nguon: Soạn mới, theo dạng bẫy hay ra trong đề
+
+- id: c04-bay-else-treo
+  muc: "4.2"
+  tieu_de: "Bẫy 11: else đi với if gần nhất"
+  loai: bay
+  khoi:
+    - md: |
+        **Dòng `else` thẳng hàng với `if (x > 5)` phía trên. Vậy nó là nhánh sai của if đó?** Với x = 6 và y = 4, bạn đoán chương trình in gì?
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        int main() {
+            int x = 6, y = 4;
+            if (x > 5)
+                if (y > 5)
+                    printf("x va y deu > 5");
+            else
+                printf("x <= 5");
+            return 0;
+        }
+      output: "x <= 5"
+      chay_thu: true
+      giai_thich: |
+        In `x <= 5`, dù x = 6 lớn hơn 5. Quy tắc: **`else` luôn đi với `if` gần nhất phía trên chưa có else**. Ở đây đó là `if (y > 5)`, không phải `if (x > 5)`. Vì y = 4 không lớn hơn 5 nên nhánh else của if trong chạy. Thụt lề chỉ làm người đọc hiểu lầm, máy không nhìn thụt lề.
+      nguon: Slide chương 4, câu ôn tập 10
+
+- id: c04-else-treo-ngoac
+  muc: "4.2"
+  tieu_de: "Dùng { } để else thuộc về if ngoài"
+  loai: mo-rong
+  khoi:
+    - md: |
+        **Làm sao để else đi với `if (x > 5)` ở ngoài, đúng như thụt lề gợi ý?** Bao `if` trong vào một khối `{ }`. Khi đó `if` trong đã "khép lại" và else phải đi với `if` ngoài. Ở đây x = 4 và y = 7. Nếu bỏ hai dấu `{ }` thì else thuộc `if (y > 5)` và vì x > 5 sai nên máy không in gì cả.
+    - code: |
+        #include <stdio.h>
+        int main() {
+            int x = 4, y = 7;
+            if (x > 5) {
+                if (y > 5)
+                    printf("x va y deu > 5");
+            } else
+                printf("x <= 5");
+            return 0;
+        }
+      output: "x <= 5"
+      chay_thu: true
+      dong:
+        - dong: 4
+          y: "`x > 5` sai (4 > 5 sai), nên cả khối từ dòng 4 đến 7 bị bỏ qua."
+        - dong: 7
+          y: "Dấu `}` khép khối, và `else` đi liền sau nó thuộc về `if (x > 5)`. Điều kiện sai nên else chạy."
+        - dong: 8
+          y: In "x <= 5".
+
+- id: c04-toan-tu-ba-ngoi
+  muc: "4.2"
+  tieu_de: "Toán tử ?: chọn một trong hai giá trị"
+  loai: khai-niem
+  khoi:
+    - md: |
+        **Chỉ cần chọn một trong hai giá trị tùy điều kiện, có cách viết gọn hơn if-else không?** Có, toán tử `?:`.
+
+        `điều kiện ? giá trị 1 : giá trị 2` cho ra giá trị 1 nếu điều kiện đúng, ngược lại cho ra giá trị 2. Khác với `if-else` (là câu lệnh), `?:` là một **biểu thức**, nên đặt được vào bên phải phép gán hoặc bên trong `printf`.
+    - code: |
+        #include <stdio.h>
+        int main() {
+            int hours = 45;
+            float rate;
+            rate = (hours > 40) ? 0.45f : 0.02f;
+            printf("rate = %.2f", rate);
+            return 0;
+        }
+      output: "rate = 0.45"
+      chay_thu: true
+      dong:
+        - dong: 5
+          y: "`hours > 40` đúng (45 > 40) nên biểu thức cho giá trị 0.45f, và giá trị này được gán cho rate. Viết bằng if-else thì cần 4 dòng."
+        - dong: 6
+          y: "`%.2f` in số thực với 2 chữ số sau dấu chấm. In ra \"rate = 0.45\"."
+
+- id: c04-bay-ba-ngoi-uu-tien
+  muc: "4.2"
+  tieu_de: "Bẫy 12: toán tử ?: có thứ tự ưu tiên rất thấp"
+  loai: bay
+  khoi:
+    - md: |
+        **Với x = 3, biểu thức `x > 2 ? 1 : 0 + 5` có phải là `(x > 2 ? 1 : 0) + 5` không?**
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        int main() {
+            int x = 3;
+            printf("%d", x > 2 ? 1 : 0 + 5);
+            return 0;
+        }
+      output: "1"
+      chay_thu: true
+      giai_thich: |
+        In `1`, không phải 6. Toán tử `?:` có thứ tự ưu tiên **thấp hơn** phép `+`, nên `0 + 5` được tính trước và nằm trọn trong nhánh "giá trị 2". Biểu thức thật là `x > 2 ? 1 : (0 + 5)`. Vì `x > 2` đúng nên chọn giá trị 1. Muốn cộng 5 vào kết quả của `?:` phải viết dấu ngoặc: `(x > 2 ? 1 : 0) + 5`.
+      nguon: Soạn mới, theo dạng bẫy hay ra trong đề
+
+- id: c04-bay-ba-ngoi-kieu
+  muc: "4.2"
+  tieu_de: "Bẫy 13: ?: đổi giá trị về cùng một kiểu"
+  loai: bay
+  khoi:
+    - md: |
+        **Điều kiện `1` luôn đúng, nên biểu thức `1 ? 1 : 2.5` cho ra số nguyên 1 phải không?** Dòng `printf` in với `%.1f`, tức một chữ số sau dấu chấm.
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        int main() {
+            printf("%.1f", 1 ? 1 : 2.5);
+            return 0;
+        }
+      output: "1.0"
+      chay_thu: true
+      giai_thich: |
+        In `1.0`. Hai giá trị `1` (số nguyên) và `2.5` (số thực) khác kiểu, nên C đổi **cả hai** về kiểu chung là số thực, dù nhánh nào được chọn. Do đó kết quả là số thực 1.0 chứ không phải số nguyên 1.
+      nguon: Soạn mới, theo dạng bẫy hay ra trong đề
+
+- id: c04-ba-ngoi-long-nhau
+  muc: "4.2"
+  tieu_de: "Toán tử ?: lồng nhau để chọn trong ba giá trị"
+  loai: mo-rong
+  khoi:
+    - md: |
+        **Có thể chọn trong ba giá trị (âm, 0, dương) chỉ bằng `?:` không?** Có, bằng cách đặt một `?:` vào nhánh sau dấu `:`. Cách này giống chuỗi `else if`, và máy đọc từ trái sang phải, dừng ở điều kiện đúng đầu tiên.
+    - code: |
+        #include <stdio.h>
+        int main() {
+            int x = -4;
+            int dau = x > 0 ? 1 : x < 0 ? -1 : 0;
+            printf("dau cua %d la %d", x, dau);
+            return 0;
+        }
+      output: "dau cua -4 la -1"
+      chay_thu: true
+      dong:
+        - dong: 4
+          y: "Đọc như: nếu `x > 0` thì 1, ngược lại nếu `x < 0` thì -1, ngược lại 0. Với x = -4: `x > 0` sai, `x < 0` đúng nên dau = -1."
+        - dong: 5
+          y: In "dau cua -4 la -1". Nếu x = 0 thì kết quả là 0, x = 9 thì là 1.
+
+# ===== 4.3: switch =====
+- id: c04-switch-la-gi
+  muc: "4.3"
+  tieu_de: switch và case
+  loai: khai-niem
+  khoi:
+    - md: |
+        **Chương trình có menu "chọn 1, 2 hoặc 3", chọn số nào làm việc đó. Viết một chuỗi if-else dài thì rối, có cách gọn hơn không?** Có, dùng `switch`:
+    - code: |
+        switch (mã trường hợp) {
+            case mã 1: câu lệnh 1
+            case mã 2: câu lệnh 2
+            default: câu lệnh mặc nhiên
+        }
+    - md: |
+        **Mã trường hợp** là biểu thức kiểu số nguyên (kể cả ký tự) hoặc kiểu `enum`; mỗi `case` ghi một giá trị cụ thể. Máy so giá trị đó với từng `case`. Không có `case` nào khớp thì chạy `default` (câu lệnh mặc nhiên).
+
+- id: c04-switch-hinh
+  muc: "4.3"
+  tieu_de: "switch chạy từ case khớp xuống dưới"
+  loai: khai-niem
+  khoi:
+    - md: |
+        **Khi máy đã tìm được `case` khớp, nó chạy hết đoạn của `case` đó rồi dừng, hay chạy tiếp?** Máy chạy từ `case` khớp **xuống dưới**, **không dừng** ở `case` kế tiếp, cho tới khi gặp `break` hoặc hết `switch`. Hình 4.3 minh họa: `case 1` có `break`, `case 2` không có.
+    - hinh: hinh/switch.svg
+      chu_thich: Hình 4.3. Lưu đồ của switch, case 1 có break và case 2 không có break
+    - md: |
+        Nhìn Hình 4.3: mã bằng 1 thì chạy "Câu lệnh 1" rồi `break` đưa thẳng ra "Thoát switch". Mã bằng 2 thì chạy "Câu lệnh 2", **không có** `break` nên **rơi xuống** chạy luôn `default`, rồi mới thoát.
+
+- id: c04-switch-code-break
+  muc: "4.3"
+  tieu_de: "Ví dụ switch có break ở mỗi case"
+  loai: code-mau
+  khoi:
+    - md: |
+        **Muốn mỗi lựa chọn chỉ làm đúng việc của nó thì sao?** Đặt `break;` ở cuối mỗi `case`. Chương trình dưới là menu của slide, chọn số 2.
+    - code: |
+        #include <stdio.h>
+        int main() {
+            int luachon = 2;
+            switch (luachon) {
+                case 1:
+                    printf("Truong hop 1\n");
+                    break;
+                case 2:
+                    printf("Truong hop 2\n");
+                    break;
+                default:
+                    printf("Hanh dong mac dinh\n");
+            }
+            return 0;
+        }
+      output: "Truong hop 2\n"
+      chay_thu: true
+      dong:
+        - dong: 4
+          y: Máy lấy giá trị 2 của luachon đem so với từng case.
+        - dong: "5-6"
+          y: case 1 không khớp, bỏ qua.
+        - dong: "8-9"
+          y: case 2 khớp nên in "Truong hop 2".
+        - dong: 10
+          y: "`break` thoát khỏi switch, nên không in \"Hanh dong mac dinh\". Đổi luachon thành 5 thì không case nào khớp và `default` chạy."
+
+- id: c04-bay-switch-thieu-break
+  muc: "4.3"
+  tieu_de: "Bẫy 14: thiếu break thì chạy tiếp các case bên dưới"
+  loai: bay
+  khoi:
+    - md: |
+        **Cũng chương trình menu đó nhưng quên viết `break`. Chọn 1 thì in những gì?**
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        int main() {
+            int luachon = 1;
+            switch (luachon) {
+                case 1:
+                    printf("Truong hop 1\n");
+                case 2:
+                    printf("Truong hop 2\n");
+                default:
+                    printf("Hanh dong mac dinh\n");
+            }
+            return 0;
+        }
+      output: "Truong hop 1\nTruong hop 2\nHanh dong mac dinh\n"
+      chay_thu: true
+      giai_thich: |
+        In cả ba dòng. `case 1` khớp nên máy chạy `printf` của nó. Vì không có `break`, máy **rơi xuống** chạy tiếp `case 2`, rồi `default`, cho tới hết `switch`. Nhãn `case` chỉ là "chỗ bắt đầu chạy", không phải "chỉ chạy đoạn này". Quy tắc: muốn chỉ chạy đúng một case thì phải có `break`.
+      nguon: Slide chương 4, ví dụ switch-case
+
+- id: c04-case-gop
+  muc: "4.3"
+  tieu_de: "Nhiều case dùng chung một việc"
+  loai: code-mau
+  khoi:
+    - md: |
+        **Tháng 1, 3, 5, 7, 8, 10, 12 đều có 31 ngày. Có phải viết bảy lần lệnh `printf` không?** Không. Cố ý bỏ `break` giữa các `case` liền nhau để chúng **rơi xuống** chung một việc. Chương trình dưới in số ngày của tháng 5 (không xét năm nhuận).
+    - code: |
+        #include <stdio.h>
+        int main() {
+            int thang = 5;
+            switch (thang) {
+                case 4:
+                case 6:
+                case 9:
+                case 11:
+                    printf("30 ngay");
+                    break;
+                case 2:
+                    printf("28 ngay");
+                    break;
+                default:
+                    printf("31 ngay");
+            }
+            return 0;
+        }
+      output: "31 ngay"
+      chay_thu: true
+      dong:
+        - dong: "5-9"
+          y: "Bốn case 4, 6, 9, 11 xếp liền nhau, các case không có lệnh nào nên máy rơi xuống dòng 8. Cả bốn tháng cùng in \"30 ngay\"."
+        - dong: "11-12"
+          y: Tháng 2 có 28 ngày.
+        - dong: "13-14"
+          y: Tháng 5 không khớp case nào, nên chạy default và in "31 ngay". Đây là cách ngắn gọn gom các tháng còn lại.
+
+- id: c04-bay-default-giua
+  muc: "4.3"
+  tieu_de: "Bẫy 15: default không phải lúc nào cũng nằm cuối"
+  loai: bay
+  khoi:
+    - md: |
+        **`default` đứng ở giữa, trước `case 2`. Chọn số 9 (không có case nào khớp) thì in gì?**
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        int main() {
+            int x = 9;
+            switch (x) {
+                case 1:
+                    printf("A");
+                    break;
+                default:
+                    printf("D");
+                case 2:
+                    printf("B");
+            }
+            return 0;
+        }
+      output: "DB"
+      chay_thu: true
+      giai_thich: |
+        In `DB`. Không case nào khớp nên máy nhảy tới `default`, in D. Vì `default` không có `break`, máy rơi xuống chạy tiếp `case 2` bên dưới, in B. `default` chạy ở **vị trí nó đứng**, và quy tắc rơi xuống vẫn áp dụng. Dù vậy, người ta thường đặt `default` ở cuối cho dễ đọc.
+      nguon: Soạn mới, theo dạng bẫy hay ra trong đề
+
+- id: c04-bay-switch-khong-khop
+  muc: "4.3"
+  tieu_de: "Bẫy 16: không có default thì switch không làm gì"
+  loai: bay
+  khoi:
+    - md: |
+        **Chọn 5 trong menu chỉ có case 1, 2, 3 và không có `default`. Chương trình in gì?**
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        int main() {
+            int luachon = 5;
+            int kq = 0;
+            switch (luachon) {
+                case 1: kq = 10; break;
+                case 2: kq = 20; break;
+                case 3: kq = 30; break;
+            }
+            printf("kq = %d", kq);
+            return 0;
+        }
+      output: "kq = 0"
+      chay_thu: true
+      giai_thich: |
+        In `kq = 0`. Không `case` nào khớp và cũng không có `default`, nên `switch` **bị bỏ qua hoàn toàn**, không báo lỗi gì. kq giữ giá trị ban đầu 0. Vì vậy nên có `default` để xử lý lựa chọn ngoài danh sách.
+      nguon: Soạn mới, theo dạng bẫy hay ra trong đề
+
+- id: c04-switch-ky-tu
+  muc: "4.3"
+  tieu_de: "switch trên ký tự và phép chia nguyên"
+  loai: code-mau
+  khoi:
+    - md: |
+        **Điểm là số thực nên không dùng được `switch` (slide chương 4 nói vậy). Vậy có cách nào dùng `switch` để chia thang điểm?** Biến điểm thành số **nguyên** trước, ví dụ bằng phép chia nguyên: `diem / 2` bỏ phần lẻ, nên điểm 8 và 9 cùng cho 4. Chú ý mỗi `case` chỉ nhận một **hằng** (số hoặc ký tự), không nhận khoảng như `8..10`.
+    - code: |
+        #include <stdio.h>
+        int main() {
+            int diem = 9;
+            char loai;
+            switch (diem / 2) {
+                case 5:
+                case 4:
+                    loai = 'A';
+                    break;
+                case 3:
+                    loai = 'B';
+                    break;
+                default:
+                    loai = 'C';
+            }
+            printf("Loai %c", loai);
+            return 0;
+        }
+      output: "Loai A"
+      chay_thu: true
+      dong:
+        - dong: 5
+          y: "`9 / 2` là phép chia nguyên, bằng 4 (bỏ .5). Đây là mã trường hợp."
+        - dong: "6-9"
+          y: "Mã 4 khớp `case 4`. Case 5 ở trên không có lệnh nên điểm 10 (mã 5) cũng rơi xuống cùng chỗ này. Gán 'A'."
+        - dong: 10
+          y: "`break` thoát switch. Ký tự được viết trong dấu nháy đơn, như 'A'."
+        - dong: 18
+          y: "`%c` in một ký tự. In \"Loai A\"."
+
+- id: c04-enum-la-gi
+  muc: "4.3"
+  tieu_de: "Kiểu liệt kê enum"
+  loai: khai-niem
+  khoi:
+    - md: |
+        **Trong menu, "1" là đồng ý còn "2" là từ chối; số 1, 2 khó nhớ. Có cách đặt tên cho chúng không?** Có, dùng kiểu **liệt kê** `enum`.
+
+        `enum THop {DongY, TuChoi, ChuaQuyetDinh};` tạo một kiểu mới tên `THop` với ba tên gọi. Máy tự gán các tên đó thành số nguyên **0, 1, 2** theo thứ tự viết: `DongY` là 0, `TuChoi` là 1, `ChuaQuyetDinh` là 2. Tên trong `enum` dùng được ngay trong `case` của `switch`.
+    - code: |
+        #include <stdio.h>
+        enum THop {DongY, TuChoi, ChuaQuyetDinh};
+        int main() {
+            enum THop luachon = TuChoi;
+            printf("%d %d %d\n", DongY, TuChoi, ChuaQuyetDinh);
+            switch (luachon) {
+                case DongY: printf("Ban dong y\n"); break;
+                case TuChoi: printf("Ban tu choi\n"); break;
+                case ChuaQuyetDinh: printf("Ban chua co quyet dinh\n"); break;
+                default: printf("Ban khong nhap lua chon dung\n");
+            }
+            return 0;
+        }
+      output: "0 1 2\nBan tu choi\n"
+      chay_thu: true
+      dong:
+        - dong: 2
+          y: Khai báo kiểu `THop`. DongY = 0, TuChoi = 1, ChuaQuyetDinh = 2.
+        - dong: 4
+          y: Biến luachon có kiểu `enum THop`, gán bằng TuChoi (tức số 1).
+        - dong: 5
+          y: In ba số 0, 1, 2 để thấy máy gán số thế nào.
+        - dong: "6-8"
+          y: "luachon bằng 1, khớp `case TuChoi`, nên in \"Ban tu choi\"."
+
+- id: c04-bay-enum-gia-tri
+  muc: "4.3"
+  tieu_de: "Bẫy 17: enum đếm tiếp từ giá trị đã gán"
+  loai: bay
+  khoi:
+    - md: |
+        **Có thể tự chọn số cho một tên: `enum {A = 3, B, C}`. Vậy `B` và `C` bằng mấy, 0 và 1 chăng?**
+    - bay: Chạy thử để xem
+      code: |
+        #include <stdio.h>
+        enum Mau {Do, Xanh = 5, Vang, Tim};
+        int main() {
+            printf("%d %d %d %d", Do, Xanh, Vang, Tim);
+            return 0;
+        }
+      output: "0 5 6 7"
+      chay_thu: true
+      giai_thich: |
+        In `0 5 6 7`. Tên đầu tiên không gán số thì bằng 0 (Do = 0). Tên `Xanh` được gán 5. Mỗi tên **không gán** thì bằng số của tên đứng ngay trước **cộng 1**: Vang = 5 + 1 = 6, Tim = 6 + 1 = 7. Nên máy không bắt đầu lại từ 0 sau chỗ đã gán.
+      nguon: Soạn mới, theo dạng bẫy hay ra trong đề
+
+- id: c04-if-hay-switch
+  muc: "4.3"
+  tieu_de: "Khi nào dùng if, khi nào dùng switch"
+  loai: mo-rong
+  khoi:
+    - md: |
+        **Có bài nào chỉ làm được bằng `if`, hoặc chỉ làm được bằng `switch` không?** Theo slide: `switch` luôn viết lại được bằng chuỗi `if-else`, còn ngược lại thì không phải lúc nào cũng được. Chọn như sau:
+        - Dùng **`switch`** khi so sánh **một giá trị nguyên (hoặc ký tự, enum) với nhiều giá trị cụ thể**, ví dụ menu hoặc số tháng. Code dễ đọc hơn.
+        - Dùng **`if`** khi điều kiện là một **khoảng** (như `diem >= 8`), phép so sánh số thực, hoặc điều kiện ghép bằng `&&`, `||`. Ví dụ xếp loại điểm không dùng `switch` được vì điểm không phải kiểu số nguyên.
+
+        Đoạn `switch (i) { case 1: case 2: case 3: case 7: j = i; break; }` tương đương với `if (i == 1 || i == 2 || i == 3 || i == 7) j = i;`. Chú ý phải là `||` (hoặc), không phải `&&`, vì i không thể bằng cùng lúc nhiều giá trị.
+
+- id: c04-tom-tat
+  muc: "4.3"
+  tieu_de: "Tóm tắt chương 4"
+  loai: tom-tat
+  khoi:
+    - md: |
+        - **Rẽ nhánh** cho máy chọn đường đi theo điều kiện: `if`, `if-else`, `?:`, `switch`.
+        - **Điều kiện là số**: 0 sai, khác 0 đúng. Phép so sánh cho 1 hoặc 0.
+        - Sau `if` hoặc `else` chỉ có **một** câu lệnh. Nhiều lệnh thì đặt trong `{ }`.
+        - **Bẫy `if`**: `=` thay `==`; dấu `;` ngay sau `if (...)`; thiếu `{ }`; `x == y == z`; `^` là XOR; chia hai số nguyên; `==` với số thực; vế sau của `&&`/`||` có thể không được tính.
+        - **else if**: kiểm tra từ trên xuống, dừng ở điều kiện đúng đầu tiên, nên điều kiện hẹp đặt trước. `else` đi với `if` gần nhất chưa có else.
+        - **`?:`** có thứ tự ưu tiên thấp và đưa hai nhánh về cùng một kiểu.
+        - **switch**: mã trường hợp là số nguyên/ký tự/enum; mỗi `case` là một hằng. **Thiếu `break` thì rơi xuống** case bên dưới, kể cả `default`.
+        - **enum**: các tên nhận số 0, 1, 2, ...; tên không gán số thì bằng số trước đó cộng 1.

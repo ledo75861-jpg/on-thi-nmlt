@@ -1,0 +1,60 @@
+id: c04-bai-sap-xep-ba-so
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: "Sắp xếp ba số nguyên tăng dần"
+muc: "4.2"
+the: c04-if-code-mau
+do_kho: 1
+nguon: { loai: moi }
+de: |
+  Nhập ba số nguyên a, b, c trên cùng một dòng. In ra ba số đó theo thứ tự **tăng dần**, cách nhau một dấu cách.
+
+  Ví dụ: nhập `5 2 8` thì in `2 5 8`.
+
+  Gợi ý: chỉ dùng `if`, không dùng mảng hay vòng lặp.
+khung: |
+  #include <stdio.h>
+  int main() {
+      int a, b, c, t;
+      scanf("%d %d %d", &a, &b, &c);
+      // Viết code ở đây
+      printf("%d %d %d", a, b, c);
+      return 0;
+  }
+goi_y:
+  - "Đổi chỗ hai số bằng biến trung gian: nếu a > b thì t = a; a = b; b = t; (nhớ đặt trong dấu { })."
+  - "Làm ba lượt: đưa số nhỏ hơn của (a, b) lên a; rồi số nhỏ hơn của (a, c) lên a, lúc đó a là số nhỏ nhất."
+  - "Cuối cùng so b với c, nếu b > c thì đổi chỗ. Khi đó a <= b <= c."
+loi_giai: |
+  #include <stdio.h>
+  int main() {
+      int a, b, c, t;
+      scanf("%d %d %d", &a, &b, &c);
+      if (a > b) {
+          t = a;
+          a = b;
+          b = t;
+      }
+      if (a > c) {
+          t = a;
+          a = c;
+          c = t;
+      }
+      if (b > c) {
+          t = b;
+          b = c;
+          c = t;
+      }
+      printf("%d %d %d", a, b, c);
+      return 0;
+  }
+giai_thich: |
+  Ba câu if so sánh từng cặp rồi đổi chỗ. Sau hai câu đầu, a là số nhỏ nhất. Câu thứ ba sắp xếp hai số còn lại. Mỗi lần đổi chỗ phải có dấu { } để cả ba lệnh đổi chỗ cùng thuộc về if.
+test:
+  - { vao: "5 2 8", ra: "2 5 8" }
+  - { vao: "9 9 1", ra: "1 9 9" }
+  - { vao: "0 0 0", ra: "0 0 0", an: true, bien: "ba số bằng nhau" }
+  - { vao: "-3 -10 -3", ra: "-10 -3 -3", an: true, bien: "có số âm và hai số bằng nhau" }
+  - { vao: "1 2 3", ra: "1 2 3", an: true, bien: "đã sắp xếp tăng dần" }
+  - { vao: "3 2 1", ra: "1 2 3", an: true, bien: "sắp xếp giảm dần" }
+  - { vao: "2000000000 -2000000000 0", ra: "-2000000000 0 2000000000", an: true, bien: "số lớn nhất và nhỏ nhất của int" }

@@ -1,0 +1,64 @@
+id: c04-bai-phan-loai-diem
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: "Xếp loại học lực theo điểm"
+muc: "4.2"
+the: c04-xep-loai-code
+do_kho: 1
+nguon: { loai: moi }
+de: |
+  Nhập điểm là một số thực. Điểm hợp lệ nằm trong đoạn [0, 10]. In ra xếp loại:
+  - Dưới 5: `Yeu`
+  - Từ 5 đến dưới 6.5: `Trung binh`
+  - Từ 6.5 đến dưới 8: `Kha`
+  - Từ 8 đến dưới 9.5: `Gioi`
+  - Từ 9.5 đến 10: `Xuat sac`
+
+  Điểm nhỏ hơn 0 hoặc lớn hơn 10 thì in `Khong hop le`.
+
+  Ví dụ: nhập `7.2` thì in `Kha`.
+khung: |
+  #include <stdio.h>
+  int main() {
+      double diem;
+      scanf("%lf", &diem);
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+  - "Kiểm tra điểm không hợp lệ trước: diem < 0 hoặc diem > 10 (nối bằng ||)."
+  - "Rồi xét từ thấp lên cao bằng else if: diem < 5, diem < 6.5, diem < 8, diem < 9.5."
+  - "Nhánh else cuối cùng là Xuat sac. Nhớ in đúng chữ, có phân biệt hoa thường."
+loi_giai: |
+  #include <stdio.h>
+  int main() {
+      double diem;
+      scanf("%lf", &diem);
+      if (diem < 0 || diem > 10)
+          printf("Khong hop le");
+      else if (diem < 5)
+          printf("Yeu");
+      else if (diem < 6.5)
+          printf("Trung binh");
+      else if (diem < 8)
+          printf("Kha");
+      else if (diem < 9.5)
+          printf("Gioi");
+      else
+          printf("Xuat sac");
+      return 0;
+  }
+giai_thich: |
+  Điểm ngoài [0, 10] bị loại trước. Với điểm hợp lệ, các điều kiện nhỏ hơn được kiểm tra từ thấp lên cao; điều kiện nào đúng trước thì chạy nhánh đó, nên không cần viết thêm điều kiện cận dưới.
+test:
+  - { vao: "7.2", ra: "Kha" }
+  - { vao: "3", ra: "Yeu" }
+  - { vao: "0", ra: "Yeu", an: true, bien: "cận dưới" }
+  - { vao: "10", ra: "Xuat sac", an: true, bien: "cận trên" }
+  - { vao: "-0.5", ra: "Khong hop le", an: true, bien: "điểm âm" }
+  - { vao: "10.5", ra: "Khong hop le", an: true, bien: "điểm lớn hơn 10" }
+  - { vao: "5", ra: "Trung binh", an: true, bien: "đúng mốc 5" }
+  - { vao: "6.5", ra: "Kha", an: true, bien: "đúng mốc 6.5" }
+  - { vao: "8", ra: "Gioi", an: true, bien: "đúng mốc 8" }
+  - { vao: "9.5", ra: "Xuat sac", an: true, bien: "đúng mốc 9.5" }
+  - { vao: "4.99", ra: "Yeu", an: true, bien: "sát dưới mốc 5" }

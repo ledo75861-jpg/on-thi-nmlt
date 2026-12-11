@@ -1,0 +1,61 @@
+id: c04-bai-phan-loai-tam-giac
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: "Phân loại tam giác"
+muc: "4.2"
+the: c04-if-long-nhau-hinh
+do_kho: 3
+nguon: { loai: moi }
+de: |
+  Nhập ba số nguyên `a`, `b`, `c` (|a|, |b|, |c| không quá 10000) là độ dài ba cạnh. In ra:
+  - `Khong phai tam giac` nếu có cạnh không dương, hoặc tổng hai cạnh bất kỳ không lớn hơn cạnh còn lại.
+  - Ngược lại, xét lần lượt theo thứ tự sau và in kết quả đầu tiên đúng:
+    - `Deu` nếu ba cạnh bằng nhau;
+    - `Can` nếu có đúng hai cạnh bằng nhau;
+    - `Vuong` nếu bình phương một cạnh bằng tổng bình phương hai cạnh kia;
+    - `Thuong` nếu không rơi vào các loại trên.
+
+  Ví dụ: nhập `3 4 5` thì in `Vuong`.
+khung: |
+  #include <stdio.h>
+  int main() {
+      int a, b, c;
+      scanf("%d %d %d", &a, &b, &c);
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+  - "Kiểm tra \"không phải tam giác\" trước: có cạnh <= 0 hoặc a + b <= c hoặc a + c <= b hoặc b + c <= a (nối bằng ||)."
+  - "Nếu là tam giác: Deu khi a == b && b == c. Rồi Can khi a == b || b == c || a == c (đã loại đều nên đây là đúng hai cạnh bằng nhau)."
+  - "Vuong khi a*a + b*b == c*c hoặc một trong hai hoán vị còn lại. Còn lại là Thuong. Dùng else if để mỗi tam giác chỉ in một chữ."
+loi_giai: |
+  #include <stdio.h>
+  int main() {
+      int a, b, c;
+      scanf("%d %d %d", &a, &b, &c);
+      if (a <= 0 || b <= 0 || c <= 0 || a + b <= c || a + c <= b || b + c <= a)
+          printf("Khong phai tam giac");
+      else if (a == b && b == c)
+          printf("Deu");
+      else if (a == b || b == c || a == c)
+          printf("Can");
+      else if (a * a + b * b == c * c || a * a + c * c == b * b || b * b + c * c == a * a)
+          printf("Vuong");
+      else
+          printf("Thuong");
+      return 0;
+  }
+giai_thich: |
+  Chuỗi else if đi từ điều kiện "loại" đến các loại đặc biệt rồi tới trường hợp thường, và máy dừng ở điều kiện đúng đầu tiên. Đặt Deu trước Can để tam giác đều không bị gọi là cân. Cạnh huyền có thể là bất kỳ cạnh nào nên phải thử cả ba hoán vị.
+test:
+  - { vao: "3 4 5", ra: "Vuong" }
+  - { vao: "1 2 3", ra: "Khong phai tam giac" }
+  - { vao: "5 5 5", ra: "Deu", an: true, bien: "tam giác đều" }
+  - { vao: "5 5 8", ra: "Can", an: true, bien: "tam giác cân" }
+  - { vao: "4 5 6", ra: "Thuong", an: true, bien: "tam giác thường" }
+  - { vao: "10 6 8", ra: "Vuong", an: true, bien: "cạnh huyền không đứng cuối" }
+  - { vao: "3 5 4", ra: "Vuong", an: true, bien: "cạnh huyền ở giữa" }
+  - { vao: "1 1 2", ra: "Khong phai tam giac", an: true, bien: "tổng hai cạnh bằng cạnh thứ ba" }
+  - { vao: "0 4 5", ra: "Khong phai tam giac", an: true, bien: "có cạnh bằng 0" }
+  - { vao: "-3 4 5", ra: "Khong phai tam giac", an: true, bien: "có cạnh âm" }
+  - { vao: "10000 10000 10000", ra: "Deu", an: true, bien: "giá trị lớn nhất" }
