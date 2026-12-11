@@ -1,0 +1,82 @@
+- id: c05-dap-an-sai
+  loai: dien
+  the: c05-the
+  muc: "5.1"
+  nguon: { loai: moi }
+  de: In ra gì?
+  code: "#include <stdio.h>\nint main(){ printf(\"%d\", 7/2); return 0; }"
+  khong_doi_so: thử
+  dap_an: "3.5"
+  giai_thich: x
+- id: c05-ub-tang-giam
+  loai: dien
+  the: c05-the
+  muc: "5.1"
+  nguon: { loai: de-cu, chi_tiet: HK182 câu 18 }
+  de: In ra gì?
+  code: |
+    #include <stdio.h>
+    int main(){ int a=4,b=5,c=6; c = ++a + b++ + a--; printf("%d, %d, %d", a, b, c); return 0; }
+  khong_doi_so: thử
+  dap_an: "4, 6, 15"
+  giai_thich: x
+- id: c05-thu-tu-tham-so
+  loai: dien
+  the: c05-the
+  muc: "5.1"
+  nguon: { loai: moi }
+  de: In ra gì?
+  code: |
+    #include <stdio.h>
+    int dem = 0;
+    int f(void) { dem++; return dem; }
+    int main() { printf("%d %d", f(), dem); return 0; }
+  khong_doi_so: thử
+  dap_an: "1 0"
+  giai_thich: x
+- id: c05-sizeof-long
+  loai: dien
+  the: c05-the
+  muc: "5.1"
+  nguon: { loai: moi }
+  de: In ra gì?
+  code: |
+    #include <stdio.h>
+    int main() { printf("%zu", sizeof(long)); return 0; }
+  khong_doi_so: thử
+  dap_an: "8"
+  giai_thich: x
+- id: c05-sizeof-long-64
+  loai: dien
+  the: c05-the
+  muc: "5.1"
+  nguon: { loai: moi }
+  de: Trên máy 64-bit, chương trình in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() { printf("%zu", sizeof(long)); return 0; }
+  khong_doi_so: thử
+  dap_an: "8"
+  giai_thich: x
+- id: c05-ca-a-va-b
+  loai: trac-nghiem
+  the: c05-the
+  muc: "5.1"
+  nguon: { loai: moi }
+  de: Chọn đúng
+  dap_an: Cả A và B đều đúng
+  sai:
+    - { chon: x1, vi_sao: y }
+    - { chon: x2, vi_sao: y }
+    - { chon: x3, vi_sao: y }
+  giai_thich: x
+- id: c05-thieu-bien-the
+  loai: dien
+  the: c05-khong-co
+  muc: "5.9"
+  nguon: { loai: quiz }
+  de: In ra gì?
+  code: '#include <stdio.h>\nint main(){ printf("{{x}}"); return 0; }'
+  dap_an: "{{x}}"
+  giai_thich: x
+  bien_the: [{ x: 1 }, { y: 2 }]

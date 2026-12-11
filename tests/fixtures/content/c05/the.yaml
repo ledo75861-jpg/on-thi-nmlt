@@ -1,0 +1,40 @@
+- id: c05-thu-for-cu-phap
+  muc: "5.2"
+  tieu_de: Vòng lặp for (thẻ thử)
+  loai: khai-niem
+  khoi:
+    - md: |
+        **Vòng lặp** là cấu trúc cho phép chạy lại một nhóm lệnh nhiều lần.
+        Lệnh `for` gồm ba phần đặt trong ngoặc, cách nhau bởi dấu chấm phẩy. Hình 5.1 cho thấy thứ tự chạy.
+    - hinh: hinh/for.svg
+      chu_thich: Hình 5.1. Thứ tự chạy của vòng for
+- id: c05-thu-for-code
+  muc: "5.2"
+  tieu_de: In các số từ 1 đến 3 (thẻ thử)
+  loai: code-mau
+  khoi:
+    - md: Chương trình dưới đây in các số từ 1 đến 3.
+    - code: |
+        #include <stdio.h>
+        int main() {
+            for (int i = 1; i <= 3; i++)
+                printf("%d ", i);
+            return 0;
+        }
+      output: "1 2 3 "
+      chay_thu: true
+      dong:
+        - dong: 3
+          y: Biến i bắt đầu bằng 1; vòng lặp chạy khi i ≤ 3; sau mỗi lần i tăng 1.
+        - dong: 4
+          y: In giá trị i và một dấu cách.
+    - bay: Dấu chấm phẩy sau for
+      code: |
+        for (i = 0; i < 5; i++);
+      kiem_tra:
+        chuong_trinh: |
+          #include <stdio.h>
+          int main() { int i; {{CODE}} printf("%d", i); return 0; }
+      output: "5"
+      giai_thich: Dấu `;` ngay sau ngoặc là một lệnh rỗng, nên thân vòng lặp là lệnh rỗng; khi thoát vòng, i bằng 5.
+      nguon: Quiz 4 (thử)

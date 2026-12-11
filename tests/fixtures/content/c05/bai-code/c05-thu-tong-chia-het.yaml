@@ -1,0 +1,44 @@
+id: c05-thu-tong-chia-het
+loai: ham
+tieu_de: Tổng các số chia hết cho k (bài thử)
+muc: "5.2"
+the: c05-thu-for-code
+nguon: { loai: de-cu, chi_tiet: "Đề HK182, câu 22 (thử, đã đổi)" }
+do_kho: 1
+de: |
+  Viết hàm `int tongChiaHet(int n, int k)` trả về tổng các số từ 1 đến n chia hết cho k.
+  Nếu n < 1 thì trả về 0.
+chuong_trinh: |
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int n, k;
+      scanf("%d %d", &n, &k);
+      printf("%d\n", tongChiaHet(n, k));
+      return 0;
+  }
+khung: |
+  int tongChiaHet(int n, int k) {
+      int tong = 0;
+      // Viết code ở đây
+      return tong;
+  }
+goi_y:
+  - Dùng vòng for cho i chạy từ 1 đến n.
+  - Trong thân vòng lặp, kiểm tra i % k == 0 rồi cộng i vào tong.
+loi_giai: |
+  int tongChiaHet(int n, int k) {
+      int tong = 0;
+      for (int i = 1; i <= n; i++)
+          if (i % k == 0)
+              tong += i;
+      return tong;
+  }
+giai_thich: Vòng lặp duyệt mọi số từ 1 đến n và chỉ cộng số chia hết cho k. Khi n < 1 vòng lặp không chạy nên tong giữ giá trị 0.
+test:
+  - { vao: "10 3", ra: "18" }
+  - { vao: "20 5", ra: "50" }
+  - { vao: "0 3", ra: "0", an: true, bien: "n = 0" }
+  - { vao: "1 1", ra: "1", an: true, bien: "n = 1" }
+  - { vao: "-5 2", ra: "0", an: true, bien: "số âm" }
+  - { vao: "1000 7", ra: "71071", an: true }

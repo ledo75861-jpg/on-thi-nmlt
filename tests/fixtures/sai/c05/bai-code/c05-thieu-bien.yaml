@@ -1,0 +1,19 @@
+id: c05-thieu-bien
+loai: chuong-trinh
+tieu_de: x
+muc: "5.1"
+the: c05-the
+nguon: { loai: moi }
+de: x
+khung: "int main(){return 0;}"
+goi_y: [x]
+loi_giai: |
+  #include <stdio.h>
+  int main(){ long n; scanf("%ld", &n); long t = 1; for (long i = 2; i <= n; i++) t *= i; printf("%ld\n", t); return 0; }
+giai_thich: x
+test:
+  - { vao: "3", ra: "6" }
+  - { vao: "4", ra: "24" }
+  - { vao: "15", ra: "1307674368000", an: true }
+  - { vao: "1", ra: "1", an: true }
+  - { vao: "0", ra: "1", an: true }

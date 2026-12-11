@@ -1,0 +1,6 @@
+- id: c05-the
+  muc: "5.1"
+  tieu_de: Thẻ
+  loai: khai-niem
+  khoi:
+    - md: Nội dung.

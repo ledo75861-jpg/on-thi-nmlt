@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn thi Nhập môn lập trình (CO1003)</title>
+<meta name="description" content="Ôn thi cuối kỳ Nhập môn lập trình CO1003: thẻ học theo từng chương, trắc nghiệm, bài code chạy ngay trên trình duyệt và đề thi thử theo khung đề cũ.">
+<meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<script>
+  // Chọn chế độ sáng/tối trước khi vẽ trang để không bị nháy.
+  (function () {
+    var t = localStorage.getItem('nmlt-giao-dien');
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Bỏ qua thanh điều hướng</a>
+<header class="dau" id="dau"></header>
+<main id="noi-dung" tabindex="-1"><p class="phu">Đang tải…</p></main>
+<footer class="chan" id="chan"></footer>
+<noscript><p style="padding:16px">Trang cần JavaScript để chạy.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

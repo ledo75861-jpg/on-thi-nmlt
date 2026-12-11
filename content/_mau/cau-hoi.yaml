@@ -1,0 +1,27 @@
+# Câu trắc nghiệm và câu điền kết quả. Định dạng đầy đủ: docs/data-format.md, mục 5.
+# Câu để riêng cho đề thi thử: nhom: thi-thu (không hiện khi luyện tập).
+#
+# - id: cXX-ten-cau
+#   loai: trac-nghiem          # trac-nghiem | dien
+#   the: cXX-ten-the
+#   muc: "X.1"
+#   nguon: { loai: moi }       # de-cu | quiz (kèm chi_tiet) | moi
+#   de: Chương trình in ra gì?
+#   code: |
+#     #include <stdio.h>
+#     int main() {
+#         int a = {{a}};
+#         printf("%d", a / 2);
+#         return 0;
+#     }
+#   dap_an: "{{kq}}"
+#   sai:
+#     - { chon: "{{a}}", vi_sao: "Quên chia." }
+#     - ...
+#   giai_thich: |
+#     Chia nguyên bỏ phần lẻ nên {{a}} / 2 = {{kq}}.
+#   bien_the:
+#     - { a: 7, kq: 3 }
+#     - { a: 9, kq: 4 }
+#     - { a: 5, kq: 2 }
+[]

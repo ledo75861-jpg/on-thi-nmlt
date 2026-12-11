@@ -1,0 +1,67 @@
+# Chạy trên mọi pull request và mỗi lần gộp vào main.
+# - Job "kiem-tra": script kiểm tra nội dung (gcc, clang, trình chạy trang), test bộ máy, bộ so sánh wasm, build.
+#   Đặt job này là "required status check" của nhánh main thì PR không qua sẽ không gộp được.
+# - Job "dang-trang": chỉ chạy khi đẩy lên main, đăng dist/ lên GitHub Pages.
+name: Kiểm tra và đăng trang
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kiem-tra:
+    name: kiem-tra
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Cài gói
+        run: npm ci
+      - name: Phiên bản trình biên dịch
+        run: gcc --version | head -1 && clang --version | head -1
+      - name: Bộ nhớ đệm biên dịch WebAssembly
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: wasm-${{ hashFiles('package-lock.json', 'src/core/clang.js') }}-${{ github.sha }}
+          restore-keys: wasm-${{ hashFiles('package-lock.json', 'src/core/clang.js') }}-
+      - name: Test bộ máy
+        run: npm test
+      - name: So sánh trình chạy trang với gcc
+        run: npm run so-sanh-wasm
+      - name: Kiểm tra nội dung (gcc + clang + trình chạy trang)
+        run: npm run kiem-tra
+      - name: Build
+        run: npm run build
+      - name: Đóng gói trang
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  dang-trang:
+    name: dang-trang
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: kiem-tra
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.dang.outputs.page_url }}
+    steps:
+      - id: dang
+        uses: actions/deploy-pages@v4
