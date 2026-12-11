@@ -18,7 +18,7 @@
 
 - id: c05-tn-do-while-mot-lan
   loai: trac-nghiem
-  the: c05-while-do-while-so-sanh
+  the: c05-do-while-chay-1-lan
   muc: "5.3"
   do_kho: 1
   nguon: { loai: moi }

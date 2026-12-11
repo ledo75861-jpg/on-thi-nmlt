@@ -13,27 +13,6 @@
         - **Khởi động**: gán giá trị đầu cho **biến điều khiển** (biến dùng để đếm hoặc theo dõi vòng lặp).
         - **Thân**: công việc cần lặp.
         - **Điều khiển**: kiểm tra **điều kiện lặp** để biết lặp tiếp hay dừng, và **thay đổi biến điều khiển** để vòng lặp có lúc dừng.
-    - code: |
-        #include <stdio.h>
-        int main() {
-            int i = 0;
-            while (i < 3) {
-                printf("Xin chao\n");
-                i++;
-            }
-            return 0;
-        }
-      output: "Xin chao\nXin chao\nXin chao\n"
-      chay_thu: true
-      dong:
-        - dong: 3
-          y: "Khởi động: biến điều khiển i bắt đầu bằng 0."
-        - dong: 4
-          y: "Điều khiển, việc 1: kiểm tra điều kiện lặp `i < 3`. Còn đúng thì lặp tiếp."
-        - dong: 5
-          y: "Thân: in một lần \"Xin chao\"."
-        - dong: 6
-          y: "Điều khiển, việc 2: `i++` (tăng i lên 1) thay đổi biến điều khiển. Sau 3 vòng i = 3, điều kiện sai nên dừng."
 
 # ===== Thẻ 2: while / do-while + Hình 5.1 =====
 - id: c05-while-do-while-hinh
@@ -51,13 +30,13 @@
         Nhìn Hình 5.1: ở `while`, mũi tên đi qua "Điều kiện?" trước khi tới "Thân", nên khi điều kiện sai ngay thì thân chạy **0 lần**. Ở `do-while`, mũi tên đi qua "Thân" trước, nên thân luôn chạy **ít nhất 1 lần**.
 
 # ===== Thẻ 3: hai chương trình so sánh =====
-- id: c05-while-do-while-so-sanh
-  muc: "5.3"
-  tieu_de: Cùng điều kiện, while và do-while cho kết quả khác nhau
+- id: c05-while-chay-0-lan
+  muc: "5.1"
+  tieu_de: Vòng while có thể chạy 0 lần
   loai: code-mau
   khoi:
     - md: |
-        **Hai chương trình chỉ khác loại vòng lặp. Kết quả có giống nhau không?** Cả hai có điều kiện `i > 4` sai ngay từ đầu (vì i = 1). Đầu tiên là `while`:
+        **Khi điều kiện lặp sai ngay từ đầu, `while` làm gì?** Ở chương trình dưới, điều kiện `i > 4` sai ngay vì i = 1.
     - code: |
         #include <stdio.h>
         int main() {
@@ -70,6 +49,7 @@
             return 0;
         }
       output: "s = 0"
+      chay_thu: true
       dong:
         - dong: 3
           y: s là tổng, i là biến điều khiển; i bắt đầu bằng 1.
@@ -77,7 +57,14 @@
           y: Kiểm tra trước. 1 > 4 là sai nên vòng lặp dừng ngay, thân không chạy lần nào.
         - dong: 8
           y: s vẫn bằng 0 nên in "s = 0".
-    - md: Bây giờ là `do-while` với cùng thân và cùng điều kiện.
+
+- id: c05-do-while-chay-1-lan
+  muc: "5.3"
+  tieu_de: Vòng do-while luôn chạy ít nhất 1 lần
+  loai: code-mau
+  khoi:
+    - md: |
+        **Cùng thân và cùng điều kiện `i > 4` (sai ngay từ đầu), `do-while` cho kết quả thế nào?** Ở thẻ trước, `while` in `s = 0` vì thân chạy 0 lần. Bây giờ chỉ đổi loại vòng lặp:
     - code: |
         #include <stdio.h>
         int main() {
@@ -90,6 +77,7 @@
             return 0;
         }
       output: "s = 5"
+      chay_thu: true
       dong:
         - dong: 4
           y: do chạy thân trước, không kiểm tra gì cả. s thành 5, i thành 2.
@@ -190,7 +178,7 @@
         - dong: 4
           y: "`%2d` in số nguyên chiếm ít nhất 2 ký tự, nếu số ngắn hơn thì thêm dấu cách vào bên trái. Nhờ vậy các cột thẳng hàng."
     - md: |
-        Vòng lặp chạy với (i, k) = (0, 10), (1, 9), (2, 8), (3, 7), (4, 6). Tiếp theo i = 5 và k = 5, điều kiện 5 < 5 sai nên dừng. Lý do: mỗi vòng, khoảng cách k - i giảm đi 2 (i tăng 1, k giảm 1), nên nó đi từ 10 xuống 8, 6, 4, 2, 0. Điều kiện `i < k` còn đúng khi khoảng cách còn dương, tức là 5 vòng.
+        Vòng lặp chạy với (i, k) = (0, 10), (1, 9), (2, 8), (3, 7), (4, 6). Sau đó i = 5 và k = 5, điều kiện 5 < 5 sai nên dừng. Lý do: mỗi vòng khoảng cách k - i giảm 2, từ 10 xuống 0 sau 5 vòng.
 
 # ===== Thẻ 7-10: bốn bẫy =====
 - id: c05-bay-thieu-ngoac
@@ -316,7 +304,7 @@
   loai: mo-rong
   khoi:
     - md: |
-        **Gặp vòng for có cả `break` và `continue`, làm sao biết giá trị cuối cùng của a mà không cần chạy máy?** Dò từng bước (Quiz 4, câu 7, cùng dạng câu 12 và 13 đề HK171).
+        **Gặp vòng for có cả `break` và `continue`, làm sao biết giá trị cuối của a mà không cần chạy máy?** Dò từng bước (Quiz 4, câu 7).
     - code: |
         #include <stdio.h>
         int main() {
@@ -335,16 +323,10 @@
       chay_thu: true
       dong:
         - dong: 5
-          y: "Nếu b đã từ 10 trở lên thì thoát vòng lặp ngay, a giữ nguyên giá trị lúc này."
-        - dong: 6
-          y: "`b % 3` là số dư khi chia b cho 3. Nếu dư 1 thì cộng b thêm 3."
-        - dong: 8
-          y: "continue ở đây không có tác dụng đặc biệt (không còn lệnh nào bên dưới); vòng for vẫn làm a++."
+          y: "Nếu b từ 10 trở lên thì thoát ngay, a giữ nguyên giá trị lúc này."
     - md: |
-        Ban đầu b = 1, dư 1 khi chia cho 3. Cộng 3 vào một số dư 1 thì vẫn được số dư 1 (vì 3 chia hết cho 3), nên **mỗi vòng b đều tăng thêm 3** cho tới khi chạm ngưỡng 10:
-        - Vòng a = 1: b = 1 chưa tới 10, dư 1, nên b thành 4.
-        - Vòng a = 2: b = 4 chưa tới 10, dư 1, nên b thành 7.
-        - Vòng a = 3: b = 7 chưa tới 10, dư 1, nên b thành 10.
+        `b % 3` là số dư khi chia b cho 3. Ban đầu b = 1 dư 1. Cộng 3 vào số dư 1 thì vẫn dư 1 (vì 3 chia hết cho 3), nên **mỗi vòng b đều tăng 3** cho tới khi chạm ngưỡng 10:
+        - Vòng a = 1, 2, 3: b lần lượt thành 4, 7, 10.
         - Sau đó a++ làm a = 4. Kiểm tra b = 10 ≥ 10: break.
 
-        Vì break xảy ra trước khi a tăng lần nữa, a dừng ở **4**. Đáp án 101 chỉ đúng nếu break không bao giờ chạy; ở đây nó chạy ngay khi b đạt 10.
+        Vậy a dừng ở **4**. Đáp án 101 chỉ đúng nếu break không bao giờ chạy.
