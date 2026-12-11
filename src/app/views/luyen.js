@@ -4,7 +4,7 @@ import { h, thanhTienDo, dangGo, xoaVa } from '../ui.js';
 import { chonLuot } from '../chon-luot.js';
 import { layChuong } from '../du-lieu.js';
 import { trangThaiCau, ghiCau, batDauLuot } from '../tien-do.js';
-import { deCau, phuongAnTracNghiem, oDien, hopKetQua } from '../cau-hoi.js';
+import { CHU, deCau, phuongAnTracNghiem, oDien, hopKetQua } from '../cau-hoi.js';
 import { moTheTrongHop, nutBaoLoi } from '../hop-the.js';
 
 function chonBienThe(c) {
@@ -54,6 +54,8 @@ export async function luyen(main, { index, maChuong }) {
             dung && t.thuoc ? h('span.chip', '✓ Đã thuộc câu này') : null,
             nutBaoLoi(index.bao_loi, c.id),
           ),
+          // Nguồn và mã câu chỉ hiện sau khi trả lời: tên mã hay ghi chú nguồn có thể lộ bẫy.
+          h('div.nguon', 'Nguồn: ' + c.nguon + ' · Mã câu: ' + c.id),
         );
         nutTiep.hidden = false;
         nutTiep.focus({ preventScroll: true });
@@ -65,17 +67,17 @@ export async function luyen(main, { index, maChuong }) {
         thanhTienDo(i, luot.length, `Câu ${i + 1}/${luot.length}`),
         deCau(bt),
         tl.el,
-        c.loai === 'trac-nghiem' ? h('p.phu.nho.an-tren-dt', 'Phím tắt: ', h('kbd', '1'), '–', h('kbd', String(tl.soPhuongAn)), ' để chọn, ', h('kbd', 'Enter'), ' để sang câu.') : null,
+        c.loai === 'trac-nghiem' ? h('p.phu.nho.an-tren-dt', 'Phím tắt: ', h('kbd', 'A'), '–', h('kbd', CHU[tl.soPhuongAn - 1]), ' (hoặc ', h('kbd', '1'), '–', h('kbd', String(tl.soPhuongAn)), ') để chọn, ', h('kbd', 'Enter'), ' để sang câu.') : null,
         vungKq,
-        h('div.nguon', 'Nguồn: ' + c.nguon + ' · Mã câu: ' + c.id),
         h('div.day-hanh-dong', nutTiep),
       );
       if (c.loai === 'dien') tl.input.focus({ preventScroll: true });
       datPhim((e) => {
         if (e.altKey || e.ctrlKey || e.metaKey) return;
-        if (!daTraLoi && c.loai === 'trac-nghiem' && /^[1-9]$/.test(e.key) && !dangGo(e)) {
+        const viTri = /^[1-9]$/.test(e.key) ? Number(e.key) - 1 : CHU.indexOf(e.key.toUpperCase());
+        if (!daTraLoi && c.loai === 'trac-nghiem' && e.key.length === 1 && viTri >= 0 && !dangGo(e)) {
           e.preventDefault();
-          tl.chon(Number(e.key) - 1);
+          tl.chon(viTri);
         } else if (daTraLoi && e.key === 'Enter' && !document.querySelector('dialog[open]')) {
           if (document.activeElement?.tagName === 'A' || (document.activeElement?.tagName === 'BUTTON' && document.activeElement !== nutTiep)) return;
           e.preventDefault();

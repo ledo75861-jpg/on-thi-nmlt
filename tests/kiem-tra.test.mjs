@@ -27,6 +27,9 @@ test('bắt được các lỗi nội dung', () => {
     ['c05-thieu-bien-the', 'nguon.chi_tiet'],
     ['c05-thieu-bien.yaml', 'trường hợp biên'],
     ['c05-thieu-bien.yaml > test[2]', 'long chỉ có 4 byte'],
+    ['c05-the-hai-bay', 'mỗi thẻ chỉ một bẫy'],
+    ['c05-the-hai-bay > khoi[0]', 'chương trình đầy đủ có main'],
+    ['c05-the-qua-dai', 'thẻ quá dài'],
   ];
   for (const [id, loi] of phaiCo) {
     const dong = r.out.split('\n').filter((d) => d.includes(id));

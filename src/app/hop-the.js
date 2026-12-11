@@ -8,7 +8,7 @@ export async function moTheTrongHop(idThe) {
   if (!t) return;
   const ch = await layChuong(idThe.slice(0, 3));
   const dong = h('button.nut-icon', { type: 'button', 'aria-label': 'Đóng' }, '✕');
-  const hop = h('dialog', { 'aria-label': 'Xem lại thẻ: ' + t.tieu_de }, h('div.hop-dau', h('strong', 'Xem lại thẻ'), dong), h('div.hop-than', veThe(t, { tenMuc: ch.muc[t.muc] })));
+  const hop = h('dialog', { 'aria-label': 'Xem lại thẻ: ' + t.tieu_de.replaceAll('`', '') }, h('div.hop-dau', h('strong', 'Xem lại thẻ'), dong), h('div.hop-than', veThe(t, { tenMuc: ch.muc[t.muc] })));
   dong.onclick = () => hop.close();
   hop.addEventListener('close', () => hop.remove());
   hop.addEventListener('click', (e) => {
