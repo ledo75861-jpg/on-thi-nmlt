@@ -1,0 +1,23 @@
+# Thẻ học, theo đúng thứ tự người học đi qua. Định dạng đầy đủ: docs/data-format.md, mục 4.
+# Thứ tự nên là: khái niệm -> code mẫu giải thích từng dòng -> bẫy hay gặp -> mở rộng.
+#
+# - id: cXX-ten-the
+#   muc: "X.1"
+#   tieu_de: Tiêu đề thẻ
+#   loai: khai-niem            # khai-niem | code-mau | bay | mo-rong | tom-tat
+#   khoi:
+#     - md: |
+#         Đoạn giải thích. Hình X.1 cho thấy ...
+#     - hinh: hinh/ten-hinh.svg
+#       chu_thich: Hình X.1. Chú thích
+#     - code: |
+#         #include <stdio.h>
+#         int main() {
+#             printf("Xin chao");
+#             return 0;
+#         }
+#       output: "Xin chao"
+#       dong:
+#         - dong: 3
+#           y: printf in chuỗi ra màn hình.
+[]

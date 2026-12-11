@@ -1,0 +1,10 @@
+# DỮ LIỆU THỬ NGHIỆM cho bộ máy trang (không phải nội dung thật).
+ma: c05
+so: 5
+ten: Các cấu trúc lặp
+trong_pham_vi_thi: true
+muc:
+  "5.1": Cấu trúc while
+  "5.2": Cấu trúc for
+  "5.3": Cấu trúc do-while
+  "5.4": Sự lồng nhau của các cấu trúc

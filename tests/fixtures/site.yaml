@@ -1,0 +1,9 @@
+# Cấu hình thử: đề thi thử nhỏ để kiểm bộ máy ghép đề với dữ liệu thử.
+bao_loi: { form_url: "https://docs.google.com/forms/d/e/THU/viewform?usp=pp_url", truong_ma_cau: "entry.1" }
+luyen_tap: { so_cau_moi_luot: 10, dung_lien_tiep_de_thuoc: 2 }
+thi_thu:
+  thoi_gian_phut: 90
+  trac_nghiem: { diem_moi_cau: 0.25, theo_chuong: { c05: 2 } }
+  dien: { so_cau: 1, diem_moi_cau: 0.4 }
+  tu_luan: { diem: [1.5] }
+  ghi_chu: Cấu hình thử.

@@ -1,0 +1,13 @@
+# CHƯƠNG MẪU. Cách dùng:
+#   1. Chép cả thư mục: cp -r content/_mau content/c05
+#   2. Đổi mọi "cXX" thành mã chương, điền tên chương và các mục theo đề cương (docs/data-format.md, mục 9).
+#   3. Xóa các dòng chú thích không cần.
+# Thư mục bắt đầu bằng "_" không được build, nên file này không hiện trên trang.
+ma: cXX
+so: 0
+ten: Tên chương theo đề cương
+trong_pham_vi_thi: true
+gioi_thieu: Một câu giới thiệu chương.
+muc:
+  "X.1": Tên mục 1
+  "X.2": Tên mục 2

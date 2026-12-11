@@ -1,0 +1,120 @@
+- id: c05-thu-tong-for
+  loai: trac-nghiem
+  the: c05-thu-for-code
+  muc: "5.2"
+  nguon: { loai: de-cu, chi_tiet: "Đề HK171, câu 1 (thử)" }
+  de: Sau đoạn lệnh, chương trình in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int i, j = 1, s = 0;
+        for (i = 0; i < {{n}}; ++i) {
+            s = s + j;
+            j = j * {{k}};
+        }
+        printf("%d", s);
+        return 0;
+    }
+  dap_an: "{{s}}"
+  sai:
+    - chon: "{{s_thieu}}"
+      vi_sao: Đếm thiếu một vòng; vòng lặp chạy đủ {{n}} lần (i từ 0 đến {{n}} - 1).
+    - chon: "{{j_cuoi}}"
+      vi_sao: Đây là giá trị của j sau vòng lặp, không phải s.
+    - chon: "{{s_thua}}"
+      vi_sao: Đếm thừa một vòng.
+  giai_thich: |
+    s cộng lần lượt các giá trị của j: 1, {{k}}, … cho đủ {{n}} lần, nên s = {{s}}.
+  bien_the:
+    - { n: 4, k: 3, s: 40, s_thieu: 13, j_cuoi: 81, s_thua: 121 }
+    - { n: 3, k: 4, s: 21, s_thieu: 5, j_cuoi: 64, s_thua: 85 }
+    - { n: 5, k: 2, s: 31, s_thieu: 15, j_cuoi: 32, s_thua: 63 }
+- id: c05-thu-dau-cham-phay
+  loai: dien
+  the: c05-thu-for-code
+  muc: "5.2"
+  nguon: { loai: moi }
+  de: Chương trình in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int i, dem = 0;
+        for (i = 0; i < {{n}}; i++);
+            dem++;
+        printf("%d %d", i, dem);
+        return 0;
+    }
+  dap_an: "{{n}} 1"
+  giai_thich: Dấu `;` kết thúc vòng for, nên `dem++` chỉ chạy một lần sau khi vòng lặp xong; lúc đó i = {{n}}.
+  bien_the: [{ n: 5 }, { n: 7 }, { n: 10 }]
+- id: c05-thu-while-ly-thuyet
+  loai: trac-nghiem
+  the: c05-thu-for-cu-phap
+  muc: "5.3"
+  nguon: { loai: quiz, chi_tiet: "Quiz 4, câu 1 (thử)" }
+  de: Phát biểu nào đúng về do-while?
+  dap_an: Thân vòng lặp chạy ít nhất một lần
+  sai:
+    - chon: Thân vòng lặp có thể không chạy lần nào
+      vi_sao: Đó là while; do-while kiểm tra điều kiện sau khi chạy thân.
+    - chon: Điều kiện được kiểm tra trước thân
+      vi_sao: do-while kiểm tra điều kiện ở cuối.
+    - chon: Không dùng được break trong thân
+      vi_sao: break dùng được trong mọi vòng lặp.
+  giai_thich: do-while chạy thân trước rồi mới kiểm tra điều kiện.
+- id: c05-thu-chia-trung-binh
+  loai: dien
+  nhom: thi-thu
+  the: c05-thu-for-code
+  muc: "5.2"
+  nguon: { loai: moi }
+  de: Chương trình in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int s = 0;
+        for (int i = 1; i <= {{n}}; i++) s += i;
+        printf("%.2f", s / {{n}} * 1.0);
+        return 0;
+    }
+  dap_an: "{{kq}}"
+  giai_thich: s / {{n}} là phép chia hai số nguyên nên phần lẻ bị bỏ trước khi nhân 1.0.
+  bien_the: [{ n: 4, kq: "2.00" }, { n: 6, kq: "3.00" }, { n: 8, kq: "4.00" }]
+- id: c05-thu-thi-while
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c05-thu-for-code
+  muc: "5.1"
+  nguon: { loai: moi }
+  de: Vòng lặp chạy bao nhiêu lần?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int k = {{bd}}, dem = 0;
+        while (k < {{kt}}) { k += {{b}}; dem++; }
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: "{{d}}"
+  sai:
+    - { chon: "{{d1}}", vi_sao: Đếm thừa một lần. }
+    - { chon: "{{d2}}", vi_sao: Đếm thiếu một lần. }
+    - { chon: "0", vi_sao: Điều kiện đúng ngay lần đầu nên thân có chạy. }
+  giai_thich: k tăng {{b}} mỗi lần, từ {{bd}} đến khi không còn nhỏ hơn {{kt}}, nên chạy {{d}} lần.
+  bien_the:
+    - { bd: 0, kt: 10, b: 3, d: 4, d1: 5, d2: 3 }
+    - { bd: 1, kt: 20, b: 4, d: 5, d1: 6, d2: 4 }
+    - { bd: 2, kt: 9, b: 2, d: 4, d1: 5, d2: 3 }
+- id: c05-thu-thi-ly-thuyet
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c05-thu-for-cu-phap
+  muc: "5.2"
+  nguon: { loai: moi }
+  de: Lệnh nào thoát ngay khỏi vòng lặp gần nhất?
+  dap_an: "`break`"
+  sai:
+    - { chon: "`continue`", vi_sao: continue bỏ phần còn lại của lần lặp hiện tại rồi lặp tiếp. }
+    - { chon: "`return`", vi_sao: "return thoát khỏi cả hàm, không chỉ vòng lặp." }
+    - { chon: "`goto`", vi_sao: "goto nhảy tới nhãn, không dùng để thoát vòng lặp trong môn này." }
+  giai_thich: break kết thúc vòng lặp gần nhất chứa nó.
