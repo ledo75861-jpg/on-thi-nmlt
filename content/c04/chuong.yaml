@@ -1,0 +1,9 @@
+ma: c04
+so: 4
+ten: Cấu trúc rẽ nhánh
+trong_pham_vi_thi: true
+gioi_thieu: "Cho chương trình chọn đường đi theo điều kiện bằng if, if-else, toán tử ?: và switch; cách dò kết quả và các bẫy hay gặp trong đề."
+muc:
+  "4.1": if và if-else
+  "4.2": if lồng nhau
+  "4.3": switch

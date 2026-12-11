@@ -1,0 +1,50 @@
+id: c04-bai-nam-nhuan
+loai: ham
+nhom: luyen-tap
+tieu_de: "Kiểm tra năm nhuận"
+muc: "4.1"
+the: c04-ket-hop-dieu-kien
+do_kho: 1
+nguon: { loai: moi }
+de: |
+  Một năm là **năm nhuận** nếu nó chia hết cho 4 nhưng không chia hết cho 100, hoặc chia hết cho 400.
+
+  Viết hàm `int namNhuan(int y)` trả về `1` nếu năm `y` (y ≥ 1) là năm nhuận, ngược lại trả về `0`.
+
+  Ví dụ: `namNhuan(2024)` trả về 1, `namNhuan(1900)` trả về 0.
+chuong_trinh: |
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int y;
+      scanf("%d", &y);
+      printf("%d", namNhuan(y));
+      return 0;
+  }
+khung: |
+  int namNhuan(int y) {
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+  - "Viết điều kiện thứ nhất bằng &&: y chia hết cho 4 và y không chia hết cho 100."
+  - "Nối với điều kiện thứ hai bằng ||: hoặc y chia hết cho 400. Nhớ thêm dấu ngoặc cho vế &&."
+  - "Dùng if để return 1, ngược lại return 0."
+loi_giai: |
+  int namNhuan(int y) {
+      if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0)
+          return 1;
+      return 0;
+  }
+giai_thich: |
+  Phép && tính trước || nên điều kiện đúng với đúng hai trường hợp của định nghĩa. Năm như 1900 chia hết cho 4 và cho 100 nhưng không chia hết cho 400 nên không nhuận.
+test:
+  - { vao: "2024", ra: "1" }
+  - { vao: "1900", ra: "0" }
+  - { vao: "2000", ra: "1", an: true, bien: "chia hết cho 400" }
+  - { vao: "2023", ra: "0", an: true, bien: "năm lẻ" }
+  - { vao: "1", ra: "0", an: true, bien: "năm nhỏ nhất" }
+  - { vao: "4", ra: "1", an: true, bien: "chia hết cho 4" }
+  - { vao: "100", ra: "0", an: true, bien: "chia hết cho 100, không chia hết cho 400" }
+  - { vao: "2100", ra: "0", an: true, bien: "chia hết cho 100, không chia hết cho 400" }
+  - { vao: "400", ra: "1", an: true, bien: "chia hết cho 400" }

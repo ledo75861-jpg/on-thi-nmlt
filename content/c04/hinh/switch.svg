@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="700" height="320" role="img" aria-label="Lưu đồ của switch: case 1 có break, case 2 không có break" font-family="sans-serif" font-size="14" fill="none" stroke="currentColor" stroke-width="2">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <rect x="220" y="10" width="160" height="40" rx="6"/>
+  <path d="M300 50V80H100V120" marker-end="url(#m)"/>
+  <path d="M300 50V120" marker-end="url(#m)"/>
+  <path d="M300 50V80H540V120" marker-end="url(#m)"/>
+  <rect x="20" y="120" width="160" height="70" rx="6"/>
+  <rect x="220" y="120" width="160" height="70" rx="6"/>
+  <rect x="460" y="120" width="160" height="70" rx="6"/>
+  <path d="M380 155H460" marker-end="url(#m)"/>
+  <path d="M100 190V260H240" marker-end="url(#m)"/>
+  <path d="M540 190V260H360" marker-end="url(#m)"/>
+  <rect x="240" y="242" width="120" height="36" rx="6" stroke-width="4"/>
+  <g fill="currentColor" stroke="none" text-anchor="middle">
+    <text x="300" y="35">Mã trường hợp</text>
+    <text x="100" y="146" font-weight="bold">case 1:</text><text x="100" y="166">Câu lệnh 1</text><text x="100" y="184">break;</text>
+    <text x="300" y="146" font-weight="bold">case 2:</text><text x="300" y="166">Câu lệnh 2</text><text x="300" y="184">(không có break)</text>
+    <text x="540" y="146" font-weight="bold">default:</text><text x="540" y="166">Câu lệnh</text><text x="540" y="184">mặc nhiên</text>
+    <text x="300" y="265">Thoát switch</text>
+    <text x="420" y="147" text-anchor="middle" font-size="12">rơi xuống</text>
+  </g>
+  <g fill="currentColor" stroke="none" font-size="12"><text x="60" y="76" text-anchor="middle">bằng 1</text><text x="308" y="100" text-anchor="start">bằng 2</text><text x="590" y="76" text-anchor="middle">không khớp case nào</text></g>
+</svg>

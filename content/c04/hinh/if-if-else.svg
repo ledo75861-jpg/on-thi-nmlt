@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-label="Lưu đồ của if và if-else" font-family="sans-serif" font-size="14" fill="none" stroke="currentColor" stroke-width="2">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <g fill="currentColor" stroke="none" font-weight="bold" font-size="16"><text x="130" y="22" text-anchor="middle">if</text><text x="560" y="22" text-anchor="middle">if-else</text></g>
+  <!-- if -->
+  <path d="M130 28V46" marker-end="url(#m)"/>
+  <path d="M130 46L240 86L130 126L20 86Z"/>
+  <path d="M130 126V166" marker-end="url(#m)"/>
+  <rect x="60" y="166" width="140" height="36" rx="6"/>
+  <path d="M130 202V250" marker-end="url(#m)"/>
+  <rect x="60" y="250" width="140" height="36" rx="6"/>
+  <path d="M240 86H300V268H200" marker-end="url(#m)"/>
+  <!-- if-else -->
+  <path d="M560 28V46" marker-end="url(#m)"/>
+  <path d="M560 46L670 86L560 126L450 86Z"/>
+  <path d="M450 86H400V166" marker-end="url(#m)"/>
+  <path d="M670 86H720V166" marker-end="url(#m)"/>
+  <rect x="320" y="166" width="160" height="36" rx="6"/>
+  <rect x="640" y="166" width="160" height="36" rx="6"/>
+  <path d="M400 202V268H490" marker-end="url(#m)"/>
+  <path d="M720 202V268H630" marker-end="url(#m)"/>
+  <rect x="490" y="250" width="140" height="36" rx="6"/>
+  <g fill="currentColor" stroke="none" text-anchor="middle">
+    <text x="130" y="91">Biểu thức điều kiện?</text><text x="130" y="190">Câu lệnh khi đúng</text><text x="130" y="274">Lệnh kế tiếp</text>
+    <text x="560" y="91">Biểu thức điều kiện?</text><text x="400" y="190">Câu lệnh khi đúng</text><text x="720" y="190">Câu lệnh khi sai</text><text x="560" y="274">Lệnh kế tiếp</text>
+    <text x="142" y="152" text-anchor="start">Đúng</text><text x="262" y="78" text-anchor="start">Sai</text>
+    <text x="408" y="78" text-anchor="start">Đúng</text><text x="684" y="78" text-anchor="start">Sai</text>
+  </g>
+</svg>

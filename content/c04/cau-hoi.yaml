@@ -1,0 +1,2370 @@
+- id: c04-tn-cau-lenh-phuc
+  loai: trac-nghiem
+  the: c04-cau-lenh-don-phuc
+  muc: "4.1"
+  do_kho: 1
+  nguon: { loai: moi }
+  de: "Phát biểu nào sau đây về câu lệnh phức trong C là đúng?"
+  dap_an: "Là nhiều câu lệnh đặt trong cặp dấu { }, và được coi như một câu lệnh"
+  sai:
+    - chon: "Là câu lệnh chỉ gồm một dấu ; và không làm gì cả, dùng để đánh dấu chỗ trống"
+      vi_sao: "Đó là câu lệnh rỗng, không phải câu lệnh phức."
+    - chon: "Là câu lệnh viết trên nhiều dòng liên tiếp, không cần có cặp dấu { }"
+      vi_sao: "Số dòng không quyết định; một câu lệnh đơn dài nhiều dòng vẫn là câu lệnh đơn. Muốn gom nhiều lệnh phải dùng { }."
+    - chon: "Là câu lệnh gán có chứa hai phép gán trở lên trên cùng một dòng"
+      vi_sao: "Câu lệnh gán, dù có nhiều phép gán, vẫn là câu lệnh đơn kết thúc bằng dấu ;."
+  giai_thich: "Câu lệnh phức là nhiều câu lệnh đặt trong { }. Với if hoặc else, cả khối được tính là một câu lệnh."
+
+- id: c04-tn-lenh-khong-hop-le
+  loai: trac-nghiem
+  the: c04-cau-lenh-don-phuc
+  muc: "4.1"
+  do_kho: 1
+  nguon: { loai: moi }
+  de: Chương trình dưới không biên dịch được. Lỗi nằm ở câu lệnh nào?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = 1, y = 2;
+        x = y;
+        x = x + 1;
+        x + 1 = x;
+        x += x * x;
+        printf("%d", x);
+        return 0;
+    }
+  kiem_tra: { kieu: loi-bien-dich }
+  khong_doi_so: Câu hỏi về lỗi biên dịch, không có số để đổi.
+  dap_an: "x + 1 = x;"
+  sai:
+    - chon: "x = y;"
+      vi_sao: Hợp lệ. Phép gán lấy giá trị của y đặt vào biến x.
+    - chon: "x = x + 1;"
+      vi_sao: Hợp lệ. Tính x + 1 rồi gán ngược lại cho x.
+    - chon: "x += x * x;"
+      vi_sao: Hợp lệ. Đây là cách viết ngắn của x = x + x * x.
+  giai_thich: |
+    Vế trái của phép gán phải là một **biến** (nơi chứa được giá trị). `x + 1` là một giá trị tính ra chứ không phải một ô nhớ, nên không gán vào nó được.
+
+- id: c04-tn-dieu-kien-so
+  loai: trac-nghiem
+  the: c04-dieu-kien-la-so
+  muc: "4.1"
+  do_kho: 1
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}};
+        if (x)
+            printf("A");
+        else
+            printf("B");
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Nhầm số âm là sai. Trong C chỉ số 0 là sai; mọi số khác 0, kể cả {{x}}, là đúng."
+    - chon: "{{w2}}"
+      vi_sao: "if-else chỉ chạy đúng một trong hai nhánh, không chạy cả hai."
+    - chon: "{{w3}}"
+      vi_sao: "Điều kiện là một số nguyên vẫn hợp lệ trong C: khác 0 là đúng."
+  giai_thich: |
+    Điều kiện `x` là số {{x}}. Trong C, 0 là sai và mọi số khác 0 (kể cả số âm) là đúng. {{x}} khác 0 nên chạy nhánh if và in A.
+  bien_the:
+    - { x: "-3", ans: "A", w1: "B", w2: "AB", w3: "Lỗi biên dịch" }
+    - { x: "-10", ans: "A", w1: "B", w2: "AB", w3: "Lỗi biên dịch" }
+    - { x: "-1", ans: "A", w1: "B", w2: "AB", w3: "Lỗi biên dịch" }
+
+- id: c04-tn-gan-trong-if
+  loai: trac-nghiem
+  the: c04-bay-gan-thay-so-sanh
+  muc: "4.1"
+  do_kho: 2
+  nguon: { loai: de-cu, chi_tiet: "Đề HK171, câu 11" }
+  de: "Sau đoạn lệnh, chương trình in ra x bằng bao nhiêu?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x0}};
+        if (x = {{v}})
+            x = x * 3 + 1;
+        printf("%d", x);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Đây là giá trị ban đầu. Nhưng `x = {{v}}` là phép gán, giá trị {{v}} khác 0 nên điều kiện đúng và x bị đổi."
+    - chon: "{{w2}}"
+      vi_sao: "Điều kiện đúng nên câu `x = x * 3 + 1` vẫn chạy và đổi tiếp x; {{v}} chưa phải kết quả cuối."
+    - chon: "{{w3}}"
+      vi_sao: "Đã tính từ x ban đầu. Nhưng phép gán trong điều kiện đã đổi x thành {{v}} trước khi vào thân if."
+  giai_thich: |
+    `x = {{v}}` là phép gán nên x trở thành {{v}}, và giá trị của biểu thức là {{v}}, khác 0 nên đúng. Thân if chạy: x = {{v}} × 3 + 1 = {{ans}}.
+  bien_the:
+    - { x0: "7", v: "3", ans: "10", w1: "7", w2: "3", w3: "22" }
+    - { x0: "4", v: "2", ans: "7", w1: "4", w2: "2", w3: "13" }
+    - { x0: "9", v: "5", ans: "16", w1: "9", w2: "5", w3: "28" }
+
+- id: c04-tn-cham-phay-if
+  loai: trac-nghiem
+  the: c04-bay-cham-phay-sau-if
+  muc: "4.1"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int s = {{s0}};
+        if (s > {{t}});
+            s += {{k}};
+        printf("%d", s);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Đây là kết quả nếu dòng cộng nằm trong if. Nhưng dấu ; sau ngoặc kết thúc if, nên dòng cộng luôn chạy."
+    - chon: "{{w2}}"
+      vi_sao: "Quên giá trị ban đầu của s. Dòng cộng là `s += {{k}}`, tức cộng thêm vào {{s0}}, không gán bằng {{k}}."
+    - chon: "{{w3}}"
+      vi_sao: "Dòng cộng chỉ chạy một lần, không phải hai lần."
+  giai_thich: |
+    Dấu `;` ngay sau `if (s > {{t}})` là câu lệnh rỗng, nên dòng `s += {{k}}` không thuộc if và luôn chạy một lần. s = {{s0}} + {{k}} = {{ans}}.
+  bien_the:
+    - { s0: "2", t: "5", k: "4", ans: "6", w1: "2", w2: "4", w3: "10" }
+    - { s0: "1", t: "8", k: "6", ans: "7", w1: "1", w2: "6", w3: "13" }
+    - { s0: "3", t: "9", k: "5", ans: "8", w1: "3", w2: "5", w3: "13" }
+
+- id: c04-tn-thieu-ngoac-if
+  loai: trac-nghiem
+  the: c04-bay-thieu-ngoac-if
+  muc: "4.1"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra hai số a và b. Kết quả là gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = 0;
+        if (a > {{t}})
+            b = {{u}};
+            a = {{w}};
+        printf("%d %d", a, b);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Cả hai dòng bị bỏ qua. Nhưng không có { } nên if chỉ gồm một câu lệnh là `b = {{u}};`; dòng `a = {{w}};` luôn chạy."
+    - chon: "{{w2}}"
+      vi_sao: "Điều kiện `a > {{t}}` sai nên `b = {{u}}` không chạy, b vẫn bằng 0."
+    - chon: "{{w3}}"
+      vi_sao: "Hai chỗ đều sai: `b = {{u}}` bị bỏ qua vì điều kiện sai, còn `a = {{w}}` thì luôn chạy."
+  giai_thich: |
+    Không có { } nên if chỉ điều khiển một câu lệnh `b = {{u}};`. Điều kiện `a > {{t}}` sai ({{a}} không lớn hơn {{t}}) nên b giữ 0. Dòng `a = {{w}};` nằm ngoài if nên luôn chạy: in "{{ans}}".
+  bien_the:
+    - { a: "2", t: "5", u: "1", w: "100", ans: "100 0", w1: "2 0", w2: "100 1", w3: "2 1" }
+    - { a: "3", t: "9", u: "4", w: "50", ans: "50 0", w1: "3 0", w2: "50 4", w3: "3 4" }
+    - { a: "1", t: "6", u: "7", w: "20", ans: "20 0", w1: "1 0", w2: "20 7", w3: "1 7" }
+
+- id: c04-tn-day-so-sanh
+  loai: trac-nghiem
+  the: c04-bay-so-sanh-day
+  muc: "4.1"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Ba biến a, b, c cùng bằng {{a}}. Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{a}}, c = {{a}};
+        printf("%d", a == b == c);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Đây là kết quả nếu hiểu theo toán học (\"a bằng b bằng c\"). C tính `a == b` trước, được 1, rồi so 1 với c = {{a}}."
+    - chon: "{{w2}}"
+      vi_sao: "Phép so sánh cho 1 hoặc 0, không bao giờ cho giá trị của a."
+    - chon: "{{w3}}"
+      vi_sao: "Biểu thức hợp lệ trong C: tính từ trái sang phải, từng phép một."
+  giai_thich: |
+    C tính từ trái sang phải. `a == b` tức {{a}} == {{a}} đúng, có giá trị 1. Rồi `1 == c` tức `1 == {{a}}` sai, cho 0. Muốn kiểm tra ba số bằng nhau phải viết `a == b && b == c`.
+  bien_the:
+    - { a: "4", ans: "0", w1: "1", w2: "4", w3: "Lỗi biên dịch" }
+    - { a: "7", ans: "0", w1: "1", w2: "7", w3: "Lỗi biên dịch" }
+    - { a: "9", ans: "0", w1: "1", w2: "9", w3: "Lỗi biên dịch" }
+
+- id: c04-tn-xor-gia-tri
+  loai: trac-nghiem
+  the: c04-bay-xor
+  muc: "4.1"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì? (Ký hiệu ^ là phép XOR từng bit.)"
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d", {{a}} ^ {{b}});
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Đây là lũy thừa {{a}} mũ {{b}}. Nhưng dấu ^ trong C là phép XOR, không phải lũy thừa."
+    - chon: "{{w2}}"
+      vi_sao: "Phép XOR so từng bit, không cộng hai số."
+    - chon: "{{w3}}"
+      vi_sao: "Phép XOR so từng bit, không nhân hai số."
+  giai_thich: |
+    XOR so từng bit của hai số nhị phân: bit nào khác nhau thì ra 1, giống nhau thì ra 0. Với {{a}} và {{b}} kết quả là {{ans}}.
+  bien_the:
+    - { a: "2", b: "3", ans: "1", w1: "8", w2: "5", w3: "6" }
+    - { a: "5", b: "3", ans: "6", w1: "125", w2: "8", w3: "15" }
+    - { a: "6", b: "3", ans: "5", w1: "216", w2: "9", w3: "18" }
+
+- id: c04-tn-else-treo-b
+  loai: trac-nghiem
+  the: c04-bay-else-treo
+  muc: "4.2"
+  do_kho: 2
+  nguon: { loai: moi, chi_tiet: "Slide chương 4, câu ôn tập 9-10" }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}}, y = {{y}};
+        if (x > {{a}})
+            if (y > {{b}})
+                printf("A");
+        else
+            printf("B");
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Điều kiện y > {{b}} sai ({{y}} không lớn hơn {{b}}), nên dòng printf(\"A\") không chạy."
+    - chon: "{{w2}}"
+      vi_sao: "Một if-else chỉ chạy đúng một nhánh, không chạy cả A lẫn B."
+    - chon: "{{w3}}"
+      vi_sao: "Nhầm else thuộc if ngoài. Thật ra else đi với if gần nhất là `if (y > {{b}})`, và nhánh đó chạy khi y > {{b}} sai."
+  giai_thich: |
+    else luôn đi với if gần nhất phía trên, tức `if (y > {{b}})`. Nhánh if ngoài `x > {{a}}` đúng nên vào if trong. `y > {{b}}` sai nên chạy nhánh else: in B.
+  bien_the:
+    - { x: "6", y: "4", a: "5", b: "5", ans: "B", w1: "A", w2: "AB", w3: "Không in gì" }
+    - { x: "9", y: "1", a: "3", b: "2", ans: "B", w1: "A", w2: "AB", w3: "Không in gì" }
+    - { x: "8", y: "2", a: "4", b: "7", ans: "B", w1: "A", w2: "AB", w3: "Không in gì" }
+
+- id: c04-tn-else-treo-ngoac
+  loai: trac-nghiem
+  the: c04-else-treo-ngoac
+  muc: "4.2"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}}, y = {{y}};
+        if (x > {{a}}) {
+            if (y > {{b}})
+                printf("A");
+        } else
+            printf("B");
+        printf("C");
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Thiếu chữ B. Dấu } khép khối, nên else thuộc về if ngoài; if ngoài sai ({{x}} không lớn hơn {{a}}) nên else chạy."
+    - chon: "{{w2}}"
+      vi_sao: "Điều kiện x > {{a}} sai nên không vào khối, và printf(\"A\") không chạy."
+    - chon: "{{w3}}"
+      vi_sao: "if-else chỉ chạy một trong hai nhánh, không in cả A lẫn B."
+  giai_thich: |
+    Có dấu { } nên else đi với `if (x > {{a}})` ở ngoài. Điều kiện này sai nên bỏ cả khối, chạy nhánh else in B. Dòng cuối luôn chạy và in C. Kết quả: {{ans}}.
+  bien_the:
+    - { x: "4", y: "7", a: "5", b: "5", ans: "BC", w1: "C", w2: "AC", w3: "ABC" }
+    - { x: "1", y: "9", a: "3", b: "2", ans: "BC", w1: "C", w2: "AC", w3: "ABC" }
+    - { x: "2", y: "8", a: "6", b: "4", ans: "BC", w1: "C", w2: "AC", w3: "ABC" }
+
+- id: c04-tn-else-if-thu-tu
+  loai: trac-nghiem
+  the: c04-bay-else-if-thu-tu
+  muc: "4.2"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int d = {{d}};
+        if (d >= {{t1}})
+            printf("Dat");
+        else if (d >= {{t2}})
+            printf("Gioi");
+        else
+            printf("Khong dat");
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Điều kiện đầu tiên `d >= {{t1}}` đã đúng, nên máy dừng ở đó và không kiểm tra điều kiện thứ hai."
+    - chon: "{{w2}}"
+      vi_sao: "Chỉ chạy nhánh else khi cả hai điều kiện sai; nhưng điều kiện đầu đã đúng."
+    - chon: "{{w3}}"
+      vi_sao: "else if chỉ chạy khi điều kiện trước sai; ở đây điều kiện trước đúng nên chỉ in một chữ."
+  giai_thich: |
+    Máy dừng ở điều kiện đúng đầu tiên. `{{d}} >= {{t1}}` đúng ngay nên in Dat và bỏ qua phần còn lại. Điều kiện hẹp hơn (`d >= {{t2}}`) phải đặt lên trước.
+  bien_the:
+    - { d: "9", t1: "5", t2: "8", ans: "Dat", w1: "Gioi", w2: "Khong dat", w3: "DatGioi" }
+    - { d: "7", t1: "4", t2: "6", ans: "Dat", w1: "Gioi", w2: "Khong dat", w3: "DatGioi" }
+    - { d: "10", t1: "3", t2: "9", ans: "Dat", w1: "Gioi", w2: "Khong dat", w3: "DatGioi" }
+
+- id: c04-tn-nhieu-if-roi
+  loai: trac-nghiem
+  the: c04-bay-nhieu-if-roi
+  muc: "4.2"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int d = {{d}};
+        if (d >= {{t1}})
+            printf("A");
+        if (d >= {{t2}})
+            printf("B");
+        else
+            printf("C");
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Chỉ đúng nếu câu if thứ hai là else if. Nhưng nó là câu if riêng, tự kiểm tra điều kiện `d >= {{t2}}` và cũng đúng."
+    - chon: "{{w2}}"
+      vi_sao: "Câu if thứ nhất cũng có điều kiện đúng ({{d}} >= {{t1}}), nên chữ A vẫn được in."
+    - chon: "{{w3}}"
+      vi_sao: "else thuộc về câu if thứ hai (gần nhất). Điều kiện `d >= {{t2}}` đúng nên chạy B chứ không chạy C."
+  giai_thich: |
+    Có hai câu if độc lập. Câu thứ nhất: `{{d}} >= {{t1}}` đúng nên in A. Câu thứ hai là if-else: `{{d}} >= {{t2}}` đúng nên in B (else không chạy). Kết quả {{ans}}.
+  bien_the:
+    - { d: "9", t1: "5", t2: "8", ans: "AB", w1: "A", w2: "B", w3: "AC" }
+    - { d: "7", t1: "2", t2: "6", ans: "AB", w1: "A", w2: "B", w3: "AC" }
+    - { d: "10", t1: "1", t2: "9", ans: "AB", w1: "A", w2: "B", w3: "AC" }
+
+- id: c04-tn-xep-loai-bien
+  loai: trac-nghiem
+  the: c04-xep-loai-code
+  muc: "4.2"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình xếp loại điểm in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        float d = {{d}}f;
+        if (d < {{t1}}f)
+            printf("Yeu");
+        else if (d < {{t2}}f)
+            printf("Trung binh");
+        else if (d < {{t3}}f)
+            printf("Kha");
+        else if (d < {{t4}}f)
+            printf("Gioi");
+        else
+            printf("Xuat sac");
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Chỉ đúng khi điều kiện `d < {{t2}}f` đúng. Nhưng {{d}} không nhỏ hơn {{t2}} (điều kiện dùng dấu <, không có dấu =)."
+    - chon: "{{w2}}"
+      vi_sao: "Chỉ chạy nhánh else cuối khi mọi điều kiện đều sai, tức d >= {{t4}}; ở đây có điều kiện đúng sớm hơn."
+    - chon: "{{w3}}"
+      vi_sao: "Chỉ đúng khi `d < {{t1}}f`, nhưng {{d}} lớn hơn {{t1}}."
+  giai_thich: |
+    Máy kiểm tra từ trên xuống. Với điểm đúng bằng một mốc, điều kiện dùng dấu `<` nên mốc đó **sai** và máy đi tiếp xuống dòng kế. Kết quả {{ans}}.
+  bien_the:
+    - { d: "6.5", t1: "5.0", t2: "6.5", t3: "8.0", t4: "9.5", ans: "Kha", w1: "Trung binh", w2: "Xuat sac", w3: "Yeu" }
+    - { d: "8.0", t1: "5.0", t2: "6.5", t3: "8.0", t4: "9.5", ans: "Gioi", w1: "Trung binh", w2: "Xuat sac", w3: "Yeu" }
+    - { d: "7.0", t1: "4.0", t2: "5.0", t3: "7.0", t4: "9.0", ans: "Gioi", w1: "Trung binh", w2: "Xuat sac", w3: "Yeu" }
+
+- id: c04-tn-ba-ngoi-co-ban
+  loai: trac-nghiem
+  the: c04-toan-tu-ba-ngoi
+  muc: "4.2"
+  do_kho: 1
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}};
+        int m = a > b ? a - b : b - a;
+        printf("%d", m);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Đó là a - b, nhưng điều kiện `a > b` sai nên máy chọn nhánh sau dấu `:` là b - a."
+    - chon: "{{w2}}"
+      vi_sao: "Đây là b. Biểu thức cho ra hiệu hai số, không phải một trong hai số."
+    - chon: "{{w3}}"
+      vi_sao: "Đây là a. Biểu thức cho ra hiệu hai số, không phải một trong hai số."
+  giai_thich: |
+    `a > b` tức {{a}} > {{b}} là sai, nên `?:` chọn giá trị sau dấu `:`, là b - a = {{b}} - {{a}} = {{ans}}.
+  bien_the:
+    - { a: "3", b: "8", ans: "5", w1: "-5", w2: "8", w3: "3" }
+    - { a: "2", b: "9", ans: "7", w1: "-7", w2: "9", w3: "2" }
+    - { a: "1", b: "6", ans: "5", w1: "-5", w2: "6", w3: "1" }
+
+- id: c04-tn-ba-ngoi-uu-tien
+  loai: trac-nghiem
+  the: c04-bay-ba-ngoi-uu-tien
+  muc: "4.2"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}};
+        printf("%d", x > {{t}} ? {{p}} : {{q}} + {{r}});
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Đây là kết quả nếu hiểu `(x > {{t}} ? {{p}} : {{q}}) + {{r}}`. Nhưng `?:` có thứ tự ưu tiên thấp hơn phép +, nên `+ {{r}}` nằm trong nhánh sau dấu `:`."
+    - chon: "{{w2}}"
+      vi_sao: "Đây là giá trị của nhánh sau dấu `:`. Nhưng điều kiện `x > {{t}}` đúng nên máy chọn nhánh trước."
+    - chon: "{{w3}}"
+      vi_sao: "Điều kiện `x > {{t}}` đúng nên máy chọn {{p}}, không chọn {{q}}."
+  giai_thich: |
+    Phép + tính trước `?:`, nên biểu thức là `x > {{t}} ? {{p}} : ({{q}} + {{r}})`. Điều kiện `{{x}} > {{t}}` đúng nên chọn nhánh đầu, kết quả {{p}}.
+  bien_the:
+    - { x: "3", t: "2", p: "1", q: "0", r: "5", ans: "1", w1: "6", w2: "5", w3: "0" }
+    - { x: "7", t: "4", p: "2", q: "1", r: "6", ans: "2", w1: "8", w2: "7", w3: "1" }
+    - { x: "9", t: "5", p: "3", q: "2", r: "4", ans: "3", w1: "7", w2: "6", w3: "2" }
+
+- id: c04-tn-ba-ngoi-kieu
+  loai: trac-nghiem
+  the: c04-bay-ba-ngoi-kieu
+  muc: "4.2"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int k = {{k}};
+        printf("%.1f", k > 0 ? {{a}} : {{b}}.5);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Hai nhánh khác kiểu (số nguyên và số thực) nên C đổi cả hai về số thực; `%.1f` in {{a}}.0 chứ không in {{a}}."
+    - chon: "{{w2}}"
+      vi_sao: "Điều kiện `k > 0` đúng nên chọn nhánh đầu, không phải nhánh sau dấu `:`."
+    - chon: "{{w3}}"
+      vi_sao: "Hai nhánh khác kiểu vẫn hợp lệ; C tự đổi về kiểu chung."
+  giai_thich: |
+    Điều kiện đúng nên chọn {{a}}. Nhưng một nhánh là số nguyên, nhánh kia là số thực, nên kết quả của `?:` luôn là số thực. `%.1f` in {{a}}.0.
+  bien_the:
+    - { k: "4", a: "1", b: "7", ans: "1.0", w1: "1", w2: "7.5", w3: "Lỗi biên dịch" }
+    - { k: "2", a: "3", b: "8", ans: "3.0", w1: "3", w2: "8.5", w3: "Lỗi biên dịch" }
+    - { k: "9", a: "6", b: "2", ans: "6.0", w1: "6", w2: "2.5", w3: "Lỗi biên dịch" }
+
+- id: c04-tn-ba-ngoi-long-nhau
+  loai: trac-nghiem
+  the: c04-ba-ngoi-long-nhau
+  muc: "4.2"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}};
+        printf("%d", x > {{a}} ? 3 : x > {{b}} ? 2 : 1);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Chỉ chọn 3 khi `x > {{a}}`, nhưng {{x}} không lớn hơn {{a}}."
+    - chon: "{{w2}}"
+      vi_sao: "Chỉ chọn 1 khi cả hai điều kiện sai, nhưng `x > {{b}}` đúng."
+    - chon: "{{w3}}"
+      vi_sao: "Máy chỉ chọn một giá trị, không cộng các nhánh lại với nhau."
+  giai_thich: |
+    `x > {{a}}` sai nên máy đi sang nhánh sau dấu `:`, đó là một `?:` nữa. `x > {{b}}` đúng nên chọn 2.
+  bien_the:
+    - { x: "7", a: "9", b: "5", ans: "2", w1: "3", w2: "1", w3: "5" }
+    - { x: "12", a: "15", b: "10", ans: "2", w1: "3", w2: "1", w3: "5" }
+    - { x: "4", a: "6", b: "3", ans: "2", w1: "3", w2: "1", w3: "5" }
+
+- id: c04-tn-switch-roi-xuong
+  loai: trac-nghiem
+  the: c04-bay-switch-thieu-break
+  muc: "4.3"
+  do_kho: 2
+  nguon: { loai: de-cu, chi_tiet: "Đề HK242, câu 17" }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}};
+        switch (x) {
+            case 1:
+                printf("A");
+                break;
+            case {{a}}:
+            case {{b}}:
+                printf("B");
+                break;
+            default:
+                printf("C");
+        }
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Mã trường hợp là {{x}} nên không khớp case 1."
+    - chon: "{{w2}}"
+      vi_sao: "Case {{a}} không có lệnh riêng nhưng vẫn khớp; máy rơi xuống lệnh của case {{b}} chứ không chạy default."
+    - chon: "{{w3}}"
+      vi_sao: "Sau printf(\"B\") có break nên máy thoát switch, không chạy tiếp default."
+  giai_thich: |
+    Mã trường hợp {{x}} khớp case {{a}}. Case này không có lệnh nên máy rơi xuống case {{b}}, in B, rồi gặp break và thoát switch. Kết quả B.
+  bien_the:
+    - { x: "2", a: "2", b: "3", ans: "B", w1: "A", w2: "C", w3: "BC" }
+    - { x: "5", a: "5", b: "6", ans: "B", w1: "A", w2: "C", w3: "BC" }
+    - { x: "3", a: "3", b: "4", ans: "B", w1: "A", w2: "C", w3: "BC" }
+
+- id: c04-tn-switch-default-giua
+  loai: trac-nghiem
+  the: c04-bay-default-giua
+  muc: "4.3"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}};
+        switch (x) {
+            case 1:
+                printf("A");
+                break;
+            default:
+                printf("D");
+            case 2:
+                printf("B");
+        }
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Sau printf(\"D\") không có break, nên máy rơi xuống case 2 và in thêm B."
+    - chon: "{{w2}}"
+      vi_sao: "Mã trường hợp {{x}} không khớp case nào, nên máy nhảy tới default trước, không nhảy tới case 2."
+    - chon: "{{w3}}"
+      vi_sao: "Máy chạy theo thứ tự từ trên xuống từ chỗ bắt đầu: default rồi mới tới case 2, nên D đứng trước B."
+  giai_thich: |
+    Mã trường hợp {{x}} không khớp case 1 hay case 2, nên máy bắt đầu ở default: in D. Không có break nên rơi xuống case 2: in B. Kết quả DB.
+  bien_the:
+    - { x: "9", ans: "DB", w1: "D", w2: "B", w3: "BD" }
+    - { x: "7", ans: "DB", w1: "D", w2: "B", w3: "BD" }
+    - { x: "4", ans: "DB", w1: "D", w2: "B", w3: "BD" }
+
+- id: c04-tn-switch-cong-don
+  loai: trac-nghiem
+  the: c04-bay-switch-thieu-break
+  muc: "4.3"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra giá trị của s. Kết quả là gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}}, s = 0;
+        switch (x % 3) {
+            case 0:
+                s += {{a}};
+            case 1:
+                s += {{b}};
+                break;
+            case 2:
+                s += {{c}};
+        }
+        printf("%d", s);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Thiếu break sau case 0, nên máy rơi xuống case 1 và cộng thêm {{b}}."
+    - chon: "{{w2}}"
+      vi_sao: "Sau case 1 có break, nên máy thoát switch và không chạy case 2."
+    - chon: "{{w3}}"
+      vi_sao: "Mã trường hợp là {{x}} % 3 = 0, nên máy bắt đầu từ case 0 chứ không phải case 1."
+  giai_thich: |
+    {{x}} % 3 = 0 nên máy bắt đầu từ case 0: s = {{a}}. Không có break nên rơi xuống case 1: s = {{a}} + {{b}}. Gặp break, thoát. Kết quả {{ans}}.
+  bien_the:
+    - { x: "6", a: "1", b: "10", c: "100", ans: "11", w1: "1", w2: "111", w3: "10" }
+    - { x: "9", a: "2", b: "20", c: "200", ans: "22", w1: "2", w2: "222", w3: "20" }
+    - { x: "12", a: "3", b: "30", c: "300", ans: "33", w1: "3", w2: "333", w3: "30" }
+
+- id: c04-tn-switch-chia-nguyen
+  loai: trac-nghiem
+  the: c04-switch-ky-tu
+  muc: "4.3"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int score = {{s}};
+        char g;
+        switch (score / 10) {
+            case 10:
+            case 9:
+                g = 'A';
+                break;
+            case 8:
+                g = 'B';
+                break;
+            case 7:
+                g = 'C';
+                break;
+            default:
+                g = 'D';
+        }
+        printf("%c", g);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "C không làm tròn lên. Phép chia nguyên {{s}} / 10 bỏ phần lẻ, nên mã trường hợp là 8."
+    - chon: "{{w2}}"
+      vi_sao: "Mã trường hợp {{s}} / 10 là 8, không phải 7."
+    - chon: "{{w3}}"
+      vi_sao: "D là default, chỉ chạy khi không có case nào khớp; mã 8 khớp case 8."
+  giai_thich: |
+    Phép chia nguyên {{s}} / 10 bỏ phần lẻ, được 8. Mã 8 khớp case 8, gán g = B rồi break. In B.
+  bien_the:
+    - { s: "89", ans: "B", w1: "A", w2: "C", w3: "D" }
+    - { s: "81", ans: "B", w1: "A", w2: "C", w3: "D" }
+    - { s: "85", ans: "B", w1: "A", w2: "C", w3: "D" }
+
+- id: c04-tn-switch-ky-tu-hoa-thuong
+  loai: trac-nghiem
+  the: c04-switch-ky-tu
+  muc: "4.3"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        char c = '{{l}}';
+        switch (c) {
+            case '{{u}}':
+                printf("hoa");
+                break;
+            case '{{l}}':
+                printf("thuong");
+                break;
+            default:
+                printf("khac");
+        }
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Ký tự '{{l}}' và '{{u}}' là hai ký tự khác nhau (mã khác nhau), nên c không khớp case '{{u}}'."
+    - chon: "{{w2}}"
+      vi_sao: "Vì c khớp case '{{l}}' nên default không chạy."
+    - chon: "{{w3}}"
+      vi_sao: "Case '{{l}}' có break nên máy thoát switch, không chạy thêm case nào."
+  giai_thich: |
+    c là '{{l}}', khớp case '{{l}}' (ký tự thường). Mỗi ký tự trong dấu nháy đơn là một số (mã ký tự) nên '{{l}}' khác '{{u}}'. In thuong.
+  bien_the:
+    - { l: "a", u: "A", ans: "thuong", w1: "hoa", w2: "khac", w3: "thuonghoa" }
+    - { l: "e", u: "E", ans: "thuong", w1: "hoa", w2: "khac", w3: "thuonghoa" }
+    - { l: "m", u: "M", ans: "thuong", w1: "hoa", w2: "khac", w3: "thuonghoa" }
+
+- id: c04-tn-enum-gia-tri
+  loai: trac-nghiem
+  the: c04-bay-enum-gia-tri
+  muc: "4.3"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    enum E {A, B = {{k}}, C, D};
+    int main() {
+        printf("%d", D);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Đây là vị trí của D tính từ 0. Nhưng B được gán {{k}}, và các tên sau B đếm tiếp từ {{k}}."
+    - chon: "{{w2}}"
+      vi_sao: "Đây là giá trị của C. D đứng sau C nên lớn hơn C thêm 1."
+    - chon: "{{w3}}"
+      vi_sao: "Đây là giá trị của B. C = B + 1 và D = C + 1."
+  giai_thich: |
+    A = 0. B được gán {{k}}. Tên không gán số thì bằng số trước đó cộng 1: C = {{k}} + 1, D = C + 1 = {{ans}}.
+  bien_the:
+    - { k: "5", ans: "7", w1: "3", w2: "6", w3: "5" }
+    - { k: "10", ans: "12", w1: "3", w2: "11", w3: "10" }
+    - { k: "8", ans: "10", w1: "3", w2: "9", w3: "8" }
+
+- id: c04-tn-enum-switch-roi-xuong
+  loai: trac-nghiem
+  the: c04-enum-la-gi
+  muc: "4.3"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    enum Thu {T2 = {{s}}, T3, T4};
+    int main() {
+        enum Thu d = T3;
+        switch (d) {
+            case T2: printf("a");
+            case T3: printf("b");
+            case T4: printf("c");
+        }
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Thiếu break sau printf(\"b\"), nên máy rơi xuống case T4 và in thêm c."
+    - chon: "{{w2}}"
+      vi_sao: "Máy bắt đầu từ case khớp (T3), không chạy các case phía trên nó."
+    - chon: "{{w3}}"
+      vi_sao: "Máy chạy từ case khớp T3, nên b vẫn được in trước c."
+  giai_thich: |
+    d là T3 (bằng {{s}} + 1). Máy bắt đầu từ case T3: in b. Không có break nên rơi xuống case T4: in c. Kết quả bc.
+  bien_the:
+    - { s: "1", ans: "bc", w1: "b", w2: "abc", w3: "c" }
+    - { s: "5", ans: "bc", w1: "b", w2: "abc", w3: "c" }
+    - { s: "10", ans: "bc", w1: "b", w2: "abc", w3: "c" }
+
+- id: c04-tn-ngan-mach-and
+  loai: trac-nghiem
+  the: c04-bay-ngan-mach
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra hai số a và b. Kết quả là gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}};
+        if (a > {{t}} && ++b > 0)
+            a = 100;
+        printf("%d %d", a, b);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Vế trái `a > {{t}}` sai nên với && vế phải không được tính, ++b không chạy; b vẫn là {{b}}."
+    - chon: "{{w2}}"
+      vi_sao: "Điều kiện sai nên cả `a = 100` lẫn ++b đều không chạy."
+    - chon: "{{w3}}"
+      vi_sao: "Điều kiện sai nên `a = 100` không chạy."
+  giai_thich: |
+    `a > {{t}}` sai. Với `&&`, vế trái sai thì cả điều kiện chắc chắn sai nên vế phải `++b > 0` **không được tính**. a và b giữ nguyên: {{ans}}.
+  bien_the:
+    - { a: "0", b: "5", t: "3", ans: "0 5", w1: "0 6", w2: "100 6", w3: "100 5" }
+    - { a: "1", b: "8", t: "4", ans: "1 8", w1: "1 9", w2: "100 9", w3: "100 8" }
+    - { a: "2", b: "3", t: "6", ans: "2 3", w1: "2 4", w2: "100 4", w3: "100 3" }
+
+- id: c04-tn-ngan-mach-or
+  loai: trac-nghiem
+  the: c04-bay-ngan-mach
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra hai số a và b. Kết quả là gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}};
+        if (a == {{a}} || ++b > 0)
+            a += 10;
+        printf("%d %d", a, b);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Với `||`, vế trái đã đúng nên vế phải `++b > 0` không được tính; b vẫn là {{b}}."
+    - chon: "{{w2}}"
+      vi_sao: "Điều kiện đúng (vế trái đúng) nên `a += 10` có chạy."
+    - chon: "{{w3}}"
+      vi_sao: "Hai chỗ sai: vế phải không được tính nên b không tăng, và `a += 10` vẫn chạy."
+  giai_thich: |
+    Vế trái `a == {{a}}` đúng. Với `||`, một vế đúng là đủ nên vế phải **không được tính**, b giữ {{b}}. Điều kiện đúng nên a = {{a}} + 10. Kết quả {{ans}}.
+  bien_the:
+    - { a: "1", b: "5", ans: "11 5", w1: "11 6", w2: "1 5", w3: "1 6" }
+    - { a: "4", b: "8", ans: "14 8", w1: "14 9", w2: "4 8", w3: "4 9" }
+    - { a: "7", b: "2", ans: "17 2", w1: "17 3", w2: "7 2", w3: "7 3" }
+
+- id: c04-tn-phu-dinh-uu-tien
+  loai: trac-nghiem
+  the: c04-ket-hop-dieu-kien
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}};
+        if (!x > {{t}})
+            printf("A");
+        else
+            printf("B");
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Đây là kết quả nếu hiểu `!(x > {{t}})`. Nhưng `!` tính trước: `!x` chỉ có thể là 0 hoặc 1, rồi mới so với {{t}}."
+    - chon: "{{w2}}"
+      vi_sao: "if-else chỉ chạy một nhánh."
+    - chon: "{{w3}}"
+      vi_sao: "Biểu thức hợp lệ: `!x` cho ra một số 0 hoặc 1."
+  giai_thich: |
+    `!` được tính trước phép `>`. `!x` chỉ bằng 0 hoặc 1, mà số đó không lớn hơn {{t}}, nên điều kiện sai và máy chạy else: in B.
+  bien_the:
+    - { x: "1", t: "2", ans: "B", w1: "A", w2: "AB", w3: "Lỗi biên dịch" }
+    - { x: "0", t: "3", ans: "B", w1: "A", w2: "AB", w3: "Lỗi biên dịch" }
+    - { x: "2", t: "4", ans: "B", w1: "A", w2: "AB", w3: "Lỗi biên dịch" }
+
+- id: c04-tn-so-thuc-float-double
+  loai: trac-nghiem
+  the: c04-bay-so-thuc-bang
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        float f = {{v}}f;
+        if (f == {{v}})
+            printf("bang");
+        else
+            printf("khac");
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Hằng {{v}} (không có f) là kiểu double, còn f là float; hai kiểu lưu {{v}} gần đúng ở mức độ khác nhau nên giá trị không bằng nhau."
+    - chon: "{{w2}}"
+      vi_sao: "if-else chỉ chạy một nhánh."
+    - chon: "{{w3}}"
+      vi_sao: "So sánh float với double vẫn hợp lệ; float được đổi sang double rồi so."
+  giai_thich: |
+    f là float và lưu {{v}} gần đúng với ít chữ số hơn. Hằng {{v}} là double lưu gần đúng với nhiều chữ số hơn. Khi so sánh, f được đổi sang double và hai giá trị lệch nhau nên `==` sai. In khac.
+  bien_the:
+    - { v: "0.1", ans: "khac", w1: "bang", w2: "bangkhac", w3: "Lỗi biên dịch" }
+    - { v: "0.3", ans: "khac", w1: "bang", w2: "bangkhac", w3: "Lỗi biên dịch" }
+    - { v: "0.7", ans: "khac", w1: "bang", w2: "bangkhac", w3: "Lỗi biên dịch" }
+
+- id: c04-tn-chia-nguyen-so-thuc
+  loai: trac-nghiem
+  the: c04-bay-chia-nguyen
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}};
+        float f = a / 2;
+        if (f == {{r}})
+            printf("co");
+        else
+            printf("khong %.1f", f);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "`a / 2` là phép chia hai số nguyên nên bỏ phần lẻ; f không bằng {{r}}."
+    - chon: "{{w2}}"
+      vi_sao: "Đó là kết quả của phép chia thực. Nhưng chia hai số nguyên cho kết quả nguyên rồi mới gán vào f."
+    - chon: "{{w3}}"
+      vi_sao: "C không làm tròn lên; phép chia nguyên cắt bỏ phần lẻ."
+  giai_thich: |
+    `{{a}} / 2` chia hai số nguyên nên được {{q}} (bỏ phần lẻ), rồi {{q}} được đổi thành {{q}}.0 để gán cho f. f khác {{r}} nên in "{{ans}}".
+  bien_the:
+    - { a: "7", r: "3.5", ans: "khong 3.0", q: "3", w1: "co", w2: "khong 3.5", w3: "khong 4.0" }
+    - { a: "9", r: "4.5", ans: "khong 4.0", q: "4", w1: "co", w2: "khong 4.5", w3: "khong 5.0" }
+    - { a: "11", r: "5.5", ans: "khong 5.0", q: "5", w1: "co", w2: "khong 5.5", w3: "khong 6.0" }
+
+- id: c04-tn-so-du-am
+  loai: trac-nghiem
+  the: c04-bay-chia-nguyen
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}};
+        if (x % 2 == 1)
+            printf("le");
+        else
+            printf("chan");
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "{{x}} đúng là số lẻ, nhưng trong C phần dư của số âm cũng âm: {{x}} % 2 bằng -1, không phải 1."
+    - chon: "{{w2}}"
+      vi_sao: "if-else chỉ chạy một nhánh."
+    - chon: "{{w3}}"
+      vi_sao: "Chương trình chỉ in chữ, không in số dư."
+  giai_thich: |
+    Trong C, số dư mang dấu của số bị chia: {{x}} % 2 = -1. Điều kiện `-1 == 1` sai nên chạy else: in chan, dù {{x}} là số lẻ. Muốn đúng nên viết `x % 2 != 0`.
+  bien_the:
+    - { x: "-3", ans: "chan", w1: "le", w2: "lechan", w3: "-1" }
+    - { x: "-7", ans: "chan", w1: "le", w2: "lechan", w3: "-1" }
+    - { x: "-9", ans: "chan", w1: "le", w2: "lechan", w3: "-1" }
+
+- id: c04-tn-else-khong-co-if
+  loai: trac-nghiem
+  the: c04-bay-thieu-ngoac-if
+  muc: "4.1"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: Chương trình dưới được biên dịch thì xảy ra điều gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = 5, b = 3, x;
+        if (a > b)
+            x = 1;
+            printf("lon");
+        else
+            x = 3;
+        printf("%d", x);
+        return 0;
+    }
+  kiem_tra: { kieu: loi-bien-dich }
+  khong_doi_so: Câu hỏi về lỗi biên dịch, không có số để đổi.
+  dap_an: Lỗi biên dịch, vì else không có if đi trước
+  sai:
+    - chon: In ra chữ lon rồi in ra số 1, chương trình chạy bình thường
+      vi_sao: Chương trình không chạy được vì không biên dịch xong, nên không in gì cả.
+    - chon: Chỉ in ra số 1, vì dòng printf lon bị bỏ qua
+      vi_sao: Chương trình không chạy được vì không biên dịch xong, nên không in gì cả.
+    - chon: In ra chữ lon rồi in ra số 3, chương trình chạy bình thường
+      vi_sao: Chương trình không chạy được vì không biên dịch xong, nên không in gì cả.
+  giai_thich: |
+    Không có { } nên if chỉ điều khiển `x = 1;`. Dòng `printf("lon");` là một câu lệnh riêng, nên khi máy gặp `else` thì câu if đã kết thúc và else không còn if nào để đi cùng. Trình biên dịch báo lỗi.
+
+- id: c04-tn-switch-tuong-duong-if
+  loai: trac-nghiem
+  the: c04-if-hay-switch
+  muc: "4.3"
+  do_kho: 2
+  nguon: { loai: moi, chi_tiet: "Slide chương 4, câu ôn tập 8" }
+  de: Câu lệnh switch dưới tương đương với câu lệnh nào?
+  code: |
+    switch (i) {
+        case 1:
+        case 2:
+        case 3:
+        case 7: j = i; break;
+    }
+  kiem_tra:
+    kieu: chuong-trinh
+    chuong_trinh: |
+      #include <stdio.h>
+      int main() {
+          int ok = 1;
+          for (int i = -3; i <= 12; i++) {
+              int j = 0, j2 = 0, j3 = 0, j4 = 0, j5 = 0;
+              {{CODE}}
+              j2 = ((i == 1) || (i == 7)) ? i : 0;
+              j3 = ((i == 2) || (i == 3) || (i == 7)) ? i : 0;
+              if ((i == 1) && (i == 2) && (i == 3) && (i == 7)) j4 = i;
+              if ((i == 1) || (i == 2) || (i == 3) || (i == 7)) j5 = i;
+              if (j != j5) ok = 0;
+              if (i == 2 && j == j2) ok = 0;
+              if (i == 1 && j == j3) ok = 0;
+              if (i == 2 && j == j4) ok = 0;
+          }
+          printf(ok ? "OK" : "SAI");
+          return 0;
+      }
+    ket_qua: "OK"
+  khong_doi_so: Câu lý thuyết về tương đương, không có số để đổi.
+  dap_an: "if ((i == 1) || (i == 2) || (i == 3) || (i == 7)) j = i;"
+  sai:
+    - chon: "if ((i == 1) || (i == 7)) j = i;"
+      vi_sao: Thiếu i bằng 2 và 3. Case 2 và case 3 cũng rơi xuống lệnh j = i.
+    - chon: "if ((i == 2) || (i == 3) || (i == 7)) j = i;"
+      vi_sao: Thiếu i bằng 1. Case 1 cũng rơi xuống lệnh j = i.
+    - chon: "if ((i == 1) && (i == 2) && (i == 3) && (i == 7)) j = i;"
+      vi_sao: Một số không thể bằng cùng lúc 1, 2, 3 và 7, nên điều kiện luôn sai. Phải dùng || (hoặc).
+  giai_thich: |
+    Các case 1, 2, 3 không có lệnh và không có break nên rơi xuống case 7; cả bốn giá trị cùng chạy `j = i`. Điều kiện "i bằng một trong bốn giá trị" nối bằng `||`.
+
+- id: c04-dien-xor
+  loai: dien
+  the: c04-bay-xor
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: de-cu, chi_tiet: "Đề HK182, câu 19" }
+  de: "Chương trình in ra giá trị của x. Điền kết quả. (Ký hiệu ^ là phép XOR từng bit.)"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}};
+        if (x {{op}} 2^3)
+            x += 5;
+        else
+            x -= 2;
+        printf("%d", x);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Phép `{{op}}` được tính trước phép `^`, nên điều kiện là `(x {{op}} 2) ^ 3`. Phần trong ngoặc là 0 hoặc 1; XOR với 3 cho 3 hoặc 2, cả hai khác 0 nên điều kiện luôn đúng. Chạy nhánh if: x = {{x}} + 5 = {{ans}}.
+  bien_the:
+    - { x: "4", op: ">", ans: "9" }
+    - { x: "5", op: "<", ans: "10" }
+    - { x: "1", op: ">", ans: "6" }
+
+- id: c04-dien-if-roi-cong
+  loai: dien
+  the: c04-bay-nhieu-if-roi
+  muc: "4.2"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, s = 0;
+        if (a > 0)
+            s += 1;
+        if (a > {{b}})
+            s += 2;
+        if (a > {{c}})
+            s += 4;
+        printf("%d", s);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Ba câu if đứng riêng, mỗi câu tự kiểm tra điều kiện. Với a = {{a}}: `a > 0` đúng thì cộng 1; `a > {{b}}` và `a > {{c}}` cộng 2 hoặc 4 nếu đúng. Tổng s = {{ans}}.
+  bien_the:
+    - { a: "7", b: "5", c: "10", ans: "3" }
+    - { a: "12", b: "5", c: "10", ans: "7" }
+    - { a: "3", b: "5", c: "10", ans: "1" }
+
+- id: c04-dien-else-if-chuoi
+  loai: dien
+  the: c04-xep-loai-code
+  muc: "4.2"
+  do_kho: 1
+  nguon: { loai: moi }
+  de: "Chương trình in ra hai số cách nhau một dấu cách. Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, r;
+        if (a > 10)
+            r = 1;
+        else if (a > 5)
+            r = 2;
+        else if (a > 0)
+            r = 3;
+        else
+            r = 4;
+        printf("%d %d", a, r);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Máy kiểm tra từ trên xuống: `a > 10`, rồi `a > 5`, rồi `a > 0`, dừng ở điều kiện đúng đầu tiên (nếu cả ba sai thì chạy else). Với a = {{a}} được r, in "{{ans}}".
+  bien_the:
+    - { a: "7", ans: "7 2" }
+    - { a: "3", ans: "3 3" }
+    - { a: "-2", ans: "-2 4" }
+
+- id: c04-dien-if-long-ngoac
+  loai: dien
+  the: c04-if-long-nhau-hinh
+  muc: "4.2"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}}, r = 0;
+        if (a > b) {
+            if (b > 0)
+                r = 1;
+            else
+                r = 2;
+        } else {
+            if (a > 0)
+                r = 3;
+            else
+                r = 4;
+        }
+        printf("%d", r);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Xét `a > b` với a = {{a}}, b = {{b}}, rồi vào if-else tương ứng trong khối. Đây là if-else lồng nhau có dấu { } rõ ràng nên không có chuyện else đi nhầm if. Kết quả r = {{ans}}.
+  bien_the:
+    - { a: "5", b: "-2", ans: "2" }
+    - { a: "-1", b: "3", ans: "4" }
+    - { a: "8", b: "4", ans: "1" }
+
+- id: c04-dien-else-treo-so
+  loai: dien
+  the: c04-bay-else-treo
+  muc: "4.2"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}}, r = 0;
+        if (a > 0)
+            if (b > 0)
+                r = 1;
+        else
+            r = 2;
+        printf("%d", r);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    else đi với if gần nhất là `if (b > 0)`. Nếu `a > 0` sai thì cả câu if trong (kể cả else của nó) bị bỏ qua và r giữ 0. Nếu `a > 0` đúng thì xét `b > 0`: đúng thì r = 1, sai thì chạy else: r = 2. Với a = {{a}}, b = {{b}} được r = {{ans}}.
+  bien_the:
+    - { a: "3", b: "-1", ans: "2" }
+    - { a: "-1", b: "5", ans: "0" }
+    - { a: "-4", b: "-4", ans: "0" }
+
+- id: c04-dien-ngan-mach-and
+  loai: dien
+  the: c04-bay-ngan-mach
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra hai số cách nhau một dấu cách. Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}}, y = {{y}};
+        if (x > 0 && y++ > 0)
+            x += 10;
+        printf("%d %d", x, y);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    `x > 0` sai (x = {{x}}). Với `&&`, vế trái sai thì **vế phải không được tính**, nên `y++` không chạy và y giữ nguyên. Thân if cũng không chạy. In "{{ans}}".
+  bien_the:
+    - { x: "0", y: "4", ans: "0 4" }
+    - { x: "-2", y: "7", ans: "-2 7" }
+    - { x: "-5", y: "0", ans: "-5 0" }
+
+- id: c04-dien-ngan-mach-or
+  loai: dien
+  the: c04-bay-ngan-mach
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra hai số cách nhau một dấu cách. Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}}, y = {{y}};
+        if (x > 0 || y++ > 0)
+            x += 10;
+        printf("%d %d", x, y);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    `x > 0` đúng (x = {{x}}). Với `||`, một vế đúng là đủ nên **vế phải không được tính**, y giữ nguyên. Điều kiện đúng nên x = {{x}} + 10. In "{{ans}}".
+  bien_the:
+    - { x: "3", y: "4", ans: "13 4" }
+    - { x: "9", y: "0", ans: "19 0" }
+    - { x: "1", y: "7", ans: "11 7" }
+
+- id: c04-dien-max-ba-so
+  loai: dien
+  the: c04-toan-tu-ba-ngoi
+  muc: "4.2"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}}, c = {{c}};
+        int m = a > b ? (a > c ? a : c) : (b > c ? b : c);
+        printf("%d", m);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Trước hết so a với b. Nhánh thắng so tiếp với c. Giá trị lớn nhất của ba số {{a}}, {{b}}, {{c}} là {{ans}}.
+  bien_the:
+    - { a: "4", b: "9", c: "6", ans: "9" }
+    - { a: "8", b: "3", c: "5", ans: "8" }
+    - { a: "2", b: "1", c: "7", ans: "7" }
+
+- id: c04-dien-ba-ngoi-tang-i
+  loai: dien
+  the: c04-bay-ba-ngoi-uu-tien
+  muc: "4.2"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra hai số cách nhau một dấu cách. Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int i = {{i}};
+        int r = i++ > {{t}} ? i : -i;
+        printf("%d %d", r, i);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    `i++` cho giá trị **cũ** của i để so sánh, rồi i tăng thêm 1 **trước khi** chọn nhánh. Sau đó máy chọn `i` hoặc `-i` (đã dùng i mới). Kết quả "{{ans}}".
+  bien_the:
+    - { i: "3", t: "3", ans: "-4 4" }
+    - { i: "5", t: "3", ans: "6 6" }
+    - { i: "2", t: "2", ans: "-3 3" }
+
+- id: c04-dien-switch-cong
+  loai: dien
+  the: c04-bay-switch-thieu-break
+  muc: "4.3"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}}, s = 0;
+        switch (x) {
+            case 1: s += 1;
+            case 2: s += 2;
+            case 3: s += 3;
+                break;
+            case 4: s += 4;
+            default: s += 5;
+        }
+        printf("%d", s);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Máy bắt đầu ở case khớp ({{x}}) rồi chạy xuống, **không dừng** cho tới khi gặp `break` hoặc hết switch. Tổng cộng được s = {{ans}}.
+  bien_the:
+    - { x: "1", ans: "6" }
+    - { x: "2", ans: "5" }
+    - { x: "4", ans: "9" }
+
+- id: c04-dien-switch-default-giua
+  loai: dien
+  the: c04-bay-default-giua
+  muc: "4.3"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}}, s = 0;
+        switch (x) {
+            case 1:
+                s = 10;
+            default:
+                s += 1;
+            case 2:
+                s += 2;
+                break;
+            case 3:
+                s = 30;
+        }
+        printf("%d", s);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Chọn điểm bắt đầu: nếu x khớp một case thì bắt đầu ở đó, nếu không thì bắt đầu ở `default`. Từ đó chạy xuống tới `break` hoặc hết. Với x = {{x}} được s = {{ans}}.
+  bien_the:
+    - { x: "1", ans: "13" }
+    - { x: "5", ans: "3" }
+    - { x: "3", ans: "30" }
+
+- id: c04-dien-enum-switch
+  loai: dien
+  the: c04-enum-la-gi
+  muc: "4.3"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra hai số cách nhau một dấu cách. Điền kết quả."
+  code: |
+    #include <stdio.h>
+    enum Mau {Do, Xanh = {{k}}, Vang};
+    int main() {
+        enum Mau m = {{m}};
+        int s;
+        switch (m) {
+            case Do: s = 1; break;
+            case Xanh: s = 2; break;
+            default: s = 9;
+        }
+        printf("%d %d", m, s);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Do = 0, Xanh = {{k}}, Vang = {{k}} + 1. Biến m nhận giá trị {{m}}; in ra số của nó, rồi s theo case khớp (không khớp case nào thì s = 9). Kết quả "{{ans}}".
+  bien_the:
+    - { k: "3", m: "Do", ans: "0 1" }
+    - { k: "3", m: "Xanh", ans: "3 2" }
+    - { k: "3", m: "Vang", ans: "4 9" }
+
+- id: c04-dien-switch-trong-if
+  loai: dien
+  the: c04-if-hay-switch
+  muc: "4.3"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}}, y = {{y}}, r = 0;
+        if (x > 0) {
+            switch (y) {
+                case 1: r += 1;
+                case 2: r += 2;
+                    break;
+                default: r += 4;
+            }
+        } else
+            r = -1;
+        printf("%d", r);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Trước hết xét `x > 0`. Nếu sai thì chạy else, r = -1. Nếu đúng thì chạy switch với y = {{y}}: case 1 rơi xuống case 2 rồi break, các y khác vào default. Kết quả r = {{ans}}.
+  bien_the:
+    - { x: "3", y: "1", ans: "3" }
+    - { x: "3", y: "5", ans: "4" }
+    - { x: "-1", y: "1", ans: "-1" }
+
+- id: c04-dien-switch-du-am
+  loai: dien
+  the: c04-bay-switch-thieu-break
+  muc: "4.3"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}}, r;
+        switch (x % 3) {
+            case 0: r = 10; break;
+            case 1: r = 11; break;
+            case -1: r = 12; break;
+            default: r = 13;
+        }
+        printf("%d", r);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Trong C, số dư mang dấu của số bị chia. {{x}} % 3 bằng {{d}}, rồi tìm case khớp với số đó (không khớp thì default). Kết quả r = {{ans}}.
+  bien_the:
+    - { x: "-4", ans: "12", d: "-1" }
+    - { x: "-5", ans: "13", d: "-2" }
+    - { x: "-7", ans: "12", d: "-1" }
+
+- id: c04-dien-switch-chia-muoi
+  loai: dien
+  the: c04-switch-ky-tu
+  muc: "4.3"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}}, r;
+        switch (x / 10) {
+            case 9: r = 4; break;
+            case 8: r = 3; break;
+            case 7:
+            case 6: r = 2; break;
+            default: r = 1;
+        }
+        printf("%d", r);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Phép chia nguyên {{x}} / 10 cho mã trường hợp {{mc}}. Case 7 và case 6 dùng chung lệnh `r = 2`. Mã không khớp case nào thì chạy default. Kết quả r = {{ans}}.
+  bien_the:
+    - { x: "76", ans: "2", mc: "7" }
+    - { x: "65", ans: "2", mc: "6" }
+    - { x: "100", ans: "1", mc: "10" }
+
+- id: c04-dien-ky-tu-hoa
+  loai: dien
+  the: c04-switch-ky-tu
+  muc: "4.3"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra một ký tự. Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        char c = '{{c}}';
+        if (c >= 'a' && c <= 'z')
+            c = c - 32;
+        printf("%c", c);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Chữ thường có mã lớn hơn chữ hoa tương ứng đúng 32. Điều kiện kiểm tra c có phải chữ thường không; nếu đúng thì trừ 32 để thành chữ hoa, nếu không thì giữ nguyên. Với '{{c}}' kết quả là {{ans}}.
+  bien_the:
+    - { c: "b", ans: "B" }
+    - { c: "Q", ans: "Q" }
+    - { c: "x", ans: "X" }
+
+- id: c04-dien-thu-tu-chia-het
+  loai: dien
+  the: c04-bay-else-if-thu-tu
+  muc: "4.2"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int n = {{n}};
+        if (n % 5 == 0)
+            printf("B");
+        else if (n % 3 == 0)
+            printf("F");
+        else if (n % 15 == 0)
+            printf("FB");
+        else
+            printf("%d", n);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    {{n}} chia hết cho 5 nên điều kiện đầu đã đúng và máy dừng ở đó, in B. Điều kiện `n % 15 == 0` đặt sau cùng nên không bao giờ tới lượt: mọi bội của 15 đều chia hết cho 5 trước.
+  bien_the:
+    - { n: "15", ans: "B" }
+    - { n: "30", ans: "B" }
+    - { n: "45", ans: "B" }
+
+- id: c04-dien-nam-nhuan
+  loai: dien
+  the: c04-ket-hop-dieu-kien
+  muc: "4.1"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra 1 nếu điều kiện đúng, 0 nếu sai. Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int y = {{y}};
+        printf("%d", (y % 4 == 0 && y % 100 != 0) || y % 400 == 0);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Phép `&&` tính trước `||`. Vế trái đúng khi y chia hết cho 4 mà không chia hết cho 100; vế phải đúng khi y chia hết cho 400. Với y = {{y}} kết quả là {{ans}}.
+  bien_the:
+    - { y: "1900", ans: "0" }
+    - { y: "2024", ans: "1" }
+    - { y: "2000", ans: "1" }
+
+- id: c04-dien-phu-dinh-cong
+  loai: dien
+  the: c04-ket-hop-dieu-kien
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}};
+        printf("%d", !a + b);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    `!a` được tính trước phép cộng: `!a` là 1 nếu a bằng 0, ngược lại là 0. Với a = {{a}} được `!a` rồi cộng b = {{b}}. Kết quả {{ans}}.
+  bien_the:
+    - { a: "5", b: "3", ans: "3" }
+    - { a: "0", b: "3", ans: "4" }
+    - { a: "7", b: "-2", ans: "-2" }
+
+- id: c04-dien-so-sanh-chuoi
+  loai: dien
+  the: c04-bay-so-sanh-day
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}}, c = {{c}};
+        printf("%d", a < b == b < c);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Phép `<` được tính trước phép `==`, nên biểu thức là `(a < b) == (b < c)`. Với a = {{a}}, b = {{b}}, c = {{c}}: `a < b` cho {{x1}}, `b < c` cho {{x2}}. Hai số này {{kq}}, nên kết quả là {{ans}}.
+  bien_the:
+    - { a: "1", b: "2", c: "3", ans: "1", x1: "1", x2: "1", kq: "bằng nhau" }
+    - { a: "5", b: "2", c: "1", ans: "1", x1: "0", x2: "0", kq: "bằng nhau" }
+    - { a: "1", b: "3", c: "2", ans: "0", x1: "1", x2: "0", kq: "khác nhau" }
+
+- id: c04-dien-doi-cho
+  loai: dien
+  the: c04-if-code-mau
+  muc: "4.1"
+  do_kho: 1
+  nguon: { loai: moi }
+  de: "Chương trình in ra hai số cách nhau một dấu cách. Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}}, t;
+        if (a > b) {
+            t = a;
+            a = b;
+            b = t;
+        }
+        printf("%d %d", a, b);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Nếu a lớn hơn b thì đổi chỗ hai số qua biến trung gian t; nếu không thì giữ nguyên. Sau đoạn lệnh, a luôn nhỏ hơn hoặc bằng b. Kết quả "{{ans}}".
+  bien_the:
+    - { a: "9", b: "4", ans: "4 9" }
+    - { a: "2", b: "7", ans: "2 7" }
+    - { a: "5", b: "5", ans: "5 5" }
+
+- id: c04-dien-and-bit
+  loai: dien
+  the: c04-ket-hop-dieu-kien
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra hai số cách nhau một dấu cách. Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}}, r, q;
+        if (a && b) r = 1; else r = 0;
+        if (a & b) q = 1; else q = 0;
+        printf("%d %d", r, q);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    `&&` kiểm tra cả hai số **khác 0** nên cho r = 1. Phép `&` (một dấu) là AND **từng bit**: {{a}} và {{b}} không có bit 1 nào trùng nhau nên `a & b` bằng 0, và q = 0. Kết quả "{{ans}}".
+  bien_the:
+    - { a: "4", b: "3", ans: "1 0" }
+    - { a: "6", b: "1", ans: "1 0" }
+    - { a: "5", b: "2", ans: "1 0" }
+
+- id: c04-dien-thieu-ngoac-doi-cho
+  loai: dien
+  the: c04-bay-thieu-ngoac-if
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra hai số cách nhau một dấu cách. Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}}, t = 0;
+        if (a > b)
+            t = a;
+            a = b;
+            b = t;
+        printf("%d %d", a, b);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Không có { } nên if chỉ điều khiển `t = a;`. Điều kiện `a > b` sai nên t giữ 0. Hai dòng sau luôn chạy: a = b = {{b}}, rồi b = t = 0. Kết quả "{{ans}}".
+  bien_the:
+    - { a: "2", b: "7", ans: "7 0" }
+    - { a: "1", b: "4", ans: "4 0" }
+    - { a: "3", b: "9", ans: "9 0" }
+
+- id: c04-dien-cham-phay-else
+  loai: dien
+  the: c04-bay-cham-phay-sau-if
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}};
+        if (x > 0);
+        else
+            x = 5;
+        printf("%d", x);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Dấu `;` là câu lệnh rỗng làm nhánh đúng, nên cả đoạn vẫn hợp lệ. Nếu `x > 0` đúng thì không làm gì và x giữ {{x}}; nếu sai thì chạy else và x = 5. Với x = {{x}} kết quả là {{ans}}.
+  bien_the:
+    - { x: "3", ans: "3" }
+    - { x: "-2", ans: "5" }
+    - { x: "0", ans: "5" }
+
+- id: c04-dien-cong-so-sanh
+  loai: dien
+  the: c04-dieu-kien-la-so
+  muc: "4.1"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}}, c = {{c}};
+        int r = (a > b) + (b > c) + (a > c);
+        printf("%d", r);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Mỗi phép so sánh cho 1 nếu đúng, 0 nếu sai, rồi cộng lại: số phép so sánh đúng trong ba phép `a > b`, `b > c`, `a > c` với a = {{a}}, b = {{b}}, c = {{c}} là {{ans}}.
+  bien_the:
+    - { a: "5", b: "3", c: "1", ans: "3" }
+    - { a: "4", b: "6", c: "2", ans: "2" }
+    - { a: "1", b: "2", c: "3", ans: "0" }
+
+- id: c04-dien-ba-ngoi-xep-loai
+  loai: dien
+  the: c04-ba-ngoi-long-nhau
+  muc: "4.2"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra một ký tự. Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int d = {{d}};
+        printf("%c", d >= 8 ? 'G' : d >= 6 ? 'K' : d >= 5 ? 'T' : 'Y');
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Các `?:` lồng nhau đọc như chuỗi else if: nếu `d >= 8` thì G, ngược lại nếu `d >= 6` thì K, ngược lại nếu `d >= 5` thì T, ngược lại Y. Với d = {{d}} kết quả là {{ans}}.
+  bien_the:
+    - { d: "7", ans: "K" }
+    - { d: "5", ans: "T" }
+    - { d: "9", ans: "G" }
+
+- id: c04-dien-gan-day-chuyen
+  loai: dien
+  the: c04-bay-gan-thay-so-sanh
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra bốn số cách nhau một dấu cách (a, b, c, r). Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = 1, b = 2, c = {{c}}, r;
+        if (a = b = c)
+            r = 1;
+        else
+            r = 2;
+        printf("%d %d %d %d", a, b, c, r);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Phép gán tính từ phải sang trái: `b = c` gán b = {{c}}, rồi `a = (b = c)` gán a = {{c}}. Giá trị của cả biểu thức là {{c}}. Nó bằng 0 thì sai (r = 2), khác 0 thì đúng (r = 1). Kết quả "{{ans}}".
+  bien_the:
+    - { c: "0", ans: "0 0 0 2" }
+    - { c: "5", ans: "5 5 5 1" }
+    - { c: "7", ans: "7 7 7 1" }
+
+- id: c04-dien-tang-trong-dieu-kien
+  loai: dien
+  the: c04-bay-ngan-mach
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi, chi_tiet: "Slide chương 4, câu ôn tập 7" }
+  de: "Chương trình in ra các số cách nhau một dấu cách. Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}}, y = {{y}};
+        if (x++ < 6)
+            printf("%d ", ++y);
+        if (x > 6)
+            printf("%d", --y);
+        else
+            printf("%d", y++);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    `x++ < 6` so sánh giá trị **cũ** của x với 6, rồi x tăng 1. Nếu đúng thì in `++y` (y tăng trước khi in). Câu if tiếp theo xét x **mới**: đúng thì in `--y`, sai thì in `y++` (in y cũ rồi mới tăng). Kết quả "{{ans}}".
+  bien_the:
+    - { x: "6", y: "8", ans: "7" }
+    - { x: "5", y: "8", ans: "9 9" }
+    - { x: "6", y: "3", ans: "2" }
+
+- id: c04-dien-if-else-khoi
+  loai: dien
+  the: c04-cau-lenh-don-phuc
+  muc: "4.1"
+  do_kho: 1
+  nguon: { loai: moi, chi_tiet: "Slide chương 4, câu ôn tập 5" }
+  de: "Chương trình in ra hai số cách nhau một dấu cách. Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}};
+        if (a > 5) {
+            a -= 1;
+            b += 1;
+        } else {
+            a += 1;
+            b -= 1;
+        }
+        printf("%d %d", a, b);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Điều kiện `a > 5` với a = {{a}} quyết định chạy khối nào, và cả hai lệnh trong khối đó đều chạy. Kết quả "{{ans}}".
+  bien_the:
+    - { a: "6", b: "6", ans: "5 7" }
+    - { a: "3", b: "8", ans: "4 7" }
+    - { a: "9", b: "0", ans: "8 1" }
+
+- id: c04-tt-if-else-mot-nhanh
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c04-if-if-else-hinh
+  muc: "4.1"
+  do_kho: 1
+  nguon: { loai: moi }
+  de: "Phát biểu nào sau đây về câu lệnh if-else là đúng?"
+  dap_an: "Chạy đúng một trong hai câu lệnh, tùy điều kiện đúng hay sai"
+  sai:
+    - chon: "Luôn chạy cả hai câu lệnh, câu của nhánh đúng trước rồi tới câu của nhánh sai"
+      vi_sao: "if-else chỉ chọn một nhánh: điều kiện đúng thì bỏ qua nhánh else, sai thì bỏ qua nhánh if."
+    - chon: "Chỉ chạy câu lệnh sau else khi chương trình đang gặp lỗi lúc chạy"
+      vi_sao: "else không liên quan đến lỗi; nó chạy khi biểu thức điều kiện sai."
+    - chon: "Chạy câu lệnh sau else trước tiên, rồi mới đi kiểm tra điều kiện"
+      vi_sao: "Máy luôn kiểm tra biểu thức điều kiện trước, rồi mới chọn nhánh để chạy."
+  giai_thich: "if-else luôn chạy đúng một trong hai nhánh: nhánh if khi điều kiện đúng, nhánh else khi điều kiện sai."
+
+- id: c04-tt-switch-kieu-ma
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c04-switch-la-gi
+  muc: "4.3"
+  do_kho: 1
+  nguon: { loai: moi }
+  de: "Biểu thức nào sau đây KHÔNG dùng được làm mã trường hợp của switch?"
+  dap_an: "Một biến kiểu số thực double"
+  sai:
+    - chon: "Một biến kiểu int, là số nguyên"
+      vi_sao: "Kiểu số nguyên dùng được làm mã trường hợp."
+    - chon: "Một biến kiểu char, là ký tự"
+      vi_sao: "Kiểu char thực chất là số nguyên nhỏ nên dùng được; mỗi case ghi một ký tự."
+    - chon: "Một biến kiểu enum, là kiểu liệt kê"
+      vi_sao: "Kiểu enum được slide nêu rõ là dùng được làm mã trường hợp."
+  giai_thich: "Mã trường hợp của switch phải là kiểu số nguyên (kể cả char) hoặc enum; số thực không dùng được. Vì vậy xếp loại theo điểm thực phải dùng if."
+
+- id: c04-tt-so-thuc-khac-0
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c04-dieu-kien-la-so
+  muc: "4.1"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        float f = {{f}};
+        if (f)
+            printf("A");
+        else
+            printf("B");
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Nhầm {{f}} làm tròn thành 0. Điều kiện là số thực khác 0 nên đúng; không có chuyện làm tròn."
+    - chon: "{{w2}}"
+      vi_sao: "if-else chỉ chạy đúng một nhánh."
+    - chon: "{{w3}}"
+      vi_sao: "Điều kiện là số thực vẫn hợp lệ: khác 0 là đúng."
+  giai_thich: |
+    Điều kiện là một số: bằng 0 thì sai, khác 0 thì đúng. {{f}} khác 0 nên điều kiện đúng, in A.
+  bien_the:
+    - { f: "0.5f", ans: "A", w1: "B", w2: "AB", w3: "Lỗi biên dịch" }
+    - { f: "0.25f", ans: "A", w1: "B", w2: "AB", w3: "Lỗi biên dịch" }
+    - { f: "0.1f", ans: "A", w1: "B", w2: "AB", w3: "Lỗi biên dịch" }
+
+- id: c04-tt-gan-bang-0
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c04-bay-gan-thay-so-sanh
+  muc: "4.1"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}};
+        if (x = 0)
+            printf("A");
+        else
+            printf("B %d", x);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Nhầm `x = 0` là phép so sánh. Đó là phép gán, giá trị 0 nên điều kiện sai."
+    - chon: "{{w2}}"
+      vi_sao: "x đã bị gán thành 0 ngay trong điều kiện, nên in 0 chứ không phải {{x}}."
+    - chon: "{{w3}}"
+      vi_sao: "Điều kiện `x = 0` có giá trị 0, tức sai, nên nhánh else mới chạy."
+  giai_thich: |
+    `x = 0` gán x bằng 0, và giá trị của phép gán là 0 nên điều kiện sai. Chạy else, in "B" cùng x lúc này là 0.
+  bien_the:
+    - { x: "3", ans: "B 0", w1: "A", w2: "B 3", w3: "A 0" }
+    - { x: "7", ans: "B 0", w1: "A", w2: "B 7", w3: "A 0" }
+    - { x: "9", ans: "B 0", w1: "A", w2: "B 9", w3: "A 0" }
+
+- id: c04-tt-cham-phay-truoc-else
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c04-bay-cham-phay-sau-if
+  muc: "4.1"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: Chương trình dưới được biên dịch thì xảy ra điều gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = 5, b = 3;
+        if (a > b);
+            printf("A");
+        else
+            printf("B");
+        return 0;
+    }
+  kiem_tra: { kieu: loi-bien-dich }
+  khong_doi_so: Câu hỏi về lỗi biên dịch, không có số để đổi.
+  dap_an: Lỗi biên dịch, vì else không có if đi trước
+  sai:
+    - chon: In ra A, vì điều kiện a > b là đúng
+      vi_sao: Chương trình không biên dịch được nên không chạy và không in gì.
+    - chon: In ra B, vì dấu ; làm điều kiện bị bỏ qua
+      vi_sao: Chương trình không biên dịch được nên không chạy và không in gì.
+    - chon: Không in gì, chương trình vẫn chạy bình thường
+      vi_sao: Chương trình không biên dịch được. Dấu ; làm if kết thúc, nên else đứng một mình.
+  giai_thich: |
+    Dấu `;` ngay sau `if (a > b)` là câu lệnh rỗng và kết thúc câu if. Dòng `printf("A");` là câu lệnh riêng. Khi máy gặp `else`, không còn if nào chưa có else để đi cùng, nên trình biên dịch báo lỗi.
+
+- id: c04-tt-ba-ngoi-tac-dung-phu
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c04-toan-tu-ba-ngoi
+  muc: "4.2"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra ba số cách nhau một dấu cách (a, b, m). Kết quả là gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}};
+        int m = a > b ? a++ : b++;
+        printf("%d %d %d", a, b, m);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Nhầm nhánh: `a > b` sai nên chạy `b++`, không chạy `a++`."
+    - chon: "{{w2}}"
+      vi_sao: "`b++` cho giá trị cũ của b (rồi mới tăng), nên m = {{b}}, không phải {{b}} + 1."
+    - chon: "{{w3}}"
+      vi_sao: "Chỉ một nhánh được tính; a không tăng."
+  giai_thich: |
+    `a > b` sai nên chỉ nhánh `b++` được tính, nhánh `a++` bị bỏ qua. `b++` cho giá trị cũ {{b}} (gán cho m) rồi b tăng. Kết quả "{{ans}}".
+  bien_the:
+    - { a: "3", b: "5", ans: "3 6 5", w1: "4 5 5", w2: "3 6 6", w3: "4 6 5" }
+    - { a: "2", b: "9", ans: "2 10 9", w1: "3 9 9", w2: "2 10 10", w3: "3 10 9" }
+    - { a: "1", b: "4", ans: "1 5 4", w1: "2 4 4", w2: "1 5 5", w3: "2 5 4" }
+
+- id: c04-tt-case-trung
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c04-switch-hinh
+  muc: "4.3"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: Chương trình dưới được biên dịch thì xảy ra điều gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = 2;
+        switch (x) {
+            case 1: printf("A"); break;
+            case 2: printf("B"); break;
+            case 2: printf("C"); break;
+        }
+        return 0;
+    }
+  kiem_tra: { kieu: loi-bien-dich }
+  khong_doi_so: Câu hỏi về lỗi biên dịch, không có số để đổi.
+  dap_an: Lỗi biên dịch, vì có hai case cùng giá trị 2
+  sai:
+    - chon: In ra B, vì máy chọn case 2 đầu tiên
+      vi_sao: Chương trình không biên dịch được nên không chạy. Máy không tự chọn case đầu.
+    - chon: In ra C, vì máy chọn case 2 sau cùng
+      vi_sao: Chương trình không biên dịch được nên không chạy và không in gì.
+    - chon: In ra BC, vì thiếu break nên chạy tiếp
+      vi_sao: Chương trình không biên dịch được. Dù thiếu break, hai case trùng giá trị vẫn là lỗi.
+  giai_thich: |
+    Mỗi giá trị chỉ được xuất hiện ở một `case`, vì máy cần biết chắc chạy từ chỗ nào. Hai case cùng giá trị 2 là lỗi biên dịch.
+
+- id: c04-tt-case-bien
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c04-switch-la-gi
+  muc: "4.3"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: Chương trình dưới được biên dịch thì xảy ra điều gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = 2, k = 2;
+        switch (x) {
+            case k: printf("A"); break;
+            default: printf("B");
+        }
+        return 0;
+    }
+  kiem_tra: { kieu: loi-bien-dich }
+  khong_doi_so: Câu hỏi về lỗi biên dịch, không có số để đổi.
+  dap_an: Lỗi biên dịch, vì case phải là một hằng, không được là biến
+  sai:
+    - chon: In ra A, vì k có giá trị bằng x
+      vi_sao: Chương trình không biên dịch được nên không chạy.
+    - chon: In ra B, vì k là biến nên không khớp được
+      vi_sao: Chương trình không biên dịch được nên không chạy.
+    - chon: Không in gì, chương trình chạy xong bình thường
+      vi_sao: Chương trình không biên dịch được; không phải chạy xong mà không in gì.
+  giai_thich: |
+    Mỗi `case` phải là một **hằng** (số, ký tự hoặc tên trong enum) biết ngay lúc biên dịch. Biến `k` có thể đổi giá trị lúc chạy nên không được dùng.
+
+- id: c04-tt-break-trong-if
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c04-bay-switch-thieu-break
+  muc: "4.3"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra giá trị của s. Kết quả là gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = 1, s = 0;
+        switch (x) {
+            case 1:
+                if (x > 0)
+                    break;
+                s += {{a}};
+            case 2:
+                s += {{b}};
+        }
+        printf("%d", s);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "`break` nằm trong if nhưng nó thoát khỏi **switch**, không chỉ thoát if. Vì `x > 0` đúng nên break chạy."
+    - chon: "{{w2}}"
+      vi_sao: "break thoát cả switch, nên máy không rơi xuống case 2."
+    - chon: "{{w3}}"
+      vi_sao: "Dòng `s += {{a}}` nằm sau break nên không chạy."
+  giai_thich: |
+    x = 1 nên máy vào case 1. `x > 0` đúng nên chạy `break`, mà break thoát khỏi cả switch, kể cả khi nó nằm trong if. Các dòng `s += ...` đều không chạy, s giữ 0.
+  bien_the:
+    - { a: "5", b: "10", ans: "0", w1: "15", w2: "10", w3: "5" }
+    - { a: "3", b: "20", ans: "0", w1: "23", w2: "20", w3: "3" }
+    - { a: "7", b: "30", ans: "0", w1: "37", w2: "30", w3: "7" }
+
+- id: c04-tt-enum-so-sanh
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c04-enum-la-gi
+  muc: "4.3"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    enum Mau {Do, Xanh, Vang};
+    int main() {
+        enum Mau m = {{m}};
+        if (m > Xanh)
+            printf("A");
+        else
+            printf("B");
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Nhánh này ngược với kết quả đúng. Xanh bằng 1; {{m}} bằng {{mv}}, nên `m > Xanh` cho kết quả khác."
+    - chon: "{{w2}}"
+      vi_sao: "if-else chỉ chạy một nhánh."
+    - chon: "{{w3}}"
+      vi_sao: "Tên trong enum thực chất là số nguyên nên so sánh `>` được."
+  giai_thich: |
+    Tên trong enum là số nguyên: Do = 0, Xanh = 1, Vang = 2. m = {{m}} = {{mv}}. So với Xanh = 1, điều kiện `m > Xanh` cho kết quả in {{ans}}.
+  bien_the:
+    - { m: "Vang", mv: "2", ans: "A", w1: "B", w2: "AB", w3: "Lỗi biên dịch" }
+    - { m: "Do", mv: "0", ans: "B", w1: "A", w2: "AB", w3: "Lỗi biên dịch" }
+    - { m: "Xanh", mv: "1", ans: "B", w1: "A", w2: "AB", w3: "Lỗi biên dịch" }
+
+- id: c04-tt-else-treo-ba-bien
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c04-bay-else-treo
+  muc: "4.2"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}}, c = {{c}};
+        if (a < b)
+            if (b < c)
+                printf("1");
+        else
+            printf("2");
+        printf("3");
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Nhầm else đi với `if (a < b)`. Thật ra else đi với if gần nhất `if (b < c)`, và nhánh đó chạy khi b < c sai."
+    - chon: "{{w2}}"
+      vi_sao: "Thiếu chữ 3. Dòng printf(\"3\") nằm ngoài các if nên luôn chạy."
+    - chon: "{{w3}}"
+      vi_sao: "Chữ 1 chỉ in khi `b < c` đúng, nhưng {{b}} không nhỏ hơn {{c}}."
+  giai_thich: |
+    `a < b` đúng nên vào if trong. else đi với `if (b < c)`: điều kiện này sai nên chạy else, in 2. Dòng cuối luôn chạy, in 3. Kết quả {{ans}}.
+  bien_the:
+    - { a: "1", b: "5", c: "2", ans: "23", w1: "3", w2: "2", w3: "123" }
+    - { a: "2", b: "9", c: "4", ans: "23", w1: "3", w2: "2", w3: "123" }
+    - { a: "3", b: "8", c: "6", ans: "23", w1: "3", w2: "2", w3: "123" }
+
+- id: c04-tt-nam-nhuan
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c04-ket-hop-dieu-kien
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int y = {{y}};
+        if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0)
+            printf("nhuan");
+        else
+            printf("khong nhuan");
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Chỉ đúng nếu y chia hết cho 4 là đủ. Nhưng năm chia hết cho 100 phải chia hết cho 400 mới nhuận, mà {{y}} không chia hết cho 400."
+    - chon: "{{w2}}"
+      vi_sao: "Nhánh if hoặc else luôn chạy một trong hai, nên luôn có chữ được in ra."
+    - chon: "{{w3}}"
+      vi_sao: "Điều kiện ghép này hoàn toàn hợp lệ trong C."
+  giai_thich: |
+    {{y}} chia hết cho 4 nhưng cũng chia hết cho 100, nên vế `y % 4 == 0 && y % 100 != 0` sai. Vế `y % 400 == 0` cũng sai vì {{y}} không chia hết cho 400. Vậy in khong nhuan.
+  bien_the:
+    - { y: "1900", ans: "khong nhuan", w1: "nhuan", w2: "Không in gì", w3: "Lỗi biên dịch" }
+    - { y: "2100", ans: "khong nhuan", w1: "nhuan", w2: "Không in gì", w3: "Lỗi biên dịch" }
+    - { y: "1800", ans: "khong nhuan", w1: "nhuan", w2: "Không in gì", w3: "Lỗi biên dịch" }
+
+- id: c04-tt-gan-va-bang
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c04-bay-gan-thay-so-sanh
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}}, c = {{b}};
+        if (a = b == c)
+            printf("A %d", a);
+        else
+            printf("B %d", a);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Nhầm a nhận giá trị của b. Phép `==` được tính trước phép gán, nên a nhận kết quả so sánh (0 hoặc 1)."
+    - chon: "{{w2}}"
+      vi_sao: "a đã bị gán lại trong điều kiện, nên không còn là {{a}}."
+    - chon: "{{w3}}"
+      vi_sao: "Điều kiện có giá trị 1, khác 0 nên đúng, chạy nhánh A."
+  giai_thich: |
+    Phép `==` có thứ tự ưu tiên cao hơn phép gán, nên điều kiện là `a = (b == c)`. {{b}} == {{b}} đúng nên a được gán 1, và giá trị của cả điều kiện là 1 (đúng). In "A 1".
+  bien_the:
+    - { a: "7", b: "3", ans: "A 1", w1: "A 3", w2: "A 7", w3: "B 7" }
+    - { a: "9", b: "5", ans: "A 1", w1: "A 5", w2: "A 9", w3: "B 9" }
+    - { a: "4", b: "8", ans: "A 1", w1: "A 8", w2: "A 4", w3: "B 4" }
+
+- id: c04-tt-uu-tien-and-or
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c04-ket-hop-dieu-kien
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}}, c = {{c}};
+        if (a == 1 || b == 1 && c == 1)
+            printf("A");
+        else
+            printf("B");
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Đây là kết quả nếu tính `||` trước rồi mới `&&`. Nhưng `&&` được tính trước: điều kiện là `a == 1 || (b == 1 && c == 1)` và vế trái `a == 1` đã đúng."
+    - chon: "{{w2}}"
+      vi_sao: "if-else chỉ chạy một nhánh."
+    - chon: "{{w3}}"
+      vi_sao: "Điều kiện ghép này hợp lệ trong C."
+  giai_thich: |
+    `&&` tính trước `||`, nên điều kiện là `a == 1 || (b == 1 && c == 1)`. Vế trái `a == 1` đúng nên cả điều kiện đúng. In A.
+  bien_the:
+    - { a: "1", b: "0", c: "0", ans: "A", w1: "B", w2: "AB", w3: "Lỗi biên dịch" }
+    - { a: "1", b: "2", c: "5", ans: "A", w1: "B", w2: "AB", w3: "Lỗi biên dịch" }
+    - { a: "1", b: "3", c: "0", ans: "A", w1: "B", w2: "AB", w3: "Lỗi biên dịch" }
+
+- id: c04-tt-switch-tru-0
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c04-switch-ky-tu
+  muc: "4.3"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        char c = '{{k}}';
+        switch (c - '0') {
+            case {{k}}:
+                printf("khop");
+                break;
+            default:
+                printf("khac");
+        }
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Nhầm '{{k}}' (ký tự, mã khoảng 48 trở lên) với số {{k}}. Nhưng ở đây mã trường hợp là `c - '0'`, một số từ 0 đến 9."
+    - chon: "{{w2}}"
+      vi_sao: "Case có break nên máy thoát, không chạy default."
+    - chon: "{{w3}}"
+      vi_sao: "Phép trừ giữa ký tự và ký tự cho một số nguyên, dùng làm mã trường hợp hợp lệ."
+  giai_thich: |
+    Ký tự chữ số có mã liên tiếp, nên `'{{k}}' - '0'` bằng đúng số {{k}}. Mã trường hợp {{k}} khớp case {{k}}: in khop.
+  bien_the:
+    - { k: "3", ans: "khop", w1: "khac", w2: "khopkhac", w3: "Lỗi biên dịch" }
+    - { k: "5", ans: "khop", w1: "khac", w2: "khopkhac", w3: "Lỗi biên dịch" }
+    - { k: "8", ans: "khop", w1: "khac", w2: "khopkhac", w3: "Lỗi biên dịch" }
+
+- id: c04-tt-else-if-gan-bang
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c04-bay-gan-thay-so-sanh
+  muc: "4.1"
+  do_kho: 3
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì?"
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}};
+        if (a == 1)
+            printf("one");
+        else if (a = 2)
+            printf("two");
+        else
+            printf("other");
+        printf(" %d", a);
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  sai:
+    - chon: "{{w1}}"
+      vi_sao: "Nhầm `a = 2` là phép so sánh. Đó là phép gán nên a thành 2 và điều kiện đúng."
+    - chon: "{{w2}}"
+      vi_sao: "a đã bị gán thành 2 trong điều kiện, nên dòng cuối in 2 chứ không phải {{a}}."
+    - chon: "{{w3}}"
+      vi_sao: "Điều kiện `a = 2` có giá trị 2, khác 0 nên đúng; nhánh two chạy."
+  giai_thich: |
+    `a == 1` sai nên xét tiếp `a = 2`: phép gán, a trở thành 2 và giá trị là 2, khác 0 nên đúng. In two, rồi dòng cuối in a = 2.
+  bien_the:
+    - { a: "5", ans: "two 2", w1: "other 5", w2: "two 5", w3: "other 2" }
+    - { a: "7", ans: "two 2", w1: "other 7", w2: "two 7", w3: "other 2" }
+    - { a: "9", ans: "two 2", w1: "other 9", w2: "two 9", w3: "other 2" }
+
+- id: c04-tt-dien-chia-het
+  loai: dien
+  nhom: thi-thu
+  the: c04-ket-hop-dieu-kien
+  muc: "4.1"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra gì? Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}};
+        if (a / b > 2 && a % b == 0)
+            printf("A");
+        else
+            printf("B");
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Với a = {{a}}, b = {{b}}: `a / b` là thương nguyên {{q}}, và `a % b` là số dư {{r}}. Điều kiện cần cả `thương > 2` và `dư = 0`. Kết quả in {{ans}}.
+  bien_the:
+    - { a: "12", b: "4", ans: "A", q: "3", r: "0" }
+    - { a: "13", b: "4", ans: "B", q: "3", r: "1" }
+    - { a: "6", b: "3", ans: "B", q: "2", r: "0" }
+
+- id: c04-tt-dien-chuoi-ba-ngoi
+  loai: dien
+  nhom: thi-thu
+  the: c04-toan-tu-ba-ngoi
+  muc: "4.2"
+  do_kho: 2
+  nguon: { loai: moi }
+  de: "Chương trình in ra hai từ cách nhau một dấu cách. Điền kết quả."
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}};
+        printf("%s %s", a > b ? "lon" : "nho", a == b ? "bang" : "khac");
+        return 0;
+    }
+  dap_an: "{{ans}}"
+  giai_thich: |
+    Hai `?:` độc lập, mỗi cái chọn một chuỗi. `a > b` với a = {{a}}, b = {{b}} chọn "lon" hoặc "nho"; `a == b` chọn "bang" hoặc "khac". Kết quả "{{ans}}".
+  bien_the:
+    - { a: "5", b: "3", ans: "lon khac" }
+    - { a: "2", b: "2", ans: "nho bang" }
+    - { a: "1", b: "6", ans: "nho khac" }
