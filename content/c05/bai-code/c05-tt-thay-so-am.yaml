@@ -1,0 +1,58 @@
+id: "c05-tt-thay-so-am"
+loai: "ham"
+nhom: "thi-thu"
+tieu_de: "Thay các phần tử âm trong mảng"
+muc: "5.2"
+the: "c05-for-cu-phap"
+do_kho: 2
+nguon: { loai: "de-cu", chi_tiet: "Dạng đề HK182, câu 23 (hàm xử lý mảng, trả về số lần thay đổi)" }
+de: |-
+  Viết hàm `int thayAm(int a[], int n, int giaTri)` thay **mọi phần tử âm** của mảng a (n phần tử) bằng `giaTri`, rồi trả về **số phần tử đã thay**.
+
+  Ví dụ: với a = {3, -2, 5, 0, -1, 8, -9} và giaTri = 0, sau khi gọi hàm a = {3, 0, 5, 0, 0, 8, 0} và hàm trả về 3.
+
+  Chương trình chính (đã có sẵn) đọc n, đọc mảng, đọc giaTri, gọi hàm rồi in số lần thay và mảng sau khi thay.
+chuong_trinh: |-
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int n, g, i;
+      int a[100];
+      scanf("%d", &n);
+      for (i = 0; i < n; i++)
+          scanf("%d", &a[i]);
+      scanf("%d", &g);
+      printf("%d\n", thayAm(a, n, g));
+      for (i = 0; i < n; i++)
+          printf("%d ", a[i]);
+      printf("\n");
+      return 0;
+  }
+khung: |-
+  int thayAm(int a[], int n, int giaTri) {
+      int dem = 0;
+      // Viết code ở đây
+      return dem;
+  }
+goi_y:
+  - "Duyệt i từ 0 đến n - 1."
+  - "Gặp `a[i] < 0` thì gán `a[i] = giaTri` và tăng bộ đếm. Cuối cùng trả về bộ đếm."
+loi_giai: |-
+  int thayAm(int a[], int n, int giaTri) {
+      int dem = 0;
+      for (int i = 0; i < n; i++) {
+          if (a[i] < 0) {
+              a[i] = giaTri;
+              dem++;
+          }
+      }
+      return dem;
+  }
+giai_thich: "Vòng for duyệt từng phần tử; phần tử âm được thay bằng giaTri và bộ đếm tăng 1. Mảng truyền vào hàm bị sửa trực tiếp nên chương trình chính in được mảng mới."
+test:
+  - { vao: "7\n3 -2 5 0 -1 8 -9\n0", ra: "3\n3 0 5 0 0 8 0" }
+  - { vao: "4\n-1 -2 -3 -4\n7", ra: "4\n7 7 7 7" }
+  - { vao: "1\n-5\n9", ra: "1\n9", an: true, bien: "n = 1, phần tử âm" }
+  - { vao: "1\n5\n9", ra: "0\n5", an: true, bien: "n = 1, không có phần tử âm" }
+  - { vao: "0\n4", ra: "0", an: true, bien: "n = 0 (mảng rỗng)" }
+  - { vao: "5\n0 1 2 3 4\n-1", ra: "0\n0 1 2 3 4", an: true, bien: "không có số âm nào (0 không âm)" }

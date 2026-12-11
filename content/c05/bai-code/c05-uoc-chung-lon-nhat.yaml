@@ -1,0 +1,50 @@
+id: "c05-uoc-chung-lon-nhat"
+loai: "ham"
+nhom: "luyen-tap"
+tieu_de: "Ước chung lớn nhất của hai số"
+muc: "5.1"
+the: "c05-while-do-while-hinh"
+do_kho: 2
+nguon: { loai: "moi" }
+de: |-
+  Viết hàm `int ucln(int a, int b)` trả về ước chung lớn nhất của hai số nguyên dương a và b.
+
+  Ví dụ: `ucln(12, 18)` là 6; `ucln(7, 13)` là 1.
+
+  Gợi ý thuật toán trừ: trong khi a khác b, lấy số lớn trừ đi số nhỏ. Khi a bằng b, đó chính là ước chung lớn nhất.
+chuong_trinh: |-
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int a, b;
+      scanf("%d %d", &a, &b);
+      printf("%d\n", ucln(a, b));
+      return 0;
+  }
+khung: |-
+  int ucln(int a, int b) {
+      // Viết code ở đây
+      return a;
+  }
+goi_y:
+  - "Không biết trước số vòng lặp, nên dùng while: `while (a != b) { ... }`."
+  - "Trong thân: nếu `a > b` thì `a -= b`, ngược lại `b -= a`. Khi vòng lặp dừng, trả về a."
+loi_giai: |-
+  int ucln(int a, int b) {
+      while (a != b) {
+          if (a > b)
+              a -= b;
+          else
+              b -= a;
+      }
+      return a;
+  }
+giai_thich: "Thuật toán trừ: ước chung của a và b cũng là ước chung của a - b, nên thay số lớn bằng hiệu của chúng. Lặp tới khi hai số bằng nhau thì đó là ước chung lớn nhất."
+test:
+  - { vao: "12 18", ra: "6" }
+  - { vao: "100 75", ra: "25" }
+  - { vao: "7 7", ra: "7", an: true, bien: "hai số bằng nhau" }
+  - { vao: "1 99", ra: "1", an: true, bien: "một số bằng 1" }
+  - { vao: "99 1", ra: "1", an: true, bien: "số đầu lớn hơn, số sau bằng 1" }
+  - { vao: "17 13", ra: "1", an: true, bien: "hai số nguyên tố cùng nhau" }
+  - { vao: "48 36", ra: "12", an: true, bien: "số nhỏ chia hết cho ước chung lớn nhất" }

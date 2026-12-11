@@ -3,7 +3,21 @@
 // runClang được truyền vào từ ngoài vì trang và Node nạp gói theo hai cách khác nhau.
 
 // Cờ biên dịch: chuẩn C11 như gcc của script kiểm tra; ngăn xếp 8 MB để đệ quy sâu chạy được như trên máy.
-export const CO_BIEN_DICH = ['-std=c11', '-O1', '-Wall', '-fsanitize=signed-integer-overflow,integer-divide-by-zero,bounds,shift', '-fsanitize-trap=all', '-Wl,-z,stack-size=8388608', '-Wl,--initial-memory=33554432'];
+// Cảnh báo không bao giờ chặn biên dịch: clang mới coi một số lỗi hay gặp của người mới là lỗi
+// (so sánh dây chuyền 1 < x < 5, hàm chưa khai báo, gán int cho con trỏ...), còn gcc chỉ cảnh báo.
+// Người học phải thấy cùng kết quả chạy như gcc, nên hạ tất cả về mức cảnh báo.
+export const HA_LOI_THANH_CANH_BAO = [
+  '-Wno-error',
+  '-Wno-error=parentheses',
+  '-Wno-error=implicit-function-declaration',
+  '-Wno-error=implicit-int',
+  '-Wno-error=int-conversion',
+  '-Wno-error=incompatible-pointer-types',
+  '-Wno-error=incompatible-function-pointer-types',
+  '-Wno-error=return-type',
+  '-Wno-error=return-mismatch',
+];
+export const CO_BIEN_DICH = ['-std=c11', '-O1', '-Wall', ...HA_LOI_THANH_CANH_BAO, '-fsanitize=signed-integer-overflow,integer-divide-by-zero,bounds,shift', '-fsanitize-trap=all', '-Wl,-z,stack-size=8388608', '-Wl,--initial-memory=33554432'];
 
 const dec = new TextDecoder();
 

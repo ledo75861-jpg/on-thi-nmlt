@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="Hai vòng for lồng nhau in lưới 3 hàng 4 cột" font-family="sans-serif" font-size="15" fill="none" stroke="currentColor" stroke-width="2">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+<g fill="currentColor" stroke="none" text-anchor="middle">
+<text x="258.0" y="22" font-weight="bold">Vòng trong (biến j): j = 1 đến 4, in một dấu *</text>
+<text x="162.0" y="58">j = 1</text>
+<text x="226.0" y="58">j = 2</text>
+<text x="290.0" y="58">j = 3</text>
+<text x="354.0" y="58">j = 4</text>
+<text x="116" y="97.0" text-anchor="end">i = 1</text>
+<text x="474" y="97.0" text-anchor="start">xuống dòng</text>
+<text x="162.0" y="99.0" font-size="20">*</text>
+<text x="226.0" y="99.0" font-size="20">*</text>
+<text x="290.0" y="99.0" font-size="20">*</text>
+<text x="354.0" y="99.0" font-size="20">*</text>
+<text x="116" y="141.0" text-anchor="end">i = 2</text>
+<text x="474" y="141.0" text-anchor="start">xuống dòng</text>
+<text x="162.0" y="143.0" font-size="20">*</text>
+<text x="226.0" y="143.0" font-size="20">*</text>
+<text x="290.0" y="143.0" font-size="20">*</text>
+<text x="354.0" y="143.0" font-size="20">*</text>
+<text x="116" y="185.0" text-anchor="end">i = 3</text>
+<text x="474" y="185.0" text-anchor="start">xuống dòng</text>
+<text x="162.0" y="187.0" font-size="20">*</text>
+<text x="226.0" y="187.0" font-size="20">*</text>
+<text x="290.0" y="187.0" font-size="20">*</text>
+<text x="354.0" y="187.0" font-size="20">*</text>
+<text x="20" y="238" text-anchor="start" font-weight="bold">Vòng ngoài (biến i): mỗi giá trị của i là một hàng; hết hàng thì xuống dòng</text>
+</g>
+<rect x="130" y="70" width="64" height="44" rx="4"/>
+<rect x="194" y="70" width="64" height="44" rx="4"/>
+<rect x="258" y="70" width="64" height="44" rx="4"/>
+<rect x="322" y="70" width="64" height="44" rx="4"/>
+<path d="M392 92.0H466" marker-end="url(#m)"/>
+<rect x="130" y="114" width="64" height="44" rx="4"/>
+<rect x="194" y="114" width="64" height="44" rx="4"/>
+<rect x="258" y="114" width="64" height="44" rx="4"/>
+<rect x="322" y="114" width="64" height="44" rx="4"/>
+<path d="M392 136.0H466" marker-end="url(#m)"/>
+<rect x="130" y="158" width="64" height="44" rx="4"/>
+<rect x="194" y="158" width="64" height="44" rx="4"/>
+<rect x="258" y="158" width="64" height="44" rx="4"/>
+<rect x="322" y="158" width="64" height="44" rx="4"/>
+<path d="M392 180.0H466" marker-end="url(#m)"/>
+</svg>

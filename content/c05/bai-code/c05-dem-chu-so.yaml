@@ -1,0 +1,52 @@
+id: "c05-dem-chu-so"
+loai: "ham"
+nhom: "luyen-tap"
+tieu_de: "Đếm số chữ số của một số nguyên"
+muc: "5.1"
+the: "c05-while-tach-chu-so"
+do_kho: 1
+nguon: { loai: "moi" }
+de: |-
+  Viết hàm `int demChuSo(int n)` trả về **số chữ số** của số nguyên n (chữ số thập phân, không tính dấu trừ).
+
+  Ví dụ: `demChuSo(12345)` là 5; `demChuSo(-250)` là 3; `demChuSo(0)` là 1.
+
+  Lưu ý: số 0 có 1 chữ số; n có thể âm (nhưng không bằng INT_MIN).
+chuong_trinh: |-
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int n;
+      scanf("%d", &n);
+      printf("%d\n", demChuSo(n));
+      return 0;
+  }
+khung: |-
+  int demChuSo(int n) {
+      int dem = 0;
+      // Viết code ở đây
+      return dem;
+  }
+goi_y:
+  - "Số âm thì đổi thành số dương trước (`if (n < 0) n = -n;`)."
+  - "Mỗi vòng bỏ chữ số cuối (`n = n / 10`) và tăng bộ đếm. Với n = 0, vòng while không chạy và kết quả sai (phải là 1); xét riêng hoặc dùng do-while."
+loi_giai: |-
+  int demChuSo(int n) {
+      int dem = 0;
+      if (n < 0)
+          n = -n;
+      do {
+          n = n / 10;
+          dem++;
+      } while (n > 0);
+      return dem;
+  }
+giai_thich: "Dùng do-while để thân chạy ít nhất một lần, nên n = 0 cho kết quả 1. Mỗi vòng bỏ một chữ số (n / 10) và đếm. Số âm được đổi dấu trước."
+test:
+  - { vao: "12345", ra: "5" }
+  - { vao: "-250", ra: "3" }
+  - { vao: "0", ra: "1", an: true, bien: "n = 0" }
+  - { vao: "7", ra: "1", an: true, bien: "một chữ số" }
+  - { vao: "-9", ra: "1", an: true, bien: "số âm một chữ số" }
+  - { vao: "100", ra: "3", an: true, bien: "có chữ số 0 ở cuối" }
+  - { vao: "2147483647", ra: "10", an: true, bien: "INT_MAX (10 chữ số)" }

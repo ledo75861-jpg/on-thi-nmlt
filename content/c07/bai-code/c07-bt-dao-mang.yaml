@@ -1,0 +1,71 @@
+"id": "c07-bt-dao-mang"
+"loai": "chuong-trinh"
+"nhom": "luyen-tap"
+"tieu_de": "In mảng theo thứ tự ngược"
+"muc": "7.3"
+"the": "c07-nhap-in-mang"
+"do_kho": 1
+"nguon":
+  "loai": "moi"
+"de": |-
+  Nhập số nguyên n (1 <= n <= 100), rồi nhập n số nguyên vào một mảng. In ra các phần tử **theo thứ tự ngược** (từ phần tử cuối về phần tử đầu) trên **một dòng**, cách nhau bởi một dấu cách.
+
+  Ví dụ: mảng {1, 2, 3, 4} in ra `4 3 2 1`.
+"khung": |-
+  #include <stdio.h>
+  int main() {
+      int n, i;
+      int a[100];
+      scanf("%d", &n);
+      for (i = 0; i < n; i++)
+          scanf("%d", &a[i]);
+      // Viết code ở đây
+      return 0;
+  }
+"goi_y":
+- "Phần tử cuối có chỉ số n - 1. Cho `i` chạy **giảm dần** từ n - 1 về 0: `for (i = n - 1; i >= 0; i--)`."
+- "Để không thừa dấu cách ở cuối dòng, in dấu cách **trước** mỗi số trừ số đầu tiên (hoặc cứ in `\"%d \"`: trang bỏ qua dấu cách cuối dòng)."
+"loi_giai": |-
+  #include <stdio.h>
+  int main() {
+      int n, i;
+      int a[100];
+      scanf("%d", &n);
+      for (i = 0; i < n; i++)
+          scanf("%d", &a[i]);
+      for (i = n - 1; i >= 0; i--) {
+          printf("%d", a[i]);
+          if (i > 0)
+              printf(" ");
+      }
+      printf("\n");
+      return 0;
+  }
+"giai_thich": "Vòng for chạy ngược từ chỉ số n - 1 xuống 0. Điều kiện `i >= 0` bảo đảm in cả `a[0]`."
+"test":
+- "vao": |-
+    4
+    1 2 3 4
+  "ra": "4 3 2 1"
+- "vao": |-
+    3
+    5 -1 7
+  "ra": "7 -1 5"
+- "vao": |-
+    1
+    9
+  "ra": "9"
+  "an": true
+  "bien": "n = 1"
+- "vao": |-
+    2
+    0 -3
+  "ra": "-3 0"
+  "an": true
+  "bien": "n = 2, số âm"
+- "vao": |-
+    5
+    1 1 2 2 3
+  "ra": "3 2 2 1 1"
+  "an": true
+  "bien": "có giá trị lặp"

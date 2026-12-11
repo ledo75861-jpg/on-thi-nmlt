@@ -1,0 +1,65 @@
+id: "c05-tt-loc-mang-chia-het-giam-dan"
+loai: "chuong-trinh"
+nhom: "thi-thu"
+tieu_de: "Lọc số vào mảng rồi in theo thứ tự giảm dần"
+muc: "5.4"
+the: "c05-long-nhau-dem-lan"
+do_kho: 1
+nguon: { loai: "de-cu", chi_tiet: "Dạng đề HK182, câu 22 (lọc các số chia hết cho a và chia b dư r, lưu vào mảng); đổi điều kiện và cách in" }
+de: |-
+  Nhập số nguyên N (N <= 1000). Tìm tất cả các số nguyên từ 1 đến N thỏa **cả hai** điều kiện: chia hết cho 9 và chia 5 dư 3. Lưu các số tìm được vào một mảng theo thứ tự tăng dần.
+
+  In ra màn hình:
+  - Dòng 1: số lượng các số tìm được.
+  - Dòng 2: tổng các số tìm được.
+  - Dòng 3: các số tìm được **theo thứ tự giảm dần** (từ phần tử cuối mảng về đầu mảng), cách nhau một dấu cách. Nếu không có số nào thì không in dòng 3.
+
+  Ví dụ: N = 100 cho các số 18, 63; in 2, 81 và 63 18.
+khung: |-
+  #include <stdio.h>
+  int main() {
+      int n;
+      int a[1000];
+      int dem = 0;
+      scanf("%d", &n);
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+  - "Duyệt i từ 1 đến n; số thỏa khi `i % 9 == 0 && i % 5 == 3`. Lưu vào `a[dem]` rồi tăng dem."
+  - "Tính tổng bằng một vòng for qua mảng, rồi in mảng bằng vòng for chạy ngược từ dem - 1 về 0."
+loi_giai: |-
+  #include <stdio.h>
+  int main() {
+      int n;
+      int a[1000];
+      int dem = 0, tong = 0, i;
+      scanf("%d", &n);
+      for (i = 1; i <= n; i++) {
+          if (i % 9 == 0 && i % 5 == 3) {
+              a[dem] = i;
+              dem++;
+          }
+      }
+      for (i = 0; i < dem; i++)
+          tong += a[i];
+      printf("%d\n%d\n", dem, tong);
+      for (i = dem - 1; i >= 0; i--) {
+          printf("%d", a[i]);
+          if (i > 0)
+              printf(" ");
+      }
+      if (dem > 0)
+          printf("\n");
+      return 0;
+  }
+giai_thich: "Vòng for đầu lọc và lưu số thỏa điều kiện vào a, đồng thời đếm. Vòng thứ hai cộng mảng. Vòng thứ ba chạy từ phần tử cuối về đầu để in giảm dần; dấu cách chỉ in giữa các số. Khi dem = 0, vòng thứ ba không chạy nên không in dòng 3."
+test:
+  - { vao: "100", ra: "2\n81\n63 18" }
+  - { vao: "300", ra: "7\n1071\n288 243 198 153 108 63 18" }
+  - { vao: "0", ra: "0\n0", an: true, bien: "N = 0" }
+  - { vao: "1", ra: "0\n0", an: true, bien: "N = 1" }
+  - { vao: "-10", ra: "0\n0", an: true, bien: "N âm" }
+  - { vao: "17", ra: "0\n0", an: true, bien: "chưa có số nào (số đầu tiên là 18)" }
+  - { vao: "18", ra: "1\n18\n18", an: true, bien: "số cuối của khoảng đúng bằng N" }
+  - { vao: "1000", ra: "22\n10791\n963 918 873 828 783 738 693 648 603 558 513 468 423 378 333 288 243 198 153 108 63 18", an: true, bien: "N lớn nhất" }

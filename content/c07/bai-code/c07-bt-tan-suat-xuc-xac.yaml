@@ -1,0 +1,94 @@
+"id": "c07-bt-tan-suat-xuc-xac"
+"loai": "chuong-trinh"
+"nhom": "luyen-tap"
+"tieu_de": "Tần suất các mặt xúc xắc"
+"muc": "7.3"
+"the": "c07-duyet-tong-max"
+"do_kho": 2
+"nguon":
+  "loai": "moi"
+"de": |-
+  Một xúc xắc 6 mặt (giá trị 1 đến 6) được tung n lần (0 <= n <= 1000). Nhập n, rồi nhập n kết quả (mỗi kết quả là số từ 1 đến 6). In ra **6 dòng**, dòng thứ k có dạng `k: <số lần mặt k xuất hiện>`.
+
+  Ví dụ: n = 5, kết quả 1 3 3 6 1 cho
+  `1: 2`, `2: 0`, `3: 2`, `4: 0`, `5: 0`, `6: 1` (mỗi cái trên một dòng).
+"khung": |-
+  #include <stdio.h>
+  int main() {
+      int n, i, x;
+      scanf("%d", &n);
+      // Viết code ở đây
+      return 0;
+  }
+"goi_y":
+- "Dùng một mảng đếm `int dem[7] = {0};` (dùng chỉ số 1 đến 6; ô 0 bỏ không). `= {0}` đặt mọi ô bằng 0."
+- "Đọc từng kết quả `x` rồi tăng `dem[x]++`: giá trị x được dùng làm chỉ số của mảng đếm. Cuối cùng in `dem[1]` đến `dem[6]`."
+"loi_giai": |-
+  #include <stdio.h>
+  int main() {
+      int n, i, x, dem[7] = {0};
+      scanf("%d", &n);
+      for (i = 0; i < n; i++) {
+          scanf("%d", &x);
+          dem[x]++;
+      }
+      for (i = 1; i <= 6; i++)
+          printf("%d: %d\n", i, dem[i]);
+      return 0;
+  }
+"giai_thich": "Mảng `dem` có 7 ô để dùng thẳng giá trị 1 đến 6 làm chỉ số. Phải khởi tạo `= {0}`; nếu không các ô chứa số rác."
+"test":
+- "vao": |-
+    5
+    1 3 3 6 1
+  "ra": |-
+    1: 2
+    2: 0
+    3: 2
+    4: 0
+    5: 0
+    6: 1
+- "vao": |-
+    6
+    2 2 2 2 2 2
+  "ra": |-
+    1: 0
+    2: 6
+    3: 0
+    4: 0
+    5: 0
+    6: 0
+- "vao": "0"
+  "ra": |-
+    1: 0
+    2: 0
+    3: 0
+    4: 0
+    5: 0
+    6: 0
+  "an": true
+  "bien": "n = 0"
+- "vao": |-
+    1
+    6
+  "ra": |-
+    1: 0
+    2: 0
+    3: 0
+    4: 0
+    5: 0
+    6: 1
+  "an": true
+  "bien": "n = 1, mặt 6 (chỉ số lớn nhất)"
+- "vao": |-
+    7
+    1 2 3 4 5 6 1
+  "ra": |-
+    1: 2
+    2: 1
+    3: 1
+    4: 1
+    5: 1
+    6: 1
+  "an": true
+  "bien": "đủ 6 mặt"

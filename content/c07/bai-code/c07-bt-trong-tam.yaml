@@ -1,0 +1,72 @@
+"id": "c07-bt-trong-tam"
+"loai": "ham"
+"nhom": "luyen-tap"
+"tieu_de": "Trọng tâm tam giác trong không gian"
+"muc": "7.7"
+"the": "c07-struct-vao-ham"
+"do_kho": 3
+"nguon":
+  "loai": "de-cu"
+  "chi_tiet": "Đề HK171, câu 23 (hàm trong_tam với struct Point; viết lại)"
+"de": |-
+  Cho kiểu `Point` gồm ba tọa độ `float x, y, z`. Viết hàm `Point trongTam(Point A, Point B, Point C)` trả về **trọng tâm** của tam giác ABC: điểm có mỗi tọa độ bằng trung bình cộng tọa độ tương ứng của ba đỉnh.
+
+  Chương trình mẫu đọc 9 số thực (tọa độ A, B, C) và in tọa độ trọng tâm với 2 chữ số sau dấu chấm.
+"chuong_trinh": |-
+  {{BAI_LAM}}
+  int main() {
+      Point p[3], g;
+      int i;
+      for (i = 0; i < 3; i++)
+          scanf("%f %f %f", &p[i].x, &p[i].y, &p[i].z);
+      g = trongTam(p[0], p[1], p[2]);
+      printf("%.2f %.2f %.2f\n", g.x, g.y, g.z);
+      return 0;
+  }
+"khung": |-
+  #include <stdio.h>
+  typedef struct {
+      float x, y, z;
+  } Point;
+  Point trongTam(Point A, Point B, Point C) {
+      Point G = {0, 0, 0};
+      // Viết code ở đây
+      return G;
+  }
+"goi_y":
+- "Khai báo biến `Point G;` rồi gán từng trường: `G.x = (A.x + B.x + C.x) / 3;`."
+- "Làm tương tự cho `G.y` và `G.z`, rồi `return G;`. Struct truyền vào hàm theo trị và trả về theo trị nên không cần con trỏ."
+"loi_giai": |-
+  #include <stdio.h>
+  typedef struct {
+      float x, y, z;
+  } Point;
+  Point trongTam(Point A, Point B, Point C) {
+      Point G;
+      G.x = (A.x + B.x + C.x) / 3;
+      G.y = (A.y + B.y + C.y) / 3;
+      G.z = (A.z + B.z + C.z) / 3;
+      return G;
+  }
+"giai_thich": "Mỗi tọa độ của trọng tâm là trung bình cộng ba tọa độ tương ứng. Chia cho 3 (số nguyên) một số `float` cho kết quả `float` nên không mất phần lẻ."
+"test":
+- "vao": "0 0 0 3 0 0 0 3 0"
+  "ra": "1.00 1.00 0.00"
+- "vao": "1 2 3 4 5 6 7 8 9"
+  "ra": "4.00 5.00 6.00"
+- "vao": "0 0 0 0 0 0 0 0 0"
+  "ra": "0.00 0.00 0.00"
+  "an": true
+  "bien": "cả ba điểm trùng gốc"
+- "vao": "-3 -3 -3 3 3 3 0 0 0"
+  "ra": "0.00 0.00 0.00"
+  "an": true
+  "bien": "tọa độ âm, trọng tâm ở gốc"
+- "vao": "1 1 1 1 1 1 1 1 1"
+  "ra": "1.00 1.00 1.00"
+  "an": true
+  "bien": "ba điểm trùng nhau"
+- "vao": "0 0 0 1 0 0 0 0 0"
+  "ra": "0.33 0.00 0.00"
+  "an": true
+  "bien": "kết quả không tròn"

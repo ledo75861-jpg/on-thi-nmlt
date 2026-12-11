@@ -1,0 +1,13 @@
+ma: c07
+so: 7
+ten: Sử dụng mảng
+trong_pham_vi_thi: true
+gioi_thieu: Lưu nhiều giá trị bằng mảng một chiều và hai chiều, chuỗi ký tự, struct; truyền mảng vào hàm và các bẫy hay gặp.
+muc:
+  "7.1": Khai báo mảng một chiều
+  "7.2": Tổ chức bộ nhớ
+  "7.3": Truy xuất các phần tử
+  "7.4": Mảng ký tự (chuỗi)
+  "7.5": Mảng nhiều chiều
+  "7.6": Truyền mảng như tham số
+  "7.7": Kiểu cấu trúc struct và typedef (theo slide chương 7)
