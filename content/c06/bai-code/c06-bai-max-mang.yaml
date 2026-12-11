@@ -1,0 +1,53 @@
+id: c06-bai-max-mang
+loai: ham
+nhom: luyen-tap
+tieu_de: Giá trị lớn nhất của mảng
+muc: '6.4'
+the: c06-mang-getmax-code
+do_kho: 1
+nguon: {loai: de-cu, chi_tiet: 'Đề HK182, câu 21 (viết cả hàm)'}
+de: |
+  Viết hàm `int getMax(int array[], int n)` trả về giá trị lớn nhất trong mảng `array` có `n` phần tử (n >= 1).
+
+   Chương trình đọc `n` (1 <= n <= 100), rồi đọc `n` số nguyên vào mảng, gọi hàm và in kết quả.
+
+   Ví dụ: nhập `5` rồi `3 9 -2 7 9` thì in `9`.
+chuong_trinh: |
+  #include <stdio.h>
+   {{BAI_LAM}}
+   int main() {
+       int a[100], n, i;
+       scanf("%d", &n);
+       for (i = 0; i < n; i++)
+           scanf("%d", &a[i]);
+       printf("%d\n", getMax(a, n));
+       return 0;
+   }
+khung: |
+  int getMax(int array[], int n) {
+       // Viết code ở đây
+       return 0;
+   }
+goi_y:
+- Khởi tạo iMax bằng array[0], không phải 0 (mảng có thể toàn số âm).
+- Duyệt các phần tử; gặp phần tử lớn hơn iMax thì gán lại iMax.
+- Cuối cùng return iMax.
+loi_giai: |
+  int getMax(int array[], int n) {
+       int iMax = array[0];
+       int i;
+       for (i = 1; i < n; i++)
+           if (array[i] > iMax)
+               iMax = array[i];
+       return iMax;
+   }
+giai_thich: |
+  iMax là giá trị lớn nhất đã gặp, khởi tạo bằng phần tử đầu tiên. Duyệt từ phần tử thứ hai, gặp số lớn hơn thì cập nhật. Khởi tạo bằng 0 sẽ sai khi mọi phần tử đều âm.
+test:
+- {vao: "5\n3 9 -2 7 9", ra: '9'}
+- {vao: "4\n-5 -3 -2 -10", ra: '-2'}
+- {vao: "1\n5", ra: '5', an: true, bien: n = 1}
+- {vao: "3\n0 0 0", ra: '0', an: true, bien: các phần tử bằng nhau}
+- {vao: "5\n9 1 2 3 4", ra: '9', an: true, bien: lớn nhất ở đầu}
+- {vao: "5\n1 2 3 4 9", ra: '9', an: true, bien: lớn nhất ở cuối}
+- {vao: "3\n-1 -1 -1", ra: '-1', an: true, bien: toàn -1}

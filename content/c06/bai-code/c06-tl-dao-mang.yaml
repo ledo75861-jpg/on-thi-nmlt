@@ -1,0 +1,56 @@
+id: c06-tl-dao-mang
+loai: ham
+nhom: thi-thu
+tieu_de: Đảo ngược thứ tự mảng
+muc: '6.4'
+the: c06-mang-tham-so
+do_kho: 2
+nguon: {loai: moi}
+de: |
+  Viết hàm `void daoMang(int a[], int n)` đảo ngược thứ tự các phần tử của mảng `a` (n phần tử) **ngay trong mảng đó**, không dùng mảng phụ.
+
+   Chương trình đọc `n` (1 <= n <= 100) và `n` số nguyên, gọi hàm và in mảng sau khi đảo, các số cách nhau một dấu cách.
+
+   Ví dụ: nhập `5` rồi `1 2 3 4 5` thì in `5 4 3 2 1`.
+chuong_trinh: |
+  #include <stdio.h>
+   {{BAI_LAM}}
+   int main() {
+       int a[100], n, i;
+       scanf("%d", &n);
+       for (i = 0; i < n; i++)
+           scanf("%d", &a[i]);
+       daoMang(a, n);
+       for (i = 0; i < n; i++) {
+           if (i > 0) printf(" ");
+           printf("%d", a[i]);
+       }
+       printf("\n");
+       return 0;
+   }
+khung: |
+  void daoMang(int a[], int n) {
+       // Viết code ở đây
+   }
+goi_y:
+- Đổi chỗ phần tử đầu với phần tử cuối, phần tử thứ hai với thứ hai từ cuối, ...
+- Phần tử thứ i đổi chỗ với phần tử thứ n - 1 - i.
+- Chỉ chạy i từ 0 đến n / 2 - 1; nếu chạy hết n phần tử thì mảng đảo hai lần và trở lại như cũ.
+loi_giai: |
+  void daoMang(int a[], int n) {
+       int i, t;
+       for (i = 0; i < n / 2; i++) {
+           t = a[i];
+           a[i] = a[n - 1 - i];
+           a[n - 1 - i] = t;
+       }
+   }
+giai_thich: |
+  Mỗi cặp phần tử đối xứng (a[i], a[n - 1 - i]) được đổi chỗ một lần. Chỉ cần đi hết nửa đầu mảng, tức i < n / 2. Với n lẻ, phần tử giữa không đổi chỗ.
+test:
+- {vao: "5\n1 2 3 4 5", ra: 5 4 3 2 1}
+- {vao: "4\n1 2 3 4", ra: 4 3 2 1}
+- {vao: "1\n9", ra: '9', an: true, bien: n = 1}
+- {vao: "2\n-1 8", ra: 8 -1, an: true, bien: n = 2}
+- {vao: "6\n5 5 5 1 5 5", ra: 5 5 1 5 5 5, an: true, bien: có phần tử trùng nhau}
+- {vao: "3\n0 -4 7", ra: 7 -4 0, an: true, bien: n lẻ nhỏ}

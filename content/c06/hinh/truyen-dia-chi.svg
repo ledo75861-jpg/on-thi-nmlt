@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="sans-serif" font-size="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 720 290" width="720" height="290" aria-label="Truyền bằng địa chỉ: a và b chứa địa chỉ của x và y">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <g fill="currentColor" stroke="none" font-weight="bold"><text x="360" y="26" text-anchor="middle">swap(&amp;x, &amp;y)</text></g>
+  <g fill="currentColor" stroke="none" font-size="14" text-anchor="middle"><text x="130" y="60">swap</text><text x="590" y="60">main</text></g>
+  <rect x="70" y="72" width="120" height="44" rx="4"/><rect x="70" y="150" width="120" height="44" rx="4"/>
+  <rect x="530" y="72" width="120" height="44" rx="4"/><rect x="530" y="150" width="120" height="44" rx="4"/>
+  <path d="M190 94H526" marker-end="url(#m)"/>
+  <path d="M190 172H526" marker-end="url(#m)"/>
+  <g fill="currentColor" stroke="none" text-anchor="middle">
+    <text x="130" y="100">a = địa chỉ của x</text><text x="130" y="178">b = địa chỉ của y</text>
+    <text x="590" y="100">x = 10</text><text x="590" y="178">y = 100</text>
+    <text x="360" y="86" font-size="13">a trỏ tới x</text><text x="360" y="164" font-size="13">b trỏ tới y</text>
+  </g>
+  <g fill="currentColor" stroke="none" text-anchor="middle" font-size="14">
+    <text x="360" y="244">*a chính là x và *b chính là y.</text>
+    <text x="360" y="268">swap đổi chỗ *a và *b nên sau đó x = 100 và y = 10.</text>
+  </g>
+</svg>

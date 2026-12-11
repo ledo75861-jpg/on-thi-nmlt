@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="sans-serif" font-size="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 720 340" width="720" height="340" aria-label="Bốn việc máy làm khi gọi hàm add">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <rect x="20" y="40" width="230" height="270" rx="8"/>
+  <rect x="470" y="40" width="230" height="270" rx="8"/>
+  <g fill="currentColor" stroke="none" font-weight="bold"><text x="135" y="30" text-anchor="middle">main</text><text x="585" y="30" text-anchor="middle">add</text></g>
+  <g fill="currentColor" stroke="none" font-family="monospace" font-size="15">
+    <text x="36" y="100">kq = add(10, 15);</text>
+    <text x="36" y="270">printf("...", kq);</text>
+    <text x="486" y="100">int add(int a, int b)</text>
+    <text x="486" y="150">int c;</text>
+    <text x="486" y="180">c = a + b;</text>
+    <text x="486" y="210">return c;</text>
+  </g>
+  <rect x="28" y="244" width="214" height="36" rx="4" stroke-dasharray="5 4" stroke-width="1.5"/>
+  <path d="M250 112H466" marker-end="url(#m)"/>
+  <path d="M470 206C380 206 330 250 246 262" marker-end="url(#m)"/>
+  <g stroke-width="1.5"><circle cx="40" cy="170" r="12"/><circle cx="272" cy="64" r="12"/><circle cx="272" cy="150" r="12"/><circle cx="400" cy="226" r="12"/></g>
+  <g fill="currentColor" stroke="none" text-anchor="middle" font-weight="bold"><text x="40" y="175">1</text><text x="272" y="69">2</text><text x="272" y="155">3</text><text x="400" y="231">4</text></g>
+  <g fill="currentColor" stroke="none" font-size="13">
+    <text x="60" y="166">Lưu vết lệnh kế tiếp</text>
+    <text x="60" y="184">(nét đứt: nơi quay về)</text>
+    <text x="290" y="62">Copy các tham số:</text>
+    <text x="290" y="80">a = 10, b = 15</text>
+    <text x="290" y="148">Chuyển điều khiển</text>
+    <text x="290" y="166">sang add</text>
+    <text x="262" y="296">Giải phóng biến cục bộ c,</text>
+    <text x="262" y="312">trả điều khiển về main</text>
+  </g>
+</svg>

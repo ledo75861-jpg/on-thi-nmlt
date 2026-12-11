@@ -1,0 +1,53 @@
+id: c06-bai-luy-thua
+loai: ham
+nhom: luyen-tap
+tieu_de: Tính x mũ n
+muc: '6.3'
+the: c06-ham-return
+do_kho: 1
+nguon: {loai: moi}
+de: |
+  Viết hàm `long long luyThua(int x, int n)` trả về x mũ n (x lũy thừa n), với n >= 0. Quy ước x mũ 0 bằng 1 (kể cả x = 0).
+
+   Chương trình đọc hai số nguyên `x` và `n` (|x| <= 10, 0 <= n <= 18), gọi hàm và in kết quả. Dùng kiểu `long long` vì kết quả có thể rất lớn.
+
+   Ví dụ: nhập `2 10` thì in `1024`.
+chuong_trinh: |
+  #include <stdio.h>
+   {{BAI_LAM}}
+   int main() {
+       int x, n;
+       scanf("%d %d", &x, &n);
+       printf("%lld\n", luyThua(x, n));
+       return 0;
+   }
+khung: |
+  long long luyThua(int x, int n) {
+       long long kq = 1;
+       // Viết code ở đây
+       return kq;
+   }
+goi_y:
+- Bắt đầu với kq = 1 (đúng cho cả trường hợp n = 0).
+- Dùng vòng for chạy n lần, mỗi lần nhân kq với x.
+- Nhớ khai báo kq kiểu long long để không tràn số; x kiểu int nhân vào long long vẫn đúng.
+loi_giai: |
+  long long luyThua(int x, int n) {
+       long long kq = 1;
+       int i;
+       for (i = 0; i < n; i++)
+           kq = kq * x;
+       return kq;
+   }
+giai_thich: |
+  kq bắt đầu bằng 1; mỗi vòng lặp nhân thêm x, sau n vòng được x mũ n. Khi n = 0 vòng lặp không chạy và kq = 1. Dùng long long để 10 mũ 18 không bị tràn.
+test:
+- {vao: 2 10, ra: '1024'}
+- {vao: 3 4, ra: '81'}
+- {vao: 5 0, ra: '1', an: true, bien: n = 0}
+- {vao: 0 0, ra: '1', an: true, bien: 'x = 0, n = 0'}
+- {vao: 0 5, ra: '0', an: true, bien: x = 0}
+- {vao: -2 3, ra: '-8', an: true, bien: 'x âm, n lẻ'}
+- {vao: -2 4, ra: '16', an: true, bien: 'x âm, n chẵn'}
+- {vao: 1 18, ra: '1', an: true, bien: x = 1}
+- {vao: 10 18, ra: '1000000000000000000', an: true, bien: kết quả lớn nhất}

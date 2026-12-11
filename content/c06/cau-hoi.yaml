@@ -1,0 +1,2155 @@
+- id: c06-tn-sqrt-kieu
+  loai: trac-nghiem
+  the: c06-ham-toan-hoc
+  muc: '6.1'
+  do_kho: 1
+  nguon: {loai: de-cu, chi_tiet: 'Đề HK171, câu 14'}
+  de: Lời gọi hàm sqrt(9) trả về giá trị nào sau đây?
+  dap_an: '3.0'
+  sai:
+  - {chon: '1', vi_sao: Căn bậc hai của 9 không phải 1; 1 là căn bậc hai của 1.}
+  - {chon: '6.0', vi_sao: '6 là 9 trừ 3 hoặc 2 nhân 3, không phải căn bậc hai của 9.'}
+  - {chon: '81.0', vi_sao: 81 là bình phương của 9. Hàm sqrt lấy căn chứ không lấy bình phương.}
+  giai_thich: sqrt là hàm lấy căn bậc hai trong math.h và trả về kiểu double, nên kết quả là 3.0 (số thực), không phải số nguyên 3.
+- id: c06-tn-include-math
+  loai: trac-nghiem
+  the: c06-ham-thu-vien
+  muc: '6.1'
+  do_kho: 1
+  nguon: {loai: moi}
+  de: Muốn gọi các hàm sqrt và pow trong chương trình C, cần dòng nào ở đầu chương trình?
+  dap_an: '#include <math.h>'
+  sai:
+  - {chon: '#include <stdio.h>', vi_sao: 'stdio.h chứa các hàm nhập xuất như printf, scanf; không chứa sqrt, pow.'}
+  - {chon: '#include <string.h>', vi_sao: 'string.h chứa các hàm xử lý chuỗi, không phải hàm toán học.'}
+  - {chon: '#include <stdlib.h>', vi_sao: 'stdlib.h chứa các hàm tổng quát như cấp phát bộ nhớ; hàm toán học như sqrt, pow nằm ở math.h.'}
+  giai_thich: 'Các hàm toán học (sqrt, pow, sin, cos, log, exp...) nằm trong thư viện math.h, nên phải có #include <math.h>.'
+- id: c06-tn-tham-so-hinh-thuc
+  loai: trac-nghiem
+  the: c06-tham-so-hinh-thuc-thuc
+  muc: '6.4'
+  do_kho: 1
+  nguon: {loai: moi}
+  de: Cho hàm int add(int a, int b) và lời gọi add(10, 15). Phát biểu nào sau đây đúng?
+  dap_an: a và b là tham số hình thức; 10 và 15 là tham số thực
+  sai:
+  - {chon: 10 và 15 là tham số hình thức; a và b là tham số thực, vi_sao: 'Ngược lại. Tham số hình thức là tên khai báo trong định nghĩa hàm (a, b); tham số thực là giá trị đưa vào lúc gọi (10, 15).'}
+  - {chon: 'a, b, 10 và 15 đều là tham số hình thức', vi_sao: Chỉ a và b nằm trong định nghĩa hàm. 10 và 15 là giá trị lúc gọi nên là tham số thực.}
+  - {chon: a và b là kiểu trả về của hàm add, vi_sao: Kiểu trả về là int viết trước tên hàm; a và b là các tham số.}
+  giai_thich: Tham số hình thức là tên (kèm kiểu) khai báo ở phần mô tả hàm. Tham số thực là giá trị hoặc biểu thức đưa vào ở lời gọi hàm.
+- id: c06-tn-dinh-nghia-dung
+  loai: trac-nghiem
+  the: c06-ham-thanh-phan
+  muc: '6.3'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Định nghĩa hàm nào sau đây đúng cú pháp C?
+  dap_an: int binhPhuong(int x) { return x * x; }
+  sai:
+  - {chon: 'int binhPhuong(int x, y) { return x * y; }', vi_sao: 'Mỗi tham số phải có kiểu riêng: phải viết int x, int y.'}
+  - {chon: 'int binhPhuong(int x); { return x * x; }', vi_sao: 'Dấu ; sau phần mô tả kết thúc câu lệnh, thân hàm không còn gắn với hàm.'}
+  - {chon: int binhPhuong(int x) return x * x;, vi_sao: 'Thân hàm phải nằm trong cặp dấu { }.'}
+  giai_thich: Một định nghĩa hàm gồm phần mô tả (kiểu trả về, tên, tham số có kiểu riêng) và phần thân nằm trong { }, không có dấu ; sau phần mô tả.
+- id: c06-tn-prototype
+  loai: trac-nghiem
+  the: c06-nguyen-mau-ham
+  muc: '6.6'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Vì sao nhiều chương trình đặt phần mô tả hàm (nguyên mẫu) trước hàm main, còn phần thân hàm viết sau main?
+  dap_an: Để trình biên dịch biết hàm trước khi gặp lời gọi nó
+  sai:
+  - {chon: 'Để hàm được chạy trước hàm main, kể cả khi main không gọi nó', vi_sao: Chương trình luôn bắt đầu chạy từ main; thứ tự viết không làm hàm chạy sớm hơn.}
+  - {chon: Để chương trình chạy nhanh hơn vì hàm được biên dịch sớm, vi_sao: Vị trí viết hàm không ảnh hưởng tốc độ chạy.}
+  - {chon: Để không phải viết lệnh return trong thân hàm vì kiểu trả về đã khai báo, vi_sao: Nguyên mẫu không thay được return; thân hàm vẫn cần return nếu hàm trả về giá trị.}
+  giai_thich: Phần mô tả hàm phải xuất hiện trước lời gọi để trình biên dịch không gặp tên chưa định nghĩa. Đặt nguyên mẫu ở đầu cho phép viết thân hàm sau main.
+- id: c06-tn-tham-tri-khai-niem
+  loai: trac-nghiem
+  the: c06-truyen-tri
+  muc: '6.4'
+  do_kho: 1
+  nguon: {loai: moi}
+  de: Truyền tham số bằng giá trị nghĩa là gì?
+  dap_an: Hàm nhận một bản sao giá trị, nên sửa tham số không làm đổi biến ở nơi gọi
+  sai:
+  - {chon: 'Hàm nhận chính biến ở nơi gọi, nên sửa tham số là làm biến đó đổi theo', vi_sao: Đó là truyền bằng địa chỉ. Truyền bằng giá trị chỉ đưa vào một bản sao.}
+  - {chon: 'Hàm chỉ nhận được các giá trị là hằng số, không nhận được biến hay biểu thức', vi_sao: Lời gọi có thể đưa biến hoặc biểu thức; giá trị của chúng được sao chép vào tham số.}
+  - {chon: Hàm phải trả về một giá trị bằng đúng giá trị mà nó đã nhận vào, vi_sao: Cách truyền tham số không quyết định giá trị trả về.}
+  giai_thich: 'Truyền bằng giá trị: máy sao chép giá trị tham số thực vào tham số hình thức. Hàm chỉ sửa bản sao, biến gốc không đổi.'
+- id: c06-tn-dia-chi-phai-la-bien
+  loai: trac-nghiem
+  the: c06-dia-chi-phai-la-bien
+  muc: '6.4'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Cho hàm void swap(int *a, int *b) và các biến int x = 10, y = 100. Lời gọi nào hợp lệ để hoán đổi x và y?
+  dap_an: swap(&x, &y);
+  sai:
+  - {chon: 'swap(10, 100);', vi_sao: Tham số kiểu địa chỉ phải nhận địa chỉ của một biến; hằng 10 và 100 không có địa chỉ để hàm sửa.}
+  - {chon: 'swap(x + 10, y + 2);', vi_sao: 'x + 10 là một giá trị tính ra, không phải biến, nên không lấy được địa chỉ.'}
+  - {chon: 'swap(x, y);', vi_sao: 'Truyền x, y là truyền giá trị int, không khớp với tham số kiểu địa chỉ int *.'}
+  giai_thich: Khi truyền bằng địa chỉ, tham số thực phải là biến và viết dạng &biến, để hàm biết ô nhớ cần sửa.
+- id: c06-tn-dequy-vo-han
+  loai: trac-nghiem
+  the: c06-bay-dequy-thieu-diem-dung
+  muc: '6.5'
+  do_kho: 2
+  nguon: {loai: quiz, chi_tiet: 'Quiz 6, câu 6'}
+  de: Nhận định nào sau đây KHÔNG ĐÚNG về đệ quy vô hạn?
+  dap_an: Gọi đệ quy gián tiếp luôn gây ra đệ quy vô hạn
+  sai:
+  - {chon: Nếu lời gọi đệ quy không bao giờ đến điểm dừng thì đệ quy vô hạn xuất hiện, vi_sao: Đúng. Điểm dừng là thứ làm chuỗi lời gọi kết thúc.}
+  - {chon: Đệ quy vô hạn tiêu tốn dần bộ nhớ của chương trình rồi kết thúc bất thường, vi_sao: Đúng. Mỗi lời gọi chiếm một phần bộ nhớ ngăn xếp cho tới khi hết.}
+  - {chon: Đệ quy vô hạn có thể làm chương trình bị treo, vi_sao: Đúng. Chương trình cứ gọi mãi mà không đi tới kết quả.}
+  giai_thich: Đệ quy gián tiếp (foo gọi bar, bar gọi foo) vẫn dừng được nếu có điểm dừng. Chỉ khi thiếu điểm dừng mới thành đệ quy vô hạn.
+- id: c06-tn-header-guard
+  loai: trac-nghiem
+  the: c06-header-guard
+  muc: '6.6'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: 'Dòng #if !defined(MY_MATH_HEADER) ... #endif trong tập tin header có tác dụng chính nào?'
+  dap_an: Tránh lỗi định nghĩa lặp lại khi header được include nhiều lần
+  sai:
+  - {chon: Làm các hàm khai báo trong header chạy nhanh hơn khi được gọi, vi_sao: 'Dòng này chỉ điều khiển việc biên dịch, không làm đổi tốc độ chạy.'}
+  - {chon: 'Cho phép dùng hàm của header mà không cần viết #include ở tập tin khác', vi_sao: 'Muốn dùng hàm trong header vẫn phải #include tập tin đó.'}
+  - {chon: Tự động tạo hàm main và tập tin .c tương ứng cho chương trình, vi_sao: Dòng này không tạo hàm nào; nó chỉ quyết định đoạn mã có được biên dịch hay không.}
+  giai_thich: Lần include đầu tiên, tên MY_MATH_HEADER chưa được định nghĩa nên nội dung header được biên dịch và tên được định nghĩa. Các lần sau tên đã có nên bỏ qua, tránh khai báo lặp.
+- id: c06-tn-include-nhay
+  loai: trac-nghiem
+  the: c06-nhieu-tap-tin
+  muc: '6.6'
+  do_kho: 1
+  nguon: {loai: moi}
+  de: Chương trình dùng tập tin header my_math.h do chính người viết tạo ra. Cách include nào đúng theo giáo trình của môn?
+  dap_an: '#include "my_math.h"'
+  sai:
+  - {chon: '#include <my_math.h>', vi_sao: Dấu < > dành cho thư viện có sẵn của trình biên dịch; header tự tạo đặt trong dấu nháy kép.}
+  - {chon: '#define "my_math.h"', vi_sao: 'Chỉ thị #define dùng để định nghĩa tên hoặc macro, không nạp tập tin.'}
+  - {chon: extern "my_math.h", vi_sao: 'extern dùng để khai báo hàm hoặc biến định nghĩa ở nơi khác, không dùng để nạp tập tin.'}
+  giai_thich: 'Header tự tạo được nạp bằng #include "tên.h" (dấu nháy kép). Thư viện chuẩn như stdio.h, math.h dùng dấu < >.'
+- id: c06-tn-return-som
+  loai: trac-nghiem
+  the: c06-ham-return
+  muc: '6.3'
+  do_kho: 1
+  nguon: {loai: quiz, chi_tiet: 'Quiz 5, câu 1'}
+  de: Lời gọi foo({{x}}) trong chương trình dưới in ra giá trị nào?
+  code: |
+    #include <stdio.h>
+    int foo(int x) {
+        return x;
+        return x * x;
+        return x * x * x;
+    }
+    int main() {
+        printf("%d", foo({{x}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Đây là giá trị của lệnh return thứ hai, nhưng hàm đã kết thúc ở lệnh return đầu tiên.'}
+  - {chon: '{{w2}}', vi_sao: 'Đây là giá trị của lệnh return thứ ba, không bao giờ chạy tới.'}
+  - {chon: '{{w3}}', vi_sao: Nhiều lệnh return trong một hàm vẫn hợp lệ; chỉ có lệnh đầu tiên được chạy tới.}
+  giai_thich: Lệnh return đầu tiên chấm dứt hàm và trả về x = {{x}}. Hai lệnh return sau không bao giờ được chạy.
+  bien_the:
+  - {x: 5, ans: '5', w1: '25', w2: '125', w3: Lỗi biên dịch}
+  - {x: 4, ans: '4', w1: '16', w2: '64', w3: Lỗi biên dịch}
+  - {x: 6, ans: '6', w1: '36', w2: '216', w3: Lỗi biên dịch}
+- id: c06-tn-chu-so-dau
+  loai: trac-nghiem
+  the: c06-ham-loi-goi
+  muc: '6.3'
+  do_kho: 2
+  nguon: {loai: quiz, chi_tiet: 'Quiz 5, câu 3'}
+  de: Lời gọi func({{n}}) trong chương trình dưới in ra giá trị nào?
+  code: |
+    #include <stdio.h>
+    unsigned func(unsigned num) {
+        unsigned k;
+        do {
+            k = num % 10;
+            num /= 10;
+        } while (num);
+        return k;
+    }
+    int main() {
+        printf("%u", func({{n}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Đây là chữ số hàng đơn vị, k của vòng đầu tiên. Vòng lặp còn chạy tiếp và k bị ghi đè.'}
+  - {chon: '{{w2}}', vi_sao: 'Đây là số chữ số, tức số lần vòng lặp chạy, không phải giá trị k trả về.'}
+  - {chon: '{{w3}}', vi_sao: Hàm không cộng các chữ số; mỗi vòng k bị gán lại chứ không cộng dồn.}
+  giai_thich: 'Mỗi vòng, k nhận chữ số hàng đơn vị của num rồi num bị chia 10. Vòng lặp dừng khi num bằng 0, lúc đó k giữ chữ số cuối cùng được lấy ra, tức chữ số đầu tiên (hàng cao nhất) của {{n}}: {{ans}}.'
+  bien_the:
+  - {n: 482, ans: '4', w1: '2', w2: '3', w3: '14'}
+  - {n: 9175, ans: '9', w1: '5', w2: '4', w3: '22'}
+  - {n: 7013, ans: '7', w1: '3', w2: '4', w3: '11'}
+- id: c06-tn-nua-double
+  loai: trac-nghiem
+  the: c06-bay-chia-nguyen
+  muc: '6.3'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    double half(int n) {
+        return n / 2;
+    }
+    int main() {
+        printf("%.1f", half({{n}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Đó là kết quả toán học, nhưng n / 2 là phép chia hai số nguyên nên đã bỏ phần lẻ trước khi đổi sang double.'}
+  - {chon: '{{w2}}', vi_sao: 'Giá trị trả về là double nên printf với %.1f in một chữ số thập phân: {{ans}}, không phải số nguyên.'}
+  - {chon: '{{w3}}', vi_sao: Phép chia nguyên bỏ phần lẻ chứ không làm tròn lên.}
+  giai_thich: n / 2 với n = {{n}} là phép chia hai số nguyên, kết quả {{ans}} (bỏ phần lẻ). Sau đó giá trị mới được đổi sang double và in với một chữ số thập phân.
+  bien_the:
+  - {n: 7, ans: '3.0', w1: '3.5', w2: '3', w3: '4.0'}
+  - {n: 9, ans: '4.0', w1: '4.5', w2: '4', w3: '5.0'}
+  - {n: 11, ans: '5.0', w1: '5.5', w2: '5', w3: '6.0'}
+- id: c06-tn-return-cat
+  loai: trac-nghiem
+  the: c06-bay-return-ep-kieu
+  muc: '6.3'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int lamTron(double x) {
+        return x;
+    }
+    int main() {
+        printf("%d", lamTron({{x}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Đổi sang int là cắt bỏ phần thập phân, không làm tròn.'}
+  - {chon: '{{w2}}', vi_sao: Kiểu trả về là int nên giá trị double bị đổi sang int; không giữ lại phần thập phân.}
+  - {chon: '{{w3}}', vi_sao: Trả về giá trị double từ hàm kiểu int là hợp lệ; máy tự đổi sang int.}
+  giai_thich: 'Kiểu trả về của lamTron là int, nên giá trị return x = {{x}} bị đổi sang int bằng cách cắt phần thập phân: {{ans}}.'
+  bien_the:
+  - {x: 3.9, ans: '3', w1: '4', w2: '3.9', w3: Lỗi biên dịch}
+  - {x: 7.5, ans: '7', w1: '8', w2: '7.5', w3: Lỗi biên dịch}
+  - {x: 2.99, ans: '2', w1: '3', w2: '2.99', w3: Lỗi biên dịch}
+- id: c06-tn-add-thieu-doi-so
+  loai: trac-nghiem
+  the: c06-ham-loi-goi
+  muc: '6.3'
+  do_kho: 1
+  nguon: {loai: moi}
+  de: Chương trình dưới có kết quả nào sau đây?
+  code: |
+    #include <stdio.h>
+    int add(int a, int b) {
+        return a + b;
+    }
+    int main() {
+        printf("%d", add(10));
+        return 0;
+    }
+  kiem_tra:
+    kieu: loi-bien-dich
+  khong_doi_so: Câu hỏi về lỗi biên dịch, không có số để đổi.
+  dap_an: Lỗi biên dịch vì lời gọi thiếu một đối số
+  sai:
+  - {chon: 'In ra 10, vì b mặc định bằng 0', vi_sao: C không có giá trị mặc định cho tham số; phải truyền đủ.}
+  - {chon: 'In ra 15, lấy b từ lần gọi trước', vi_sao: Hàm không nhớ giá trị của lần gọi trước.}
+  - {chon: 'In ra một số bất kỳ, vì b chưa có giá trị', vi_sao: Chương trình không qua được bước biên dịch nên không chạy.}
+  giai_thich: Lời gọi hàm phải truyền đủ, không thiếu không thừa, tất cả tham số. add(10) thiếu một tham số nên trình biên dịch báo lỗi.
+- id: c06-tn-void-gan
+  loai: trac-nghiem
+  the: c06-ham-void
+  muc: '6.3'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình dưới có kết quả nào sau đây?
+  code: |
+    #include <stdio.h>
+    void inSo(int x) {
+        printf("%d\n", x);
+    }
+    int main() {
+        int y = inSo(3);
+        printf("%d", y);
+        return 0;
+    }
+  kiem_tra:
+    kieu: loi-bien-dich
+  khong_doi_so: Câu hỏi về lỗi biên dịch, không có số để đổi.
+  dap_an: Lỗi biên dịch, vì hàm void không trả về giá trị
+  sai:
+  - {chon: 'In 3 rồi in 0, vì y chưa được gán giá trị nào cả', vi_sao: 'Không có giá trị nào được gán cho y, vì hàm void không trả về gì; chương trình còn không biên dịch được.'}
+  - {chon: 'In 3 rồi in 3, vì y nhận giá trị mà hàm đã in ra', vi_sao: Hàm void không có giá trị trả về nên không có gì để gán cho y.}
+  - {chon: 'In 3 rồi in một giá trị rác, vì y không được khởi tạo', vi_sao: Chương trình không qua bước biên dịch nên không chạy.}
+  giai_thich: Hàm kiểu void không trả về giá trị, nên không thể dùng lời gọi của nó ở vế phải của phép gán.
+- id: c06-tn-quen-gan
+  loai: trac-nghiem
+  the: c06-bay-quen-gan-ket-qua
+  muc: '6.4'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int tang(int x) {
+        x = x + {{k}};
+        return x;
+    }
+    int main() {
+        int a = {{a}};
+        tang(a);
+        printf("%d", a);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Đây là giá trị trả về của tang, nhưng main bỏ nó đi, không gán lại cho a.'}
+  - {chon: '{{w2}}', vi_sao: 'Hàm tang chỉ cộng vào bản sao của x; a không được gán bằng {{k}}.'}
+  - {chon: '{{w3}}', vi_sao: Hàm chỉ được gọi một lần và không đổi a.}
+  giai_thich: 'a được truyền bằng giá trị: tang chỉ sửa bản sao x. Giá trị trả về ({{a}} + {{k}}) bị bỏ đi vì main không gán nó vào đâu, nên a vẫn là {{ans}}.'
+  bien_the:
+  - {a: 5, k: 3, ans: '5', w1: '8', w2: '3', w3: '11'}
+  - {a: 2, k: 4, ans: '2', w1: '6', w2: '4', w3: '10'}
+  - {a: 10, k: 1, ans: '10', w1: '11', w2: '1', w3: '12'}
+- id: c06-tn-swap-tri
+  loai: trac-nghiem
+  the: c06-truyen-tri
+  muc: '6.4'
+  do_kho: 1
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    void swap(int a, int b) {
+        int t = a;
+        a = b;
+        b = t;
+    }
+    int main() {
+        int x = {{x}}, y = {{y}};
+        swap(x, y);
+        printf("%d %d", x, y);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Đây là kết quả nếu swap đổi được x và y. Nhưng swap chỉ đổi hai bản sao a, b.'}
+  - {chon: '{{w2}}', vi_sao: Không có giá trị nào bị ghi đè trong main.}
+  - {chon: '{{w3}}', vi_sao: Không có giá trị nào bị ghi đè trong main.}
+  giai_thich: 'x và y được truyền bằng giá trị. swap đổi chỗ hai bản sao a và b; khi hàm kết thúc các bản sao biến mất, x và y trong main giữ nguyên: {{ans}}.'
+  bien_the:
+  - {x: 10, y: 100, ans: 10 100, w1: 100 10, w2: 10 10, w3: 100 100}
+  - {x: 3, y: 8, ans: 3 8, w1: 8 3, w2: 3 3, w3: 8 8}
+  - {x: 7, y: 2, ans: 7 2, w1: 2 7, w2: 7 7, w3: 2 2}
+- id: c06-tn-quen-bien-tam
+  loai: trac-nghiem
+  the: c06-truyen-dia-chi
+  muc: '6.4'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    void doi(int *a, int *b) {
+        *a = *b;
+        *b = *a;
+    }
+    int main() {
+        int x = {{x}}, y = {{y}};
+        doi(&x, &y);
+        printf("%d %d", x, y);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: Đây là kết quả nếu có biến tạm. Ở đây *a bị ghi đè trước khi giá trị cũ của nó được cất đi.}
+  - {chon: '{{w2}}', vi_sao: 'Hàm truyền địa chỉ nên x và y có đổi, không giữ nguyên.'}
+  - {chon: '{{w3}}', vi_sao: 'Dòng đầu gán *a = *b, nên x nhận giá trị của y, không còn là {{x}}.'}
+  giai_thich: Dòng đầu `*a = *b` đưa giá trị y ({{y}}) vào x, làm mất giá trị cũ {{x}}. Dòng sau `*b = *a` chép lại chính {{y}} vào y. Cả hai thành {{y}}. Thiếu biến tạm nên không hoán đổi được.
+  bien_the:
+  - {x: 4, y: 9, ans: 9 9, w1: 9 4, w2: 4 9, w3: 4 4}
+  - {x: 12, y: 5, ans: 5 5, w1: 5 12, w2: 12 5, w3: 12 12}
+  - {x: 7, y: 20, ans: 20 20, w1: 20 7, w2: 7 20, w3: 7 7}
+- id: c06-tn-bien-cuc-bo-che
+  loai: trac-nghiem
+  the: c06-bay-bien-cuc-bo-che
+  muc: '6.3'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int g = {{g}};
+    void f() {
+        int g = {{l}};
+        g++;
+        printf("%d ", g);
+    }
+    int main() {
+        f();
+        printf("%d", g);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Trong f, g là biến cục bộ che biến toàn cục cùng tên; g++ chỉ tăng biến cục bộ.'}
+  - {chon: '{{w2}}', vi_sao: 'main in biến toàn cục g, không phải biến cục bộ của f.'}
+  - {chon: '{{w3}}', vi_sao: 'Trong f, g++ đã tăng biến cục bộ lên {{l}} + 1 trước khi in.'}
+  giai_thich: 'Trong f, khai báo `int g = {{l}}` tạo biến cục bộ cùng tên che biến toàn cục. g++ tăng biến cục bộ, f in ra {{l}} + 1. Khi f kết thúc biến cục bộ mất; main in biến toàn cục g, vẫn là {{g}}. Kết quả: {{ans}}.'
+  bien_the:
+  - {g: 5, l: 10, ans: 11 5, w1: 6 6, w2: 11 11, w3: 10 5}
+  - {g: 2, l: 8, ans: 9 2, w1: 3 3, w2: 9 9, w3: 8 2}
+  - {g: 9, l: 1, ans: 2 9, w1: 10 10, w2: 2 2, w3: 1 9}
+- id: c06-tn-static-dem
+  loai: trac-nghiem
+  the: c06-bien-static
+  muc: '6.3'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    void TT() {
+        static int a = {{a0}};
+        printf("%d ", a++);
+    }
+    int main() {
+        TT();
+        TT();
+        TT();
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Đây là kết quả nếu a không có static: mỗi lần gọi a lại khởi tạo từ đầu.'}
+  - {chon: '{{w2}}', vi_sao: 'Lần gọi đầu in giá trị khởi tạo rồi mới tăng, vì a++ là hậu tố.'}
+  - {chon: '{{w3}}', vi_sao: main gọi TT ba lần nên in ba giá trị.}
+  giai_thich: Biến static a chỉ được khởi tạo một lần và giữ giá trị giữa các lần gọi. `a++` in giá trị hiện tại rồi mới tăng, nên ba lần gọi in {{ans}}.
+  bien_the:
+  - {a0: 1, ans: 1 2 3, w1: 1 1 1, w2: 2 3 4, w3: 1 2}
+  - {a0: 5, ans: 5 6 7, w1: 5 5 5, w2: 6 7 8, w3: 5 6}
+  - {a0: 10, ans: 10 11 12, w1: 10 10 10, w2: 11 12 13, w3: 10 11}
+- id: c06-tn-static-khoi-tao-mot-lan
+  loai: trac-nghiem
+  the: c06-bay-static-khoi-tao
+  muc: '6.3'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int cong(int n) {
+        static int s = 0;
+        s += n;
+        return s;
+    }
+    int main() {
+        int r;
+        r = cong({{a}});
+        r = cong({{b}});
+        r = cong({{c}});
+        printf("%d", r);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Đây là kết quả nếu s bị đặt lại về 0 mỗi lần gọi. Với static, dòng `static int s = 0` chỉ chạy một lần.'}
+  - {chon: '{{w2}}', vi_sao: 'Lần gọi đầu tiên cũng cộng vào s, không bị bỏ qua.'}
+  - {chon: '{{w3}}', vi_sao: Dòng `static int s = 0` chỉ khởi tạo ở lần gọi đầu; không đặt lại s về 0 ở các lần sau.}
+  giai_thich: s là biến static, khởi tạo một lần và giữ giá trị giữa các lần gọi. Ba lần gọi cộng dồn {{a}} + {{b}} + {{c}} = {{ans}}; lần gọi cuối trả về {{ans}}.
+  bien_the:
+  - {a: 2, b: 3, c: 4, ans: '9', w1: '4', w2: '7', w3: '0'}
+  - {a: 5, b: 1, c: 6, ans: '12', w1: '6', w2: '7', w3: '0'}
+  - {a: 7, b: 2, c: 3, ans: '12', w1: '3', w2: '5', w3: '0'}
+- id: c06-tn-pre-post-fun
+  loai: trac-nghiem
+  the: c06-ham-goi-long
+  muc: '6.3'
+  do_kho: 3
+  nguon: {loai: quiz, chi_tiet: 'Quiz 5, câu 5'}
+  de: Lời gọi fun(fun({{a}}, {{b}}), {{c}}) trong chương trình dưới trả về giá trị nào?
+  code: |
+    #include <stdio.h>
+    int fun(int a, int b) {
+        return ++a * b++;
+    }
+    int main() {
+        printf("%d", fun(fun({{a}}, {{b}}), {{c}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Quên ++a: a được tăng 1 trước khi nhân.'}
+  - {chon: '{{w2}}', vi_sao: 'Lời gọi ngoài cũng có ++a: a (là kết quả lời gọi trong) được tăng 1 trước khi nhân.'}
+  - {chon: '{{w3}}', vi_sao: 'b++ là hậu tố: dùng giá trị cũ của b rồi mới tăng, nên phép nhân dùng b ban đầu.'}
+  giai_thich: 'Lời gọi trong: fun({{a}}, {{b}}) = ({{a}} + 1) × {{b}} = {{in}} (++a tăng trước, b++ dùng giá trị cũ). Lời gọi ngoài: fun({{in}}, {{c}}) = ({{in}} + 1) × {{c}} = {{ans}}.'
+  bien_the:
+  - {a: 3, b: 4, c: 5, ans: '85', in: 16, w1: '60', w2: '80', w3: '102'}
+  - {a: 2, b: 3, c: 4, ans: '40', in: 9, w1: '24', w2: '36', w3: '50'}
+  - {a: 5, b: 2, c: 3, ans: '39', in: 12, w1: '30', w2: '36', w3: '52'}
+- id: c06-tn-dequy-tru
+  loai: trac-nghiem
+  the: c06-dequy-ham-lam-gi
+  muc: '6.5'
+  do_kho: 2
+  nguon: {loai: quiz, chi_tiet: 'Quiz 6, câu 7'}
+  de: Giá trị của func3({{m}}, {{n}}) trong chương trình dưới là bao nhiêu?
+  code: |
+    #include <stdio.h>
+    int func3(int m, int n) {
+        if (m < n)
+            return 0;
+        else
+            return 1 + func3(m - n, n);
+    }
+    int main() {
+        printf("%d", func3({{m}}, {{n}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Đây là số dư, nhưng hàm đếm số lần trừ được, không trả về phần dư.'}
+  - {chon: '{{w2}}', vi_sao: Hàm không trả về m; mỗi lần gọi chỉ cộng thêm 1.}
+  - {chon: '{{w3}}', vi_sao: 'Điểm dừng trả về 0, nên không đếm thêm lần nào ở lời gọi cuối.'}
+  giai_thich: Mỗi lần gọi trừ n khỏi m và cộng 1 vào kết quả, cho tới khi m < n thì trả về 0. Số lần trừ được chính là thương nguyên {{m}} / {{n}} = {{ans}}.
+  bien_the:
+  - {m: 6, n: 3, ans: '2', w1: '0', w2: '6', w3: '3'}
+  - {m: 17, n: 5, ans: '3', w1: '2', w2: '17', w3: '4'}
+  - {m: 20, n: 6, ans: '3', w1: '2', w2: '20', w3: '4'}
+- id: c06-tn-dequy-co-so
+  loai: trac-nghiem
+  the: c06-bay-dequy-diem-dung-sai
+  muc: '6.5'
+  do_kho: 2
+  nguon: {loai: quiz, chi_tiet: 'Quiz 6, câu 5'}
+  de: Giá trị của Recur(0) trong chương trình dưới là bao nhiêu?
+  code: |
+    #include <stdio.h>
+    int Recur(int n) {
+        if (n == 0)
+            return {{r}};
+        else
+            return Recur(n - 1) + n * n * n;
+    }
+    int main() {
+        printf("%d", Recur(0));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Với n = 0 hàm rơi ngay vào điểm dừng và trả về {{r}}, không tính phép nhân n * n * n.'}
+  - {chon: '{{w2}}', vi_sao: 'Điểm dừng trả về đúng {{r}}, không cộng thêm gì.'}
+  - {chon: '{{w3}}', vi_sao: 'n = 0 thỏa điều kiện dừng ngay, nên không có lời gọi đệ quy nào.'}
+  giai_thich: 'Recur(0): điều kiện n == 0 đúng ngay, hàm trả về {{r}} và không gọi đệ quy.'
+  bien_the:
+  - {r: 1, ans: '1', w1: '0', w2: '2', w3: Đệ quy vô hạn}
+  - {r: 5, ans: '5', w1: '0', w2: '6', w3: Đệ quy vô hạn}
+  - {r: 7, ans: '7', w1: '0', w2: '8', w3: Đệ quy vô hạn}
+- id: c06-tn-dem-so-lan-goi
+  loai: trac-nghiem
+  the: c06-dequy-fibonacci
+  muc: '6.5'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int dem = 0;
+    int fib(int n) {
+        dem++;
+        if (n < 2)
+            return n;
+        return fib(n - 1) + fib(n - 2);
+    }
+    int main() {
+        fib({{n}});
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Đây là giá trị fib(n), nhưng chương trình in số lần hàm được gọi.'}
+  - {chon: '{{w2}}', vi_sao: 'Mỗi lời gọi lại sinh ra hai lời gọi con, nên số lần gọi tăng nhanh hơn nhiều so với 2n.'}
+  - {chon: '{{w3}}', vi_sao: 'Số lần gọi nhỏ hơn 2^n, vì nhánh gặp n < 2 thì dừng ngay.'}
+  giai_thich: Mỗi lần fib được gọi (kể cả các lần dừng) đều làm dem tăng 1. Đếm số lời gọi của cây đệ quy fib({{n}}) được {{ans}}, nhiều hơn nhiều so với giá trị fib({{n}}).
+  bien_the:
+  - {n: 4, ans: '9', w1: '3', w2: '8', w3: '16'}
+  - {n: 5, ans: '15', w1: '5', w2: '10', w3: '32'}
+  - {n: 6, ans: '25', w1: '8', w2: '12', w3: '64'}
+- id: c06-tn-dequy-ham-lam-gi
+  loai: trac-nghiem
+  the: c06-dequy-ham-lam-gi
+  muc: '6.5'
+  do_kho: 2
+  nguon: {loai: quiz, chi_tiet: 'Quiz 6, câu 2'}
+  de: Hàm đệ quy foo dưới đây tính giá trị gì (n >= 0)?
+  code: |
+    float foo(float x, int n) {
+        if (n == 0)
+            return 1;
+        else
+            return x * foo(x, n - 1);
+    }
+  kiem_tra:
+    kieu: chuong-trinh
+    chuong_trinh: |
+      #include <stdio.h>
+      #include <math.h>
+      {{CODE}}
+      int main() {
+          int n;
+          float x = 2.0f;
+          int ok = 1;
+          for (n = 0; n <= 10; n++)
+              if (foo(x, n) != (float)pow(2.0, n)) ok = 0;
+          for (n = 0; n <= 6; n++)
+              if (foo(3.0f, n) != (float)pow(3.0, n)) ok = 0;
+          printf(ok ? "OK" : "SAI");
+          return 0;
+      }
+    ket_qua: OK
+  khong_doi_so: Câu hỏi "hàm tính gì", đáp án là một công thức nên không đổi số.
+  dap_an: Lũy thừa x mũ n
+  sai:
+  - {chon: Tích x nhân n, vi_sao: 'Thử n = 2: foo(x, 2) = x * x * 1, không phải x * 2.'}
+  - {chon: Tổng x cộng n, vi_sao: Hàm nhân x lặp lại chứ không cộng.}
+  - {chon: Giai thừa của n, vi_sao: 'Hàm nhân x với chính nó n lần, không nhân các số n, n - 1, ...'}
+  giai_thich: 'Thử các giá trị nhỏ: foo(x, 0) = 1, foo(x, 1) = x, foo(x, 2) = x × x. Mỗi lần gọi nhân thêm một x cho tới khi n = 0, nên hàm tính x mũ n.'
+- id: c06-tn-dieu-kien-luon-dung
+  loai: trac-nghiem
+  the: c06-bay-dequy-dieu-kien-luon-dung
+  muc: '6.5'
+  do_kho: 3
+  nguon: {loai: de-cu, chi_tiet: 'Đề HK182, câu 20'}
+  de: Hàm kiemtra dưới đây tính giá trị gì?
+  code: |
+    int kiemtra(int n) {
+        if (n == 0)
+            return 0;
+        if ((n % 3 == 0) || (n % 6 != 0))
+            return n + kiemtra(n - 1);
+        return kiemtra(n - 1);
+    }
+  kiem_tra:
+    kieu: chuong-trinh
+    chuong_trinh: |
+      #include <stdio.h>
+      {{CODE}}
+      int main() {
+          int n, ok = 1;
+          for (n = 0; n <= 40; n++)
+              if (kiemtra(n) != n * (n + 1) / 2) ok = 0;
+          printf(ok ? "OK" : "SAI");
+          return 0;
+      }
+    ket_qua: OK
+  khong_doi_so: Câu hỏi "hàm tính gì", đáp án là một công thức nên không đổi số.
+  dap_an: Tổng 1 + 2 + ... + n
+  sai:
+  - {chon: Tổng các số từ 1 đến n không chia hết cho 6, vi_sao: 'Điều kiện (n % 3 == 0) || (n % 6 != 0) luôn đúng, nên không số nào bị bỏ qua.'}
+  - {chon: Tổng các số từ 1 đến n chia hết cho 3, vi_sao: Số không chia hết cho 3 có n % 6 != 0 đúng nên vẫn được cộng.}
+  - {chon: Tổng các số từ 1 đến n chia hết cho 6, vi_sao: Số chia hết cho 6 cũng có n % 3 == 0 đúng; mọi số đều được cộng.}
+  giai_thich: 'Nếu n chia hết cho 6 thì n cũng chia hết cho 3, nên n % 3 == 0 đúng. Nếu n không chia hết cho 6 thì n % 6 != 0 đúng. Điều kiện luôn đúng, lệnh return thứ hai không bao giờ chạy: hàm cộng mọi số từ 1 đến n.'
+- id: c06-tn-mang-tham-so
+  loai: trac-nghiem
+  the: c06-mang-tham-so
+  muc: '6.4'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    void tang(int a[], int n) {
+        int i;
+        for (i = 0; i < n; i++)
+            a[i] += {{k}};
+    }
+    int main() {
+        int a[3] = {{A}};
+        tang(a, 3);
+        printf("%d %d %d", a[0], a[1], a[2]);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Mảng được truyền như địa chỉ của phần tử đầu, nên hàm sửa trực tiếp được mảng ở nơi gọi.'}
+  - {chon: '{{w2}}', vi_sao: 'Vòng lặp chạy qua cả n = 3 phần tử, không chỉ phần tử đầu.'}
+  - {chon: '{{w3}}', vi_sao: Hàm tang chỉ được gọi một lần.}
+  giai_thich: 'Khi truyền mảng vào hàm, hàm nhận địa chỉ của mảng gốc chứ không phải bản sao, nên a[i] += {{k}} sửa trực tiếp mảng của main. Cả ba phần tử đều tăng {{k}}: {{ans}}.'
+  bien_the:
+  - {k: 10, A: '{1, 2, 3}', a0: 1, a1: 2, a2: 3, ans: 11 12 13, w1: 1 2 3, w2: 11 2 3, w3: 21 22 23}
+  - {k: 5, A: '{4, 0, 7}', a0: 4, a1: 0, a2: 7, ans: 9 5 12, w1: 4 0 7, w2: 9 0 7, w3: 14 10 17}
+  - {k: 2, A: '{9, 8, 6}', a0: 9, a1: 8, a2: 6, ans: 11 10 8, w1: 9 8 6, w2: 11 8 6, w3: 13 12 10}
+- id: c06-tn-ham-long-nhau
+  loai: trac-nghiem
+  the: c06-ham-goi-long
+  muc: '6.3'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra giá trị nào?
+  code: |
+    #include <stdio.h>
+    int sq(int x) {
+        return x * x;
+    }
+    int cong1(int x) {
+        return x + 1;
+    }
+    int main() {
+        int a = {{a}};
+        printf("%d", sq(cong1(a)) + cong1(sq(a)));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: Đây chỉ là vế đầu sq(cong1(a)). Còn phải cộng vế sau.}
+  - {chon: '{{w2}}', vi_sao: Đây chỉ là vế sau cong1(sq(a)). Còn phải cộng vế đầu.}
+  - {chon: '{{w3}}', vi_sao: 'Hai vế được cộng với nhau, không lồng một vế vào vế kia.'}
+  giai_thich: 'Hàm lồng nhau tính từ trong ra ngoài. sq(cong1({{a}})) = ({{a}} + 1)² và cong1(sq({{a}})) = {{a}}² + 1. Cộng hai vế: {{ans}}.'
+  bien_the:
+  - {a: 2, ans: '14', w1: '9', w2: '5', w3: '25'}
+  - {a: 3, ans: '26', w1: '16', w2: '10', w3: '100'}
+  - {a: 4, ans: '42', w1: '25', w2: '17', w3: '289'}
+- id: c06-tn-swap-phan-tu-mang
+  loai: trac-nghiem
+  the: c06-truyen-dia-chi
+  muc: '6.4'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    void swap(int *a, int *b) {
+        int t = *a;
+        *a = *b;
+        *b = t;
+    }
+    int main() {
+        int a[4] = {{A}};
+        swap(&a[0], &a[{{i}}]);
+        printf("%d %d %d %d", a[0], a[1], a[2], a[3]);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: swap nhận địa chỉ của hai phần tử nên đổi được chúng; mảng không thể giữ nguyên.}
+  - {chon: '{{w2}}', vi_sao: 'swap được gọi với a[0] và a[{{i}}], không phải a[0] và a[1].'}
+  - {chon: '{{w3}}', vi_sao: 'Phần tử a[{{i}}] cũng nhận giá trị a[0] cũ; hai phần tử đổi chỗ chứ không bị ghi đè.'}
+  giai_thich: '&a[0] và &a[{{i}}] là địa chỉ hai phần tử của mảng. swap đổi giá trị hai ô đó, các phần tử khác không đổi: {{ans}}.'
+  bien_the:
+  - {A: '{5, 2, 9, 1}', i: 2, o: [5, 2, 9, 1], ans: 9 2 5 1, w1: 5 2 9 1, w2: 2 5 9 1, w3: 9 2 9 1}
+  - {A: '{8, 3, 6, 4}', i: 3, o: [8, 3, 6, 4], ans: 4 3 6 8, w1: 8 3 6 4, w2: 3 8 6 4, w3: 4 3 6 4}
+  - {A: '{7, 1, 4, 2}', i: 2, o: [7, 1, 4, 2], ans: 4 1 7 2, w1: 7 1 4 2, w2: 1 7 4 2, w3: 4 1 4 2}
+- id: c06-tn-ham-logic
+  loai: trac-nghiem
+  the: c06-ham-return
+  muc: '6.3'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra giá trị nào?
+  code: |
+    #include <stdio.h>
+    int laChan(int n) {
+        return n % 2 == 0;
+    }
+    int main() {
+        printf("%d", laChan({{a}}) + laChan({{b}}) + laChan({{c}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Đây là số lượng số lẻ; hàm trả về 1 khi n chẵn, không phải khi n lẻ.'}
+  - {chon: '{{w2}}', vi_sao: Hàm không trả về n mà trả về kết quả của phép so sánh (1 hoặc 0).}
+  - {chon: '{{w3}}', vi_sao: Trả về kết quả của một phép so sánh là hợp lệ; nó có giá trị 1 (đúng) hoặc 0 (sai).}
+  giai_thich: 'Biểu thức `n % 2 == 0` có giá trị 1 khi đúng, 0 khi sai. laChan trả về 1 cho số chẵn, 0 cho số lẻ. Cộng ba lời gọi cho số lượng số chẵn trong {{a}}, {{b}}, {{c}}: {{ans}}.'
+  bien_the:
+  - {a: 4, b: 7, c: 10, l: 1, s: 21, ans: '2', w1: '1', w2: '21', w3: Lỗi biên dịch}
+  - {a: 3, b: 5, c: 9, l: 3, s: 17, ans: '0', w1: '3', w2: '17', w3: Lỗi biên dịch}
+  - {a: 2, b: 4, c: 6, l: 0, s: 12, ans: '3', w1: '0', w2: '12', w3: Lỗi biên dịch}
+- id: c06-dien-sqrt-pow
+  loai: dien
+  the: c06-ham-toan-hoc
+  muc: '6.1'
+  do_kho: 1
+  nguon: {loai: moi}
+  de: Chương trình in ra số thực với 2 chữ số thập phân. Điền kết quả.
+  code: |
+    #include <stdio.h>
+    #include <math.h>
+    int main() {
+        double r = sqrt({{a}}) + pow({{b}}, 2);
+        printf("%.2f", r);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'sqrt({{a}}) là căn bậc hai của {{a}} và pow({{b}}, 2) là {{b}} mũ 2. Cộng hai số rồi in với 2 chữ số thập phân: {{ans}}.'
+  bien_the:
+  - {a: 16, b: 3, ans: '13.00'}
+  - {a: 25, b: 4, ans: '21.00'}
+  - {a: 49, b: 5, ans: '32.00'}
+- id: c06-dien-max-long
+  loai: dien
+  the: c06-ham-goi-long
+  muc: '6.3'
+  do_kho: 1
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int max2(int a, int b) {
+        return a > b ? a : b;
+    }
+    int main() {
+        printf("%d", max2(max2({{a}}, {{b}}), max2({{c}}, {{d}})));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Máy tính các lời gọi trong cùng trước: max2({{a}}, {{b}}) và max2({{c}}, {{d}}). Rồi lấy số lớn hơn của hai kết quả đó: {{ans}}.'
+  bien_the:
+  - {a: 4, b: 9, c: 7, d: 2, ans: '9'}
+  - {a: -3, b: -8, c: -1, d: -6, ans: '-1'}
+  - {a: 12, b: 5, c: 20, d: 20, ans: '20'}
+- id: c06-dien-tham-so-double
+  loai: dien
+  the: c06-ham-loi-goi
+  muc: '6.3'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int gapDoi(int x) {
+        return x * 2;
+    }
+    int main() {
+        double v = {{v}};
+        printf("%d", gapDoi(v));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Tham số hình thức x có kiểu int nên giá trị double {{v}} bị đổi sang int (cắt phần thập phân) trước khi vào hàm. Hàm tính x * 2 với x đã bị cắt: {{ans}}.'
+  bien_the:
+  - {v: 3.7, ans: '6'}
+  - {v: 5.9, ans: '10'}
+  - {v: 2.5, ans: '4'}
+- id: c06-dien-dem-uoc
+  loai: dien
+  the: c06-ham-dau-tien
+  muc: '6.3'
+  do_kho: 1
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int demUoc(int n) {
+        int i, dem = 0;
+        for (i = 1; i <= n; i++)
+            if (n % i == 0)
+                dem++;
+        return dem;
+    }
+    int main() {
+        printf("%d", demUoc({{n}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Hàm đếm các số i từ 1 đến n mà n chia hết cho i, tức đếm các ước của {{n}}: {{ans}}.'
+  bien_the:
+  - {n: 12, ans: '6'}
+  - {n: 17, ans: '2'}
+  - {n: 30, ans: '8'}
+- id: c06-dien-cong-dong-ham-logic
+  loai: dien
+  the: c06-ham-return
+  muc: '6.3'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int chiaHet(int n) {
+        return n % 3 == 0 || n % 5 == 0;
+    }
+    int main() {
+        int i, dem = 0;
+        for (i = 1; i <= {{n}}; i++)
+            dem += chiaHet(i);
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'chiaHet(i) trả về 1 nếu i chia hết cho 3 hoặc 5, ngược lại trả về 0. Cộng dồn các kết quả này cho i từ 1 đến {{n}} cho số lượng số thỏa điều kiện: {{ans}}.'
+  bien_the:
+  - {n: 10, ans: '5'}
+  - {n: 15, ans: '7'}
+  - {n: 20, ans: '9'}
+- id: c06-dien-ham-trong-dieu-kien
+  loai: dien
+  the: c06-ham-loi-goi
+  muc: '6.3'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int sq(int x) {
+        return x * x;
+    }
+    int main() {
+        int i = 0, n = {{n}};
+        while (sq(i) < n)
+            i++;
+        printf("%d", i);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Vòng lặp tăng i trong khi i * i < {{n}}. Nó dừng ở i đầu tiên có i * i >= {{n}} (chú ý dấu < chứ không phải <=): {{ans}}.'
+  bien_the:
+  - {n: 10, ans: '4'}
+  - {n: 16, ans: '4'}
+  - {n: 17, ans: '5'}
+- id: c06-dien-swap-tri-tra-ve
+  loai: dien
+  the: c06-truyen-tri
+  muc: '6.4'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra ba số cách nhau một dấu cách. Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int doi(int x, int y) {
+        int t = x;
+        x = y;
+        y = t;
+        return x - y;
+    }
+    int main() {
+        int a = {{a}}, b = {{b}};
+        int r = doi(a, b);
+        printf("%d %d %d", r, a, b);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Trong hàm, x và y là hai bản sao nên a và b ngoài main không đổi. Sau khi đổi chỗ trong hàm x = {{b}}, y = {{a}}, nên return x - y = {{b}} - {{a}}. In r rồi a và b ban đầu: {{ans}}.'
+  bien_the:
+  - {a: 8, b: 3, ans: -5 8 3}
+  - {a: 2, b: 9, ans: 7 2 9}
+  - {a: 10, b: 10, ans: 0 10 10}
+- id: c06-dien-con-tro-phan-tu
+  loai: dien
+  the: c06-truyen-dia-chi
+  muc: '6.4'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra ba số cách nhau một dấu cách. Điền kết quả.
+  code: |
+    #include <stdio.h>
+    void tang(int *p, int k) {
+        *p += k;
+    }
+    int main() {
+        int a[3] = {{A}};
+        int i;
+        for (i = 0; i < 3; i++)
+            tang(&a[i], i * {{m}});
+        printf("%d %d %d", a[0], a[1], a[2]);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Vòng lặp gọi tang với địa chỉ của a[i] và k = i × {{m}}, nên phần tử a[i] tăng thêm i × {{m}}. Phần tử đầu tiên (i = 0) không đổi: {{ans}}.'
+  bien_the:
+  - {A: '{10, 10, 10}', m: 2, ans: 10 12 14}
+  - {A: '{1, 5, 9}', m: 3, ans: 1 8 15}
+  - {A: '{4, 4, 4}', m: 5, ans: 4 9 14}
+- id: c06-dien-min-max-con-tro
+  loai: dien
+  the: c06-tra-nhieu-gia-tri
+  muc: '6.4'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra hai số cách nhau một dấu cách. Điền kết quả.
+  code: |
+    #include <stdio.h>
+    void minmax(int a, int b, int c, int *mn, int *mx) {
+        *mn = a;
+        *mx = a;
+        if (b < *mn) *mn = b;
+        if (b > *mx) *mx = b;
+        if (c < *mn) *mn = c;
+        if (c > *mx) *mx = c;
+    }
+    int main() {
+        int lo, hi;
+        minmax({{a}}, {{b}}, {{c}}, &lo, &hi);
+        printf("%d %d", lo, hi);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Hàm không có giá trị trả về mà ghi kết quả vào hai biến lo và hi của main qua địa chỉ. Số nhỏ nhất của {{a}}, {{b}}, {{c}} vào lo và số lớn nhất vào hi: {{ans}}.'
+  bien_the:
+  - {a: 5, b: 2, c: 9, ans: 2 9}
+  - {a: -4, b: 7, c: 0, ans: -4 7}
+  - {a: 3, b: 3, c: 1, ans: 1 3}
+- id: c06-dien-toan-cuc-hai-ham
+  loai: dien
+  the: c06-pham-vi-bien
+  muc: '6.3'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int v = {{v}};
+    void nhan(int k) {
+        v *= k;
+    }
+    void cong(int k) {
+        v += k;
+    }
+    int main() {
+        nhan(2);
+        cong({{c}});
+        nhan(3);
+        printf("%d", v);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Hai hàm cùng sửa biến toàn cục v theo thứ tự gọi: nhân 2, cộng {{c}}, nhân 3. Từ {{v}}: kết quả {{ans}}.'
+  bien_the:
+  - {v: 5, c: 4, ans: '42'}
+  - {v: 1, c: 10, ans: '36'}
+  - {v: 7, c: 2, ans: '48'}
+- id: c06-dien-tham-so-trung-ten
+  loai: dien
+  the: c06-bay-bien-cuc-bo-che
+  muc: '6.3'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra hai số cách nhau một dấu cách. Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int x = {{x}};
+    int f(int x) {
+        x = x + 1;
+        return x;
+    }
+    int main() {
+        int y = f(x + {{k}});
+        printf("%d %d", x, y);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Tham số x của f che biến toàn cục x. f nhận {{x}} + {{k}} và tăng thêm 1, nên y = {{x}} + {{k}} + 1. Biến toàn cục x không bị đổi: {{ans}}.'
+  bien_the:
+  - {x: 5, k: 2, ans: 5 8}
+  - {x: 10, k: 3, ans: 10 14}
+  - {x: 1, k: 8, ans: 1 10}
+- id: c06-dien-static-vong-lap
+  loai: dien
+  the: c06-bien-static
+  muc: '6.3'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int dem() {
+        static int c = 0;
+        c++;
+        return c;
+    }
+    int main() {
+        int i, s = 0;
+        for (i = 0; i < {{n}}; i++)
+            s += dem();
+        printf("%d", s);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'c là biến static nên dem() trả về 1, 2, 3, ... qua các lần gọi. s cộng dồn {{n}} giá trị đầu tiên của dãy 1, 2, 3...: {{ans}}.'
+  bien_the:
+  - {n: 4, ans: '10'}
+  - {n: 6, ans: '21'}
+  - {n: 10, ans: '55'}
+- id: c06-dien-static-hieu
+  loai: dien
+  the: c06-bay-static-khoi-tao
+  muc: '6.3'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình in ra ba số cách nhau một dấu cách. Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int hieu(int x) {
+        static int truoc = {{t0}};
+        int d = x - truoc;
+        truoc = x;
+        return d;
+    }
+    int main() {
+        int d1 = hieu({{x1}});
+        int d2 = hieu({{x2}});
+        int d3 = hieu({{x3}});
+        printf("%d %d %d", d1, d2, d3);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Biến static truoc chỉ khởi tạo {{t0}} một lần, rồi nhớ giá trị x của lần gọi trước. Mỗi lần gọi trả về hiệu giữa x lần này và x lần trước: {{ans}}.'
+  bien_the:
+  - {t0: 10, x1: 15, x2: 12, x3: 20, ans: 5 -3 8}
+  - {t0: 0, x1: 7, x2: 7, x3: 3, ans: 7 0 -4}
+  - {t0: 5, x1: 1, x2: 4, x3: 9, ans: -4 3 5}
+- id: c06-dien-giai-thua-thuong
+  loai: dien
+  the: c06-dequy-giai-thua
+  muc: '6.5'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int giaiThua(int n) {
+        if (n <= 1)
+            return 1;
+        return n * giaiThua(n - 1);
+    }
+    int main() {
+        printf("%d", giaiThua({{a}}) / giaiThua({{b}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: '{{a}}! = {{a}} × ... × 1 và {{b}}! = {{b}} × ... × 1. Phép chia hai số nguyên cho {{ans}}.'
+  bien_the:
+  - {a: 5, b: 3, ans: '20'}
+  - {a: 6, b: 4, ans: '30'}
+  - {a: 7, b: 5, ans: '42'}
+- id: c06-dien-tong-buoc-hai
+  loai: dien
+  the: c06-dequy-tong
+  muc: '6.5'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int tong(int n) {
+        if (n <= 0)
+            return 0;
+        return n + tong(n - 2);
+    }
+    int main() {
+        printf("%d", tong({{n}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Mỗi lần gọi cộng n rồi gọi tiếp với n - 2, dừng khi n <= 0. Vậy hàm cộng {{n}}, {{n}} - 2, {{n}} - 4, ... cho tới khi còn dương: {{ans}}.'
+  bien_the:
+  - {n: 7, ans: '16'}
+  - {n: 8, ans: '20'}
+  - {n: 10, ans: '30'}
+- id: c06-dien-dem-chu-so
+  loai: dien
+  the: c06-dequy-ham-lam-gi
+  muc: '6.5'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int dem(int n) {
+        if (n < 10)
+            return 1;
+        return 1 + dem(n / 10);
+    }
+    int main() {
+        printf("%d", dem({{n}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Mỗi lần gọi cộng 1 rồi bỏ chữ số cuối bằng n / 10, dừng khi n chỉ còn một chữ số. Kết quả là số chữ số của {{n}}: {{ans}}.'
+  bien_the:
+  - {n: 5, ans: '1'}
+  - {n: 1234, ans: '4'}
+  - {n: 100000, ans: '6'}
+- id: c06-dien-tong-chu-so
+  loai: dien
+  the: c06-dequy-ham-lam-gi
+  muc: '6.5'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int tcs(int n) {
+        if (n == 0)
+            return 0;
+        return n % 10 + tcs(n / 10);
+    }
+    int main() {
+        printf("%d", tcs({{n}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'n % 10 lấy chữ số cuối, n / 10 bỏ chữ số cuối. Hàm cộng các chữ số của {{n}}: {{ans}}.'
+  bien_the:
+  - {n: 482, ans: '14'}
+  - {n: 9175, ans: '22'}
+  - {n: 1000, ans: '1'}
+- id: c06-dien-fib-co-so-hai
+  loai: dien
+  the: c06-dequy-fibonacci
+  muc: '6.5'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int f(int n) {
+        if (n <= 2)
+            return 1;
+        return f(n - 1) + f(n - 2);
+    }
+    int main() {
+        printf("%d", f({{n}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Hàm có hai điểm dừng f(1) = f(2) = 1, rồi mỗi số bằng tổng hai số trước: 1, 1, 2, 3, 5, 8, 13, ... f({{n}}) = {{ans}}.'
+  bien_the:
+  - {n: 7, ans: '13'}
+  - {n: 9, ans: '34'}
+  - {n: 10, ans: '55'}
+- id: c06-dien-luy-thua-nhanh
+  loai: dien
+  the: c06-dequy-ham-lam-gi
+  muc: '6.5'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int pw(int x, int n) {
+        if (n == 0)
+            return 1;
+        if (n % 2 == 0)
+            return pw(x * x, n / 2);
+        return x * pw(x, n - 1);
+    }
+    int main() {
+        printf("%d", pw({{x}}, {{n}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: Hàm tính x mũ n bằng cách bình phương x và chia đôi n khi n chẵn, giảm n đi 1 khi n lẻ. pw({{x}}, {{n}}) = {{x}}^{{n}} = {{ans}}.
+  bien_the:
+  - {x: 2, n: 10, ans: '1024'}
+  - {x: 3, n: 5, ans: '243'}
+  - {x: 5, n: 4, ans: '625'}
+- id: c06-dien-ucln
+  loai: dien
+  the: c06-dequy-ham-lam-gi
+  muc: '6.5'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int ucln(int a, int b) {
+        if (b == 0)
+            return a;
+        return ucln(b, a % b);
+    }
+    int main() {
+        printf("%d", ucln({{a}}, {{b}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Mỗi lần gọi thay (a, b) bằng (b, a % b) cho tới khi b = 0. Đây là thuật toán Euclid tính ước chung lớn nhất của {{a}} và {{b}}: {{ans}}.'
+  bien_the:
+  - {a: 48, b: 18, ans: '6'}
+  - {a: 17, b: 5, ans: '1'}
+  - {a: 12, b: 36, ans: '12'}
+- id: c06-dien-in-sau-dequy
+  loai: dien
+  the: c06-dequy-truoc-sau
+  muc: '6.5'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in các số cách nhau một dấu cách. Điền kết quả.
+  code: |
+    #include <stdio.h>
+    void in(int n) {
+        if (n == 0)
+            return;
+        in(n - 1);
+        printf("%d ", n);
+    }
+    int main() {
+        in({{n}});
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'printf nằm sau lời gọi đệ quy nên chỉ chạy khi các lời gọi sâu hơn đã xong. Số nhỏ nhất (lời gọi sâu nhất) được in trước, kết quả tăng dần: {{ans}}.'
+  bien_the:
+  - {n: 4, ans: 1 2 3 4}
+  - {n: 6, ans: 1 2 3 4 5 6}
+  - {n: 3, ans: 1 2 3}
+- id: c06-dien-hanoi-dem
+  loai: dien
+  the: c06-dequy-hanoi
+  muc: '6.5'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int dem = 0;
+    void move(int n, char a, char c, char b) {
+        if (n > 0) {
+            move(n - 1, a, b, c);
+            dem++;
+            move(n - 1, b, c, a);
+        }
+    }
+    int main() {
+        move({{n}}, 'A', 'C', 'B');
+        printf("%d", dem);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Mỗi lần dem++ ứng với một lần di chuyển một đĩa. Với n đĩa số lần di chuyển là 2 mũ n trừ 1. Với n = {{n}}: {{ans}}.'
+  bien_the:
+  - {n: 3, ans: '7'}
+  - {n: 4, ans: '15'}
+  - {n: 5, ans: '31'}
+- id: c06-dien-dao-so
+  loai: dien
+  the: c06-dequy-ham-lam-gi
+  muc: '6.5'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int dao(int n, int kq) {
+        if (n == 0)
+            return kq;
+        return dao(n / 10, kq * 10 + n % 10);
+    }
+    int main() {
+        printf("%d", dao({{n}}, 0));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Mỗi lần gọi lấy chữ số cuối của n gắn vào cuối kq. Các chữ số được ghép theo thứ tự ngược lại. Chữ số 0 ở đầu kết quả không còn hiện ra vì kq là số nguyên: {{ans}}.'
+  bien_the:
+  - {n: 1234, ans: '4321'}
+  - {n: 120, ans: '21'}
+  - {n: 7005, ans: '5007'}
+- id: c06-dien-tong-duong-dequy
+  loai: dien
+  the: c06-dequy-ham-lam-gi
+  muc: '6.5'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int tongDuong(int a[], int n) {
+        if (n == 0)
+            return 0;
+        if (a[n - 1] > 0)
+            return a[n - 1] + tongDuong(a, n - 1);
+        return tongDuong(a, n - 1);
+    }
+    int main() {
+        int a[5] = {{A}};
+        printf("%d", tongDuong(a, 5));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Hàm xét từ phần tử cuối a[n - 1] về đầu; chỉ phần tử dương được cộng, phần tử âm hoặc bằng 0 bị bỏ qua. Tổng các phần tử dương: {{ans}}.'
+  bien_the:
+  - {A: '{3, -2, 5, 0, 4}', ans: '12'}
+  - {A: '{-1, -7, 2, 8, -3}', ans: '10'}
+  - {A: '{6, 6, -6, 1, 0}', ans: '13'}
+- id: c06-dien-in-nguoc-dequy
+  loai: dien
+  the: c06-dequy-truoc-sau
+  muc: '6.5'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in các số cách nhau một dấu cách. Điền kết quả.
+  code: |
+    #include <stdio.h>
+    void inNguoc(int a[], int n) {
+        if (n == 0)
+            return;
+        printf("%d ", a[n - 1]);
+        inNguoc(a, n - 1);
+    }
+    int main() {
+        int a[4] = {{A}};
+        inNguoc(a, 4);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'printf nằm trước lời gọi đệ quy và in a[n - 1], rồi giảm n. Các phần tử được in từ cuối mảng về đầu: {{ans}}.'
+  bien_the:
+  - {A: '{1, 2, 3, 4}', ans: 4 3 2 1}
+  - {A: '{9, 5, 7, 2}', ans: 2 7 5 9}
+  - {A: '{0, 8, 8, 3}', ans: 3 8 8 0}
+- id: c06-dien-tong-duong
+  loai: dien
+  the: c06-mang-tham-so
+  muc: '6.4'
+  do_kho: 1
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int tongDuong(int a[], int n) {
+        int i, s = 0;
+        for (i = 0; i < n; i++)
+            if (a[i] > 0)
+                s += a[i];
+        return s;
+    }
+    int main() {
+        int a[6] = {{A}};
+        printf("%d", tongDuong(a, 6));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Hàm cộng các phần tử dương của mảng gồm 6 phần tử: {{ans}}. Nếu không có phần tử nào dương thì tổng giữ giá trị 0.'
+  bien_the:
+  - {A: '{4, -1, 7, 0, -5, 2}', ans: '13'}
+  - {A: '{-3, -4, -5, -6, -7, -8}', ans: '0'}
+  - {A: '{1, 2, 3, 4, 5, 6}', ans: '21'}
+- id: c06-dien-mang-doi-dau
+  loai: dien
+  the: c06-mang-tham-so
+  muc: '6.4'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra các số cách nhau một dấu cách. Điền kết quả.
+  code: |
+    #include <stdio.h>
+    void doiDauChan(int a[], int n) {
+        int i;
+        for (i = 0; i < n; i++)
+            if (a[i] % 2 == 0)
+                a[i] = -a[i];
+    }
+    int main() {
+        int a[5] = {{A}};
+        int i;
+        doiDauChan(a, 5);
+        for (i = 0; i < 5; i++)
+            printf("%d ", a[i]);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Hàm đổi dấu các phần tử chẵn của mảng. Vì mảng được truyền như địa chỉ nên main thấy mảng đã bị sửa. Chú ý 0 là số chẵn nhưng -0 vẫn là 0: {{ans}}.'
+  bien_the:
+  - {A: '{1, 2, 3, 4, 5}', ans: 1 -2 3 -4 5}
+  - {A: '{6, 0, 7, -8, 9}', ans: -6 0 7 8 9}
+  - {A: '{2, 4, 6, 8, 10}', ans: -2 -4 -6 -8 -10}
+- id: c06-dien-thay-am
+  loai: dien
+  the: c06-mang-thay-the-code
+  muc: '6.4'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình in ra hai số cách nhau một dấu cách. Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int thayAm(int a[], int n, int moi) {
+        int i, dem = 0;
+        for (i = 0; i < n; i++)
+            if (a[i] < 0) {
+                a[i] = moi;
+                dem++;
+            }
+        return dem;
+    }
+    int main() {
+        int a[6] = {{A}};
+        int dem = thayAm(a, 6, {{m}});
+        printf("%d %d", dem, a[{{i}}]);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Hàm thay mọi phần tử âm bằng {{m}} và đếm số lần thay (số phần tử âm). Mảng được truyền như địa chỉ nên main thấy mảng đã bị sửa; a[{{i}}] là phần tử ở chỉ số {{i}} sau khi sửa: {{ans}}.'
+  bien_the:
+  - {A: '{3, -2, 5, -7, 1, -4}', m: 0, i: 3, ans: 3 0}
+  - {A: '{-1, -1, 4, 6, -9, 2}', m: 8, i: 1, ans: 3 8}
+  - {A: '{5, 6, 7, 8, 9, 10}', m: 1, i: 2, ans: 0 7}
+- id: c06-dien-vi-tri-max
+  loai: dien
+  the: c06-mang-getmax-code
+  muc: '6.4'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int viTriMax(int a[], int n) {
+        int i, vt = 0;
+        for (i = 1; i < n; i++)
+            if (a[i] > a[vt])
+                vt = i;
+        return vt;
+    }
+    int main() {
+        int a[6] = {{A}};
+        printf("%d", viTriMax(a, 6));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Hàm trả về chỉ số (vị trí tính từ 0) chứ không trả về giá trị lớn nhất. Phép so sánh dùng dấu > (không có =) nên khi có nhiều phần tử bằng nhau thì giữ vị trí xuất hiện đầu tiên: {{ans}}.'
+  bien_the:
+  - {A: '{3, 9, 2, 9, 5, 1}', ans: '1'}
+  - {A: '{8, 1, 8, 8, 2, 0}', ans: '0'}
+  - {A: '{1, 2, 3, 4, 5, 6}', ans: '5'}
+- id: c06-dien-vi-tri-min-cuoi
+  loai: dien
+  the: c06-mang-getmax-code
+  muc: '6.4'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int viTriMin(int a[], int n) {
+        int i, vt = 0;
+        for (i = 1; i < n; i++)
+            if (a[i] <= a[vt])
+                vt = i;
+        return vt;
+    }
+    int main() {
+        int a[6] = {{A}};
+        printf("%d", viTriMin(a, 6));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Phép so sánh dùng <= nên mỗi lần gặp phần tử bằng giá trị nhỏ nhất hiện tại, vt chuyển sang vị trí mới. Kết quả là vị trí xuất hiện cuối cùng của giá trị nhỏ nhất: {{ans}}.'
+  bien_the:
+  - {A: '{4, 1, 6, 1, 8, 5}', ans: '3'}
+  - {A: '{2, 7, 2, 2, 9, 3}', ans: '3'}
+  - {A: '{9, 8, 7, 6, 5, 4}', ans: '5'}
+- id: c06-tn-con-tro-cuc-bo
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c06-bay-hoan-doi-con-tro-cuc-bo
+  muc: '6.4'
+  do_kho: 3
+  nguon: {loai: de-cu, chi_tiet: 'Đề HK242, câu 8'}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    void func(int *a, int *b) {
+        int *t;
+        t = a;
+        a = b;
+        b = t;
+    }
+    int main() {
+        int a = {{a}}, b = {{b}};
+        int *p1 = &a, *p2 = &b;
+        func(p1, p2);
+        printf("%d%d", *p1, *p2);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: Đây là kết quả nếu hàm đổi được giá trị. Nhưng hàm chỉ đổi chỗ hai con trỏ cục bộ.}
+  - {chon: '{{w2}}', vi_sao: 'Không có giá trị nào bị ghi đè; hàm không chạm tới ô nhớ của a, b.'}
+  - {chon: '{{w3}}', vi_sao: 'Không có giá trị nào bị ghi đè; hàm không chạm tới ô nhớ của a, b.'}
+  giai_thich: Chính con trỏ cũng được truyền bằng giá trị. Trong func, a và b là hai bản sao của p1, p2; đổi chỗ hai bản sao không ảnh hưởng p1, p2 trong main. *p1 vẫn là {{a}}, *p2 vẫn là {{b}}.
+  bien_the:
+  - {a: 20, b: 10, ans: '2010', w1: '1020', w2: '2020', w3: '1010'}
+  - {a: 35, b: 60, ans: '3560', w1: '6035', w2: '3535', w3: '6060'}
+  - {a: 81, b: 45, ans: '8145', w1: '4581', w2: '8181', w3: '4545'}
+- id: c06-tn-static-hk242
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c06-bay-static-trong-dequy
+  muc: '6.5'
+  do_kho: 3
+  nguon: {loai: de-cu, chi_tiet: 'Đề HK242, câu 21'}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int findMax(int A[], int n) {
+        static int max = 0;
+        if (n < 1)
+            return max;
+        max = A[n - 1] > max ? A[n - 1] : max;
+        return findMax(A, n - 1);
+    }
+    int main() {
+        int A[] = {{A}};
+        int B[] = {{B}};
+        printf("%d", findMax(A, 5));
+        printf(" %d", findMax(B, 5));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: Đây là kết quả nếu max được đặt lại về 0 ở lần gọi thứ hai. Biến static không bị đặt lại.}
+  - {chon: '{{w2}}', vi_sao: 'Hàm có duyệt mảng và cập nhật max, nên kết quả không thể là 0.'}
+  - {chon: '{{w3}}', vi_sao: Lần gọi đầu duyệt mảng A nên in giá trị lớn nhất của A trước.}
+  giai_thich: 'max là biến static nên giữ giá trị giữa các lần gọi. Lần 1 duyệt A, max thành {{ma}}. Lần 2 duyệt B nhưng max đã là {{ma}} và mọi phần tử của B đều không lớn hơn, nên vẫn trả về {{ma}}: {{ans}}.'
+  bien_the:
+  - {A: '{6, 7, 8, 9, 10}', B: '{1, 2, 3, 4, 5}', ma: 10, mb: 5, ans: 10 10, w1: 10 5, w2: 0 0, w3: 5 10}
+  - {A: '{3, 9, 2, 7, 1}', B: '{4, 8, 5, 6, 2}', ma: 9, mb: 8, ans: 9 9, w1: 9 8, w2: 0 0, w3: 8 9}
+  - {A: '{2, 2, 5, 1, 3}', B: '{1, 4, 2, 3, 2}', ma: 5, mb: 4, ans: 5 5, w1: 5 4, w2: 0 0, w3: 4 5}
+- id: c06-tn-findmin-khoi-tao-0
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c06-bay-khoi-tao-min-0
+  muc: '6.4'
+  do_kho: 3
+  nguon: {loai: de-cu, chi_tiet: 'Đề HK242, câu 15'}
+  de: Lời gọi findMin trong chương trình dưới in ra giá trị nào?
+  code: |
+    #include <stdio.h>
+    int findMin(int A[], int n) {
+        int min = 0;
+        for (int i = 0; i < n; i++) {
+            if (A[i] > min) {
+                min = A[i];
+            }
+        }
+        return min;
+    }
+    int main() {
+        int A[] = {{A}};
+        printf("%d", findMin(A, 4));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Đây là phần tử nhỏ nhất của mảng, nhưng hàm không bao giờ cập nhật min xuống giá trị đó.'}
+  - {chon: '{{w2}}', vi_sao: Đây là phần tử lớn nhất của mảng. Mọi phần tử đều âm nên không phần tử nào lớn hơn min = 0 và min không được cập nhật.}
+  - {chon: '{{w3}}', vi_sao: 'Đây là phần tử đầu tiên; hàm không gán min bằng A[0].'}
+  giai_thich: min được khởi tạo bằng 0 và chỉ cập nhật khi A[i] > min. Mọi phần tử của mảng đều âm, nhỏ hơn 0, nên không bao giờ cập nhật; hàm trả về 0, một giá trị không có trong mảng.
+  bien_the:
+  - {A: '{-5, -3, -2, -10}', mn: -10, mx: -2, p: -5, ans: '0', w1: '-10', w2: '-2', w3: '-5'}
+  - {A: '{-4, -9, -1, -6}', mn: -9, mx: -1, p: -4, ans: '0', w1: '-9', w2: '-1', w3: '-4'}
+  - {A: '{-6, -2, -7, -3}', mn: -7, mx: -2, p: -6, ans: '0', w1: '-7', w2: '-2', w3: '-6'}
+- id: c06-tn-quiz5-4
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c06-truyen-dia-chi
+  muc: '6.4'
+  do_kho: 3
+  nguon: {loai: quiz, chi_tiet: 'Quiz 5, câu 4'}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    void fun(int *x, int y, int z) {
+        z = (*x) * (*x) + y * y;
+        *x = z + y;
+        y++;
+    }
+    int main() {
+        int a = {{a}}, b = {{b}};
+        int z = {{z}};
+        fun(&a, b, z);
+        printf("%d %d %d", a, b, z);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: a được truyền bằng địa chỉ (&a) nên hàm sửa được a; ba biến không thể cùng giữ nguyên.}
+  - {chon: '{{w2}}', vi_sao: 'a được truyền bằng địa chỉ nên phải đổi. Còn b và z truyền bằng giá trị nên không đổi, y++ chỉ tăng bản sao.'}
+  - {chon: '{{w3}}', vi_sao: Chỉ a đổi. b và z truyền bằng giá trị nên giữ nguyên giá trị cũ.}
+  giai_thich: 'Chỉ a được truyền bằng địa chỉ. Trong hàm, z (bản sao) = {{a}}² + {{b}}² = {{zc}}, rồi *x = {{zc}} + {{b}} = {{a2}} làm a đổi. y++ chỉ tăng bản sao của b. Trong main: a = {{a2}}, b và z không đổi.'
+  bien_the:
+  - {a: 5, b: 2, z: 68, ans: 31 2 68, zc: 29, a2: 31, w1: 5 2 68, w2: 5 3 29, w3: 31 3 29}
+  - {a: 3, b: 4, z: 50, ans: 29 4 50, zc: 25, a2: 29, w1: 3 4 50, w2: 3 5 25, w3: 29 5 25}
+  - {a: 6, b: 1, z: 20, ans: 38 1 20, zc: 37, a2: 38, w1: 6 1 20, w2: 6 2 37, w3: 38 2 37}
+- id: c06-tn-tang-con-tro
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c06-bay-tang-con-tro
+  muc: '6.4'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    void tang(int *p) {
+        (*p)++;
+    }
+    void nhay(int *p) {
+        *p++;
+    }
+    int main() {
+        int x = {{x}};
+        tang(&x);
+        nhay(&x);
+        tang(&x);
+        printf("%d", x);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Hàm nhay không tăng x: `*p++` tăng con trỏ p chứ không tăng giá trị nó trỏ tới.'}
+  - {chon: '{{w2}}', vi_sao: Cả hai lời gọi tang đều tăng x; x tăng hai lần chứ không phải một.}
+  - {chon: '{{w3}}', vi_sao: Hai lời gọi tang đã tăng x.}
+  giai_thich: '`(*p)++` có ngoặc: lấy giá trị ở ô p trỏ tới rồi tăng 1, nên x tăng. `*p++` không ngoặc: toán tử ++ gắn với p, nên p nhích sang ô kế tiếp còn x không đổi. Hai lần tang cộng 2 vào x: {{ans}}.'
+  bien_the:
+  - {x: 5, ans: '7', w1: '8', w2: '6', w3: '5'}
+  - {x: 0, ans: '2', w1: '3', w2: '1', w3: '0'}
+  - {x: -3, ans: '-1', w1: '0', w2: '-2', w3: '-3'}
+- id: c06-tn-static-so-sanh
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c06-bien-static
+  muc: '6.3'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int dem1() {
+        int d = 0;
+        d++;
+        return d;
+    }
+    int dem2() {
+        static int d = 0;
+        d++;
+        return d;
+    }
+    int main() {
+        int i, p, q;
+        for (i = 0; i < {{n}}; i++) {
+            dem1();
+            dem2();
+        }
+        p = dem1();
+        q = dem2();
+        printf("%d %d", p, q);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'dem1 dùng biến d thường: mỗi lần gọi d tạo lại từ 0 nên luôn trả về 1.'}
+  - {chon: '{{w2}}', vi_sao: dem2 dùng biến static nên d giữ giá trị giữa các lần gọi; nó đã được gọi cả trong vòng lặp.}
+  - {chon: '{{w3}}', vi_sao: 'dem1 không nhớ lần gọi trước: luôn trả về 1.'}
+  giai_thich: 'dem1 có biến d thường: mỗi lần gọi d được tạo lại bằng 0, nên luôn trả về 1. dem2 có biến static: nhớ giá trị. Vòng lặp đã gọi dem2 {{n}} lần, lần thứ {{n}} + 1 trả về {{n}} + 1. Kết quả: {{ans}}.'
+  bien_the:
+  - {n: 2, ans: 1 3, w1: 3 3, w2: 1 1, w3: 2 3}
+  - {n: 3, ans: 1 4, w1: 4 4, w2: 1 1, w3: 3 4}
+  - {n: 4, ans: 1 5, w1: 5 5, w2: 1 1, w3: 4 5}
+- id: c06-tn-dequy-f-f
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c06-bay-dequy-diem-dung-sai
+  muc: '6.5'
+  do_kho: 3
+  nguon: {loai: quiz, chi_tiet: 'Quiz 6, câu 1'}
+  de: Chương trình dưới in ra giá trị nào?
+  code: |
+    #include <stdio.h>
+    int f(int x) {
+        return (x > 0) ? x * f(x - 1) : {{k}};
+    }
+    int main() {
+        int i = f(f(1));
+        printf("%d", i);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: Đây mới là giá trị của f(1) bên trong; còn phải tính f của giá trị đó.}
+  - {chon: '{{w2}}', vi_sao: 'Đây là kết quả nếu điểm dừng trả về 1. Điểm dừng của f trả về {{k}}.'}
+  - {chon: '{{w3}}', vi_sao: 'Phép tính chỉ gồm các tích x * f(x - 1) cộng dồn theo nhân, không có phép cộng.'}
+  giai_thich: 'f(0) = {{k}} (điểm dừng). f(1) = 1 × f(0) = {{k}}. Rồi f(f(1)) = f({{k}}) = {{k}} × (…) × 1 × f(0), tức tích các số từ {{k}} xuống 1 nhân thêm {{k}}: {{ans}}.'
+  bien_the:
+  - {k: 2, ans: '4', w1: '2', w2: '1', w3: '6'}
+  - {k: 3, ans: '18', w1: '3', w2: '1', w3: '21'}
+  - {k: 4, ans: '96', w1: '4', w2: '1', w3: '100'}
+- id: c06-tn-dequy-log
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c06-dequy-ham-lam-gi
+  muc: '6.5'
+  do_kho: 2
+  nguon: {loai: quiz, chi_tiet: 'Quiz 6, câu 3'}
+  de: Giá trị của foo1({{n}}) trong chương trình dưới là bao nhiêu?
+  code: |
+    #include <stdio.h>
+    int foo1(int n) {
+        if (n < 2)
+            return 0;
+        else
+            return 1 + foo1(n / 2);
+    }
+    int main() {
+        printf("%d", foo1({{n}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'n / 2 là đối số của lời gọi kế tiếp, không phải giá trị trả về.'}
+  - {chon: '{{w2}}', vi_sao: Đếm thiếu một lần chia đôi.}
+  - {chon: '{{w3}}', vi_sao: Hàm không xét tính chẵn lẻ; mỗi lần gọi cộng 1 rồi chia đôi n.}
+  giai_thich: Mỗi lần gọi cộng 1 rồi chia đôi n (bỏ phần lẻ), tới khi n < 2 thì trả về 0. Số lần chia đôi n = {{n}} cho tới khi nhỏ hơn 2 là {{ans}}.
+  bien_the:
+  - {n: 8, ans: '3', w1: '4', w2: '2', w3: '0'}
+  - {n: 20, ans: '4', w1: '10', w2: '3', w3: '0'}
+  - {n: 33, ans: '5', w1: '16', w2: '4', w3: '1'}
+- id: c06-tn-dequy-in-truoc-sau
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c06-bay-dequy-lenh-sau
+  muc: '6.5'
+  do_kho: 3
+  nguon: {loai: quiz, chi_tiet: 'Quiz 6, câu 8'}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    void print(int n) {
+        if (n > {{lim}})
+            return;
+        printf("%d ", n);
+        print(2 * n);
+        printf("%d ", n);
+    }
+    int main() {
+        print({{s}});
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: Đây chỉ là các lần in đi xuống. Lệnh printf sau lời gọi đệ quy vẫn chạy khi quay về.}
+  - {chon: '{{w2}}', vi_sao: Giá trị lớn nhất chỉ được in một lần ở lượt đi và một lần ở lượt về; lần này lượt về thiếu một số.}
+  - {chon: '{{w3}}', vi_sao: 'Lượt về in theo thứ tự ngược lại (nhớ kỹ: lời gọi nào vào sau thì ra trước).'}
+  giai_thich: 'Lượt đi: in n rồi gọi print(2n), cho tới khi n vượt {{lim}}. Sau đó các lời gọi lần lượt kết thúc theo thứ tự ngược lại và mỗi lời gọi in n lần nữa. Kết quả: {{ans}}.'
+  bien_the:
+  - {s: 1000, lim: 4000, ans: 1000 2000 4000 4000 2000 1000, w1: 1000 2000 4000, w2: 1000 2000 4000 2000 1000, w3: 1000 2000 4000 1000 2000 4000}
+  - {s: 3, lim: 20, ans: 3 6 12 12 6 3, w1: 3 6 12, w2: 3 6 12 6 3, w3: 3 6 12 3 6 12}
+  - {s: 5, lim: 50, ans: 5 10 20 40 40 20 10 5, w1: 5 10 20 40, w2: 5 10 20 40 20 10 5, w3: 5 10 20 40 5 10 20 40}
+- id: c06-tn-dequy-gian-tiep
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c06-dequy-gian-tiep
+  muc: '6.5'
+  do_kho: 3
+  nguon: {loai: quiz, chi_tiet: 'Quiz 5, câu 6'}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    char st[] = "{{st}}";
+    void func2(int i);
+    void func1(int i) {
+        printf("%c", st[i]);
+        if (i < {{t}}) {
+            i += 2;
+            func2(i);
+        }
+    }
+    void func2(int i) {
+        printf("%c", st[i]);
+        if (i < {{t}}) {
+            i += 2;
+            func1(i);
+        }
+    }
+    int main() {
+        func1(0);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Mỗi lần i tăng 2, không phải tăng 1; chương trình bỏ qua ký tự ở giữa.'}
+  - {chon: '{{w2}}', vi_sao: Lời gọi cuối vẫn in ký tự trước khi kiểm tra điều kiện dừng.}
+  - {chon: '{{w3}}', vi_sao: 'Chương trình dừng khi i đã không còn nhỏ hơn {{t}}, không gọi thêm.'}
+  giai_thich: 'func1 và func2 gọi lẫn nhau (đệ quy gián tiếp). Mỗi lần gọi in st[i], rồi nếu i < {{t}} thì tăng i thêm 2 và gọi hàm kia. Các chỉ số đi qua là 0, 2, 4, ... cho tới khi i không còn nhỏ hơn {{t}}. Kết quả: {{ans}}.'
+  bien_the:
+  - {st: hello friend!, t: 3, ans: hlo, w1: hel, w2: hl, w3: hlof}
+  - {st: programming, t: 5, ans: porm, w1: prog, w2: por, w3: pormi}
+  - {st: algorithm, t: 4, ans: agr, w1: alg, w2: ag, w3: agrt}
+- id: c06-tn-dequy-fib
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c06-dequy-fibonacci
+  muc: '6.5'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int fib(int n) {
+        if (n < 2)
+            return n;
+        return fib(n - 1) + fib(n - 2);
+    }
+    int main() {
+        printf("%d", fib({{n}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: Đây là fib(n + 1); đếm lố một số hạng.}
+  - {chon: '{{w2}}', vi_sao: Đây là fib(n - 1); đếm thiếu một số hạng.}
+  - {chon: '{{w3}}', vi_sao: 'Đây là tổng 1 + 2 + ... + n, không phải dãy Fibonacci.'}
+  giai_thich: 'Dãy bắt đầu fib(0) = 0, fib(1) = 1, mỗi số sau bằng tổng hai số trước: 0, 1, 1, 2, 3, 5, 8, 13, 21... fib({{n}}) = {{ans}}.'
+  bien_the:
+  - {n: 6, ans: '8', w1: '13', w2: '5', w3: '21'}
+  - {n: 7, ans: '13', w1: '21', w2: '8', w3: '28'}
+  - {n: 8, ans: '21', w1: '34', w2: '13', w3: '36'}
+- id: c06-tn-dequy-tong-co-so
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c06-bay-dequy-diem-dung-sai
+  muc: '6.5'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra giá trị nào?
+  code: |
+    #include <stdio.h>
+    int tong(int N) {
+        if (N <= {{b}})
+            return {{r}};
+        else
+            return N + tong(N - 1);
+    }
+    int main() {
+        printf("%d", tong({{n}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: 'Đây là tổng 1 + 2 + ... + {{n}}. Nhưng điểm dừng trả về {{r}} chứ không tiếp tục cộng các số nhỏ.'}
+  - {chon: '{{w2}}', vi_sao: 'Còn phải cộng các số N lớn hơn {{b}} trước khi tới điểm dừng.'}
+  - {chon: '{{w3}}', vi_sao: 'Chỉ mới cộng một số hạng; còn các số khác lớn hơn {{b}} chưa được cộng.'}
+  giai_thich: 'Hàm cộng N rồi gọi tiếp với N - 1, cho tới khi N <= {{b}} thì trả về {{r}}. Tức là cộng các số từ {{n}} xuống {{b}} + 1 rồi cộng {{r}}: {{ans}}.'
+  bien_the:
+  - {b: 4, r: 5, n: 6, ans: '16', nat: 21, w1: '21', w2: '5', w3: '11'}
+  - {b: 3, r: 2, n: 5, ans: '11', nat: 15, w1: '15', w2: '2', w3: '7'}
+  - {b: 5, r: 1, n: 8, ans: '22', nat: 36, w1: '36', w2: '1', w3: '9'}
+- id: c06-tn-nhi-phan-dequy
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c06-bay-dequy-lenh-sau
+  muc: '6.5'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    void bin(int n) {
+        if (n > 0) {
+            bin(n / 2);
+            printf("%d", n % 2);
+        }
+    }
+    int main() {
+        bin({{n}});
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: Đây là thứ tự ngược. Lệnh printf nằm sau lời gọi đệ quy nên chữ số cuối cùng (hàng cao nhất) in ra trước.}
+  - {chon: '{{w2}}', vi_sao: 'Chương trình in các chữ số 0 và 1 (số dư khi chia 2), không in lại n.'}
+  - {chon: '{{w3}}', vi_sao: Lời gọi đầu tiên cũng in n % 2 sau khi các lời gọi sâu hơn kết thúc.}
+  giai_thich: 'bin(n) gọi bin(n / 2) trước, rồi mới in n % 2. Nên chữ số của lời gọi sâu nhất (hàng cao nhất) được in trước, chữ số của n được in cuối cùng. Kết quả là số nhị phân của {{n}}: {{ans}}.'
+  bien_the:
+  - {n: 6, ans: '110', w1: '011', w2: '6', w3: '11'}
+  - {n: 10, ans: '1010', w1: '0101', w2: '10', w3: '101'}
+  - {n: 13, ans: '1101', w1: '1011', w2: '13', w3: '110'}
+- id: c06-tn-timchan-return
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c06-ham-return
+  muc: '6.3'
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int timChan(int a[], int n) {
+        int i;
+        for (i = 0; i < n; i++)
+            if (a[i] % 2 == 0)
+                return a[i];
+        return -1;
+    }
+    int main() {
+        int a[5] = {{A}};
+        printf("%d", timChan(a, 5));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - {chon: '{{w1}}', vi_sao: return thoát khỏi hàm ngay ở số chẵn đầu tiên; hàm không duyệt tiếp đến số chẵn cuối.}
+  - {chon: '{{w2}}', vi_sao: Mảng có số chẵn nên vòng lặp tìm thấy và return ở đó; lệnh return -1 không chạy.}
+  - {chon: '{{w3}}', vi_sao: 'Hàm trả về giá trị của phần tử a[i], không phải chỉ số i.'}
+  giai_thich: Vòng lặp duyệt từ đầu mảng. Gặp phần tử chẵn đầu tiên ({{ans}}) thì return thoát khỏi cả vòng lặp lẫn hàm; các phần tử sau không được xét.
+  bien_the:
+  - {A: '{3, 7, 4, 9, 6}', last: 6, idx: 2, ans: '4', w1: '6', w2: '-1', w3: '2'}
+  - {A: '{5, 8, 2, 7, 3}', last: 2, idx: 1, ans: '8', w1: '2', w2: '-1', w3: '1'}
+  - {A: '{1, 3, 5, 6, 10}', last: 10, idx: 3, ans: '6', w1: '10', w2: '-1', w3: '3'}
+- id: c06-tn-thanh-phan-ham
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c06-ham-thanh-phan
+  muc: '6.3'
+  do_kho: 1
+  nguon: {loai: moi}
+  de: Phần mô tả (đầu hàm) của một hàm trong C gồm những thành phần nào?
+  dap_an: Kiểu giá trị trả về, tên hàm và danh sách tham số
+  sai:
+  - {chon: Tên hàm và các câu lệnh được thực hiện bên trong hàm khi nó chạy, vi_sao: 'Các câu lệnh bên trong nằm ở phần thân hàm, không phải phần mô tả.'}
+  - {chon: Kiểu giá trị trả về và câu lệnh return nằm trong thân hàm, vi_sao: Câu lệnh return nằm trong thân hàm. Phần mô tả còn cần tên hàm và danh sách tham số.}
+  - {chon: Chỉ tên hàm và cặp dấu ngoặc tròn đi kèm sau tên đó, vi_sao: Phần mô tả còn phải có kiểu giá trị trả về và các tham số bên trong ngoặc.}
+  giai_thich: Phần mô tả (header) gồm kiểu giá trị trả về, tên hàm và danh sách tham số. Phần thân hàm là các câu lệnh trong cặp { }.
+- id: c06-tn-main-duy-nhat
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c06-ham-main
+  muc: '6.2'
+  do_kho: 1
+  nguon: {loai: moi}
+  de: Phát biểu nào sau đây về hàm main trong chương trình C là đúng?
+  dap_an: Chương trình có đúng một hàm main và đó là hàm được chạy đầu tiên
+  sai:
+  - {chon: 'Chương trình có thể có nhiều hàm main, hàm nào viết trước thì chạy trước', vi_sao: Một chương trình chỉ có duy nhất một hàm main.}
+  - {chon: Hàm main chỉ chạy sau khi mọi hàm khác đã chạy xong, vi_sao: Chương trình luôn bắt đầu từ main; hàm khác chỉ chạy khi main (hoặc hàm gọi từ main) gọi tới.}
+  - {chon: Câu lệnh return 0 ở cuối main báo là chương trình kết thúc có lỗi, vi_sao: return 0 (hoặc EXIT_SUCCESS) báo kết thúc thành công; 1 (EXIT_FAILURE) mới báo có lỗi.}
+  giai_thich: main là điểm bắt đầu của chương trình và chỉ có một. return 0 nghĩa là kết thúc thành công.
+- id: c06-tt-dien-bubble-mot-luot
+  loai: dien
+  nhom: thi-thu
+  the: c06-truyen-dia-chi
+  muc: '6.4'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình in ra các số cách nhau một dấu cách. Điền kết quả.
+  code: |
+    #include <stdio.h>
+    void swap(int *a, int *b) {
+        int t = *a;
+        *a = *b;
+        *b = t;
+    }
+    int main() {
+        int a[5] = {{A}};
+        int i;
+        for (i = 0; i < 4; i++)
+            if (a[i] > a[i + 1])
+                swap(&a[i], &a[i + 1]);
+        for (i = 0; i < 5; i++)
+            printf("%d ", a[i]);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Vòng lặp chỉ chạy một lượt từ đầu đến cuối mảng, so sánh hai phần tử kề nhau và đổi chỗ bằng swap khi sai thứ tự. Một lượt đẩy giá trị lớn nhất về cuối nhưng chưa sắp xong cả mảng: {{ans}}.'
+  bien_the:
+  - {A: '{5, 3, 8, 1, 2}', ans: 3 5 1 2 8}
+  - {A: '{9, 7, 5, 3, 1}', ans: 7 5 3 1 9}
+  - {A: '{2, 6, 4, 1, 3}', ans: 2 4 1 3 6}
+- id: c06-tt-dien-chon-gioi-han
+  loai: dien
+  nhom: thi-thu
+  the: c06-mang-tham-so
+  muc: '6.4'
+  do_kho: 3
+  nguon: {loai: de-cu, chi_tiet: 'Đề HK182, câu 17 (đổi thành điền kết quả)'}
+  de: Hàm kiemtra2 sắp xếp mảng a. Sau khi gọi, chương trình in ra mảng. Điền kết quả (các số cách nhau một dấu cách).
+  code: |
+    #include <stdio.h>
+    void kiemtra2(int a[], int n) {
+        int max, i, j, temp;
+        max = (n < 6) ? n - 1 : 5;
+        for (i = 0; i < max; i++)
+            for (j = i + 1; j < n; j++)
+                if (a[j] < a[i]) {
+                    temp = a[i];
+                    a[i] = a[j];
+                    a[j] = temp;
+                }
+    }
+    int main() {
+        int a[{{n}}] = {{A}};
+        int i;
+        kiemtra2(a, {{n}});
+        for (i = 0; i < {{n}}; i++)
+            printf("%d ", a[i]);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Vòng ngoài chạy i từ 0 tới max - 1 với max = (n < 6) ? n - 1 : 5. Mỗi lần đưa phần tử nhỏ nhất của đoạn còn lại về vị trí i. Nếu n < 6 mảng được sắp tăng hoàn toàn; nếu không, chỉ 5 vị trí đầu là 5 số nhỏ nhất đã sắp tăng, các vị trí sau giữ thứ tự do các lần đổi chỗ để lại: {{ans}}.'
+  bien_the:
+  - {n: 4, A: '{4, 3, 2, 1}', ans: 1 2 3 4}
+  - {n: 8, A: '{9, 3, 7, 1, 8, 2, 6, 4}', ans: 1 2 3 4 6 9 8 7}
+  - {n: 7, A: '{5, 9, 1, 7, 3, 8, 2}', ans: 1 2 3 5 7 9 8}
+- id: c06-tt-dien-dequy-hai-nhanh
+  loai: dien
+  nhom: thi-thu
+  the: c06-dequy-fibonacci
+  muc: '6.5'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int g(int n) {
+        if (n <= 1)
+            return n;
+        return g(n - 1) + 2 * g(n - 2);
+    }
+    int main() {
+        printf("%d", g({{n}}));
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'g(0) = 0, g(1) = 1 và g(n) = g(n - 1) + 2 × g(n - 2). Tính lần lượt: g(2) = 1, g(3) = 3, g(4) = 5, g(5) = 11, ... Với n = {{n}}: {{ans}}.'
+  bien_the:
+  - {n: 5, ans: '11'}
+  - {n: 6, ans: '21'}
+  - {n: 8, ans: '85'}
+- id: c06-tt-dien-tong-hop
+  loai: dien
+  nhom: thi-thu
+  the: c06-pham-vi-bien
+  muc: '6.4'
+  do_kho: 3
+  nguon: {loai: moi}
+  de: Chương trình in ra ba số cách nhau một dấu cách. Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int g = {{g}};
+    void f(int *p, int q) {
+        *p += g;
+        q += g;
+        g = q;
+    }
+    int main() {
+        int a = {{a}}, b = {{b}};
+        f(&a, b);
+        f(&a, b);
+        printf("%d %d %d", a, b, g);
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  giai_thich: 'Lần gọi thứ nhất: *p += g làm a tăng g, q += g, rồi g = q. Lần gọi thứ hai dùng g mới này. a được truyền bằng địa chỉ nên đổi, b truyền bằng giá trị nên không đổi, g là biến toàn cục nên giữ giá trị mới: {{ans}}.'
+  bien_the:
+  - {g: 5, a: 1, b: 2, ans: 13 2 9}
+  - {g: 3, a: 10, b: 4, ans: 20 4 11}
+  - {g: 2, a: 0, b: 7, ans: 11 7 16}

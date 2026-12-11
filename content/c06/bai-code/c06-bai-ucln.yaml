@@ -1,0 +1,49 @@
+id: c06-bai-ucln
+loai: ham
+nhom: luyen-tap
+tieu_de: Ước chung lớn nhất bằng đệ quy
+muc: '6.5'
+the: c06-dequy-ham-lam-gi
+do_kho: 2
+nguon: {loai: moi}
+de: |
+  Viết **hàm đệ quy** `int ucln(int a, int b)` trả về ước chung lớn nhất của hai số nguyên không âm a, b (không đồng thời bằng 0), theo thuật toán Euclid: ucln(a, 0) = a và ucln(a, b) = ucln(b, a % b).
+
+   Chương trình đọc hai số `a` và `b` (0 <= a, b <= 1000000000), gọi hàm và in kết quả.
+
+   Ví dụ: nhập `48 18` thì in `6`.
+chuong_trinh: |
+  #include <stdio.h>
+   {{BAI_LAM}}
+   int main() {
+       int a, b;
+       scanf("%d %d", &a, &b);
+       printf("%d\n", ucln(a, b));
+       return 0;
+   }
+khung: |
+  int ucln(int a, int b) {
+       // Viết code ở đây
+       return 0;
+   }
+goi_y:
+- 'Điểm dừng: khi b == 0 thì kết quả là a.'
+- 'Phần đệ quy: ucln(a, b) = ucln(b, a % b).'
+- 'Không cần xét riêng a < b: nếu a < b thì lần gọi đầu tự đổi chỗ (b, a % b = a).'
+loi_giai: |
+  int ucln(int a, int b) {
+       if (b == 0)
+           return a;
+       return ucln(b, a % b);
+   }
+giai_thich: |
+  Thuật toán Euclid: ước chung lớn nhất của a và b bằng ước chung lớn nhất của b và số dư a % b. Khi số dư bằng 0 thì a là kết quả. Nếu a < b thì a % b = a nên lần gọi kế tiếp là ucln(b, a), tự đổi chỗ hai số.
+test:
+- {vao: 48 18, ra: '6'}
+- {vao: 17 5, ra: '1'}
+- {vao: 0 9, ra: '9', an: true, bien: a = 0}
+- {vao: 100 0, ra: '100', an: true, bien: b = 0}
+- {vao: 7 7, ra: '7', an: true, bien: hai số bằng nhau}
+- {vao: 12 36, ra: '12', an: true, bien: a < b}
+- {vao: 1 1000000000, ra: '1', an: true, bien: số lớn}
+- {vao: 999999999 1000000000, ra: '1', an: true, bien: hai số kề nhau}
