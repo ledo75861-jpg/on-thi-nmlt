@@ -1,0 +1,10 @@
+ma: c09
+so: 9
+ten: Sử dụng tập tin
+trong_pham_vi_thi: false
+gioi_thieu: Lưu dữ liệu lại sau khi tắt chương trình bằng tập tin văn bản và nhị phân; macro và so sánh macro với hàm.
+muc:
+  "9.1": Khai báo tập tin
+  "9.2": Mở và đóng tập tin
+  "9.3": Lưu trữ và trích xuất dữ liệu
+  "9.4": Sử dụng macro

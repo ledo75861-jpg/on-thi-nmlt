@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 270" width="580" height="270" role="img" aria-label="fseek trên tập tin BACH KHOA TPHCM với SEEK_SET, SEEK_CUR, SEEK_END" font-family="sans-serif"><style>
+.bg{fill:#f3f3f1}.s{stroke:#1a1a1a;fill:none;stroke-width:2}.sf{stroke:#1a1a1a;fill:#e4ebd6;stroke-width:2}.t{fill:#1a1a1a;stroke:none}
+.hl{stroke:#1f5fbf;fill:#dbe8fb;stroke-width:2}.th{fill:#1f5fbf;stroke:none}.ar{fill:#1a1a1a;stroke:none}.d{stroke-dasharray:6 4}
+.ln{stroke:#1a1a1a;fill:none;stroke-width:2}.lh{stroke:#1f5fbf;fill:none;stroke-width:2.5}
+@media (prefers-color-scheme: dark){.bg{fill:#1c1c1a}.s{stroke:#ececea}.sf{stroke:#ececea;fill:#2c3a22}.t{fill:#ececea}.hl{stroke:#7db4ff;fill:#1c2f4d}.th{fill:#7db4ff}.ar{fill:#ececea}.ln{stroke:#ececea}.lh{stroke:#7db4ff}}
+</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs><rect width="580" height="270" rx="10" class="bg"/>
+<rect x="25" y="40" width="34" height="40" rx="3" class="sf"/>
+<text x="42" y="66" text-anchor="middle" font-size="15" class="t">B</text>
+<text x="42" y="32" text-anchor="middle" font-size="12" class="t">0</text>
+<rect x="59" y="40" width="34" height="40" rx="3" class="hl"/>
+<text x="76" y="66" text-anchor="middle" font-size="15" font-weight="bold" class="t">A</text>
+<text x="76" y="32" text-anchor="middle" font-size="12" class="t">1</text>
+<rect x="93" y="40" width="34" height="40" rx="3" class="sf"/>
+<text x="110" y="66" text-anchor="middle" font-size="15" class="t">C</text>
+<text x="110" y="32" text-anchor="middle" font-size="12" class="t">2</text>
+<rect x="127" y="40" width="34" height="40" rx="3" class="sf"/>
+<text x="144" y="66" text-anchor="middle" font-size="15" class="t">H</text>
+<text x="144" y="32" text-anchor="middle" font-size="12" class="t">3</text>
+<rect x="161" y="40" width="34" height="40" rx="3" class="sf"/>
+<text x="178" y="66" text-anchor="middle" font-size="15" class="t">␣</text>
+<text x="178" y="32" text-anchor="middle" font-size="12" class="t">4</text>
+<rect x="195" y="40" width="34" height="40" rx="3" class="hl"/>
+<text x="212" y="66" text-anchor="middle" font-size="15" font-weight="bold" class="t">K</text>
+<text x="212" y="32" text-anchor="middle" font-size="12" class="t">5</text>
+<rect x="229" y="40" width="34" height="40" rx="3" class="sf"/>
+<text x="246" y="66" text-anchor="middle" font-size="15" class="t">H</text>
+<text x="246" y="32" text-anchor="middle" font-size="12" class="t">6</text>
+<rect x="263" y="40" width="34" height="40" rx="3" class="sf"/>
+<text x="280" y="66" text-anchor="middle" font-size="15" class="t">O</text>
+<text x="280" y="32" text-anchor="middle" font-size="12" class="t">7</text>
+<rect x="297" y="40" width="34" height="40" rx="3" class="sf"/>
+<text x="314" y="66" text-anchor="middle" font-size="15" class="t">A</text>
+<text x="314" y="32" text-anchor="middle" font-size="12" class="t">8</text>
+<rect x="331" y="40" width="34" height="40" rx="3" class="sf"/>
+<text x="348" y="66" text-anchor="middle" font-size="15" class="t">␣</text>
+<text x="348" y="32" text-anchor="middle" font-size="12" class="t">9</text>
+<rect x="365" y="40" width="34" height="40" rx="3" class="sf"/>
+<text x="382" y="66" text-anchor="middle" font-size="15" class="t">T</text>
+<text x="382" y="32" text-anchor="middle" font-size="12" class="t">10</text>
+<rect x="399" y="40" width="34" height="40" rx="3" class="sf"/>
+<text x="416" y="66" text-anchor="middle" font-size="15" class="t">P</text>
+<text x="416" y="32" text-anchor="middle" font-size="12" class="t">11</text>
+<rect x="433" y="40" width="34" height="40" rx="3" class="sf"/>
+<text x="450" y="66" text-anchor="middle" font-size="15" class="t">H</text>
+<text x="450" y="32" text-anchor="middle" font-size="12" class="t">12</text>
+<rect x="467" y="40" width="34" height="40" rx="3" class="sf"/>
+<text x="484" y="66" text-anchor="middle" font-size="15" class="t">C</text>
+<text x="484" y="32" text-anchor="middle" font-size="12" class="t">13</text>
+<rect x="501" y="40" width="34" height="40" rx="3" class="hl"/>
+<text x="518" y="66" text-anchor="middle" font-size="15" font-weight="bold" class="t">M</text>
+<text x="518" y="32" text-anchor="middle" font-size="12" class="t">14</text>
+<text x="290" y="16" text-anchor="middle" font-size="13" class="t">Nội dung tập tin T1.txt (số trên ô là vị trí byte)</text>
+<path d="M76 108V84" class="lh" marker-end="url(#a)"/>
+<text x="76" y="126" text-anchor="middle" font-size="15" font-weight="bold" class="th">1</text>
+<path d="M212 108V84" class="lh" marker-end="url(#a)"/>
+<text x="212" y="126" text-anchor="middle" font-size="15" font-weight="bold" class="th">2</text>
+<path d="M518 108V84" class="lh" marker-end="url(#a)"/>
+<text x="518" y="126" text-anchor="middle" font-size="15" font-weight="bold" class="th">3</text>
+<text x="32" y="160" text-anchor="start" font-size="13" class="t">1. fseek(fp, 1, SEEK_SET) rồi đọc: được A (vị trí 1)</text>
+<text x="32" y="184" text-anchor="start" font-size="13" class="t">2. đọc A xong, vị trí là 2; fseek(fp, 3, SEEK_CUR): 2 + 3 = 5, đọc được K</text>
+<text x="32" y="208" text-anchor="start" font-size="13" class="t">3. fseek(fp, -1, SEEK_END): lùi 1 byte từ cuối file, đọc được M</text>
+<text x="290" y="250" text-anchor="middle" font-size="13" class="t">SEEK_SET: từ đầu file; SEEK_CUR: từ vị trí hiện tại; SEEK_END: từ cuối file</text>
+</svg>

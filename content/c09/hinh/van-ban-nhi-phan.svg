@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 260" width="580" height="260" role="img" aria-label="Ghi số 12345 bằng fprintf được 5 byte ký tự, bằng fwrite được 4 byte nhị phân" font-family="sans-serif"><style>
+.bg{fill:#f3f3f1}.s{stroke:#1a1a1a;fill:none;stroke-width:2}.sf{stroke:#1a1a1a;fill:#e4ebd6;stroke-width:2}.t{fill:#1a1a1a;stroke:none}
+.hl{stroke:#1f5fbf;fill:#dbe8fb;stroke-width:2}.th{fill:#1f5fbf;stroke:none}.ar{fill:#1a1a1a;stroke:none}.d{stroke-dasharray:6 4}
+.ln{stroke:#1a1a1a;fill:none;stroke-width:2}.lh{stroke:#1f5fbf;fill:none;stroke-width:2.5}
+@media (prefers-color-scheme: dark){.bg{fill:#1c1c1a}.s{stroke:#ececea}.sf{stroke:#ececea;fill:#2c3a22}.t{fill:#ececea}.hl{stroke:#7db4ff;fill:#1c2f4d}.th{fill:#7db4ff}.ar{fill:#ececea}.ln{stroke:#ececea}.lh{stroke:#7db4ff}}
+</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs><rect width="580" height="260" rx="10" class="bg"/>
+<text x="20" y="26" text-anchor="start" font-size="15" font-weight="bold" class="t">fprintf(fp, &quot;%d&quot;, x);  ghi dạng văn bản</text>
+<rect x="20" y="40" width="66" height="50" rx="4" class="sf"/>
+<text x="53" y="62" text-anchor="middle" font-size="15" class="t">&#x27;1&#x27;</text>
+<text x="53" y="80" text-anchor="middle" font-size="13" class="t">49</text>
+<rect x="90" y="40" width="66" height="50" rx="4" class="sf"/>
+<text x="123" y="62" text-anchor="middle" font-size="15" class="t">&#x27;2&#x27;</text>
+<text x="123" y="80" text-anchor="middle" font-size="13" class="t">50</text>
+<rect x="160" y="40" width="66" height="50" rx="4" class="sf"/>
+<text x="193" y="62" text-anchor="middle" font-size="15" class="t">&#x27;3&#x27;</text>
+<text x="193" y="80" text-anchor="middle" font-size="13" class="t">51</text>
+<rect x="230" y="40" width="66" height="50" rx="4" class="sf"/>
+<text x="263" y="62" text-anchor="middle" font-size="15" class="t">&#x27;4&#x27;</text>
+<text x="263" y="80" text-anchor="middle" font-size="13" class="t">52</text>
+<rect x="300" y="40" width="66" height="50" rx="4" class="sf"/>
+<text x="333" y="62" text-anchor="middle" font-size="15" class="t">&#x27;5&#x27;</text>
+<text x="333" y="80" text-anchor="middle" font-size="13" class="t">53</text>
+<text x="380" y="70" text-anchor="start" font-size="15" font-weight="bold" class="t">5 byte</text>
+<text x="20" y="136" text-anchor="start" font-size="15" font-weight="bold" class="t">fwrite(&amp;x, sizeof(int), 1, fp);  ghi dạng nhị phân</text>
+<rect x="20" y="150" width="66" height="50" rx="4" class="hl"/>
+<text x="53" y="181" text-anchor="middle" font-size="15" font-weight="bold" class="t">57</text>
+<rect x="90" y="150" width="66" height="50" rx="4" class="hl"/>
+<text x="123" y="181" text-anchor="middle" font-size="15" font-weight="bold" class="t">48</text>
+<rect x="160" y="150" width="66" height="50" rx="4" class="hl"/>
+<text x="193" y="181" text-anchor="middle" font-size="15" font-weight="bold" class="t">0</text>
+<rect x="230" y="150" width="66" height="50" rx="4" class="hl"/>
+<text x="263" y="181" text-anchor="middle" font-size="15" font-weight="bold" class="t">0</text>
+<text x="310" y="180" text-anchor="start" font-size="15" font-weight="bold" class="t">4 byte (cả số int)</text>
+<text x="20" y="232" text-anchor="start" font-size="13" class="t">12345 = 0x3039: máy little-endian ghi byte thấp 57 (0x39) trước, rồi 48 (0x30), rồi hai byte 0</text>
+</svg>
