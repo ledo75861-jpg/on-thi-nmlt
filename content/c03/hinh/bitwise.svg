@@ -19,7 +19,7 @@
     <text x="350" y="70" text-anchor="middle">1</text>
     <text x="380" y="70" text-anchor="middle">1</text>
     <text x="410" y="70" text-anchor="middle">0</text>
-    <text x="20" y="120" xml:space="preserve">a & b = 4</text>
+    <text x="20" y="120" xml:space="preserve">a &amp; b = 4</text>
     <text x="200" y="120" text-anchor="middle">0</text>
     <text x="230" y="120" text-anchor="middle">0</text>
     <text x="260" y="120" text-anchor="middle">0</text>

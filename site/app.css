@@ -184,6 +184,10 @@ kbd { font: 500 12px var(--font-mono); border: 1px solid var(--line); border-bot
 .khoi { margin: 0 0 18px; }
 figure { margin: 0 0 18px; }
 figure img { max-width: 100%; height: auto; display: block; border-radius: var(--r-m); background: var(--surface); padding: 12px; color: var(--ink); }
+/* Mỗi hình SVG có hai bản; chỉ hiện bản khớp giao diện (nút đổi giao diện đặt data-theme). */
+figure img.hinh-toi { display: none; }
+:root[data-theme='dark'] figure img.hinh-sang { display: none; }
+:root[data-theme='dark'] figure img.hinh-toi { display: block; }
 figcaption { font-size: 15px; color: var(--muted); margin-top: 6px; }
 
 .bay {

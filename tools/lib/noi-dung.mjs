@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import * as yaml from 'js-yaml';
 import { thayMau, timBien } from '../../src/core/mau.js';
+import { mauChuaCoBanToi, loiXml } from './hinh.mjs';
 
 export const RE_MA_CHUONG = /^c0[1-9]$/;
 export const RE_ID = /^c0[1-9]-[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -155,6 +156,18 @@ function kiemThe(t, noi, ch, loi, viec) {
     } else if (loai[0] === 'hinh') {
       kiemTruong(k, ['hinh', 'chu_thich'], [], nk, loi);
       if (laChuoi(k.hinh) && !existsSync(join(ch.dir, k.hinh))) loi.them(nk, `không thấy file hình ${k.hinh} trong thư mục chương`);
+      else if (laChuoi(k.hinh) && /\.svg$/i.test(k.hinh)) {
+        // Hình phải đọc rõ ở cả nền sáng và nền tối (xem tools/lib/hinh.mjs).
+        try {
+          const svg = readFileSync(join(ch.dir, k.hinh), 'utf8');
+          for (const e of loiXml(svg)) loi.them(nk, `hình ${k.hinh} ${e} (trình duyệt sẽ không vẽ được hình)`);
+          const thieu = mauChuaCoBanToi(svg);
+          if (thieu.length)
+            loi.them(nk, `hình ${k.hinh} có màu viết cứng chưa có bản tối: ${thieu.join(', ')}. Dùng currentColor, thêm khối @media (prefers-color-scheme: dark), hoặc thêm màu vào BANG_TOI trong tools/lib/hinh.mjs`);
+        } catch (e) {
+          loi.them(nk, `hình ${k.hinh}: ${e.message}`);
+        }
+      }
       if (laChuoi(k.chu_thich) && !/^Hình\s+\d+(\.\d+)*/.test(k.chu_thich)) loi.them(nk, 'chu_thich phải bắt đầu bằng "Hình <số>" giống cách đoạn chữ gọi tên hình');
       const truoc = t.khoi[i - 1];
       const so = String(k.chu_thich ?? '').match(/^Hình\s+(\d+(?:\.\d+)*)/)?.[1];
