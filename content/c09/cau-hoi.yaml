@@ -1,0 +1,614 @@
+- id: c09-tn-r-khong-co-file
+  loai: trac-nghiem
+  the: c09-bay-r-khong-co-file
+  muc: "9.2"
+  do_kho: 1
+  nguon:
+    loai: de-cu
+    chi_tiet: Đề HK242, câu 19, mã đề 4200
+  de: Điều gì xảy ra nếu gọi `fopen("data.txt", "r")` mà file không tồn tại?
+  dap_an: Trả về NULL
+  sai:
+  - chon: Tạo file mới
+    vi_sao: Chế độ "r" không bao giờ tạo file; tạo file mới là việc của "w" và "a".
+  - chon: Chương trình báo lỗi và dừng ngay
+    vi_sao: '`fopen` không làm dừng chương trình; nó chỉ trả về NULL để chương trình tự xử lý.'
+  - chon: Trả về một con trỏ tới file rỗng
+    vi_sao: Không có file thì không có gì để trỏ tới; giá trị trả về là NULL.
+  giai_thich: Chế độ `"r"` không tạo file. Khi file không có, `fopen` trả về `NULL`, và chương trình nên kiểm tra `fp == NULL`.
+- id: c09-tn-ham-doc-dinh-dang
+  loai: trac-nghiem
+  the: c09-fprintf-fscanf
+  muc: "9.3"
+  do_kho: 1
+  nguon:
+    loai: de-cu
+    chi_tiet: Đề HK242, câu 20, mã đề 4200
+  de: Hàm nào dùng để đọc dữ liệu có định dạng từ file?
+  dap_an: fscanf()
+  sai:
+  - chon: fgets()
+    vi_sao: '`fgets` đọc một chuỗi (cả dòng), không đọc theo định dạng.'
+  - chon: fread()
+    vi_sao: '`fread` đọc khối byte nhị phân, không theo định dạng.'
+  - chon: fputs()
+    vi_sao: '`fputs` là hàm ghi chuỗi, không phải hàm đọc.'
+  giai_thich: '`fscanf` đọc theo định dạng giống `scanf`, chỉ khác là đọc từ tập tin.'
+- id: c09-tn-tap-tin-ket-thuc
+  loai: trac-nghiem
+  the: c09-tap-tin-la-gi
+  muc: "9.1"
+  do_kho: 1
+  nguon:
+    loai: moi
+  de: Theo slide, tập tin là một dãy các byte dữ liệu kết thúc bằng gì?
+  dap_an: Ký tự đặc biệt EOF
+  sai:
+  - chon: Ký tự NULL (`'\0'`)
+    vi_sao: '`''\0''` kết thúc chuỗi trong bộ nhớ, không phải kết thúc tập tin.'
+  - chon: Ký tự xuống dòng (`'\n'`)
+    vi_sao: '`''\n''` chỉ kết thúc một dòng; file có thể có nhiều dòng.'
+  - chon: Từ khóa `NULL` của con trỏ
+    vi_sao: '`NULL` là giá trị con trỏ, không phải ký tự nằm trong file.'
+  giai_thich: Tập tin kết thúc bằng **EOF** (End Of File).
+- id: c09-tn-loai-file
+  loai: trac-nghiem
+  the: c09-phan-loai
+  muc: "9.1"
+  do_kho: 1
+  nguon:
+    loai: moi
+  de: File mã nguồn của một chương trình C thuộc loại tập tin nào?
+  dap_an: File tuần tự (văn bản)
+  sai:
+  - chon: File nhị phân
+    vi_sao: File nhị phân như Word, Excel, .exe; mã nguồn là chữ đọc được.
+  - chon: File truy xuất trực tiếp (random)
+    vi_sao: File random gồm các record cùng độ dài, như file hồ sơ sinh viên.
+  - chon: File thực thi
+    vi_sao: File thực thi (.exe) là kết quả liên kết, không phải mã nguồn.
+  giai_thich: Mã nguồn là các byte ký tự đọc được nên thuộc **file tuần tự (văn bản)**.
+- id: c09-tn-che-do-w
+  loai: trac-nghiem
+  the: c09-bay-w-xoa
+  muc: "9.2"
+  do_kho: 2
+  nguon:
+    loai: moi
+  de: Sau khi chạy, chương trình in ra gì?
+  code: |-
+    #include <stdio.h>
+    int main() {
+        char s[50];
+        FILE *fp = fopen("a.txt", "w");
+        fputs("{{a}}", fp);
+        fclose(fp);
+        fp = fopen("a.txt", "w");
+        fputs("{{b}}", fp);
+        fclose(fp);
+        fp = fopen("a.txt", "r");
+        fgets(s, 50, fp);
+        printf("%s", s);
+        fclose(fp);
+        return 0;
+    }
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{noi}}'
+    vi_sao: Đây là kết quả của chế độ "a" (nối vào cuối); chế độ "w" xóa nội dung cũ.
+  - chon: '{{chong}}'
+    vi_sao: Chế độ "w" không ghi chồng lên nội dung cũ mà xóa sạch ngay khi mở, nên phần đuôi cũ không còn.
+  - chon: '{{cu}}'
+    vi_sao: Lần ghi thứ hai vẫn có hiệu lực; file không giữ nguyên nội dung cũ.
+  giai_thich: Mở bằng `"w"` **xóa toàn bộ nội dung cũ** rồi mới ghi, nên file chỉ còn `{{dung}}`.
+  bien_the:
+  - a: abcdef
+    b: xy
+    dung: xy
+    chong: xycdef
+    noi: abcdefxy
+    cu: abcdef
+  - a: hello
+    b: Hi
+    dung: Hi
+    chong: Hillo
+    noi: helloHi
+    cu: hello
+  - a: "12345"
+    b: "99"
+    dung: "99"
+    chong: "99345"
+    noi: "1234599"
+    cu: "12345"
+  - a: mayTinh
+    b: "On"
+    dung: "On"
+    chong: OnyTinh
+    noi: mayTinhOn
+    cu: mayTinh
+- id: c09-tn-che-do-a
+  loai: trac-nghiem
+  the: c09-che-do-mo
+  muc: "9.2"
+  do_kho: 2
+  nguon:
+    loai: moi
+  de: Cần ghi thêm dữ liệu vào cuối file đã có mà không làm mất nội dung cũ. Nên mở file bằng chế độ nào?
+  dap_an: '"a"'
+  sai:
+  - chon: '"w"'
+    vi_sao: '"w" xóa toàn bộ nội dung cũ khi mở.'
+  - chon: '"r"'
+    vi_sao: '"r" chỉ để đọc, không ghi được.'
+  - chon: '"w+"'
+    vi_sao: '"w+" cũng xóa nội dung cũ (chỉ thêm khả năng đọc).'
+  giai_thich: Chế độ `"a"` (append) ghi vào **cuối** file đã có hoặc tạo mới, không xóa nội dung cũ.
+- id: c09-tn-fgets-n
+  loai: trac-nghiem
+  the: c09-bay-fgets-n
+  muc: "9.3"
+  do_kho: 2
+  nguon:
+    loai: moi
+  de: Chương trình in ra gì?
+  code: |-
+    #include <stdio.h>
+    int main() {
+        char s[50];
+        FILE *fp = fopen("T1.txt", "w");
+        fputs("ABCDEFGHIJKLMNO", fp);
+        fclose(fp);
+        fp = fopen("T1.txt", "r");
+        fgets(s, {{n}}, fp);
+        printf("%s", s);
+        fclose(fp);
+        return 0;
+    }
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{thua}}'
+    vi_sao: '`fgets(s, n, fp)` chỉ đọc tối đa n - 1 ký tự vì ô cuối dành cho `''\0''`; đọc n ký tự là nhầm.'
+  - chon: '{{thieu}}'
+    vi_sao: 'Đọc thiếu một ký tự: `fgets` đọc đủ n - 1 ký tự khi dòng còn dài.'
+  - chon: '{{het}}'
+    vi_sao: '`fgets` không đọc cả dòng khi dòng dài hơn n - 1 ký tự; nó dừng sau n - 1 ký tự.'
+  giai_thich: 'n = {{n}} nên `fgets` đọc tối đa {{n}} - 1 ký tự: **{{dung}}**.'
+  bien_the:
+  - n: 3
+    dung: AB
+    thua: ABC
+    thieu: A
+    het: ABCDEFGHIJKLMNO
+  - n: 5
+    dung: ABCD
+    thua: ABCDE
+    thieu: ABC
+    het: ABCDEFGHIJKLMNO
+  - n: 6
+    dung: ABCDE
+    thua: ABCDEF
+    thieu: ABCD
+    het: ABCDEFGHIJKLMNO
+  - n: 8
+    dung: ABCDEFG
+    thua: ABCDEFGH
+    thieu: ABCDEF
+    het: ABCDEFGHIJKLMNO
+- id: c09-tn-fseek
+  loai: trac-nghiem
+  the: c09-fseek
+  muc: "9.3"
+  do_kho: 3
+  nguon:
+    loai: moi
+  de: Chương trình in ra gì? (File chứa ABCDEFGHIJKLMNO, vị trí đầu tiên là 0.)
+  code: |-
+    #include <stdio.h>
+    int main() {
+        FILE *fp = fopen("T1.txt", "w");
+        int c1, c2;
+        fputs("ABCDEFGHIJKLMNO", fp);
+        fclose(fp);
+        fp = fopen("T1.txt", "r");
+        fseek(fp, {{a}}, SEEK_SET);
+        c1 = fgetc(fp);
+        fseek(fp, {{b}}, SEEK_CUR);
+        c2 = fgetc(fp);
+        printf("%c%c", c1, c2);
+        fclose(fp);
+        return 0;
+    }
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{cur}}'
+    vi_sao: Quên rằng sau `fgetc` vị trí đã tăng thêm 1; `SEEK_CUR` tính từ vị trí mới đó.
+  - chon: '{{dau}}'
+    vi_sao: '`SEEK_CUR` tính từ vị trí hiện tại, không phải từ đầu file.'
+  - chon: '{{xa}}'
+    vi_sao: 'Đã dời quá xa: chỉ cần cộng 1 (do `fgetc` trước đó) rồi cộng {{b}}.'
+  giai_thich: 'Sau `fseek({{a}}, SEEK_SET)` và `fgetc`, vị trí là {{a}} + 1. Dời thêm {{b}} thì tới {{a}} + 1 + {{b}}. Hai ký tự đọc được: **{{dung}}**.'
+  bien_the:
+  - a: 1
+    b: 3
+    dung: BF
+    cur: BE
+    dau: BD
+    xa: BG
+  - a: 2
+    b: 4
+    dung: CH
+    cur: CG
+    dau: CE
+    xa: CI
+  - a: 3
+    b: 2
+    dung: DG
+    cur: DF
+    dau: DC
+    xa: DH
+  - a: 4
+    b: 5
+    dung: EK
+    cur: EJ
+    dau: EF
+    xa: EL
+- id: c09-tn-ftell
+  loai: trac-nghiem
+  the: c09-ftell-rewind
+  muc: "9.3"
+  do_kho: 3
+  nguon:
+    loai: moi
+  de: Chương trình in ra gì? (File chứa ABCDEFGHIJKLMNO, dài 15 byte.)
+  code: |-
+    #include <stdio.h>
+    int main() {
+        FILE *fp = fopen("T1.txt", "w");
+        int c;
+        fputs("ABCDEFGHIJKLMNO", fp);
+        fclose(fp);
+        fp = fopen("T1.txt", "r");
+        fseek(fp, -{{k}}, SEEK_END);
+        c = fgetc(fp);
+        printf("%c %ld", c, ftell(fp));
+        fclose(fp);
+        return 0;
+    }
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{truoc}}'
+    vi_sao: Giá trị `ftell` được lấy sau khi `fgetc` đã đọc xong, nên vị trí đã tăng thêm 1.
+  - chon: '{{lech}}'
+    vi_sao: Ký tự đọc được là byte ở vị trí 15 - {{k}}, không phải byte đứng trước nó.
+  - chon: '{{cuoi}}'
+    vi_sao: '`ftell` là vị trí hiện tại sau khi đọc, không phải độ dài file (15), trừ khi vừa đọc byte cuối.'
+  giai_thich: '`fseek(fp, -{{k}}, SEEK_END)` đưa vị trí về 15 - {{k}}; `fgetc` đọc ký tự đó ({{ch}}) rồi vị trí thành **{{pos}}**.'
+  bien_the:
+  - k: 2
+    ch: N
+    pos: 14
+    dung: N 14
+    truoc: N 13
+    lech: M 14
+    cuoi: N 15
+  - k: 3
+    ch: M
+    pos: 13
+    dung: M 13
+    truoc: M 12
+    lech: L 13
+    cuoi: M 15
+  - k: 4
+    ch: L
+    pos: 12
+    dung: L 12
+    truoc: L 11
+    lech: K 12
+    cuoi: L 15
+  - k: 6
+    ch: J
+    pos: 10
+    dung: J 10
+    truoc: J 9
+    lech: I 10
+    cuoi: J 15
+- id: c09-tn-feof
+  loai: trac-nghiem
+  the: c09-bay-feof
+  muc: "9.3"
+  do_kho: 3
+  nguon:
+    loai: moi
+  de: File chứa {{n}} ký tự và không có ký tự xuống dòng. Chương trình in ra số nào?
+  code: |-
+    #include <stdio.h>
+    int main() {
+        FILE *fp = fopen("T1.txt", "w");
+        int dem = 0;
+        fputs("{{t}}", fp);
+        fclose(fp);
+        fp = fopen("T1.txt", "r");
+        while (!feof(fp)) {
+            fgetc(fp);
+            dem++;
+        }
+        printf("%d", dem);
+        fclose(fp);
+        return 0;
+    }
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{bang}}'
+    vi_sao: Đây là số ký tự của file, nhưng `feof` chỉ khác 0 sau khi có lần đọc hụt, nên vòng chạy thêm một lần.
+  - chon: '{{hon}}'
+    vi_sao: Vòng chỉ chạy thêm đúng một lần, vì lần đọc hụt làm `feof` khác 0.
+  - chon: '{{gap}}'
+    vi_sao: Không có lý do để vòng chạy gấp đôi số ký tự.
+  giai_thich: 'Vòng đọc {{n}} ký tự, rồi thêm **một lần đọc hụt** (trả về EOF) mới làm `feof` khác 0: tổng {{dung}} lần.'
+  bien_the:
+  - t: ABC
+    n: 3
+    dung: 4
+    bang: 3
+    hon: 5
+    gap: 6
+  - t: XYZW
+    n: 4
+    dung: 5
+    bang: 4
+    hon: 6
+    gap: 8
+  - t: HELLO
+    n: 5
+    dung: 6
+    bang: 5
+    hon: 7
+    gap: 10
+  - t: QWERTYU
+    n: 7
+    dung: 8
+    bang: 7
+    hon: 9
+    gap: 14
+- id: c09-tn-fread-tra-ve
+  loai: trac-nghiem
+  the: c09-bay-fread-size-count
+  muc: "9.3"
+  do_kho: 3
+  nguon:
+    loai: moi
+  de: File `n.dat` chứa 5 số int (20 byte). Chương trình in ra số nào?
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int a[5] = {1, 2, 3, 4, 5}, buf[10];
+        FILE *fp = fopen("n.dat", "wb");
+        fwrite(a, sizeof(int), 5, fp);
+        fclose(fp);
+        fp = fopen("n.dat", "rb");
+        printf("%d", (int)fread(buf, {{sz}}, {{ct}}, fp));
+        fclose(fp);
+        return 0;
+    }
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{s1}}'
+    vi_sao: '`fread` trả về số phần tử đọc được, không phải số byte hay số phần tử yêu cầu nếu file không đủ.'
+  - chon: '{{s2}}'
+    vi_sao: Giá trị trả về đếm theo số phần tử (mỗi phần tử {{sz}} byte), không đếm theo cách này.
+  - chon: '{{s3}}'
+    vi_sao: 'Không khớp: số phần tử đọc được là min(count, số phần tử trọn vẹn còn trong file).'
+  giai_thich: 'Mỗi phần tử {{sz}} byte, file có 20 byte nên chứa tối đa 20 / {{sz}} phần tử trọn vẹn; yêu cầu {{ct}}. `fread` trả về số nhỏ hơn: **{{dung}}**.'
+  bien_the:
+  - sz: 4
+    ct: 3
+    dung: 3
+    yc: 3
+    byte: 12
+    khac: 6
+    s1: 12
+    s2: 20
+    s3: 4
+  - sz: 1
+    ct: 8
+    dung: 8
+    yc: 8
+    byte: 8
+    khac: 21
+    s1: 20
+    s2: 9
+    s3: 7
+  - sz: 4
+    ct: 10
+    dung: 5
+    yc: 10
+    byte: 20
+    khac: 6
+    s1: 10
+    s2: 20
+    s3: 6
+  - sz: 8
+    ct: 3
+    dung: 2
+    yc: 3
+    byte: 16
+    khac: 3
+    s1: 3
+    s2: 16
+    s3: 20
+- id: c09-tn-fprintf-kich-thuoc
+  loai: trac-nghiem
+  the: c09-van-ban-nhi-phan
+  muc: "9.3"
+  do_kho: 2
+  nguon:
+    loai: moi
+  de: File `v.txt` dài bao nhiêu byte sau khi chạy? (máy 64-bit, `int` 4 byte)
+  code: |-
+    #include <stdio.h>
+    int main() {
+        int x = {{x}};
+        FILE *fp = fopen("v.txt", "w");
+        fprintf(fp, "%d", x);
+        fclose(fp);
+        fp = fopen("v.txt", "r");
+        fseek(fp, 0, SEEK_END);
+        printf("%ld", ftell(fp));
+        fclose(fp);
+        return 0;
+    }
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{bn}}'
+    vi_sao: Đây là kích thước nếu ghi bằng `fwrite` (nhị phân); `fprintf("%d")` ghi mỗi chữ số một byte.
+  - chon: '{{xd}}'
+    vi_sao: Không có ký tự xuống dòng được ghi, vì chuỗi định dạng chỉ có `%d`.
+  - chon: '{{it}}'
+    vi_sao: 'Thiếu một byte: số {{x}} có đủ số chữ số của nó, mỗi chữ số là một byte.'
+  giai_thich: '`fprintf(fp, "%d", {{x}})` ghi số thành chữ: {{dung}} chữ số, mỗi chữ số một byte nên file dài **{{dung}}** byte.'
+  bien_the:
+  - x: 99
+    dung: 2
+    bn: 4
+    xd: 3
+    it: 1
+  - x: 123456
+    dung: 6
+    bn: 4
+    xd: 7
+    it: 5
+  - x: 1000000
+    dung: 7
+    bn: 4
+    xd: 8
+    it: 6
+  - x: 31
+    dung: 2
+    bn: 4
+    xd: 3
+    it: 1
+- id: c09-tn-macro-ngoac
+  loai: trac-nghiem
+  the: c09-bay-macro-ngoac
+  muc: "9.4"
+  do_kho: 3
+  nguon:
+    loai: moi
+  de: Chương trình in ra gì?
+  code: |-
+    #include <stdio.h>
+    #define BINH(x) x * x
+    int main() {
+        printf("%d", BINH({{a}} + {{b}}));
+        return 0;
+    }
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{dd}}'
+    vi_sao: Đây là kết quả nếu macro có ngoặc, tức ({{a}} + {{b}}) nhân ({{a}} + {{b}}); macro này thiếu ngoặc nên thay chữ.
+  - chon: '{{tong}}'
+    vi_sao: Bình phương từng số rồi cộng không phải là điều macro làm; nó thay chữ thành `{{a}} + {{b}} * {{a}} + {{b}}`.
+  - chon: '{{t3}}'
+    vi_sao: 'Không khớp: phép nhân làm trước phép cộng khi tính `{{a}} + {{b}} * {{a}} + {{b}}`.'
+  giai_thich: '`BINH({{a}} + {{b}})` bị thay chữ thành `{{a}} + {{b}} * {{a}} + {{b}}`; nhân làm trước: {{a}} + {{b}} * {{a}} + {{b}} = **{{dung}}**.'
+  bien_the:
+  - a: 2
+    b: 3
+    dung: 11
+    dd: 25
+    tong: 13
+    t3: 12
+  - a: 3
+    b: 4
+    dung: 19
+    dd: 49
+    tong: 25
+    t3: 20
+  - a: 4
+    b: 5
+    dung: 29
+    dd: 81
+    tong: 41
+    t3: 30
+  - a: 1
+    b: 6
+    dung: 13
+    dd: 49
+    tong: 37
+    t3: 14
+- id: c09-tn-macro-hai-lan
+  loai: trac-nghiem
+  the: c09-bay-macro-hai-lan
+  muc: "9.4"
+  do_kho: 3
+  nguon:
+    loai: moi
+  de: Chương trình in ra gì (giá trị của m rồi giá trị của a)?
+  code: |-
+    #include <stdio.h>
+    #define MAX(A, B) ((A) > (B) ? (A) : (B))
+    int main() {
+        int a = {{a}}, b = {{b}}, m;
+        m = MAX(a++, b);
+        printf("%d %d", m, a);
+        return 0;
+    }
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{ham}}'
+    vi_sao: Đây là kết quả nếu `max` là một hàm (tính `a++` một lần); macro thay chữ nên `a++` chạy hai lần.
+  - chon: '{{m1}}'
+    vi_sao: Sau lệnh, `a` đã tăng hai lần (vì `A` xuất hiện hai lần trong macro), không phải một lần.
+  - chon: '{{a1}}'
+    vi_sao: '`m` nhận giá trị `a` sau lần `a++` đầu tiên (đã tăng 1), không phải giá trị ban đầu.'
+  giai_thich: '`MAX(a++, b)` thành `((a++) > (b) ? (a++) : (b))`. `a++` ở điều kiện: so với {{b}}, a thành {{a}} + 1. Nhánh đúng lấy `a++` lần hai: m = {{m}}, a thành {{a2}}. In **{{dung}}**.'
+  bien_the:
+  - a: 5
+    b: 3
+    m: 6
+    a2: 7
+    dung: 6 7
+    ham: 5 6
+    m1: 6 6
+    a1: 5 7
+  - a: 8
+    b: 2
+    m: 9
+    a2: 10
+    dung: 9 10
+    ham: 8 9
+    m1: 9 9
+    a1: 8 10
+  - a: 4
+    b: 1
+    m: 5
+    a2: 6
+    dung: 5 6
+    ham: 4 5
+    m1: 5 5
+    a1: 4 6
+  - a: 9
+    b: 6
+    m: 10
+    a2: 11
+    dung: 10 11
+    ham: 9 10
+    m1: 10 10
+    a1: 9 11
+- id: c09-tn-macro-vs-ham
+  loai: trac-nghiem
+  the: c09-macro-vs-ham
+  muc: "9.4"
+  do_kho: 2
+  nguon:
+    loai: moi
+  de: Phát biểu nào đúng khi so sánh macro với hàm?
+  dap_an: Macro không quan tâm kiểu dữ liệu của tham số
+  sai:
+  - chon: Macro dễ gỡ lỗi hơn hàm
+    vi_sao: 'Ngược lại: macro khó debug, hàm dễ debug hơn.'
+  - chon: Gọi macro 10 lần làm chương trình nhỏ hơn gọi hàm 10 lần
+    vi_sao: 'Ngược lại: mỗi lần gọi macro chèn một đoạn code, chương trình phình to; hàm chỉ có một bản.'
+  - chon: Macro phải khai báo rõ kiểu trả về
+    vi_sao: Chính hàm mới phải chỉ rõ kiểu tham số và kiểu trả về.
+  giai_thich: Macro chỉ thay chữ nên **không quan tâm kiểu**; nhưng khó debug và làm chương trình to ra khi gọi nhiều lần.

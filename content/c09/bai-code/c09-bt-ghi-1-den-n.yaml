@@ -1,0 +1,63 @@
+id: c09-bt-ghi-1-den-n
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: Ghi các số từ 1 đến n ra file
+muc: "9.3"
+the: c09-fprintf-fscanf
+do_kho: 1
+nguon:
+  loai: moi
+de: Nhập số nguyên `n` từ bàn phím (`n` không âm). Viết chương trình ghi vào `output.txt` các số từ 1 đến `n`, **mỗi số một dòng**. Nếu `n` bằng 0 thì file để trống.
+khung: |-
+  #include <stdio.h>
+  int main() {
+      FILE *out = fopen("output.txt", "w");
+      int n;
+      scanf("%d", &n);
+      // Viết code ở đây
+      fclose(out);
+      return 0;
+  }
+goi_y:
+- Dùng vòng `for (i = 1; i <= n; i++)`.
+- Mỗi lần lặp ghi `fprintf(out, "%d\n", i);`.
+- Khi `n` bằng 0, điều kiện `i <= n` sai ngay lần đầu nên không ghi gì, file vẫn được tạo vì đã `fopen` với `"w"`.
+loi_giai: |-
+  #include <stdio.h>
+  int main() {
+      FILE *out = fopen("output.txt", "w");
+      int n, i;
+      scanf("%d", &n);
+      for (i = 1; i <= n; i++)
+          fprintf(out, "%d\n", i);
+      fclose(out);
+      return 0;
+  }
+giai_thich: Vòng `for` chạy n lần, mỗi lần ghi một số và một ký tự xuống dòng.
+test:
+- vao: "3"
+  ra: ' '
+  tep_ra:
+    output.txt: "1\n2\n3"
+- vao: "1"
+  ra: ' '
+  tep_ra:
+    output.txt: "1"
+- vao: "0"
+  ra: ' '
+  tep_ra:
+    output.txt: ""
+  an: true
+  bien: n = 0
+- vao: "10"
+  ra: ' '
+  tep_ra:
+    output.txt: "1\n2\n3\n4\n5\n6\n7\n8\n9\n10"
+  an: true
+  bien: n lớn hơn một chữ số
+- vao: "2"
+  ra: ' '
+  tep_ra:
+    output.txt: "1\n2"
+  an: true
+  bien: n = 2

@@ -1,0 +1,464 @@
+- id: c01-tn-ram-chua-chuong-trinh
+  loai: trac-nghiem
+  the: c01-bay-ram-hay-cpu
+  muc: "1.1"
+  do_kho: 1
+  nguon:
+    loai: quiz
+    chi_tiet: Slide Chương 1, phần Ôn tập, câu 1
+  de: Bộ phận nào của máy tính chứa dữ liệu và mã thực thi khi chạy chương trình?
+  dap_an: Bộ nhớ RAM
+  sai:
+  - chon: Màn hình
+    vi_sao: 'Màn hình là thiết bị xuất: chỉ hiện kết quả ra cho người dùng.'
+  - chon: Bàn phím
+    vi_sao: 'Bàn phím là thiết bị nhập: chỉ đưa dữ liệu vào máy.'
+  - chon: CPU
+    vi_sao: CPU thực hiện lệnh và tính toán nhưng không phải kho chứa; chương trình đang chạy nằm trong RAM.
+  giai_thich: Khi chạy, chương trình và dữ liệu của nó được nạp vào **RAM** (bộ nhớ chính). CPU lấy lệnh từ RAM ra thực hiện.
+- id: c01-tn-thuc-thi-truc-tiep
+  loai: trac-nghiem
+  the: c01-bay-may-hieu-truc-tiep
+  muc: "1.2"
+  do_kho: 1
+  nguon:
+    loai: quiz
+    chi_tiet: Slide Chương 1, phần Ôn tập, câu 2
+  de: Máy tính có thể thực thi trực tiếp các đoạn mã được viết bằng ngôn ngữ nào?
+  dap_an: Ngôn ngữ máy
+  sai:
+  - chon: Ngôn ngữ cấp cao
+    vi_sao: Ngôn ngữ cấp cao phải được trình biên dịch hoặc thông dịch chuyển thành ngôn ngữ máy trước.
+  - chon: Hợp ngữ (assembly)
+    vi_sao: Hợp ngữ phải được Assembler chuyển thành ngôn ngữ máy trước.
+  - chon: Mã giả
+    vi_sao: Mã giả chỉ để người đọc, không có bộ chuyển ngữ nào biến nó thành chương trình.
+  giai_thich: CPU chỉ chạy trực tiếp **ngôn ngữ máy** (dãy 0 và 1). Mọi ngôn ngữ khác đều phải được chuyển ngữ.
+- id: c01-tn-linux
+  loai: trac-nghiem
+  the: c01-he-dieu-hanh
+  muc: "1.1"
+  do_kho: 1
+  nguon:
+    loai: quiz
+    chi_tiet: Slide Chương 1, phần Ôn tập, câu 3
+  de: Linux là gì?
+  dap_an: Một hệ điều hành
+  sai:
+  - chon: Một trình ứng dụng
+    vi_sao: Trình ứng dụng giải quyết một việc cụ thể như soạn văn bản; Linux quản lý cả phần cứng nên là hệ điều hành.
+  - chon: Một ổ đĩa cứng
+    vi_sao: Ổ đĩa cứng là phần cứng, còn Linux là phần mềm.
+  - chon: Một loại bộ nhớ máy tính
+    vi_sao: Bộ nhớ là phần cứng (RAM, ROM); Linux là phần mềm quản lý phần cứng.
+  giai_thich: Linux (và Ubuntu, một bản phân phối của nó) là **hệ điều hành**, giống Windows hay Mac OS.
+- id: c01-tn-thieu-phan-nao
+  loai: trac-nghiem
+  the: c01-bay-thieu-phan-nao
+  muc: "1.1"
+  do_kho: 2
+  nguon:
+    loai: quiz
+    chi_tiet: Slide Chương 1, phần Ôn tập, câu 4
+  de: Thiếu phần nào sau đây thì máy tính vẫn hoạt động bình thường?
+  dap_an: Trình ứng dụng MS Word
+  sai:
+  - chon: Hệ điều hành
+    vi_sao: Hệ điều hành là nền cho mọi phần mềm; thiếu nó máy không dùng được bình thường.
+  - chon: Bộ nhớ RAM
+    vi_sao: Thiếu RAM thì không có chỗ chứa chương trình đang chạy.
+  - chon: CPU
+    vi_sao: Thiếu CPU thì không ai thực hiện lệnh.
+  giai_thich: MS Word chỉ phục vụ **một việc cụ thể** nên gỡ nó đi máy vẫn chạy; hệ điều hành, RAM, CPU là các thành phần nền.
+- id: c01-tn-nhi-phan-thap-phan
+  loai: trac-nghiem
+  the: c01-nhi-phan-thap-phan
+  muc: "1.1"
+  do_kho: 2
+  nguon:
+    loai: quiz
+    chi_tiet: Slide Chương 1, phần Ôn tập, câu 5
+  de: Giá trị {{bin}} trong hệ nhị phân, chuyển sang hệ thập phân có giá trị bằng bao nhiêu?
+  dap_an: '{{dec}}'
+  sai:
+  - chon: '{{dao}}'
+    vi_sao: Đây là giá trị khi đọc dãy bit theo chiều ngược lại; trọng số 1 phải ở chữ số bên phải cùng.
+  - chon: '{{thieu}}'
+    vi_sao: 'Thiếu 1: chữ số cuối cùng bằng 1 có trọng số 1 (là 2 mũ 0) và phải được cộng vào.'
+  - chon: '{{gap}}'
+    vi_sao: 'Gấp đôi kết quả đúng: đã tính như thể có thêm một chữ số 0 ở cuối.'
+  giai_thich: Cộng trọng số (1, 2, 4, 8, ...) của các chữ số 1, đọc từ phải sang trái. Kết quả là {{dec}}.
+  kiem_tra:
+    kieu: chuong-trinh
+    chuong_trinh: |-
+      #include <stdio.h>
+      #include <stdlib.h>
+      int main() {
+          printf("%ld", strtol("{{bin}}", NULL, 2));
+          return 0;
+      }
+    ket_qua: '{{dec}}'
+  bien_the:
+  - bin: "110100010111"
+    dec: 3351
+    dao: 3723
+    thieu: 3350
+    gap: 6702
+  - bin: "1011001"
+    dec: 89
+    dao: 77
+    thieu: 88
+    gap: 178
+  - bin: "100111011"
+    dec: 315
+    dao: 441
+    thieu: 314
+    gap: 630
+  - bin: "11010101"
+    dec: 213
+    dao: 171
+    thieu: 212
+    gap: 426
+  - bin: "1110010011"
+    dec: 915
+    dao: 807
+    thieu: 914
+    gap: 1830
+- id: c01-tn-thap-luc-sang-nhi-phan
+  loai: trac-nghiem
+  the: c01-thap-luc-phan
+  muc: "1.1"
+  do_kho: 2
+  nguon:
+    loai: quiz
+    chi_tiet: Slide Chương 1, phần Ôn tập, câu 6
+  de: Giá trị {{hex}} trong hệ cơ số 16, chuyển sang hệ nhị phân có giá trị bằng bao nhiêu?
+  dap_an: '{{bin}}'
+  sai:
+  - chon: '{{s1}}'
+    vi_sao: Chữ số hex cuối `{{h4}}` ứng với `{{b4}}`, nhưng ở đây nhóm cuối bị viết thành `{{b4x}}`.
+  - chon: '{{s2}}'
+    vi_sao: Chữ số hex đầu `{{h1}}` ứng với `{{b1}}`, nhưng ở đây nhóm đầu bị viết thành `{{b1x}}`.
+  - chon: '{{s3}}'
+    vi_sao: Hai nhóm bit đầu bị đảo chỗ; chữ số hex `{{hh1}}` phải đứng trước chữ số `{{hh2}}`.
+  giai_thich: 'Mỗi chữ số hex đổi thành đúng 4 chữ số nhị phân rồi ghép theo thứ tự: {{hex}} thành {{bin}}.'
+  kiem_tra:
+    kieu: chuong-trinh
+    chuong_trinh: |-
+      #include <stdio.h>
+      #include <stdlib.h>
+      int main() {
+          long v = strtol("{{hex}}", NULL, 16);
+          int i;
+          for (i = 15; i >= 0; i--)
+              printf("%ld", (v >> i) & 1);
+          return 0;
+      }
+    ket_qua: '{{bin}}'
+  bien_the:
+  - hex: A3C7
+    bin: "1010001111000111"
+    h4: "7"
+    b4: "0111"
+    b4x: "0110"
+    h1: A
+    b1: "1010"
+    b1x: "1000"
+    s1: "1010001111000110"
+    s2: "1000001111000111"
+    s3: "0011101011000111"
+    hh1: A
+    hh2: "3"
+  - hex: "5E21"
+    bin: "0101111000100001"
+    h4: "1"
+    b4: "0001"
+    b4x: "0000"
+    h1: "5"
+    b1: "0101"
+    b1x: "0111"
+    s1: "0101111000100000"
+    s2: "0111111000100001"
+    s3: "1110010100100001"
+    hh1: "5"
+    hh2: E
+  - hex: 7B9D
+    bin: "0111101110011101"
+    h4: D
+    b4: "1101"
+    b4x: "1100"
+    h1: "7"
+    b1: "0111"
+    b1x: "0101"
+    s1: "0111101110011100"
+    s2: "0101101110011101"
+    s3: "1011011110011101"
+    hh1: "7"
+    hh2: B
+  - hex: C4F6
+    bin: "1100010011110110"
+    h4: "6"
+    b4: "0110"
+    b4x: "0111"
+    h1: C
+    b1: "1100"
+    b1x: "1110"
+    s1: "1100010011110111"
+    s2: "1110010011110110"
+    s3: "0100110011110110"
+    hh1: C
+    hh2: "4"
+  - hex: 2D8A
+    bin: "0010110110001010"
+    h4: A
+    b4: "1010"
+    b4x: "1011"
+    h1: "2"
+    b1: "0010"
+    b1x: "0000"
+    s1: "0010110110001011"
+    s2: "0000110110001010"
+    s3: "1101001010001010"
+    hh1: "2"
+    hh2: D
+- id: c01-tn-phan-cung
+  loai: trac-nghiem
+  the: c01-bay-phan-cung-hay-phan-mem
+  muc: "1.3"
+  do_kho: 1
+  nguon:
+    loai: de-cu
+    chi_tiet: Đề HK171, câu 16, mã đề 1711
+  de: Thiết bị nào sau đây thuộc phần cứng?
+  dap_an: CPU
+  sai:
+  - chon: Bộ tiền xử lý (Preprocessor)
+    vi_sao: Bộ tiền xử lý là một chương trình (phần mềm) của IDE.
+  - chon: Trình biên dịch (Compiler)
+    vi_sao: Trình biên dịch là chương trình (phần mềm), một công cụ lập trình.
+  - chon: Bộ chuyển ngữ (Assembler)
+    vi_sao: Assembler là chương trình (phần mềm) chuyển hợp ngữ sang mã máy.
+  giai_thich: Chỉ **CPU** là phần cứng. Preprocessor, compiler, assembler đều là phần mềm.
+- id: c01-tn-ma-gia-sai
+  loai: trac-nghiem
+  the: c01-ma-gia
+  muc: "1.4"
+  do_kho: 2
+  nguon:
+    loai: de-cu
+    chi_tiet: Đề HK171, câu 15, mã đề 1711
+  de: 'Chọn phát biểu sai:'
+  dap_an: Trình biên dịch có thể hiểu được mã giả
+  sai:
+  - chon: Để mô tả giải thuật có thể dùng mã giả, lưu đồ hoặc mã lập trình
+    vi_sao: 'Đúng: đây là ba cách mô tả giải thuật trong slide.'
+  - chon: Lưu đồ sử dụng một số ký hiệu để mô tả giải thuật
+    vi_sao: 'Đúng: mỗi hình trong lưu đồ có ý nghĩa quy định trước.'
+  - chon: Mã lập trình là mã được viết bởi một ngôn ngữ lập trình nào đó
+    vi_sao: 'Đúng: ví dụ mã viết bằng C.'
+  giai_thich: Mã giả không có cú pháp chặt chẽ nên **không có trình biên dịch nào hiểu được**; nó dành cho người đọc.
+- id: c01-tn-cap-cao-chuyen-ngu
+  loai: trac-nghiem
+  the: c01-bay-chi-bien-dich
+  muc: "1.2"
+  do_kho: 2
+  nguon:
+    loai: de-cu
+    chi_tiet: Đề HK171, câu 4, mã đề 1711 (viết lại cho chặt chẽ)
+  de: Phát biểu nào sau đây đúng về ngôn ngữ cấp cao?
+  dap_an: Được chuyển ngữ bởi trình biên dịch hoặc trình thông dịch
+  sai:
+  - chon: Chỉ được chuyển ngữ bởi trình biên dịch
+    vi_sao: 'Sai vì chữ "chỉ": còn có trình thông dịch (interpreter).'
+  - chon: CPU có thể chạy trực tiếp mà không cần chuyển ngữ
+    vi_sao: 'Sai: CPU chỉ chạy trực tiếp ngôn ngữ máy.'
+  - chon: Được chuyển ngữ bởi Assembler
+    vi_sao: 'Sai: Assembler là bộ chuyển ngữ của hợp ngữ, không phải của ngôn ngữ cấp cao.'
+  giai_thich: Slide ghi bộ chuyển ngữ của ngôn ngữ cấp cao là **trình biên dịch (compiler) hay trình thông dịch (interpreter)**.
+- id: c01-tn-assembler
+  loai: trac-nghiem
+  the: c01-hop-ngu
+  muc: "1.2"
+  do_kho: 1
+  nguon:
+    loai: moi
+  de: Bộ chuyển ngữ sang mã máy cho hợp ngữ (assembly) có tên là gì?
+  dap_an: Assembler
+  sai:
+  - chon: Compiler
+    vi_sao: Compiler là bộ chuyển ngữ cho ngôn ngữ cấp cao.
+  - chon: Interpreter
+    vi_sao: Interpreter cũng là bộ chuyển ngữ cho ngôn ngữ cấp cao, không phải cho hợp ngữ.
+  - chon: Preprocessor
+    vi_sao: Preprocessor xử lý các dòng `#` trước khi biên dịch, không chuyển sang mã máy.
+  giai_thich: Hợp ngữ được chuyển sang mã máy bởi **Assembler**.
+- id: c01-tn-thu-tu-cong-viec
+  loai: trac-nghiem
+  the: c01-bon-cong-viec
+  muc: "1.3"
+  do_kho: 1
+  nguon:
+    loai: moi
+  de: Thứ tự đúng của các công việc khi phát triển một chương trình C là gì?
+  dap_an: Soạn thảo, tiền xử lý, biên dịch, liên kết
+  sai:
+  - chon: Soạn thảo, biên dịch, tiền xử lý, liên kết
+    vi_sao: 'Tiền xử lý phải chạy trước biên dịch: macro và thư viện phải được thay vào trước khi dịch.'
+  - chon: Soạn thảo, tiền xử lý, liên kết, biên dịch
+    vi_sao: Liên kết ghép các mã đối tượng, mà mã đối tượng chỉ có sau khi biên dịch.
+  - chon: Tiền xử lý, soạn thảo, biên dịch, liên kết
+    vi_sao: Phải có mã nguồn (soạn thảo) thì mới có gì để tiền xử lý.
+  giai_thich: 'Thứ tự: **soạn thảo** → **tiền xử lý** → **biên dịch** → **liên kết**.'
+- id: c01-tn-dau-ra-lien-ket
+  loai: trac-nghiem
+  the: c01-lien-ket
+  muc: "1.3"
+  do_kho: 1
+  nguon:
+    loai: moi
+  de: Đầu ra của công việc liên kết (Link) là gì?
+  dap_an: Tập tin thực thi (*.exe)
+  sai:
+  - chon: Tập tin mã nguồn (*.c)
+    vi_sao: Mã nguồn là đầu ra của bước soạn thảo.
+  - chon: Mã đối tượng
+    vi_sao: Mã đối tượng là đầu ra của bước biên dịch, và là đầu vào của bước liên kết.
+  - chon: Mã nguồn đã thay macro
+    vi_sao: Đó là đầu ra của bước tiền xử lý.
+  giai_thich: Liên kết ghép các tập tin mã đối tượng với thư viện C để tạo **tập tin thực thi**.
+- id: c01-tn-tien-xu-ly
+  loai: trac-nghiem
+  the: c01-tien-xu-ly
+  muc: "1.3"
+  do_kho: 1
+  nguon:
+    loai: moi
+  de: Việc thay các macro bằng phần định nghĩa của chúng và chèn các tập tin khai báo thư viện (như stdio.h) do công việc nào thực hiện?
+  dap_an: Tiền xử lý
+  sai:
+  - chon: Biên dịch
+    vi_sao: Biên dịch chuyển mã C sang mã đối tượng, sau khi macro và thư viện đã được xử lý.
+  - chon: Liên kết
+    vi_sao: Liên kết ghép mã đối tượng và thư viện C thành file thực thi.
+  - chon: Soạn thảo
+    vi_sao: Soạn thảo chỉ là gõ mã nguồn, chưa xử lý gì.
+  giai_thich: Việc thay macro và chèn tập tin khai báo thư viện là của **bộ tiền xử lý**.
+- id: c01-tn-bien-dich-ra-gi
+  loai: trac-nghiem
+  the: c01-bien-dich
+  muc: "1.3"
+  do_kho: 1
+  nguon:
+    loai: moi
+  de: Công việc biên dịch (Compile) chuyển từ gì sang gì, và làm cho từng file mã nguồn?
+  dap_an: Từ mã C sang mã đối tượng
+  sai:
+  - chon: Từ mã đối tượng sang tập tin thực thi
+    vi_sao: Đó là việc của bước liên kết.
+  - chon: Từ mã giả sang mã C
+    vi_sao: Biên dịch không xử lý mã giả.
+  - chon: Từ tập tin thực thi sang mã C
+    vi_sao: Biên dịch không đi ngược chiều như vậy.
+  giai_thich: Biên dịch chuyển **mã C** sang **mã đối tượng**, cho từng tập tin mã nguồn.
+- id: c01-tn-cach-mo-ta-giai-thuat
+  loai: trac-nghiem
+  the: c01-giai-thuat
+  muc: "1.4"
+  do_kho: 1
+  nguon:
+    loai: moi
+  de: Ba cách mô tả giải thuật được nêu trong slide là gì?
+  dap_an: Mã giả, lưu đồ, mã lập trình
+  sai:
+  - chon: Mã giả, lưu đồ, ngôn ngữ máy
+    vi_sao: Ngôn ngữ máy không phải cách để người đọc mô tả giải thuật.
+  - chon: Mã giả, sơ đồ khối của máy tính, mã lập trình
+    vi_sao: Sơ đồ khối của máy tính mô tả phần cứng, không mô tả giải thuật.
+  - chon: Lưu đồ, hợp ngữ, mã lập trình
+    vi_sao: Hợp ngữ là ngôn ngữ lập trình cấp thấp, không phải cách mô tả giải thuật thứ ba của slide.
+  giai_thich: Giải thuật được mô tả bằng **mã giả**, **lưu đồ** hoặc **chính mã lập trình**.
+- id: c01-tn-quyet-dinh
+  loai: trac-nghiem
+  the: c01-luu-do
+  muc: "1.4"
+  do_kho: 1
+  nguon:
+    loai: moi
+  de: Trong lưu đồ, khối nào cho phép kiểm tra một điều kiện (dùng biểu thức luận lý)?
+  dap_an: Decision
+  sai:
+  - chon: Process
+    vi_sao: Process là khối xử lý công việc (ví dụ gán, tính toán), không rẽ nhánh.
+  - chon: Terminal
+    vi_sao: Terminal chỉ là điểm đầu hoặc điểm cuối.
+  - chon: Preparation
+    vi_sao: Preparation là các bước chuẩn bị, thiết lập điều kiện đầu.
+  giai_thich: '**Decision** (hình thoi) kiểm tra điều kiện, đi ra hai nhánh true và false.'
+- id: c01-tn-kieu-do-nguoi-dung
+  loai: trac-nghiem
+  the: c01-kieu-du-lieu
+  muc: "1.4"
+  do_kho: 1
+  nguon:
+    loai: moi
+  de: Theo slide, kiểu nào sau đây là kiểu dữ liệu do người lập trình định nghĩa?
+  dap_an: struct
+  sai:
+  - chon: int
+    vi_sao: '`int` là kiểu số nguyên cơ bản có sẵn.'
+  - chon: char
+    vi_sao: '`char` là kiểu ký tự cơ bản có sẵn.'
+  - chon: double
+    vi_sao: '`double` là kiểu số thực chấm động có sẵn.'
+  giai_thich: '`struct` cho phép người lập trình **tự định nghĩa** kiểu mới từ các kiểu có sẵn.'
+- id: c01-tn-thu-tu-for
+  loai: trac-nghiem
+  the: c01-luu-do-for
+  muc: "1.4"
+  do_kho: 2
+  nguon:
+    loai: moi
+  de: Theo lưu đồ của cấu trúc for, thứ tự chạy các khối trong lần chạy đầu tiên (khi điều kiện đúng) là gì?
+  dap_an: Khởi tạo, điều kiện, câu lệnh, thay đổi giá trị
+  sai:
+  - chon: Điều kiện, khởi tạo, câu lệnh, thay đổi giá trị
+    vi_sao: '`<khởi tạo>` phải chạy trước tiên (và chỉ một lần).'
+  - chon: Khởi tạo, câu lệnh, điều kiện, thay đổi giá trị
+    vi_sao: Điều kiện phải được kiểm tra trước khi chạy câu lệnh.
+  - chon: Khởi tạo, điều kiện, thay đổi giá trị, câu lệnh
+    vi_sao: '`<thay đổi giá trị>` chạy sau `<câu lệnh>`, không phải trước.'
+  giai_thich: for chạy `<khởi tạo>` một lần, rồi kiểm tra `<điều kiện>`; nếu đúng thì làm `<câu lệnh>`, sau đó `<thay đổi giá trị>`.
+- id: c01-tn-do-while-it-nhat
+  loai: trac-nghiem
+  the: c01-luu-do-while
+  muc: "1.4"
+  do_kho: 2
+  nguon:
+    loai: moi
+  de: Khi điều kiện sai ngay từ đầu, lưu đồ do while chạy khối câu lệnh bao nhiêu lần?
+  dap_an: 1 lần
+  sai:
+  - chon: 0 lần
+    vi_sao: 0 lần là của while, vì while kiểm tra điều kiện trước; do while làm trước rồi mới kiểm tra.
+  - chon: 2 lần
+    vi_sao: Không có lý do gì để chạy lần thứ hai khi điều kiện đã sai.
+  - chon: Vô hạn lần
+    vi_sao: Điều kiện sai nên vòng dừng sau lần đầu.
+  giai_thich: do while **làm trước, kiểm tra sau**, nên câu lệnh chạy **ít nhất 1 lần**.
+- id: c01-tn-mui-ten-gan
+  loai: trac-nghiem
+  the: c01-bay-mui-ten-gan
+  muc: "1.4"
+  do_kho: 1
+  nguon:
+    loai: moi
+  de: Ký hiệu NUM ← NUM + 1 trong lưu đồ có nghĩa là gì?
+  dap_an: Lấy NUM + 1 gán cho NUM
+  sai:
+  - chon: So sánh NUM với NUM + 1
+    vi_sao: Phép so sánh bằng trong C là `==`, và mũi tên ← không phải phép so sánh.
+  - chon: Phát biểu luôn sai vì NUM không thể bằng NUM + 1
+    vi_sao: Đây là phép gán chứ không phải đẳng thức toán học, nên không vô lý.
+  - chon: Gán NUM cho NUM + 1
+    vi_sao: 'Gán chỉ đi theo hướng mũi tên: kết quả cất vào biến NUM bên trái, không cất vào biểu thức.'
+  giai_thich: 'Mũi tên chỉ về biến nhận kết quả: **tính NUM + 1 rồi cất vào NUM**.'

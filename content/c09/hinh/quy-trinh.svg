@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 230" width="600" height="230" role="img" aria-label="Bốn bước xử lý tập tin: khai báo, mở bằng fopen, đọc hoặc ghi, đóng bằng fclose" font-family="sans-serif"><style>
+.bg{fill:#f3f3f1}.s{stroke:#1a1a1a;fill:none;stroke-width:2}.sf{stroke:#1a1a1a;fill:#e4ebd6;stroke-width:2}.t{fill:#1a1a1a;stroke:none}
+.hl{stroke:#1f5fbf;fill:#dbe8fb;stroke-width:2}.th{fill:#1f5fbf;stroke:none}.ar{fill:#1a1a1a;stroke:none}.d{stroke-dasharray:6 4}
+.ln{stroke:#1a1a1a;fill:none;stroke-width:2}.lh{stroke:#1f5fbf;fill:none;stroke-width:2.5}
+@media (prefers-color-scheme: dark){.bg{fill:#1c1c1a}.s{stroke:#ececea}.sf{stroke:#ececea;fill:#2c3a22}.t{fill:#ececea}.hl{stroke:#7db4ff;fill:#1c2f4d}.th{fill:#7db4ff}.ar{fill:#ececea}.ln{stroke:#ececea}.lh{stroke:#7db4ff}}
+</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs><rect width="600" height="230" rx="10" class="bg"/>
+<rect x="7" y="30" width="136" height="64" rx="6" class="sf"/>
+<text x="75.0" y="57.4" text-anchor="middle" font-size="14" class="t">1. Khai báo</text>
+<text x="75.0" y="76.4" text-anchor="middle" font-size="14" class="t">FILE *fp;</text>
+<path d="M143 62H155" class="ln" marker-end="url(#a)"/>
+<rect x="157" y="30" width="136" height="64" rx="6" class="hl"/>
+<text x="225.0" y="57.4" text-anchor="middle" font-size="14" class="t">2. Mở tập tin</text>
+<text x="225.0" y="76.4" text-anchor="middle" font-size="14" class="t">fp = fopen(...)</text>
+<path d="M293 62H305" class="ln" marker-end="url(#a)"/>
+<rect x="307" y="30" width="136" height="64" rx="6" class="sf"/>
+<text x="375.0" y="57.4" text-anchor="middle" font-size="14" class="t">3. Đọc hoặc ghi</text>
+<text x="375.0" y="76.4" text-anchor="middle" font-size="14" class="t">fgetc, fprintf, ...</text>
+<path d="M443 62H455" class="ln" marker-end="url(#a)"/>
+<rect x="457" y="30" width="136" height="64" rx="6" class="hl"/>
+<text x="525.0" y="57.4" text-anchor="middle" font-size="14" class="t">4. Đóng tập tin</text>
+<text x="525.0" y="76.4" text-anchor="middle" font-size="14" class="t">fclose(fp)</text>
+<text x="300" y="132" text-anchor="middle" font-size="14" class="t">Sau khi mở, vị trí đọc/ghi tự động chỉ đến byte đầu tiên</text>
+<text x="300" y="158" text-anchor="middle" font-size="14" class="t">Mỗi lần đọc hoặc ghi xong, vị trí tự động tăng sang phần tử kế tiếp</text>
+<text x="300" y="196" text-anchor="middle" font-size="14" class="t">Quên bước 4 thì dữ liệu có thể chưa kịp ghi xuống đĩa</text>
+</svg>

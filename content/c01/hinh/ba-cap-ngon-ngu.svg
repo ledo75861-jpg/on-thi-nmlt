@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 220" width="580" height="220" role="img" aria-label="Ba cấp độ ngôn ngữ lập trình và bộ chuyển ngữ sang ngôn ngữ máy" font-family="sans-serif"><style>
+.bg{fill:#f3f3f1}.s{stroke:#1a1a1a;fill:none;stroke-width:2}.sf{stroke:#1a1a1a;fill:#e4ebd6;stroke-width:2}.t{fill:#1a1a1a;stroke:none}
+.hl{stroke:#1f5fbf;fill:#dbe8fb;stroke-width:2}.th{fill:#1f5fbf;stroke:none}.ar{fill:#1a1a1a;stroke:none}.d{stroke-dasharray:6 4}
+.ln{stroke:#1a1a1a;fill:none;stroke-width:2}.lh{stroke:#1f5fbf;fill:none;stroke-width:2.5}
+@media (prefers-color-scheme: dark){.bg{fill:#1c1c1a}.s{stroke:#ececea}.sf{stroke:#ececea;fill:#2c3a22}.t{fill:#ececea}.hl{stroke:#7db4ff;fill:#1c2f4d}.th{fill:#7db4ff}.ar{fill:#ececea}.ln{stroke:#ececea}.lh{stroke:#7db4ff}}
+</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs><rect width="580" height="220" rx="10" class="bg"/>
+<rect x="20" y="20" width="220" height="56" rx="6" class="sf"/>
+<text x="130.0" y="43.25" text-anchor="middle" font-size="15" class="t">Ngôn ngữ cấp cao</text>
+<text x="130.0" y="63.25" text-anchor="middle" font-size="15" class="t">C, C++, C#, Java</text>
+<rect x="20" y="130" width="220" height="56" rx="6" class="sf"/>
+<text x="130.0" y="153.25" text-anchor="middle" font-size="15" class="t">Hợp ngữ (assembly)</text>
+<text x="130.0" y="173.25" text-anchor="middle" font-size="15" class="t">mov al, 061h</text>
+<rect x="360" y="75" width="200" height="70" rx="6" class="hl"/>
+<text x="460.0" y="105.25" text-anchor="middle" font-size="15" class="t">Ngôn ngữ máy</text>
+<text x="460.0" y="125.25" text-anchor="middle" font-size="15" class="t">10110000 01100001</text>
+<path d="M240 60L358 96" class="ln" marker-end="url(#a)"/>
+<text x="262" y="22" text-anchor="start" font-size="13" class="t">Trình biên dịch (compiler)</text>
+<text x="262" y="40" text-anchor="start" font-size="13" class="t">hoặc thông dịch (interpreter)</text>
+<path d="M240 158L358 124" class="ln" marker-end="url(#a)"/>
+<text x="300" y="168" text-anchor="middle" font-size="13" class="t">Assembler</text>
+<text x="460" y="170" text-anchor="middle" font-size="13" class="t">CPU chạy trực tiếp</text>
+</svg>

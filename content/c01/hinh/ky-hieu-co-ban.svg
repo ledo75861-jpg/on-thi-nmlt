@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 380" width="580" height="380" role="img" aria-label="Năm ký hiệu lưu đồ: Terminal, Input/output, Flow line, Decision, Process" font-family="sans-serif"><style>
+.bg{fill:#f3f3f1}.s{stroke:#1a1a1a;fill:none;stroke-width:2}.sf{stroke:#1a1a1a;fill:#e4ebd6;stroke-width:2}.t{fill:#1a1a1a;stroke:none}
+.hl{stroke:#1f5fbf;fill:#dbe8fb;stroke-width:2}.th{fill:#1f5fbf;stroke:none}.ar{fill:#1a1a1a;stroke:none}.d{stroke-dasharray:6 4}
+.ln{stroke:#1a1a1a;fill:none;stroke-width:2}.lh{stroke:#1f5fbf;fill:none;stroke-width:2.5}
+@media (prefers-color-scheme: dark){.bg{fill:#1c1c1a}.s{stroke:#ececea}.sf{stroke:#ececea;fill:#2c3a22}.t{fill:#ececea}.hl{stroke:#7db4ff;fill:#1c2f4d}.th{fill:#7db4ff}.ar{fill:#ececea}.ln{stroke:#ececea}.lh{stroke:#7db4ff}}
+</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs><rect width="580" height="380" rx="10" class="bg"/>
+<rect x="35.0" y="20.0" width="130" height="40" rx="20.0" class="sf"/>
+<text x="100.0" y="45.25" text-anchor="middle" font-size="15" class="t">Bắt đầu</text>
+<text x="250" y="44" text-anchor="start" font-size="15" font-weight="bold" class="t">Terminal</text>
+<text x="250" y="64" text-anchor="start" font-size="14" class="t">Điểm đầu hay cuối</text>
+<polygon points="59.0,90.0 169.0,90.0 141.0,130.0 31.0,130.0" class="sf"/>
+<text x="100" y="115.0" text-anchor="middle" font-size="15" class="t">a, b</text>
+<text x="250" y="114" text-anchor="start" font-size="15" font-weight="bold" class="t">Input/output</text>
+<text x="250" y="134" text-anchor="start" font-size="14" class="t">Nhập và xuất dữ liệu của chương trình</text>
+<path d="M40 180H160" class="ln" marker-end="url(#a)"/>
+<text x="250" y="184" text-anchor="start" font-size="15" font-weight="bold" class="t">Flow line</text>
+<text x="250" y="204" text-anchor="start" font-size="14" class="t">Dòng điều khiển, sự thực thi đi theo mũi tên</text>
+<polygon points="100,225.0 165.0,255 100,285.0 35.0,255" class="sf"/>
+<text x="100" y="260.0" text-anchor="middle" font-size="15" class="t">a &gt; b ?</text>
+<text x="250" y="259" text-anchor="start" font-size="15" font-weight="bold" class="t">Decision</text>
+<text x="250" y="279" text-anchor="start" font-size="14" class="t">Kiểm tra một điều kiện (biểu thức luận lý)</text>
+<rect x="35.0" y="310.0" width="130" height="40" rx="2" class="sf"/>
+<text x="100.0" y="335.25" text-anchor="middle" font-size="15" class="t">s = a + b</text>
+<text x="250" y="334" text-anchor="start" font-size="15" font-weight="bold" class="t">Process</text>
+<text x="250" y="354" text-anchor="start" font-size="14" class="t">Khối xử lý công việc</text>
+</svg>

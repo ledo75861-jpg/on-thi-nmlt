@@ -1,0 +1,892 @@
+- id: c09-tap-tin-la-gi
+  muc: "9.1"
+  tieu_de: Tập tin là gì?
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Điểm của 40 bạn nhập xong, tắt chương trình là mất hết. Làm sao giữ lại để lần sau dùng tiếp?**
+
+      Biến của chương trình nằm trong **RAM**, nên khi chương trình kết thúc, dữ liệu bị xóa. Muốn giữ lại thì lưu thành **tập tin** (file) trên thiết bị lưu trữ như ổ cứng.
+
+      Theo slide, **tập tin là một dãy các byte dữ liệu kết thúc bằng ký tự đặc biệt EOF** (End Of File). Hình 9.1 vẽ một tập tin: mỗi ô là một byte (ví dụ 68 là mã ASCII của `'D'`, 65 là mã ASCII của `'A'`), ô cuối là EOF.
+  - hinh: hinh/dai-byte.svg
+    chu_thich: Hình 9.1. Tập tin là dãy byte kết thúc bằng EOF
+- id: c09-phan-loai
+  muc: "9.1"
+  tieu_de: Ba loại tập tin
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **File mã nguồn `.c`, file Word và file hồ sơ sinh viên: cùng là file nhưng cách tổ chức có giống nhau không?**
+
+      Slide chia tập tin làm ba loại:
+      - **File tuần tự (Sequential) hay file văn bản**: danh sách n byte, mỗi byte là một ký tự. Ví dụ: file mã nguồn chương trình C.
+      - **File nhị phân (Binary)**: danh sách n byte nhị phân chưa có cấu trúc. Ví dụ: file Word, file Excel, file thực thi `.exe`.
+      - **File truy xuất trực tiếp (Random)**: danh sách n **record cùng độ dài**, mỗi record chứa nhiều field thông tin. Ví dụ: file chứa các hồ sơ sinh viên.
+
+      Phần lớn bài thi dùng **file văn bản**: đọc bằng `fscanf` / `fgets` / `fgetc`, ghi bằng `fprintf` / `fputs` / `fputc`.
+- id: c09-quy-trinh
+  muc: "9.1"
+  tieu_de: Bốn bước làm việc với tập tin
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Muốn đọc một file thì phải làm những bước nào, theo thứ tự nào?**
+
+      Hình 9.2 cho thấy bốn bước: **khai báo** con trỏ tập tin, **mở** tập tin bằng `fopen`, **đọc hoặc ghi** dữ liệu, rồi **đóng** tập tin bằng `fclose`. Sau khi mở, vị trí đọc/ghi tự động chỉ đến byte đầu tiên; mỗi lần đọc hoặc ghi xong, vị trí tự động tăng để chỉ đến phần tử kế tiếp.
+  - hinh: hinh/quy-trinh.svg
+    chu_thich: Hình 9.2. Bốn bước làm việc với tập tin
+- id: c09-khai-bao-file
+  muc: "9.1"
+  tieu_de: Khai báo con trỏ tập tin FILE *
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Chương trình gọi tên một file trên đĩa bằng cách nào, vì biến chỉ chứa số và chữ?**
+
+      `FILE` là **kiểu cấu trúc do C định nghĩa sẵn** trong `<stdio.h>`. Ta khai báo một **biến con trỏ** kiểu `FILE`, dùng để **liên kết với tập tin trên đĩa** trước khi xử lý:
+
+      `FILE *<tên biến>;`
+
+      Ví dụ trong slide: `FILE *fp;`. Từ đó `fp` đại diện cho file: mọi hàm đọc ghi đều nhận `fp` làm tham số.
+
+      Chú ý hai điều: có dấu `*` (đây là **con trỏ**), và `FILE` viết **chữ hoa**.
+- id: c09-bay-hai-con-tro
+  muc: "9.1"
+  tieu_de: 'Bẫy: "con trỏ tập tin" có hai nghĩa'
+  loai: bay
+  khoi:
+  - md: '**Slide nói "con trỏ tập tin chỉ đến byte đầu tiên". Vậy `fp` trỏ vào byte đầu của file?**'
+  - bay: '`fp` và vị trí đọc/ghi là hai thứ khác nhau'
+    code: |-
+      #include <stdio.h>
+      int main() {
+          FILE *fp = fopen("T1.txt", "w");
+          int c;
+          fputs("BACH KHOA TPHCM", fp);
+          fclose(fp);
+          fp = fopen("T1.txt", "r");
+          printf("%ld\n", ftell(fp));
+          c = fgetc(fp);
+          printf("%c %ld\n", c, ftell(fp));
+          fclose(fp);
+          return 0;
+      }
+    output: |-
+      0
+      B 1
+    chay_thu: true
+    giai_thich: |-
+      Chữ "con trỏ tập tin" được dùng cho **hai thứ**:
+      - biến **`fp`** (kiểu `FILE *`): giữ thông tin về file đang mở; giá trị của nó không đổi khi đọc;
+      - **vị trí đọc/ghi hiện tại** (con trỏ vị trí trong file): bắt đầu ở byte 0 sau khi mở, tự tăng sau mỗi lần đọc/ghi. Hàm `ftell(fp)` cho biết vị trí này: ở trên là 0, đọc xong chữ `B` thì thành 1.
+
+      Khi đề nói "con trỏ tập tin tự động tăng", nó nói về **vị trí đọc/ghi**, không phải biến `fp`.
+    nguon: Slide Chương 9, phần Quy trình xử lý tập tin
+- id: c09-fopen-fclose
+  muc: "9.2"
+  tieu_de: fopen và fclose
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Làm sao nói với máy "mở file tên này, để ghi", rồi báo "xong rồi, đóng file lại"?**
+
+      - **Mở:** `fopen(<filename>, <mode>)`. `filename` là tên file (có thể kèm đường dẫn), `mode` là chế độ mở (thẻ sau). Hàm trả về con trỏ `FILE *` để gán cho `fp`.
+      - **Đóng:** `fclose(fp)`.
+- id: c09-fopen-fclose-vd
+  muc: "9.2"
+  tieu_de: 'Ví dụ: fopen và fclose'
+  loai: code-mau
+  khoi:
+  - md: 'Slide viết đường dẫn Windows `"c:\\temp\\test.txt"`: trong chuỗi C, `\\` mới là **một** dấu `\`; hoặc dùng `/` như `"c:/temp/test.txt"`. Chương trình dưới ghi một file rồi đọc lại, dùng tên file tương đối (nằm cùng thư mục chương trình).'
+  - code: |-
+      #include <stdio.h>
+      int main() {
+          FILE *fp;
+          int c;
+          fp = fopen("vidu.txt", "w");
+          fputs("AB", fp);
+          fclose(fp);
+          fp = fopen("vidu.txt", "r");
+          c = fgetc(fp);
+          printf("%c\n", c);
+          c = fgetc(fp);
+          printf("%c\n", c);
+          c = fgetc(fp);
+          printf("%d\n", c);
+          fclose(fp);
+          return 0;
+      }
+    output: |-
+      A
+      B
+      -1
+    chay_thu: true
+    dong:
+    - dong: 5
+      y: Mở `vidu.txt` ở chế độ `"w"` (ghi); nếu chưa có thì tạo mới.
+    - dong: 6-7
+      y: Ghi chuỗi `AB` vào file rồi **đóng**, để dữ liệu thật sự nằm trong file.
+    - dong: 8
+      y: Mở lại cùng file ở chế độ `"r"` (đọc).
+    - dong: 9-14
+      y: 'Mỗi `fgetc` lấy một byte: `A`, rồi `B`; lần thứ ba hết file nên trả về **EOF**, giá trị -1.'
+- id: c09-che-do-mo
+  muc: "9.2"
+  tieu_de: Sáu chế độ mở tập tin
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Mở file để đọc, để ghi, hay để nối thêm vào cuối? Mỗi cách xử lý file cũ và file chưa có khác nhau thế nào?**
+
+      | Chế độ | Mô tả |
+      |---|---|
+      | `r` | Mở để **đọc**. Nếu file chưa tồn tại thì **báo lỗi** (`fopen` trả về `NULL`). |
+      | `w` | Mở để **ghi**. Nếu file đã có thì **xóa toàn bộ nội dung**; chưa có thì tạo mới. |
+      | `a` | **Nối** vào file: ghi vào **cuối** file đã có, hoặc tạo mới. |
+      | `r+` | Đọc lẫn ghi. **Không tạo mới** nếu file chưa có. |
+      | `w+` | Đọc lẫn ghi. Tạo mới nếu chưa có (và xóa nội dung cũ). |
+      | `a+` | Nối và cho phép đọc. Mở file đã có hoặc tạo mới, ghi vào cuối file. |
+
+      Quy tắc nhớ: **`r` cần file có sẵn**, **`w` xóa**, **`a` thêm vào cuối**; dấu `+` thêm khả năng làm cả hai việc đọc và ghi.
+- id: c09-bay-w-xoa
+  muc: "9.2"
+  tieu_de: 'Bẫy: mở bằng "w" làm mất dữ liệu cũ'
+  loai: bay
+  khoi:
+  - md: '**File `a.txt` đang có chữ `abc`. Mở lại bằng chế độ `"w"` rồi ghi `x`. File còn lại gì?**'
+  - bay: Chế độ "w" xóa sạch nội dung cũ ngay khi mở
+    code: |-
+      #include <stdio.h>
+      int main() {
+          char s[10];
+          FILE *fp = fopen("a.txt", "w");
+          fputs("abc", fp);
+          fclose(fp);
+          fp = fopen("a.txt", "w");
+          fputs("x", fp);
+          fclose(fp);
+          fp = fopen("a.txt", "r");
+          fgets(s, 10, fp);
+          printf("[%s]\n", s);
+          fclose(fp);
+          return 0;
+      }
+    output: '[x]'
+    chay_thu: true
+    giai_thich: |-
+      Lần mở thứ hai dùng `"w"`: **ngay lúc mở**, nội dung `abc` đã bị xóa, rồi mới ghi `x`. Kết quả là file chỉ còn `x`, không phải `abcx` hay `xbc`.
+
+      Muốn **giữ dữ liệu cũ và thêm vào cuối**, mở bằng `"a"`. Đây là lỗi hay làm mất dữ liệu: ghi nhật ký mà mở bằng `"w"` thì mỗi lần chạy chỉ còn dòng mới nhất.
+    nguon: Slide Chương 9, bảng chế độ mở
+- id: c09-bay-r-khong-co-file
+  muc: "9.2"
+  tieu_de: 'Bẫy: mở bằng "r" file không có thì chuyện gì xảy ra?'
+  loai: bay
+  khoi:
+  - md: '**`fopen("khong-co.txt", "r")` khi file không tồn tại: chương trình sập, tự tạo file mới, hay trả về gì đó?**'
+  - bay: fopen không tạo file và không làm sập chương trình, nó trả về NULL
+    code: |-
+      #include <stdio.h>
+      int main() {
+          FILE *fp = fopen("khong-co.txt", "r");
+          if (fp == NULL)
+              printf("Khong mo duoc file\n");
+          else
+              printf("Mo duoc file\n");
+          return 0;
+      }
+    output: Khong mo duoc file
+    chay_thu: true
+    giai_thich: |-
+      Chế độ `"r"` **không tạo file**. Nếu file không có, `fopen` **trả về `NULL`** và chương trình vẫn chạy tiếp; không có lỗi lúc chạy, cũng không có file mới.
+
+      Nguy hiểm nằm ở bước sau: nếu không kiểm tra mà cứ gọi `fscanf(fp, ...)` với `fp` là `NULL` thì chương trình mới sập. Vì vậy phải **kiểm tra `fp == NULL` ngay sau `fopen`** (thẻ kế tiếp).
+    nguon: Đề HK242, câu 19, mã đề 4200
+- id: c09-kiem-tra-mo
+  muc: "9.2"
+  tieu_de: Kiểm tra việc mở tập tin
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Làm sao tránh việc đọc một file không mở được, làm cả chương trình sập?**
+
+      Ngay sau `fopen`, so sánh `fp` với `NULL`. Theo slide có hai cách viết:
+      - dùng `if (fp == NULL) { báo lỗi } else { xử lý file }`;
+      - hoặc `if (fp == NULL) { báo lỗi; return; }` rồi viết phần xử lý ngay sau đó (trong `main` thì `return 0;`).
+- id: c09-kiem-tra-mo-vd
+  muc: "9.2"
+  tieu_de: 'Ví dụ: kiểm tra việc mở tập tin'
+  loai: code-mau
+  khoi:
+  - md: 'Chương trình dưới dùng cách thứ hai: mở file không có sẵn nên in thông báo rồi kết thúc, không đụng tới `fscanf`.'
+  - code: |-
+      #include <stdio.h>
+      int main() {
+          FILE *fp = fopen("input.txt", "r");
+          int n;
+          if (fp == NULL) {
+              printf("Khong mo duoc file\n");
+              return 0;
+          }
+          fscanf(fp, "%d", &n);
+          printf("%d\n", n);
+          fclose(fp);
+          return 0;
+      }
+    output: Khong mo duoc file
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: Mở `input.txt` để đọc. Trong lần chạy này file không có, nên `fp` là `NULL`.
+    - dong: 5-8
+      y: 'Kiểm tra `fp == NULL`: in thông báo rồi `return 0;` thoát khỏi `main`, các dòng sau không chạy.'
+    - dong: 9-11
+      y: Chỉ chạy khi file mở được; tới đó `fp` chắc chắn dùng được.
+- id: c09-fputc-fgetc
+  muc: "9.3"
+  tieu_de: Ghi và đọc từng ký tự
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Ghi hay đọc từng chữ một vào file thì dùng hàm nào?**
+
+      - `int fputc(char c, FILE *fp);` ghi một ký tự `c` vào file.
+      - `int fgetc(FILE *fp);` đọc một ký tự, trả về **mã ký tự**; hết file thì trả về **EOF**.
+- id: c09-fputc-fgetc-vd
+  muc: "9.3"
+  tieu_de: 'Ví dụ: ghi và đọc từng ký tự'
+  loai: code-mau
+  khoi:
+  - md: Vì `fgetc` có thể trả về EOF (một giá trị âm, thường là -1) nên **kiểu trả về là `int`**, không phải `char`. Chương trình dưới ghi `B`, `K` rồi đọc lại cho tới hết file bằng vòng `while ((c = fgetc(fp)) != EOF)`.
+  - code: |-
+      #include <stdio.h>
+      int main() {
+          FILE *fp = fopen("T1.txt", "w");
+          int c;
+          fputc('B', fp);
+          fputc('K', fp);
+          fclose(fp);
+          fp = fopen("T1.txt", "r");
+          while ((c = fgetc(fp)) != EOF)
+              printf("%c", c);
+          printf("\n");
+          fclose(fp);
+          return 0;
+      }
+    output: BK
+    chay_thu: true
+    dong:
+    - dong: 5-6
+      y: Mỗi `fputc` ghi một ký tự; sau hai lệnh, file chứa `BK`.
+    - dong: 9-10
+      y: '`c = fgetc(fp)` đọc một ký tự rồi so với EOF; còn ký tự thì in ra, hết file thì thoát vòng.'
+- id: c09-feof
+  muc: "9.3"
+  tieu_de: Hàm feof kiểm tra cuối tập tin
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Làm sao biết đã đọc hết file để dừng vòng lặp?**
+
+      `int feof(FILE *fp);` trả về **giá trị khác 0** nếu đã **đọc tới EOF** ở cuối file, ngược lại trả về 0.
+
+      Hai cách dừng khi đọc:
+      - dựa vào **giá trị trả về của hàm đọc**: `fgetc` trả về EOF; `fscanf` trả về số giá trị đọc được; `fgets` trả về NULL;
+      - dựa vào **`feof(fp)`**, nhưng cẩn thận: `feof` chỉ cho giá trị khác 0 **sau khi** có lần đọc đã chạm cuối file (xem thẻ bẫy kế tiếp).
+- id: c09-bay-feof
+  muc: "9.3"
+  tieu_de: 'Bẫy: vòng while (!feof(fp)) đọc thừa một lần'
+  loai: bay
+  khoi:
+  - md: '**File chứa đúng hai ký tự `A`, `B`. Vòng `while (!feof(fp))` đọc mấy lần?**'
+  - bay: feof chỉ báo hết file sau khi đã đọc hụt một lần
+    code: |-
+      #include <stdio.h>
+      int main() {
+          FILE *fp = fopen("T1.txt", "w");
+          int c;
+          fputs("AB", fp);
+          fclose(fp);
+          fp = fopen("T1.txt", "r");
+          while (!feof(fp)) {
+              c = fgetc(fp);
+              printf("[%d]", c);
+          }
+          printf("\n");
+          fclose(fp);
+          return 0;
+      }
+    output: '[65][66][-1]'
+    chay_thu: true
+    giai_thich: |-
+      Sau khi đọc `B` (mã 66), `feof` **vẫn bằng 0**, vì chưa có lần đọc nào chạm cuối file. Vòng lặp chạy thêm một lần, `fgetc` trả về **EOF (-1)** rồi mới làm `feof` khác 0. Kết quả: **3 lần đọc** cho file 2 ký tự, lần cuối là giá trị rác -1.
+
+      Slide viết đoạn `while (!feof(fp)) { c = fgetc(fp); printf("%c", c); }` đúng kiểu này, nên in thêm một ký tự thừa. Cách chắc chắn: kiểm tra **giá trị trả về của hàm đọc** (`while ((c = fgetc(fp)) != EOF)`).
+    nguon: Slide Chương 9, ví dụ hàm feof
+- id: c09-fputs-fgets
+  muc: "9.3"
+  tieu_de: Ghi và đọc cả chuỗi
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Ghi cả một câu vào file, hay đọc cả một dòng ra, thì dùng hàm nào?**
+
+      - `int fputs(const char *str, FILE *fp);` ghi chuỗi `str` vào file. Trả về giá trị **không âm** nếu thành công.
+      - `char *fgets(char *str, int n, FILE *fp);` đọc một chuỗi từ file vào `str`; `n` là số ký tự tối đa **tính cả ký tự null `'\0'` cuối cùng**. Trả về con trỏ tới chuỗi nếu thành công; trả về **NULL** nếu lỗi hoặc gặp cuối file.
+
+      Hai hàm này có hai chi tiết hay bị hỏi, mỗi chi tiết một thẻ bẫy: `fgets` đọc **tối đa n - 1 ký tự**, và nó **giữ lại ký tự xuống dòng**; `fputs` **không tự thêm xuống dòng**.
+- id: c09-bay-fgets-n
+  muc: "9.3"
+  tieu_de: 'Bẫy: fgets(s, 3, fp) chỉ đọc 2 ký tự'
+  loai: bay
+  khoi:
+  - md: '**`fgets(s, 3, fp)`: n là 3 thì đọc được 3 ký tự phải không?**'
+  - bay: n đã gồm cả ký tự '\0' kết thúc chuỗi
+    code: |-
+      #include <stdio.h>
+      int main() {
+          FILE *fp = fopen("T1.txt", "w");
+          char s[100];
+          fputs("BACH KHOA TPHCM", fp);
+          fclose(fp);
+          fp = fopen("T1.txt", "r");
+          fgets(s, 3, fp);
+          printf("[%s]\n", s);
+          fgets(s, 100, fp);
+          printf("[%s]\n", s);
+          fclose(fp);
+          return 0;
+      }
+    output: |-
+      [BA]
+      [CH KHOA TPHCM]
+    chay_thu: true
+    giai_thich: |-
+      `n` là số ô của bộ đệm, **đã tính ô cho ký tự `'\0'`**. Với n = 3, `fgets` đọc **tối đa 2 ký tự** (`BA`) rồi thêm `'\0'`. Lần gọi sau với n = 100 đọc tiếp phần còn lại của dòng, từ vị trí đang đứng.
+
+      Ngoài ra `fgets` dừng sớm hơn nếu gặp ký tự xuống dòng hoặc hết file.
+    nguon: Slide Chương 9, ví dụ hàm fgets
+- id: c09-bay-fgets-xuong-dong
+  muc: "9.3"
+  tieu_de: 'Bẫy: fgets giữ lại ký tự xuống dòng'
+  loai: bay
+  khoi:
+  - md: '**File có hai dòng `one` và `two`. Chuỗi `fgets` đọc được có gồm ký tự xuống dòng không?**'
+  - bay: fgets đọc cả '\n' cuối dòng vào chuỗi
+    code: |-
+      #include <stdio.h>
+      int main() {
+          FILE *fp = fopen("T2.txt", "w");
+          char s[100];
+          fputs("one\ntwo\n", fp);
+          fclose(fp);
+          fp = fopen("T2.txt", "r");
+          fgets(s, 100, fp);
+          printf("[%s]", s);
+          fgets(s, 100, fp);
+          printf("[%s]", s);
+          fclose(fp);
+          return 0;
+      }
+    output: |-
+      [one
+      ][two
+      ]
+    chay_thu: true
+    giai_thich: |-
+      `fgets` đọc **đến hết dòng và giữ luôn ký tự `'\n'`** trong chuỗi. Vì vậy chuỗi đầu là `one\n` (4 ký tự), và dấu `]` của `printf` nằm ở dòng kế.
+
+      Muốn bỏ `'\n'` thì xóa nó sau khi đọc, ví dụ `s[strcspn(s, "\n")] = '\0';`.
+    nguon: soạn mới
+- id: c09-bay-fputs-khong-xuong-dong
+  muc: "9.3"
+  tieu_de: 'Bẫy: fputs không tự thêm xuống dòng'
+  loai: bay
+  khoi:
+  - md: '**`puts("abc")` tự xuống dòng. `fputs("abc", fp)` có tự xuống dòng như vậy không?**'
+  - bay: fputs ghi đúng chuỗi, không thêm '\n'
+    code: |-
+      #include <stdio.h>
+      int main() {
+          FILE *fp = fopen("T3.txt", "w");
+          char s[100];
+          fputs("Xin", fp);
+          fputs("chao", fp);
+          fputs("\n", fp);
+          fclose(fp);
+          fp = fopen("T3.txt", "r");
+          fgets(s, 100, fp);
+          printf("[%s]", s);
+          fclose(fp);
+          return 0;
+      }
+    output: |-
+      [Xinchao
+      ]
+    chay_thu: true
+    giai_thich: |-
+      `fputs` ghi **đúng chuỗi được đưa vào**, không thêm gì. Hai lệnh `fputs("Xin")` và `fputs("chao")` ghi liền nhau thành `Xinchao`; chỉ có `fputs("\n", fp)` mới xuống dòng.
+
+      Hàm `puts` (ghi ra màn hình) thì tự thêm xuống dòng, nên dễ nhầm hai hàm.
+    nguon: soạn mới
+- id: c09-fprintf-fscanf
+  muc: "9.3"
+  tieu_de: fprintf và fscanf
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Đã quen `printf` và `scanf`. Có cách nào dùng y như vậy nhưng với file không?**
+
+      - `fprintf(fp, <format>, <đối số>...)` giống `printf` nhưng **ghi lên tập tin**.
+      - `fscanf(fp, <format>, <đối số>...)` giống `scanf` nhưng **đọc từ tập tin**.
+- id: c09-fprintf-fscanf-vd
+  muc: "9.3"
+  tieu_de: 'Ví dụ: fprintf và fscanf'
+  loai: code-mau
+  khoi:
+  - md: Chỉ khác ở chỗ thêm tham số `fp` đứng đầu. `fscanf` còn **trả về số giá trị đọc thành công**, nên vòng đọc cả file là `while (fscanf(fp, "%d", &x) == 1)`. Chương trình dưới ghi ba số rồi đọc lại để đếm và cộng.
+  - code: |-
+      #include <stdio.h>
+      int main() {
+          FILE *fp = fopen("so.txt", "w");
+          int x, n = 0, s = 0;
+          fprintf(fp, "%d %d %d\n", 5, 8, 7);
+          fclose(fp);
+          fp = fopen("so.txt", "r");
+          while (fscanf(fp, "%d", &x) == 1) {
+              s = s + x;
+              n++;
+          }
+          printf("%d so, tong %d\n", n, s);
+          fclose(fp);
+          return 0;
+      }
+    output: 3 so, tong 20
+    chay_thu: true
+    dong:
+    - dong: 5
+      y: '`fprintf` ghi `5 8 7` và xuống dòng vào file, như `printf` ghi ra màn hình.'
+    - dong: 8-11
+      y: '`fscanf` đọc một số nguyên; trả về 1 khi đọc được, nên vòng lặp chạy 3 lần. Lần thứ tư hết số, `fscanf` không trả về 1 và vòng dừng.'
+- id: c09-bay-fscanf-feof
+  muc: "9.3"
+  tieu_de: 'Bẫy: while (!feof(fp)) với fscanf lặp lại số cuối'
+  loai: bay
+  khoi:
+  - md: '**File chứa `1 2 3` và một dấu xuống dòng ở cuối. Vòng `while (!feof(fp))` với `fscanf` in ra gì?**'
+  - bay: Lần đọc cuối thất bại nên x giữ nguyên giá trị cũ
+    code: |-
+      #include <stdio.h>
+      int main() {
+          FILE *fp = fopen("so.txt", "w");
+          int x = 0;
+          fprintf(fp, "1 2 3\n");
+          fclose(fp);
+          fp = fopen("so.txt", "r");
+          while (!feof(fp)) {
+              fscanf(fp, "%d", &x);
+              printf("%d ", x);
+          }
+          fclose(fp);
+          return 0;
+      }
+    output: '1 2 3 3 '
+    chay_thu: true
+    giai_thich: |-
+      Sau khi đọc `3`, trong file còn lại dấu xuống dòng nên `feof` **chưa** khác 0. Vòng lặp chạy thêm một lần: `fscanf` gặp hết file nên **không đọc được gì** và `x` **vẫn là 3**; chương trình in `3` lần nữa rồi `feof` mới khác 0.
+
+      Cách đúng: `while (fscanf(fp, "%d", &x) == 1)` như thẻ trước.
+    nguon: soạn mới
+- id: c09-fseek
+  muc: "9.3"
+  tieu_de: Nhảy tới vị trí khác bằng fseek
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Muốn đọc ngay ký tự thứ 6 của file mà không đọc qua 5 ký tự đầu thì làm thế nào?**
+
+      `int fseek(FILE *fp, long sb, int xp);` dời **vị trí đọc/ghi** đi `sb` byte, tính từ mốc `xp`:
+      - `SEEK_SET` (hay 0): từ **đầu** file;
+      - `SEEK_CUR` (hay 1): từ **vị trí hiện tại**;
+      - `SEEK_END` (hay 2): từ **cuối** file (thường dùng `sb` âm để lùi lại).
+
+      Hình 9.3 chạy ví dụ trong slide trên file `BACH KHOA TPHCM`. Với `SEEK_CUR`, **vị trí hiện tại đã tăng 1 sau lần `fgetc` trước**, nên tính từ 2 chứ không phải từ 1.
+  - hinh: hinh/fseek.svg
+    chu_thich: Hình 9.3. fseek với SEEK_SET, SEEK_CUR và SEEK_END
+- id: c09-fseek-code
+  muc: "9.3"
+  tieu_de: Chạy ví dụ fseek
+  loai: code-mau
+  khoi:
+  - md: |-
+      **Ba lệnh `fseek` ở Hình 9.3 in ra gì khi chạy thật?**
+
+      Kết quả `A K M` đúng như Hình 9.3: `fseek(fp, 1, SEEK_SET)` đọc được `A` (vị trí 1); sau đó vị trí là 2, `fseek(fp, 3, SEEK_CUR)` đến vị trí 5 nên đọc được `K`; `fseek(fp, -1, SEEK_END)` lùi một byte từ cuối nên đọc được `M`. File được ghi không có ký tự xuống dòng ở cuối.
+  - code: |-
+      #include <stdio.h>
+      int main() {
+          FILE *fp = fopen("T1.txt", "w");
+          int a;
+          fputs("BACH KHOA TPHCM", fp);
+          fclose(fp);
+          fp = fopen("T1.txt", "r");
+          fseek(fp, 1, SEEK_SET);
+          a = fgetc(fp);
+          printf("%c ", a);
+          fseek(fp, 3, SEEK_CUR);
+          a = fgetc(fp);
+          printf("%c ", a);
+          fseek(fp, -1, SEEK_END);
+          a = fgetc(fp);
+          printf("%c\n", a);
+          fclose(fp);
+          return 0;
+      }
+    output: A K M
+    chay_thu: true
+    dong:
+    - dong: 8
+      y: Đặt vị trí đọc ở byte số 1, tính từ đầu file.
+    - dong: 11
+      y: Vị trí lúc này là 2 (đã đọc `A`); dời tiếp 3 byte thành 5.
+    - dong: 14
+      y: 'Lùi 1 byte từ cuối file: byte `M`.'
+- id: c09-ftell-rewind
+  muc: "9.3"
+  tieu_de: ftell và rewind
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Đang đứng ở đâu trong file, và làm sao quay về đầu để đọc lại từ đầu?**
+
+      - `int ftell(FILE *fp);` cho biết **vị trí hiện tại** của con trỏ vị trí (số byte tính từ đầu file).
+      - `int rewind(FILE *fp);` **đưa vị trí về đầu file**, giống `fseek(fp, 0, SEEK_SET)`.
+- id: c09-ftell-rewind-vd
+  muc: "9.3"
+  tieu_de: 'Ví dụ: ftell và rewind'
+  loai: code-mau
+  khoi:
+  - md: 'Chương trình dưới: lúc mới mở `ftell` là 0; sau khi nhảy tới byte cuối và đọc `M` thì `ftell` là 15 (số byte của file); `rewind` đưa về đầu nên vòng đọc in lại toàn bộ nội dung.'
+  - code: |-
+      #include <stdio.h>
+      int main() {
+          FILE *fp = fopen("T1.txt", "w");
+          int a, c;
+          fputs("BACH KHOA TPHCM", fp);
+          fclose(fp);
+          fp = fopen("T1.txt", "r");
+          printf("%ld\n", ftell(fp));
+          fseek(fp, -1, SEEK_END);
+          a = fgetc(fp);
+          printf("%c %ld\n", a, ftell(fp));
+          rewind(fp);
+          while ((c = fgetc(fp)) != EOF)
+              printf("%c", c);
+          printf("\n");
+          fclose(fp);
+          return 0;
+      }
+    output: |-
+      0
+      M 15
+      BACH KHOA TPHCM
+    chay_thu: true
+    dong:
+    - dong: 7
+      y: Vừa mở file nên vị trí là 0.
+    - dong: 8-10
+      y: Nhảy tới byte cuối (số 14), đọc `M`; sau khi đọc vị trí tăng lên 15, bằng độ dài file.
+    - dong: 11
+      y: '`rewind` đưa vị trí về 0, nên vòng đọc ở dòng 12 in lại cả file.'
+- id: c09-random-access
+  muc: "9.3"
+  tieu_de: File truy xuất ngẫu nhiên (random access)
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **File hồ sơ 1000 sinh viên: muốn xem ngay hồ sơ thứ 500 mà không đọc 499 hồ sơ trước thì được không?**
+
+      **File truy xuất ngẫu nhiên** (Random-Access File) được mở và cho truy cập **ngẫu nhiên**. File gồm một loạt **mẩu tin (record) có cùng kích thước**; kích thước mẩu tin phụ thuộc vào các thành phần (trường, field) bên trong.
+
+      Vì mọi record **cùng độ dài** nên record thứ k nằm ở byte `k * kích thước record` (đếm k từ 0), và ta nhảy tới đó bằng `fseek`. Trong C, mỗi record thường là một `struct`, được ghi và đọc nguyên khối bằng `fwrite` và `fread`.
+- id: c09-fwrite-fread
+  muc: "9.3"
+  tieu_de: fwrite và fread
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Ghi nguyên một sinh viên (tên và điểm) vào file bằng một lệnh, không tách từng trường, được không?**
+
+      - `size_t fwrite(const void *buffer, size_t size, size_t count, FILE *fp);` ghi `count` phần tử, mỗi phần tử `size` byte, lấy từ `buffer`. Trả về **số phần tử ghi được**.
+      - `size_t fread(void *buffer, size_t size, size_t count, FILE *fp);` đọc `count` phần tử, mỗi phần tử `size` byte, vào `buffer`. Trả về **số phần tử đọc được**; hết file thì nhỏ hơn `count` (thường là 0).
+- id: c09-fwrite-fread-vd
+  muc: "9.3"
+  tieu_de: 'Ví dụ: fwrite và fread'
+  loai: code-mau
+  khoi:
+  - md: 'Khác `fprintf` và `fscanf` (chỉ ghi và đọc dạng chữ), hai hàm này làm việc với cả **`struct`** theo dạng **nhị phân**. Chương trình dưới ghi hai sinh viên rồi đọc lại (mở bằng `"wb+"`: nhị phân, đọc và ghi).'
+  - code: |-
+      #include <stdio.h>
+      struct sinhvien {
+          char ten[30];
+          float dtb;
+      };
+      int main() {
+          struct sinhvien sv, ds[2] = {{"An", 8.5f}, {"Binh", 7.25f}};
+          FILE *fp = fopen("data.dat", "wb+");
+          int i;
+          for (i = 0; i < 2; i++)
+              fwrite(&ds[i], sizeof(struct sinhvien), 1, fp);
+          rewind(fp);
+          while (fread(&sv, sizeof(struct sinhvien), 1, fp) == 1)
+              printf("%s\t%.2f\n", sv.ten, sv.dtb);
+          fclose(fp);
+          return 0;
+      }
+    output: "An\t8.50\nBinh\t7.25"
+    chay_thu: true
+    dong:
+    - dong: 10-11
+      y: Mỗi vòng ghi **một** phần tử cỡ `sizeof(struct sinhvien)` byte (count = 1) từ địa chỉ `&ds[i]`.
+    - dong: 12
+      y: Vừa ghi xong, vị trí đang ở cuối file; `rewind` đưa về đầu để đọc lại.
+    - dong: 13-14
+      y: '`fread` trả về 1 khi đọc được trọn một sinh viên; hết file trả về 0 nên vòng dừng.'
+- id: c09-van-ban-nhi-phan
+  muc: "9.3"
+  tieu_de: Ghi dạng văn bản và ghi dạng nhị phân khác nhau thế nào?
+  loai: code-mau
+  khoi:
+  - md: |-
+      **Cùng số 12345, ghi bằng `fprintf` và ghi bằng `fwrite` thì file có giống nhau không?**
+
+      Hình 9.4 cho thấy: `fprintf(fp, "%d", x)` ghi số **thành chữ**, mỗi chữ số một byte ký tự (5 chữ số, 5 byte). `fwrite(&x, sizeof(int), 1, fp)` ghi **nguyên cả biến `int`** như nó nằm trong bộ nhớ (4 byte).
+  - hinh: hinh/van-ban-nhi-phan.svg
+    chu_thich: Hình 9.4. Số 12345 ghi bằng fprintf (5 byte) và bằng fwrite (4 byte)
+- id: c09-van-ban-nhi-phan-code
+  muc: "9.3"
+  tieu_de: Đo kích thước hai file
+  loai: code-mau
+  khoi:
+  - md: |-
+      **Làm sao tự kiểm tra hai file ở Hình 9.4 dài bao nhiêu byte?**
+
+      Nhảy tới cuối file bằng `fseek(fp, 0, SEEK_END)` rồi hỏi `ftell`: vị trí cuối chính là **số byte của file**. Kết quả 5 và 4 khớp Hình 9.4 (máy 64-bit; `int` là 4 byte).
+  - code: |-
+      #include <stdio.h>
+      int main() {
+          int x = 12345;
+          FILE *fp = fopen("van-ban.txt", "w");
+          fprintf(fp, "%d", x);
+          fclose(fp);
+          fp = fopen("nhi-phan.dat", "wb");
+          fwrite(&x, sizeof(int), 1, fp);
+          fclose(fp);
+          fp = fopen("van-ban.txt", "r");
+          fseek(fp, 0, SEEK_END);
+          printf("van ban: %ld byte\n", ftell(fp));
+          fclose(fp);
+          fp = fopen("nhi-phan.dat", "rb");
+          fseek(fp, 0, SEEK_END);
+          printf("nhi phan: %ld byte\n", ftell(fp));
+          fclose(fp);
+          return 0;
+      }
+    output: |-
+      van ban: 5 byte
+      nhi phan: 4 byte
+    chay_thu: true
+    dong:
+    - dong: 5
+      y: Ghi `12345` dạng chữ vào `van-ban.txt`.
+    - dong: 8
+      y: Ghi biến `x` (4 byte) nguyên khối vào `nhi-phan.dat`; chế độ `"wb"` là ghi nhị phân.
+    - dong: 11-12
+      y: Nhảy tới cuối rồi `ftell` cho độ dài file.
+- id: c09-bay-fread-size-count
+  muc: "9.3"
+  tieu_de: 'Bẫy: đổi chỗ size và count thì fread trả về khác'
+  loai: bay
+  khoi:
+  - md: '**`fread(&y, sizeof(int), 1, fp)` và `fread(&z, 1, sizeof(int), fp)` cùng đọc 4 byte. Giá trị trả về có giống nhau không?**'
+  - bay: Giá trị trả về đếm theo số phần tử (count), không đếm byte
+    code: |-
+      #include <stdio.h>
+      int main() {
+          int x = 7, y = 0, z = 0;
+          FILE *fp = fopen("n.dat", "wb");
+          fwrite(&x, sizeof(int), 1, fp);
+          fclose(fp);
+          fp = fopen("n.dat", "rb");
+          printf("%d\n", (int)fread(&y, sizeof(int), 1, fp));
+          rewind(fp);
+          printf("%d\n", (int)fread(&z, 1, sizeof(int), fp));
+          fclose(fp);
+          return 0;
+      }
+    output: |-
+      1
+      4
+    chay_thu: true
+    giai_thich: |-
+      Cả hai lệnh đều đọc 4 byte, nhưng `fread` trả về **số phần tử** đọc được:
+      - `fread(&y, sizeof(int), 1, fp)`: mỗi phần tử 4 byte, đọc được **1 phần tử**, trả về 1;
+      - `fread(&z, 1, sizeof(int), fp)`: mỗi phần tử 1 byte, đọc được **4 phần tử**, trả về 4.
+
+      Vì vậy hãy đặt `size` là cỡ một phần tử và `count` là số phần tử, rồi so giá trị trả về với `count`. Dùng `(int)` ở trên chỉ để `printf("%d")` in đúng kiểu.
+    nguon: soạn mới
+- id: c09-macro-la-gi
+  muc: "9.4"
+  tieu_de: Macro là gì?
+  loai: code-mau
+  khoi:
+  - md: |-
+      **Một biểu thức dài như tìm số lớn hơn trong hai số, ta dùng ở nhiều chỗ. Có cách đặt cho nó một cái tên ngắn không?**
+
+      **Macro** là một **tên do lập trình viên đặt** trỏ tới một khối lệnh thực hiện một chức năng. Trong giai đoạn **tiền xử lý** (xem Chương 1), mọi chỗ dùng macro được **thay thế** bằng khối lệnh tương ứng. Macro được định nghĩa bằng `#define`.
+
+      Ví dụ trong slide: `#define MAX(A, B) ((A) > (B) ? (A) : (B))`. Mỗi chỗ viết `MAX(a, b)` được chép thành biểu thức dài kia, rồi mới biên dịch.
+  - code: |-
+      #include <stdio.h>
+      #define MAX(A, B) ((A) > (B) ? (A) : (B))
+      int main() {
+          int a = 4, b = 9;
+          printf("MAX(%d, %d) = %d\n", a, b, MAX(a, b));
+          return 0;
+      }
+    output: MAX(4, 9) = 9
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: 'Định nghĩa macro `MAX` có hai tham số `A`, `B`: lấy số lớn hơn.'
+    - dong: 5
+      y: 'Bộ tiền xử lý đổi `MAX(a, b)` thành `((a) > (b) ? (a) : (b))` rồi mới biên dịch; kết quả là 9.'
+- id: c09-bay-macro-ngoac
+  muc: "9.4"
+  tieu_de: 'Bẫy: macro thiếu dấu ngoặc quanh tham số'
+  loai: bay
+  khoi:
+  - md: '**`#define BINH(x) x * x`. Vậy `BINH(2 + 3)` bằng 25 phải không?**'
+  - bay: Macro chỉ thay chữ, không tự thêm ngoặc
+    code: |-
+      #include <stdio.h>
+      #define BINH(x) x * x
+      #define BINH2(x) ((x) * (x))
+      int main() {
+          printf("%d\n", BINH(2 + 3));
+          printf("%d\n", BINH2(2 + 3));
+          return 0;
+      }
+    output: |-
+      11
+      25
+    chay_thu: true
+    giai_thich: |-
+      Macro **thay chữ**, không tính giá trị trước. `BINH(2 + 3)` bị thay nguyên văn thành `2 + 3 * 2 + 3`. Phép nhân làm trước: 3 * 2 = 6, rồi cộng: 2 + 6 + 3 = **11**.
+
+      `BINH2` đặt **mỗi tham số trong ngoặc** và **cả biểu thức trong ngoặc**: `((2 + 3) * (2 + 3))` = 25. Quy tắc: viết macro nhớ bọc từng tham số và cả kết quả trong `( )`, như `MAX` của slide.
+    nguon: soạn mới
+- id: c09-bay-macro-hai-lan
+  muc: "9.4"
+  tieu_de: 'Bẫy: tham số macro bị tính hai lần'
+  loai: bay
+  khoi:
+  - md: '**`MAX(a++, b)` với a = 5, b = 3. Sau lệnh, a tăng lên 6 hay 7?**'
+  - bay: Tham số xuất hiện hai lần trong macro thì bị thực hiện hai lần
+    code: |-
+      #include <stdio.h>
+      #define MAX(A, B) ((A) > (B) ? (A) : (B))
+      int main() {
+          int a = 5, b = 3, m;
+          m = MAX(a++, b);
+          printf("%d %d\n", m, a);
+          return 0;
+      }
+    output: 6 7
+    chay_thu: true
+    giai_thich: |-
+      Lệnh bị thay thành `m = ((a++) > (b) ? (a++) : (b));`. Chữ `A` xuất hiện **hai lần** nên `a++` chạy **hai lần**:
+      1. so sánh `a++ > b`: lấy a = 5 so với 3 (đúng), rồi a thành 6;
+      2. nhánh đúng chọn `a++`: lấy a = 6 làm kết quả, rồi a thành 7.
+
+      Vậy `m` là **6** và `a` là **7**. Một **hàm** `max(int, int)` sẽ tính `a++` đúng một lần (m = 5, a = 6). Đây là một khác biệt giữa macro và hàm.
+    nguon: soạn mới
+- id: c09-bay-macro-cham-phay
+  muc: "9.4"
+  tieu_de: 'Bẫy: dấu chấm phẩy sau #define'
+  loai: bay
+  khoi:
+  - md: '**Viết `#define N 5;` (có dấu chấm phẩy cuối) thì N có giá trị 5 không?**'
+  - bay: Dấu ; cũng bị chép vào chỗ thay thế
+    giai_thich: |-
+      Dòng `#define` **không kết thúc bằng `;`**: mọi thứ sau tên macro đều là phần được thay vào, kể cả dấu chấm phẩy. Với `#define N 5;`:
+      - `int x = N;` thành `int x = 5;;`: tạm chạy được vì dấu `;` thừa là một lệnh rỗng;
+      - `printf("%d", N * 2)` thành `printf("%d", 5; * 2)`: **lỗi biên dịch**;
+      - `int a[N];` thành `int a[5;];`: cũng **lỗi biên dịch**.
+
+      Quy tắc: `#define` **không có `;` cuối** (và cũng không có dấu `=`).
+    nguon: soạn mới
+- id: c09-macro-vs-ham
+  muc: "9.4"
+  tieu_de: So sánh macro và hàm
+  loai: khai-niem
+  khoi:
+  - md: |-
+      **Macro và hàm đều giúp gọi lại một đoạn việc. Khi nào chọn cái nào?**
+
+      | | Macro | Hàm |
+      |---|---|---|
+      | Kiểu dữ liệu | **Không quan tâm** kiểu của tham số và giá trị trả về | **Phải chỉ rõ** kiểu tham số và kiểu trả về |
+      | Debug | **Khó** tìm lỗi của macro | **Đơn giản**, dễ bắt lỗi |
+      | Tốc độ | Tạo **inline code**, thời gian xử lý ngắn hơn (không mất công chuyển sang nơi lưu hàm) | Mất thời gian chuyển từ nơi gọi sang vùng nhớ của hàm |
+      | Kích thước chương trình | **Phình to**: gọi 10 lần thì 10 đoạn code được chèn vào | **Nhỏ hơn**: gọi 10 lần vẫn chỉ có 1 bản của hàm |
+
+      Tóm lại: macro **nhanh hơn một chút nhưng làm chương trình to ra và khó gỡ lỗi**; hàm chặt chẽ hơn và gọn hơn.
+- id: c09-macro-nhieu-dong
+  muc: "9.4"
+  tieu_de: Macro nhiều dòng
+  loai: code-mau
+  khoi:
+  - md: |-
+      **Macro có thể chứa nhiều câu lệnh không, và viết xuống dòng thế nào?**
+
+      Khi macro chứa nhiều dòng lệnh thì khi cần **xuống dòng trong định nghĩa**, dùng ký tự `\` ở **cuối dòng** để báo "định nghĩa còn tiếp ở dòng sau". Thân macro đặt trong cặp `{ }`.
+
+      Chú ý một lỗi trong ví dụ của slide: slide viết `#define print2 (a, b) {...}` có **dấu cách giữa tên macro và dấu `(`**. Khi có dấu cách, `print2` thành macro **không tham số** và đoạn `(a, b) {...}` chỉ là phần thay thế, nên `print2 (5, 9);` báo lỗi. Hãy viết **sát nhau**: `print2(a, b)`.
+  - code: |-
+      #include <stdio.h>
+      #define print2(a, b) { \
+          printf("%d\n", a); \
+          printf("%d\n", b); \
+      }
+      int main() {
+          print2(5, 9);
+          return 0;
+      }
+    output: |-
+      5
+      9
+    chay_thu: true
+    dong:
+    - dong: 2-5
+      y: 'Định nghĩa macro `print2(a, b)`: các dòng 2, 3, 4 kết thúc bằng `\` để cùng thuộc một định nghĩa; dòng 5 là dấu `}` đóng.'
+    - dong: 7
+      y: Được thay bằng khối `{ printf("%d\n", 5); printf("%d\n", 9); }`, in 5 rồi 9.
+- id: c09-tom-tat-chuong
+  muc: "9.4"
+  tieu_de: 'Tóm tắt chương 9: những chỗ hay sai'
+  loai: tom-tat
+  khoi:
+  - md: |-
+      Trước khi làm câu hỏi, xem lại những chỗ đã gặp trong chương này:
+
+      - **Bốn bước:** khai báo `FILE *fp`, `fopen`, đọc/ghi, `fclose`. Sau `fopen` phải kiểm tra `fp == NULL`.
+      - **Chế độ mở:** `r` cần file có sẵn (không có thì `NULL`); `w` **xóa nội dung cũ**; `a` ghi vào cuối; thêm `+` để vừa đọc vừa ghi.
+      - **Đọc:** `fgetc` trả về `int` và EOF khi hết file; `fgets(s, n, fp)` đọc tối đa **n - 1** ký tự và **giữ** `'\n'`; `fscanf` trả về số giá trị đọc được.
+      - **Ghi:** `fputs` **không** thêm `'\n'`; `fprintf` giống `printf`.
+      - **Dừng vòng đọc:** kiểm tra **giá trị trả về của hàm đọc**; `while (!feof(fp))` hay đọc thừa một lần.
+      - **Vị trí:** `fseek(fp, sb, SEEK_SET/CUR/END)`, `ftell`, `rewind`. SEEK_CUR tính từ vị trí hiện tại (đã tăng sau mỗi lần đọc).
+      - **fread/fwrite:** `(buffer, size, count, fp)`, trả về số **phần tử**; ghi cả `struct` dạng nhị phân; fprintf/fscanf là dạng văn bản.
+      - **Macro:** thay chữ ở bước tiền xử lý; bọc **từng tham số và cả biểu thức** trong `( )`; tham số xuất hiện hai lần thì bị tính hai lần; không có `;` sau `#define`.
+      - **Macro và hàm:** macro không có kiểu, khó debug, nhanh hơn một chút nhưng làm chương trình to ra; hàm có kiểu, dễ debug, gọn hơn.

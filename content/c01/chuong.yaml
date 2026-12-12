@@ -1,0 +1,10 @@
+ma: c01
+so: 1
+ten: Giới thiệu về máy tính và lập trình
+trong_pham_vi_thi: false
+gioi_thieu: Máy tính gồm những phần nào, chương trình C đi từ file văn bản đến file chạy được ra sao, và cách mô tả giải thuật bằng mã giả, lưu đồ.
+muc:
+  "1.1": Tổ chức máy tính
+  "1.2": Ngôn ngữ lập trình
+  "1.3": Các công việc trong lập trình
+  "1.4": Giải thuật và dữ liệu

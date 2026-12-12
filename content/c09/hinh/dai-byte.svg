@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 212" width="580" height="212" role="img" aria-label="Tập tin là dãy byte kết thúc bằng EOF; con trỏ vị trí chỉ byte đầu tiên sau khi mở" font-family="sans-serif"><style>
+.bg{fill:#f3f3f1}.s{stroke:#1a1a1a;fill:none;stroke-width:2}.sf{stroke:#1a1a1a;fill:#e4ebd6;stroke-width:2}.t{fill:#1a1a1a;stroke:none}
+.hl{stroke:#1f5fbf;fill:#dbe8fb;stroke-width:2}.th{fill:#1f5fbf;stroke:none}.ar{fill:#1a1a1a;stroke:none}.d{stroke-dasharray:6 4}
+.ln{stroke:#1a1a1a;fill:none;stroke-width:2}.lh{stroke:#1f5fbf;fill:none;stroke-width:2.5}
+@media (prefers-color-scheme: dark){.bg{fill:#1c1c1a}.s{stroke:#ececea}.sf{stroke:#ececea;fill:#2c3a22}.t{fill:#ececea}.hl{stroke:#7db4ff;fill:#1c2f4d}.th{fill:#7db4ff}.ar{fill:#ececea}.ln{stroke:#ececea}.lh{stroke:#7db4ff}}
+</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs><rect width="580" height="212" rx="10" class="bg"/>
+<text x="290" y="26" text-anchor="middle" font-size="15" font-weight="bold" class="t">Tập tin trên đĩa: một dãy byte</text>
+<rect x="40" y="48" width="76" height="62" rx="4" class="sf"/>
+<text x="78" y="76" text-anchor="middle" font-size="15" font-weight="bold" class="t">68</text>
+<text x="78" y="98" text-anchor="middle" font-size="14" class="t">&#x27;D&#x27;</text>
+<text x="78" y="130" text-anchor="middle" font-size="13" class="t">byte 0</text>
+<rect x="120" y="48" width="76" height="62" rx="4" class="sf"/>
+<text x="158" y="76" text-anchor="middle" font-size="15" font-weight="bold" class="t">65</text>
+<text x="158" y="98" text-anchor="middle" font-size="14" class="t">&#x27;A&#x27;</text>
+<text x="158" y="130" text-anchor="middle" font-size="13" class="t">byte 1</text>
+<rect x="200" y="48" width="76" height="62" rx="4" class="sf"/>
+<text x="238" y="76" text-anchor="middle" font-size="15" font-weight="bold" class="t">...</text>
+<text x="238" y="130" text-anchor="middle" font-size="13" class="t">byte 2</text>
+<rect x="280" y="48" width="76" height="62" rx="4" class="sf"/>
+<text x="318" y="76" text-anchor="middle" font-size="15" font-weight="bold" class="t">...</text>
+<text x="318" y="130" text-anchor="middle" font-size="13" class="t">byte 3</text>
+<rect x="360" y="48" width="76" height="62" rx="4" class="sf"/>
+<text x="398" y="76" text-anchor="middle" font-size="15" font-weight="bold" class="t">...</text>
+<text x="398" y="130" text-anchor="middle" font-size="13" class="t">byte 4</text>
+<rect x="440" y="48" width="76" height="62" rx="4" class="hl"/>
+<text x="478" y="76" text-anchor="middle" font-size="15" font-weight="bold" class="t">EOF</text>
+<text x="478" y="130" text-anchor="middle" font-size="13" class="t">cuối file</text>
+<path d="M78 178V150" class="lh" marker-end="url(#a)"/>
+<text x="78" y="196" text-anchor="start" font-size="13" class="t">vị trí đọc/ghi sau khi fopen</text>
+</svg>

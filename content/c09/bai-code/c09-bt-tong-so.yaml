@@ -1,0 +1,83 @@
+id: c09-bt-tong-so
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: Tổng các số trong file
+muc: "9.3"
+the: c09-fprintf-fscanf
+do_kho: 1
+nguon:
+  loai: moi
+de: Tập tin `input.txt` chứa các số nguyên cách nhau bởi dấu cách hoặc xuống dòng (có thể không có số nào). Viết chương trình ghi **tổng** các số đó vào tập tin `output.txt`. Tổng luôn nằm trong phạm vi `int`.
+khung: |-
+  #include <stdio.h>
+  int main() {
+      FILE *in = fopen("input.txt", "r");
+      FILE *out = fopen("output.txt", "w");
+      // Viết code ở đây
+      fclose(in);
+      fclose(out);
+      return 0;
+  }
+goi_y:
+- Khai báo `int x, s = 0;` rồi đọc từng số bằng `fscanf(in, "%d", &x)`.
+- '`fscanf` trả về 1 khi đọc được một số, nên dùng `while (fscanf(in, "%d", &x) == 1)` thay cho `while (!feof(in))`.'
+- Sau vòng lặp, ghi kết quả bằng `fprintf(out, "%d\n", s);`.
+loi_giai: |-
+  #include <stdio.h>
+  int main() {
+      FILE *in = fopen("input.txt", "r");
+      FILE *out = fopen("output.txt", "w");
+      int x, s = 0;
+      while (fscanf(in, "%d", &x) == 1)
+          s = s + x;
+      fprintf(out, "%d\n", s);
+      fclose(in);
+      fclose(out);
+      return 0;
+  }
+giai_thich: Vòng `while (fscanf(...) == 1)` dừng đúng khi hết số, kể cả file trống (khi đó tổng là 0). Dùng `while (!feof(in))` sẽ cộng thừa số cuối.
+test:
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "1 2 3\n"
+  tep_ra:
+    output.txt: "6"
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "10\n20\n30\n"
+  tep_ra:
+    output.txt: "60"
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: ""
+  tep_ra:
+    output.txt: "0"
+  an: true
+  bien: file rỗng
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "7"
+  tep_ra:
+    output.txt: "7"
+  an: true
+  bien: chỉ một số
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "-5 2\n-3\n"
+  tep_ra:
+    output.txt: "-6"
+  an: true
+  bien: số âm
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "4 -4"
+  tep_ra:
+    output.txt: "0"
+  an: true
+  bien: tổng bằng 0

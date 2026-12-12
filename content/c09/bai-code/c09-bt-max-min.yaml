@@ -1,0 +1,81 @@
+id: c09-bt-max-min
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: Số lớn nhất và nhỏ nhất trong file
+muc: "9.3"
+the: c09-fprintf-fscanf
+do_kho: 2
+nguon:
+  loai: moi
+de: Tập tin `input.txt` chứa **ít nhất một** số nguyên, cách nhau bởi dấu cách hoặc xuống dòng. Viết chương trình ghi vào `output.txt` số lớn nhất, một dấu cách, rồi số nhỏ nhất. Ví dụ file `3 -2 9 4` cho `9 -2`.
+khung: |-
+  #include <stdio.h>
+  int main() {
+      FILE *in = fopen("input.txt", "r");
+      FILE *out = fopen("output.txt", "w");
+      // Viết code ở đây
+      fclose(in);
+      fclose(out);
+      return 0;
+  }
+goi_y:
+- Đọc số đầu tiên ra trước và gán cho cả `max` lẫn `min`; đừng gán sẵn 0, vì khi mọi số đều âm thì max sẽ sai.
+- Đọc các số còn lại bằng `while (fscanf(in, "%d", &x) == 1)` và cập nhật `max`, `min`.
+- Ghi `fprintf(out, "%d %d\n", max, min);`.
+loi_giai: |-
+  #include <stdio.h>
+  int main() {
+      FILE *in = fopen("input.txt", "r");
+      FILE *out = fopen("output.txt", "w");
+      int x, max, min;
+      fscanf(in, "%d", &max);
+      min = max;
+      while (fscanf(in, "%d", &x) == 1) {
+          if (x > max)
+              max = x;
+          if (x < min)
+              min = x;
+      }
+      fprintf(out, "%d %d\n", max, min);
+      fclose(in);
+      fclose(out);
+      return 0;
+  }
+giai_thich: Lấy số đầu tiên làm giá trị khởi đầu cho cả max và min, rồi so với các số còn lại.
+test:
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "3 -2 9 4\n"
+  tep_ra:
+    output.txt: "9 -2"
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "5\n8\n1\n"
+  tep_ra:
+    output.txt: "8 1"
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "5"
+  tep_ra:
+    output.txt: "5 5"
+  an: true
+  bien: chỉ một số
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "-4 -8 -1"
+  tep_ra:
+    output.txt: "-1 -8"
+  an: true
+  bien: toàn số âm
+- vao: ''
+  ra: ' '
+  tep_vao:
+    input.txt: "7 7 7"
+  tep_ra:
+    output.txt: "7 7"
+  an: true
+  bien: các số bằng nhau

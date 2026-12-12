@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" width="600" height="330" role="img" aria-label="Lưu đồ cấu trúc while và do-while" font-family="sans-serif"><style>
+.bg{fill:#f3f3f1}.s{stroke:#1a1a1a;fill:none;stroke-width:2}.sf{stroke:#1a1a1a;fill:#e4ebd6;stroke-width:2}.t{fill:#1a1a1a;stroke:none}
+.hl{stroke:#1f5fbf;fill:#dbe8fb;stroke-width:2}.th{fill:#1f5fbf;stroke:none}.ar{fill:#1a1a1a;stroke:none}.d{stroke-dasharray:6 4}
+.ln{stroke:#1a1a1a;fill:none;stroke-width:2}.lh{stroke:#1f5fbf;fill:none;stroke-width:2.5}
+@media (prefers-color-scheme: dark){.bg{fill:#1c1c1a}.s{stroke:#ececea}.sf{stroke:#ececea;fill:#2c3a22}.t{fill:#ececea}.hl{stroke:#7db4ff;fill:#1c2f4d}.th{fill:#7db4ff}.ar{fill:#ececea}.ln{stroke:#ececea}.lh{stroke:#7db4ff}}
+</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs><rect width="600" height="330" rx="10" class="bg"/>
+<text x="140" y="24" text-anchor="middle" font-size="15" font-weight="bold" class="t">Cấu trúc while</text>
+<polygon points="140,50.0 215.0,80 140,110.0 65.0,80" class="sf"/>
+<text x="140" y="85.0" text-anchor="middle" font-size="15" class="t">&lt;điều kiện&gt;</text>
+<rect x="70.0" y="170.0" width="140" height="40" rx="2" class="sf"/>
+<text x="140.0" y="195.25" text-anchor="middle" font-size="15" class="t">&lt;câu lệnh&gt;</text>
+<path d="M140 110V170" class="ln" marker-end="url(#a)"/>
+<text x="152" y="142" text-anchor="start" font-size="13" class="t">true</text>
+<path d="M140 210V250H30V80H65" class="ln" marker-end="url(#a)"/>
+<path d="M215 80H255V120" class="ln" marker-end="url(#a)"/>
+<text x="222" y="72" text-anchor="start" font-size="13" class="t">false</text>
+<text x="255" y="140" text-anchor="middle" font-size="13" class="t">ra khỏi vòng lặp</text>
+<text x="450" y="24" text-anchor="middle" font-size="15" font-weight="bold" class="t">Cấu trúc do while</text>
+<rect x="380.0" y="50.0" width="140" height="40" rx="2" class="sf"/>
+<text x="450.0" y="75.25" text-anchor="middle" font-size="15" class="t">&lt;câu lệnh&gt;</text>
+<path d="M450 90V130" class="ln" marker-end="url(#a)"/>
+<polygon points="450,130.0 525.0,160 450,190.0 375.0,160" class="sf"/>
+<text x="450" y="165.0" text-anchor="middle" font-size="15" class="t">&lt;điều kiện&gt;</text>
+<path d="M450 190V240" class="ln" marker-end="url(#a)"/>
+<text x="462" y="218" text-anchor="start" font-size="13" class="t">false</text>
+<text x="450" y="260" text-anchor="middle" font-size="13" class="t">ra khỏi vòng lặp</text>
+<path d="M375 160H330V70H378" class="ln" marker-end="url(#a)"/>
+<text x="338" y="150" text-anchor="start" font-size="13" class="t">true</text>
+</svg>
