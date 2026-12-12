@@ -1,0 +1,58 @@
+id: c08-bt-dao-mang-hai-con-tro
+loai: ham
+nhom: luyen-tap
+tieu_de: Đảo ngược mảng bằng hai con trỏ
+muc: "8.7"
+the: c08-duyet-mang-bang-con-tro
+do_kho: 2
+nguon: {loai: moi}
+de: |
+  Viết hàm `void daoMang(int *a, int n)` đảo ngược thứ tự n phần tử của mảng ngay trong mảng đó, bằng **hai con trỏ**: một con trỏ đi từ đầu, một con trỏ đi từ cuối, đổi chỗ hai phần tử rồi tiến lại gần nhau.
+
+  Chương trình đọc n (1 <= n <= 100) và n số nguyên, gọi hàm rồi in mảng trên một dòng, các số cách nhau một dấu cách.
+
+  Ví dụ: `1 2 3 4 5` thành `5 4 3 2 1`.
+chuong_trinh: |
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int a[100], n, i;
+      scanf("%d", &n);
+      for (i = 0; i < n; i++)
+          scanf("%d", &a[i]);
+      daoMang(a, n);
+      for (i = 0; i < n; i++)
+          printf("%d ", a[i]);
+      printf("\n");
+      return 0;
+  }
+khung: |
+  void daoMang(int *a, int n) {
+      int *dau = a;
+      int *cuoi = a + n - 1;
+      // Viết code ở đây
+  }
+goi_y:
+- "Lặp khi `dau < cuoi`: đổi chỗ `*dau` và `*cuoi` bằng một biến tạm."
+- "Sau mỗi lần đổi: `dau++` và `cuoi--`."
+loi_giai: |
+  void daoMang(int *a, int n) {
+      int *dau = a;
+      int *cuoi = a + n - 1;
+      int t;
+      while (dau < cuoi) {
+          t = *dau;
+          *dau = *cuoi;
+          *cuoi = t;
+          dau++;
+          cuoi--;
+      }
+  }
+giai_thich: |
+  dau trỏ a[0], cuoi trỏ a[n - 1]. Mỗi vòng đổi chỗ hai giá trị rồi hai con trỏ tiến lại gần nhau một bước. Khi chúng gặp nhau hoặc vượt qua nhau (`dau < cuoi` sai) thì mảng đã đảo xong. Với n = 1, điều kiện sai ngay và mảng giữ nguyên; với n lẻ, phần tử chính giữa không phải đổi chỗ với ai.
+test:
+- {vao: "5\n1 2 3 4 5", ra: "5 4 3 2 1"}
+- {vao: "4\n9 -1 6 2", ra: "2 6 -1 9"}
+- {vao: "1\n7", ra: "7", an: true, bien: "n = 1"}
+- {vao: "3\n4 0 -6", ra: "-6 0 4", an: true, bien: "n lẻ: phần tử giữa giữ nguyên"}
+- {vao: "2\n-3 -8", ra: "-8 -3", an: true, bien: "n = 2, số âm"}

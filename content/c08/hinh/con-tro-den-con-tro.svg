@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 290" width="620" height="290" role="img" aria-label="Chuỗi con trỏ: px chứa địa chỉ x, ppx chứa địa chỉ px, pppx chứa địa chỉ ppx" font-family="sans-serif" font-size="15">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+<rect x="0" y="0" width="620" height="290" rx="10" fill="#ffffff"/>
+<text x="220" y="66" text-anchor="end" font-size="15" font-family="monospace" fill="#1e293b">int x = 10;</text>
+<rect x="240" y="40" width="130" height="40" rx="4" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+<text x="305" y="66" text-anchor="middle" font-size="16" font-weight="bold" font-family="monospace" fill="#1e293b">10</text>
+<text x="420" y="66" text-anchor="start" font-size="15" font-family="monospace" fill="#1e293b">x bằng 10</text>
+<text x="220" y="128" text-anchor="end" font-size="15" font-family="monospace" fill="#1e293b">int *px = &amp;x;</text>
+<rect x="240" y="102" width="130" height="40" rx="4" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+<text x="305" y="128" text-anchor="middle" font-size="16" font-weight="bold" font-family="monospace" fill="#1e293b">&amp;x</text>
+<text x="420" y="128" text-anchor="start" font-size="15" font-family="monospace" fill="#1e293b">*px bằng 10</text>
+<path d="M305 101 V82" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#m)"/>
+<text x="318" y="96" text-anchor="start" font-size="11" fill="#1d4ed8">trỏ tới</text>
+<text x="220" y="190" text-anchor="end" font-size="15" font-family="monospace" fill="#1e293b">int **ppx = &amp;px;</text>
+<rect x="240" y="164" width="130" height="40" rx="4" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+<text x="305" y="190" text-anchor="middle" font-size="16" font-weight="bold" font-family="monospace" fill="#1e293b">&amp;px</text>
+<text x="420" y="190" text-anchor="start" font-size="15" font-family="monospace" fill="#1e293b">**ppx bằng 10</text>
+<path d="M305 163 V144" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#m)"/>
+<text x="318" y="158" text-anchor="start" font-size="11" fill="#1d4ed8">trỏ tới</text>
+<text x="220" y="252" text-anchor="end" font-size="15" font-family="monospace" fill="#1e293b">int ***pppx = &amp;ppx;</text>
+<rect x="240" y="226" width="130" height="40" rx="4" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+<text x="305" y="252" text-anchor="middle" font-size="16" font-weight="bold" font-family="monospace" fill="#1e293b">&amp;ppx</text>
+<text x="420" y="252" text-anchor="start" font-size="15" font-family="monospace" fill="#1e293b">***pppx bằng 10</text>
+<path d="M305 225 V206" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#m)"/>
+<text x="318" y="220" text-anchor="start" font-size="11" fill="#1d4ed8">trỏ tới</text>
+
+</svg>

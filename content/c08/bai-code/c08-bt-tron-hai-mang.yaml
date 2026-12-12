@@ -1,0 +1,79 @@
+id: c08-bt-tron-hai-mang
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: Trộn hai mảng động thành mảng tăng dần
+muc: "8.3"
+the: c08-malloc-code-mau
+do_kho: 3
+nguon: {loai: moi, chi_tiet: 'Theo Bài tập 4 trong slide chương 8'}
+de: |
+  Viết chương trình cho người dùng nhập hai mảng số nguyên mà kích thước không biết trước, rồi trộn hai mảng thành mảng thứ ba có các phần tử **sắp tăng dần**.
+
+  Dữ liệu vào: số n (0 <= n <= 1000) rồi n số của mảng thứ nhất; tiếp theo số m (0 <= m <= 1000) rồi m số của mảng thứ hai. Hai mảng chưa được sắp xếp.
+
+  Yêu cầu: tạo cả ba mảng bằng `malloc` đúng kích thước (mảng thứ ba có n + m phần tử), `free` khi dùng xong. In mảng thứ ba trên một dòng, các số cách nhau một dấu cách (giá trị trùng nhau thì giữ lại cả). Nếu cả hai mảng đều rỗng thì in chữ `RONG`.
+
+  Ví dụ: mảng 1 là `5 1 4`, mảng 2 là `3 2` thì in `1 2 3 4 5`.
+khung: |
+  #include <stdio.h>
+  #include <stdlib.h>
+  int main() {
+      int n, m, i;
+      scanf("%d", &n);
+      int *a = (int*) malloc((n > 0 ? n : 1) * sizeof(int));
+      for (i = 0; i < n; i++)
+          scanf("%d", &a[i]);
+      // Nhập m và mảng b tương tự
+      // Tạo mảng c có n + m phần tử, chép a và b vào, sắp tăng dần, in ra
+      free(a);
+      return 0;
+  }
+goi_y:
+- "Nhập mảng b giống hệt mảng a. Tạo c bằng `malloc((n + m) * sizeof(int))` (nhớ trường hợp n + m = 0)."
+- "Chép a vào c[0..n-1], chép b vào c[n..n+m-1]."
+- "Sắp xếp c tăng dần bằng hai vòng for lồng nhau: nếu c[i] > c[j] với i < j thì đổi chỗ."
+- "In c, rồi free cả ba mảng."
+loi_giai: |
+  #include <stdio.h>
+  #include <stdlib.h>
+  int main() {
+      int n, m, i, j, t;
+      scanf("%d", &n);
+      int *a = (int*) malloc((n > 0 ? n : 1) * sizeof(int));
+      for (i = 0; i < n; i++)
+          scanf("%d", &a[i]);
+      scanf("%d", &m);
+      int *b = (int*) malloc((m > 0 ? m : 1) * sizeof(int));
+      for (i = 0; i < m; i++)
+          scanf("%d", &b[i]);
+      int *c = (int*) malloc((n + m > 0 ? n + m : 1) * sizeof(int));
+      for (i = 0; i < n; i++)
+          c[i] = a[i];
+      for (i = 0; i < m; i++)
+          c[n + i] = b[i];
+      for (i = 0; i < n + m - 1; i++)
+          for (j = i + 1; j < n + m; j++)
+              if (c[i] > c[j]) {
+                  t = c[i];
+                  c[i] = c[j];
+                  c[j] = t;
+              }
+      if (n + m == 0)
+          printf("RONG");
+      for (i = 0; i < n + m; i++)
+          printf("%d ", c[i]);
+      printf("\n");
+      free(a);
+      free(b);
+      free(c);
+      return 0;
+  }
+giai_thich: |
+  Ba mảng đều nằm trên HEAP với đúng số phần tử cần dùng. Mảng c được ghép từ a (ở đầu) và b (ngay sau), rồi sắp tăng dần bằng cách so từng cặp c[i], c[j] (i < j) và đổi chỗ khi c[i] lớn hơn. Cuối cùng trả cả ba vùng nhớ bằng free.
+test:
+- {vao: "3\n5 1 4\n2\n3 2", ra: "1 2 3 4 5"}
+- {vao: "4\n10 -2 7 7\n3\n0 7 -5", ra: "-5 -2 0 7 7 7 10"}
+- {vao: "0\n3\n9 8 7", ra: "7 8 9", an: true, bien: "mảng thứ nhất rỗng (n = 0)"}
+- {vao: "2\n4 1\n0", ra: "1 4", an: true, bien: "mảng thứ hai rỗng (m = 0)"}
+- {vao: "0\n0", ra: "RONG", an: true, bien: "cả hai mảng rỗng"}
+- {vao: "1\n-3\n1\n-8", ra: "-8 -3", an: true, bien: "mỗi mảng 1 phần tử, số âm"}

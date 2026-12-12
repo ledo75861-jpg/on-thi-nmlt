@@ -1,0 +1,498 @@
+- id: c08-tn-nhan-dinh-con-tro
+  loai: trac-nghiem
+  the: c08-con-tro-la-gi
+  muc: "8.1"
+  do_kho: 1
+  nguon: {loai: quiz, chi_tiet: 'Quiz 8, câu 1'}
+  de: Nhận định nào sau đây về con trỏ là đúng?
+  dap_an: Con trỏ cũng là biến, nhưng dùng để chứa địa chỉ của một biến khác chứ không chứa giá trị của biến đó.
+  sai:
+  - chon: Biến con trỏ chứa địa chỉ của một biến, nên không thể dùng nó để truy xuất giá trị chứa trong biến đó.
+    vi_sao: Dùng toán tử * với con trỏ (*p) là lấy được giá trị của biến mà nó trỏ tới.
+  - chon: "Nếu có int *p, a; p = &a; thì *p và &a có cùng một giá trị."
+    vi_sao: "*p là giá trị của a, còn &a là địa chỉ của a. Cái có cùng giá trị với &a là p."
+  - chon: Con trỏ chỉ khai báo được cho kiểu int, các kiểu khác như float, char không có con trỏ.
+    vi_sao: Kiểu nào cũng có con trỏ tương ứng, ví dụ float *, char *, double *, kể cả con trỏ đến cấu trúc.
+  giai_thich: Con trỏ là một biến, nhưng thứ nó chứa là một địa chỉ. Qua địa chỉ đó, toán tử * lấy được giá trị của biến được trỏ tới. Đề gốc chỉ có 3 phương án; phương án thứ tư do trang thêm vào.
+- id: c08-tn-cu-phap-sai
+  loai: trac-nghiem
+  the: c08-bay-kieu-con-tro
+  muc: "8.1"
+  do_kho: 2
+  nguon: {loai: quiz, chi_tiet: 'Quiz 8, câu 2'}
+  de: Nhóm câu lệnh nào dưới đây không đúng cú pháp (báo lỗi biên dịch)?
+  dap_an: "float *p; int i; p = &(float)i;"
+  sai:
+  - chon: "int *p, i = 8; p = &i;"
+    vi_sao: "p là con trỏ đến int, i là biến int, gán p = &i hoàn toàn hợp lệ."
+  - chon: "int *p, i; p = &i;"
+    vi_sao: i chưa có giá trị nhưng vẫn có địa chỉ, nên p = &i đúng cú pháp.
+  - chon: "float *p; printf(\"%f\", *p);"
+    vi_sao: Đúng cú pháp, biên dịch được. Lỗi ở đây là lỗi khi chạy (p chưa trỏ vào đâu), không phải lỗi cú pháp.
+  giai_thich: "(float)i chỉ là một giá trị tạm tính ra, không phải biến, nên không có địa chỉ để lấy bằng &. Trình biên dịch báo lỗi ở p = &(float)i."
+  kiem_tra:
+    kieu: loi-bien-dich
+    chuong_trinh: |
+      int main() {
+          float *p;
+          int i;
+          p = &(float)i;
+          return 0;
+      }
+- id: c08-tn-in-dia-chi
+  loai: trac-nghiem
+  the: c08-khai-bao-con-tro
+  muc: "8.1"
+  do_kho: 2
+  nguon: {loai: quiz, chi_tiet: 'Quiz 8, câu 3'}
+  de: "Hãy cho biết kết xuất của đoạn chương trình sau (%p in một địa chỉ):"
+  code: |
+    int i = 8, *p = 0;
+    p = &i;
+    printf("%p", p);
+  dap_an: Địa chỉ của biến i
+  sai:
+  - chon: "0"
+    vi_sao: "p = 0 chỉ là giá trị đầu (NULL); dòng sau p = &i đã đổi p thành địa chỉ của i."
+  - chon: "8"
+    vi_sao: "8 là giá trị của i, tức *p. Lệnh in p (không có *) nên in địa chỉ."
+  - chon: Lỗi vì *p = 0 gán một hằng số cho con trỏ
+    vi_sao: "Trong khai báo, int *p = 0 nghĩa là p = 0 (NULL), không phải ghi 0 vào *p. Đây là cách khai báo hợp lệ."
+  giai_thich: "Khai báo int *p = 0 cho p giá trị NULL. Sau đó p = &i nên p chứa địa chỉ của i, và printf với %p in địa chỉ đó. Đề gốc dùng void main; trang viết lại bằng int main."
+  khong_doi_so: Đáp án là địa chỉ của i, không phụ thuộc giá trị của i.
+  kiem_tra:
+    kieu: chuong-trinh
+    chuong_trinh: |
+      #include <stdio.h>
+      #define printf(f, v) printf("%s", (v) == &i ? "OK" : "SAI")
+      int main() {
+      {{CODE}}
+          return 0;
+      }
+    ket_qua: OK
+- id: c08-tn-kich-thuoc-con-tro
+  loai: trac-nghiem
+  the: c08-con-tro-chiem-bo-nho
+  muc: "8.1"
+  do_kho: 1
+  nguon: {loai: quiz, chi_tiet: 'Quiz 8, câu 4'}
+  de: Nhận định nào dưới đây đúng?
+  dap_an: Con trỏ chiếm một lượng bộ nhớ cố định, không phụ thuộc vào kiểu của nó.
+  sai:
+  - chon: "Kiểu con trỏ và kiểu biến khác nhau thì ép kiểu biến để con trỏ trỏ vào, ví dụ: int *p; float a; p = &((int) a);"
+    vi_sao: "(int)a chỉ là giá trị tạm, không có địa chỉ, nên &((int) a) báo lỗi biên dịch."
+  - chon: Con trỏ chiếm một lượng bộ nhớ đúng bằng lượng bộ nhớ của biến mà nó trỏ tới.
+    vi_sao: Con trỏ chỉ chứa một địa chỉ. Con trỏ đến char hay đến double đều chiếm cùng số byte.
+  - chon: Lượng bộ nhớ mà con trỏ chiếm phụ thuộc vào không gian còn trống của bộ nhớ.
+    vi_sao: Kích thước con trỏ cố định trên mỗi máy (8 byte trên máy 64-bit), không đổi theo bộ nhớ trống.
+  giai_thich: Mọi địa chỉ trên cùng một máy dài như nhau, nên mọi con trỏ chiếm cùng một số byte (8 byte trên máy 64-bit), bất kể nó trỏ tới kiểu gì.
+- id: c08-tn-hai-con-tro
+  loai: trac-nghiem
+  the: c08-ghi-qua-con-tro
+  muc: "8.1"
+  do_kho: 2
+  nguon: {loai: quiz, chi_tiet: 'Quiz 8, câu 5 (đổi số, in thêm dấu cách)'}
+  de: Cho biết kết xuất của chương trình sau.
+  code: |
+    #include <stdio.h>
+    int main() {
+        int *p, *q, i = {{i}}, j = {{j}};
+        p = &i; q = &j;
+        printf("%d ", *p);
+        *q = i; printf("%d ", *q);
+        q = p;  printf("%d ", *q);
+        p = q;  printf("%d ", *p);
+        return 0;
+    }
+  dap_an: "{{i}} {{i}} {{i}} {{i}}"
+  sai:
+  - chon: "{{i}} {{i}} {{i}} {{j}}"
+    vi_sao: Sau p = q, cả p và q đều trỏ tới i, nên *p vẫn là i chứ không quay về j.
+  - chon: "{{i}} {{j}} {{i}} {{j}}"
+    vi_sao: "*q = i đã ghi giá trị của i vào j, nên lần in thứ hai đã là {{i}}."
+  - chon: "{{i}} {{i}} {{j}} {{j}}"
+    vi_sao: "q = p làm q trỏ tới i, nên *q là i, không phải j."
+  giai_thich: |
+    p trỏ i, q trỏ j. In *p = {{i}}. Lệnh *q = i ghi {{i}} vào j, in {{i}}. q = p nên q trỏ i, in {{i}}. p = q thì p vẫn trỏ i, in {{i}}. Cả bốn số đều là {{i}}.
+  bien_the:
+  - {i: 8, j: 9}
+  - {i: 3, j: 5}
+  - {i: 6, j: 2}
+- id: c08-tn-gan-mang-con-tro
+  loai: trac-nghiem
+  the: c08-bay-gan-con-tro-vao-mang
+  muc: "8.7"
+  do_kho: 2
+  nguon: {loai: quiz, chi_tiet: 'Quiz 8, câu 6'}
+  de: "Nếu có int *p, str[10]; thì câu lệnh nào dưới đây là đúng?"
+  dap_an: "p = str;"
+  sai:
+  - chon: "p = &str;"
+    vi_sao: "&str là địa chỉ của cả mảng 10 số, khác kiểu với con trỏ đến một int."
+  - chon: "str++;"
+    vi_sao: Không được đổi địa chỉ của mảng; tên mảng không tăng giảm được như con trỏ.
+  - chon: "str = p;"
+    vi_sao: Có thể gán mảng vào con trỏ, nhưng không thể gán con trỏ vào mảng.
+  giai_thich: Tên mảng str giữ địa chỉ phần tử đầu, nên p = str cho p trỏ tới str[0]. Ngược lại, tên mảng không thể bị gán hay tăng giảm.
+  kiem_tra:
+    kieu: chuong-trinh
+    chuong_trinh: |
+      #include <stdio.h>
+      int main() {
+          int *p, str[10];
+          p = str;
+          printf("%s", p == &str[0] ? "OK" : "SAI");
+          return 0;
+      }
+    ket_qua: OK
+- id: c08-tn-tang-giam-con-tro
+  loai: trac-nghiem
+  the: c08-bay-tang-giam-con-tro
+  muc: "8.4"
+  do_kho: 3
+  nguon: {loai: quiz, chi_tiet: 'Quiz 8, câu 7 (đổi số)'}
+  de: "Nếu nhập các giá trị {{x}} {{y}} {{z}}, đoạn chương trình sau in ra gì?"
+  code: |
+    int *p, str[3];
+    scanf("%d %d %d", &str[0], &str[1], &str[2]);
+    p = str;
+    printf("%d ", *p);
+    printf("%d ", ++*p);
+    printf("%d ", *p++);
+    printf("%d ", *p--);
+  stdin: "{{x}} {{y}} {{z}}"
+  dap_an: "{{x}} {{y}} {{y}} {{y}}"
+  sai:
+  - chon: "{{x}} {{y}} {{y}} {{z}}"
+    vi_sao: "Sau *p++ thì p chỉ nhích sang str[1] (giá trị {{y}}), chưa tới str[2]; *p-- in str[1]."
+  - chon: "{{x}} {{y}} {{z}} {{w}}"
+    vi_sao: "*p++ in giá trị ở chỗ cũ rồi mới dời p, và không tăng giá trị nào; không có số nào tăng dần như vậy."
+  - chon: "{{x}} {{z}} {{z}} {{w}}"
+    vi_sao: "++*p chỉ tăng str[0] thêm 1, từ {{x}} thành {{y}}, không phải {{z}}."
+  giai_thich: |
+    p trỏ str[0] = {{x}}. In *p: {{x}}. ++*p tăng str[0] thành {{y}} rồi in {{y}}. *p++ in str[0] = {{y}} rồi p sang str[1]. *p-- in str[1] = {{y}} rồi p lùi về str[0]. Kết quả {{x}} {{y}} {{y}} {{y}}.
+  kiem_tra:
+    chuong_trinh: |
+      #include <stdio.h>
+      int main() {
+      {{CODE}}
+          return 0;
+      }
+  bien_the:
+  - {x: 8, y: 9, z: 10, w: 11}
+  - {x: 3, y: 4, z: 5, w: 6}
+  - {x: 20, y: 21, z: 22, w: 23}
+- id: c08-tn-bien-toan-cuc-con-tro
+  loai: trac-nghiem
+  the: c08-truyen-con-tro-vao-ham
+  muc: "8.5"
+  do_kho: 2
+  nguon: {loai: quiz, chi_tiet: 'Quiz 8, câu 8 (đổi số)'}
+  de: Cho biết kết quả in ra màn hình của chương trình sau.
+  code: |
+    #include <stdio.h>
+    int b = {{b}};
+    int func(int *a) {
+        b += *a;
+        return b;
+    }
+    int main() {
+        int a = {{a}}, res = {{r}};
+        res += func(&a);
+        printf("%d", res);
+        return 0;
+    }
+  dap_an: "{{kq}}"
+  sai:
+  - chon: "{{chi_ham}}"
+    vi_sao: "Đây chỉ là giá trị func trả về ({{b}} + {{a}}); còn phải cộng giá trị đầu {{r}} của res."
+  - chon: "{{quen_a}}"
+    vi_sao: "Hàm đã cộng *a = {{a}} vào b trước khi trả về, nên không phải chỉ {{r}} + {{b}}."
+  - chon: "{{thua_a}}"
+    vi_sao: "*a chỉ được cộng một lần vào b; con trỏ không làm giá trị bị cộng hai lần."
+  giai_thich: |
+    func cộng *a (tức a = {{a}}) vào biến toàn cục b: b = {{b}} + {{a}} = {{chi_ham}}, rồi trả về {{chi_ham}}. res = {{r}} + {{chi_ham}} = {{kq}}.
+  bien_the:
+  - {b: 2, a: 3, r: 1, kq: 6, chi_ham: 5, quen_a: 3, thua_a: 9}
+  - {b: 5, a: 2, r: 4, kq: 11, chi_ham: 7, quen_a: 9, thua_a: 13}
+  - {b: 1, a: 4, r: 3, kq: 8, chi_ham: 5, quen_a: 4, thua_a: 12}
+- id: c08-tn-khai-bao-sai
+  loai: trac-nghiem
+  the: c08-bay-gan-con-tro-vao-mang
+  muc: "8.7"
+  do_kho: 2
+  nguon: {loai: quiz, chi_tiet: 'Quiz 8, câu 9 (thay phương án D)'}
+  de: Câu lệnh khai báo nào sau đây sai (báo lỗi biên dịch)?
+  dap_an: "int a[];"
+  sai:
+  - chon: "int a[] = {1, 2};"
+    vi_sao: Không ghi kích thước nhưng có danh sách giá trị, máy tự đếm được 2 phần tử.
+  - chon: "char *a[3];"
+    vi_sao: Đây là mảng 3 con trỏ đến char, khai báo hợp lệ.
+  - chon: "char s[10] = \"test\";"
+    vi_sao: Chuỗi "test" cần 5 byte (kể cả ký tự kết thúc), mảng có 10 byte là đủ.
+  giai_thich: "int a[]; không có kích thước và cũng không có danh sách giá trị để máy tự đếm, nên báo lỗi. Đề gốc có phương án int n = 5, a[n]; nhưng từ chuẩn C99 cách viết đó hợp lệ (gcc biên dịch được), nên trang thay bằng int a[];."
+  kiem_tra:
+    kieu: loi-bien-dich
+    chuong_trinh: |
+      int main() {
+          int a[];
+          return 0;
+      }
+- id: c08-tn-tuong-duong-gan
+  loai: trac-nghiem
+  the: c08-toan-tu-sao
+  muc: "8.1"
+  do_kho: 2
+  nguon: {loai: quiz, chi_tiet: 'Quiz 8, câu 10'}
+  de: "Nếu có int i, j = 2, *p = &i; thì câu lệnh nào dưới đây có chức năng giống câu lệnh i = j; ?"
+  dap_an: "*p = *&j;"
+  sai:
+  - chon: "i = *p;"
+    vi_sao: "*p chính là i, nên lệnh này là i = i, không lấy giá trị của j."
+  - chon: "i = &j;"
+    vi_sao: "&j là địa chỉ của j, không phải giá trị 2; gán địa chỉ cho biến int là sai kiểu."
+  - chon: "i = **p;"
+    vi_sao: "*p là một int, không phải con trỏ, nên không thể dùng thêm một dấu * nữa; báo lỗi."
+  giai_thich: "*p là i (vì p = &i), và *&j là j. Vậy *p = *&j; chính là i = j;."
+  kiem_tra:
+    kieu: chuong-trinh
+    chuong_trinh: |
+      #include <stdio.h>
+      int main() {
+          int i, j = 2, *p = &i;
+          *p = *&j;
+          printf("%s", i == j ? "OK" : "SAI");
+          return 0;
+      }
+    ket_qua: OK
+- id: c08-tn-vung-heap
+  loai: trac-nghiem
+  the: c08-stack-va-heap
+  muc: "8.2"
+  do_kho: 1
+  nguon: {loai: moi}
+  de: Vùng nhớ xin được bằng hàm malloc nằm ở vùng nào trong bộ nhớ của chương trình?
+  dap_an: HEAP
+  sai:
+  - chon: STACK
+    vi_sao: STACK chứa biến cục bộ và tham số hàm, do máy tự cấp và tự thu hồi.
+  - chon: TEXT
+    vi_sao: TEXT chứa mã lệnh đã biên dịch và chỉ đọc.
+  - chon: DATA
+    vi_sao: DATA chứa biến toàn cục và biến static.
+  giai_thich: Bộ nhớ cấp phát động (malloc, calloc, realloc) nằm trên HEAP và không tự giải phóng cho đến khi gọi free hoặc chương trình kết thúc.
+- id: c08-tn-malloc-null
+  loai: trac-nghiem
+  the: c08-malloc-code-mau
+  muc: "8.3"
+  do_kho: 1
+  nguon: {loai: moi}
+  de: Hàm malloc trả về gì khi không cấp phát được vùng nhớ?
+  dap_an: Con trỏ NULL (không trỏ vào đâu)
+  sai:
+  - chon: Số nguyên -1
+    vi_sao: malloc trả về một con trỏ, không trả về số nguyên báo lỗi.
+  - chon: Địa chỉ của biến cuối cùng trên STACK
+    vi_sao: malloc không bao giờ trả về chỗ trên STACK.
+  - chon: Không trả về, dừng chương trình ngay
+    vi_sao: malloc vẫn trả về; chương trình phải tự kiểm tra và quyết định có dừng hay không.
+  giai_thich: Khi không xin được bộ nhớ, malloc trả về NULL. Vì vậy nên kiểm tra if (p == NULL) trước khi dùng vùng nhớ.
+- id: c08-tn-mui-ten
+  loai: trac-nghiem
+  the: c08-mui-ten
+  muc: "8.6"
+  do_kho: 1
+  nguon: {loai: moi}
+  de: "p là con trỏ đến một biến cấu trúc có trường x. Cách viết nào tương đương với p->x?"
+  dap_an: (*p).x
+  sai:
+  - chon: "*p.x"
+    vi_sao: "Dấu chấm tính trước dấu *, nên *p.x là *(p.x): lấy trường của một con trỏ, báo lỗi."
+  - chon: p.x
+    vi_sao: Dấu chấm chỉ dùng với biến cấu trúc; p là con trỏ.
+  - chon: "&p->x"
+    vi_sao: "&p->x là địa chỉ của trường x, không phải giá trị của x."
+  giai_thich: "(*p) là cấu trúc mà p trỏ tới, nên (*p).x là trường x của nó. p->x là cách viết gọn của đúng điều đó."
+- id: c08-tn-cong-con-tro
+  loai: trac-nghiem
+  the: c08-bon-cach-truy-cap
+  muc: "8.4"
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình sau in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a[5] = {10, 20, 30, 40, 50};
+        int *p = a + {{k}};
+        printf("%d", *(p + {{m}}));
+        return 0;
+    }
+  dap_an: "{{kq}}"
+  sai:
+  - chon: "{{cong_gt}}"
+    vi_sao: "Đây là *p + {{m}}: lấy giá trị rồi cộng. Có ngoặc *(p + {{m}}) là dời con trỏ {{m}} phần tử rồi mới lấy giá trị."
+  - chon: "{{quen_k}}"
+    vi_sao: "Đây là a[{{m}}]; quên rằng p đã bắt đầu ở a[{{k}}]."
+  - chon: "{{thua_1}}"
+    vi_sao: Đếm phần tử từ 1 thay vì từ 0 nên lệch thêm một ô.
+  giai_thich: |
+    p = a + {{k}} trỏ tới a[{{k}}]. p + {{m}} trỏ tới a[{{k}} + {{m}}], nên *(p + {{m}}) = {{kq}}.
+  bien_the:
+  - {k: 1, m: 2, kq: 40, cong_gt: 22, quen_k: 30, thua_1: 50}
+  - {k: 2, m: 1, kq: 40, cong_gt: 31, quen_k: 20, thua_1: 50}
+  - {k: 1, m: 1, kq: 30, cong_gt: 21, quen_k: 20, thua_1: 40}
+- id: c08-tn-const
+  loai: trac-nghiem
+  the: c08-con-tro-const
+  muc: "8.1"
+  do_kho: 2
+  nguon: {loai: moi}
+  de: "Cho int a = 20, b = 5; const int *p = &a; Câu lệnh nào sau đó báo lỗi biên dịch?"
+  dap_an: "*p = 30;"
+  sai:
+  - chon: "p = &b;"
+    vi_sao: Bản thân p không phải hằng nên được trỏ sang biến khác.
+  - chon: "a = 30;"
+    vi_sao: a không phải hằng; const chỉ chặn việc sửa qua p.
+  - chon: "printf(\"%d\", *p);"
+    vi_sao: Đọc giá trị qua p vẫn được, chỉ không được ghi.
+  giai_thich: "Với const int *p, giá trị mà p trỏ tới không thể thay đổi thông qua *p. Lệnh *p = 30; báo lỗi; các lệnh còn lại hợp lệ."
+  kiem_tra:
+    kieu: loi-bien-dich
+    chuong_trinh: |
+      int main() {
+          int a = 20, b = 5;
+          const int *p = &a;
+          *p = 30;
+          return b;
+      }
+- id: c08-dien-di-chuyen-con-tro
+  loai: dien
+  the: c08-phep-toan-con-tro
+  muc: "8.4"
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình sau in ra số nào?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a[6] = {3, 8, 1, 9, 4, 7};
+        int *p = a;
+        p += {{k}};
+        p--;
+        *p = *p + *(p + 1);
+        printf("%d", *p);
+        return 0;
+    }
+  dap_an: "{{kq}}"
+  giai_thich: |
+    p += {{k}} dời p tới a[{{k}}], p-- lùi về a[{{k1}}]. Dòng tiếp theo cộng a[{{k1}}] với phần tử ngay sau nó a[{{k}}], được {{kq}}, ghi vào a[{{k1}}] rồi in ra.
+  bien_the:
+  - {k: 3, k1: 2, kq: 10}
+  - {k: 5, k1: 4, kq: 11}
+  - {k: 2, k1: 1, kq: 9}
+- id: c08-dien-ghi-qua-con-tro
+  loai: dien
+  the: c08-ghi-qua-con-tro
+  muc: "8.1"
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình sau in ra số nào?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}}, y = {{y}};
+        int *p = &x, *q = &y;
+        *p = *q + 1;
+        p = q;
+        *p = *p * 2;
+        printf("%d", x + y);
+        return 0;
+    }
+  dap_an: "{{kq}}"
+  giai_thich: |
+    *p = *q + 1 ghi {{y}} + 1 = {{x2}} vào x. Sau p = q, p trỏ tới y, nên *p = *p * 2 làm y = {{y2}} (x không đổi nữa). x + y = {{x2}} + {{y2}} = {{kq}}.
+  bien_the:
+  - {x: 5, y: 7, x2: 8, y2: 14, kq: 22}
+  - {x: 2, y: 4, x2: 5, y2: 8, kq: 13}
+  - {x: 9, y: 3, x2: 4, y2: 6, kq: 10}
+- id: c08-dien-con-tro-con-tro
+  loai: dien
+  the: c08-con-tro-den-con-tro-code
+  muc: "8.1"
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình sau in ra số nào?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}};
+        int *p = &x;
+        int **pp = &p;
+        **pp += {{a}};
+        *p *= 2;
+        printf("%d", x);
+        return 0;
+    }
+  dap_an: "{{kq}}"
+  giai_thich: |
+    **pp đi hai bước: pp tới p, p tới x. Vậy **pp += {{a}} làm x = {{x}} + {{a}} = {{x1}}. Sau đó *p *= 2 cũng là sửa x: x = {{kq}}.
+  bien_the:
+  - {x: 3, a: 4, x1: 7, kq: 14}
+  - {x: 5, a: 1, x1: 6, kq: 12}
+  - {x: 2, a: 6, x1: 8, kq: 16}
+- id: c08-dien-ham-con-tro
+  loai: dien
+  the: c08-truyen-con-tro-vao-ham
+  muc: "8.5"
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình sau in ra số nào?
+  code: |
+    #include <stdio.h>
+    void f(int *a, int b) {
+        *a += b;
+        b += *a;
+    }
+    int main() {
+        int x = {{x}}, y = {{y}};
+        f(&x, y);
+        printf("%d", x + y);
+        return 0;
+    }
+  dap_an: "{{kq}}"
+  giai_thich: |
+    x truyền bằng địa chỉ nên *a += b làm x = {{x}} + {{y}} = {{x1}}. y truyền bằng trị: b chỉ là bản sao, b += *a không đổi y, y vẫn là {{y}}. x + y = {{x1}} + {{y}} = {{kq}}.
+  bien_the:
+  - {x: 2, y: 3, x1: 5, kq: 8}
+  - {x: 4, y: 1, x1: 5, kq: 6}
+  - {x: 1, y: 5, x1: 6, kq: 11}
+- id: c08-dien-struct-mui-ten
+  loai: dien
+  the: c08-mui-ten
+  muc: "8.6"
+  do_kho: 2
+  nguon: {loai: moi}
+  de: Chương trình sau in ra số nào?
+  code: |
+    #include <stdio.h>
+    typedef struct {
+        int a, b;
+    } T;
+    int main() {
+        T t = { {{a}}, {{b}} };
+        T *p = &t;
+        p->a = p->b * 3;
+        (*p).b += p->a;
+        printf("%d", t.b);
+        return 0;
+    }
+  dap_an: "{{kq}}"
+  giai_thich: |
+    p trỏ tới t. p->a = p->b * 3 làm t.a = {{b}} × 3 = {{a1}}. (*p).b += p->a làm t.b = {{b}} + {{a1}} = {{kq}}. Giá trị đầu {{a}} của t.a không ảnh hưởng vì đã bị ghi đè.
+  bien_the:
+  - {a: 1, b: 2, a1: 6, kq: 8}
+  - {a: 5, b: 3, a1: 9, kq: 12}
+  - {a: 7, b: 1, a1: 3, kq: 4}

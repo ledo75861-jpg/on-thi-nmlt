@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" width="600" height="250" role="img" aria-label="Mảng a gồm 6 7 8 9 ở địa chỉ 1000 đến 1012; p trỏ tới a[0], p + i trỏ tới a[i]" font-family="sans-serif" font-size="15">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+<rect x="0" y="0" width="600" height="250" rx="10" fill="#ffffff"/>
+<text x="40" y="82" text-anchor="middle" font-size="16" font-weight="bold" font-family="monospace" fill="#1e293b">a</text>
+<text x="125" y="40" text-anchor="middle" font-size="14" font-family="monospace" fill="#1e293b">a[0]</text>
+<rect x="70" y="50" width="110" height="50" rx="4" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+<text x="125" y="82" text-anchor="middle" font-size="20" font-weight="bold" font-family="monospace" fill="#1e293b">6</text>
+<text x="125" y="120" text-anchor="middle" font-size="13" font-family="monospace" fill="#1e293b">1000</text>
+<path d="M125 175 V128" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#m)"/>
+<text x="125" y="195" text-anchor="middle" font-size="14" font-family="monospace" fill="#1d4ed8">p</text>
+<text x="235" y="40" text-anchor="middle" font-size="14" font-family="monospace" fill="#1e293b">a[1]</text>
+<rect x="180" y="50" width="110" height="50" rx="4" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+<text x="235" y="82" text-anchor="middle" font-size="20" font-weight="bold" font-family="monospace" fill="#1e293b">7</text>
+<text x="235" y="120" text-anchor="middle" font-size="13" font-family="monospace" fill="#1e293b">1004</text>
+<path d="M235 175 V128" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#m)"/>
+<text x="235" y="195" text-anchor="middle" font-size="14" font-family="monospace" fill="#1d4ed8">p + 1</text>
+<text x="345" y="40" text-anchor="middle" font-size="14" font-family="monospace" fill="#1e293b">a[2]</text>
+<rect x="290" y="50" width="110" height="50" rx="4" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+<text x="345" y="82" text-anchor="middle" font-size="20" font-weight="bold" font-family="monospace" fill="#1e293b">8</text>
+<text x="345" y="120" text-anchor="middle" font-size="13" font-family="monospace" fill="#1e293b">1008</text>
+<path d="M345 175 V128" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#m)"/>
+<text x="345" y="195" text-anchor="middle" font-size="14" font-family="monospace" fill="#1d4ed8">p + 2</text>
+<text x="455" y="40" text-anchor="middle" font-size="14" font-family="monospace" fill="#1e293b">a[3]</text>
+<rect x="400" y="50" width="110" height="50" rx="4" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+<text x="455" y="82" text-anchor="middle" font-size="20" font-weight="bold" font-family="monospace" fill="#1e293b">9</text>
+<text x="455" y="120" text-anchor="middle" font-size="13" font-family="monospace" fill="#1e293b">1012</text>
+<path d="M455 175 V128" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#m)"/>
+<text x="455" y="195" text-anchor="middle" font-size="14" font-family="monospace" fill="#1d4ed8">p + 3</text>
+<text x="40" y="120" text-anchor="middle" font-size="12" fill="#1e293b">địa chỉ</text>
+<text x="300" y="230" text-anchor="middle" font-size="14" fill="#1e293b">p = a: p giữ địa chỉ 1000 của a[0]; p + i trỏ tới a[i]</text>
+
+</svg>

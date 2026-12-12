@@ -1,0 +1,14 @@
+ma: c08
+so: 8
+ten: Sử dụng con trỏ
+trong_pham_vi_thi: false
+gioi_thieu: Con trỏ là biến chứa địa chỉ. Chương này đi qua toán tử & và *, phép toán trên con trỏ, con trỏ và mảng, cấp phát bộ nhớ động trên HEAP, con trỏ và cấu trúc.
+muc:
+  "8.1": Khai báo và gán trị cho con trỏ
+  "8.2": Lưu trữ biến, heap
+  "8.3": Cấp phát và thu hồi bộ nhớ
+  "8.4": Các phép toán với con trỏ
+  "8.5": Truyền con trỏ vào hàm
+  "8.6": Con trỏ và cấu trúc
+  "8.7": Con trỏ và mảng
+  "8.8": Con trỏ hàm (tự đọc)

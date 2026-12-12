@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 474" width="640" height="474" role="img" aria-label="Bốn vùng bộ nhớ khi chương trình chạy: TEXT, DATA, HEAP, STACK" font-family="sans-serif" font-size="15">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+<rect x="0" y="0" width="640" height="474" rx="10" fill="#ffffff"/>
+<text x="250" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">Địa chỉ cao</text>
+<rect x="130" y="40" width="240" height="40" rx="4" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+<text x="250" y="65.0" text-anchor="middle" font-size="13" fill="#1e293b">(tham số dòng lệnh, biến môi trường)</text>
+<rect x="130" y="80" width="240" height="96" rx="4" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+<text x="250" y="133.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">STACK</text>
+<text x="390" y="125.0" text-anchor="start" font-size="13" fill="#1e293b">Biến cục bộ, tham số hàm,</text>
+<text x="390" y="142.0" text-anchor="start" font-size="13" fill="#1e293b">thông tin các lần gọi hàm</text>
+<rect x="130" y="176" width="240" height="50" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+<text x="250" y="206.0" text-anchor="middle" font-size="13" fill="#1e293b">(vùng trống)</text>
+<rect x="130" y="226" width="240" height="70" rx="4" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+<text x="250" y="266.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">HEAP</text>
+<text x="390" y="258.0" text-anchor="start" font-size="13" fill="#1e293b">Bộ nhớ cấp phát động</text>
+<text x="390" y="275.0" text-anchor="start" font-size="13" fill="#1e293b">(malloc, calloc, realloc)</text>
+<rect x="130" y="296" width="240" height="44" rx="4" fill="#e9d5ff" stroke="#1e293b" stroke-width="2"/>
+<text x="250" y="323.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">UNINITIALIZED DATA</text>
+<text x="390" y="315.0" text-anchor="start" font-size="13" fill="#1e293b">Biến toàn cục, static</text>
+<text x="390" y="332.0" text-anchor="start" font-size="13" fill="#1e293b">chưa khởi tạo</text>
+<rect x="130" y="340" width="240" height="44" rx="4" fill="#e9d5ff" stroke="#1e293b" stroke-width="2"/>
+<text x="250" y="367.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">INITIALIZED DATA</text>
+<text x="390" y="359.0" text-anchor="start" font-size="13" fill="#1e293b">Biến toàn cục, static</text>
+<text x="390" y="376.0" text-anchor="start" font-size="13" fill="#1e293b">đã khởi tạo</text>
+<rect x="130" y="384" width="240" height="50" rx="4" fill="#bbf7d0" stroke="#1e293b" stroke-width="2"/>
+<text x="250" y="414.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">TEXT</text>
+<text x="390" y="406.0" text-anchor="start" font-size="13" fill="#1e293b">Mã lệnh đã biên dịch</text>
+<text x="390" y="423.0" text-anchor="start" font-size="13" fill="#1e293b">(chỉ đọc)</text>
+<text x="250" y="456" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">Địa chỉ thấp</text>
+<path d="M250 146 v24" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#m)"/>
+<path d="M250 254 v-24" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#m)"/>
+<text x="70" y="168" text-anchor="middle" font-size="12" fill="#1e293b">STACK lớn</text>
+<text x="70" y="184" text-anchor="middle" font-size="12" fill="#1e293b">dần xuống</text>
+<text x="70" y="254" text-anchor="middle" font-size="12" fill="#1e293b">HEAP lớn</text>
+<text x="70" y="270" text-anchor="middle" font-size="12" fill="#1e293b">dần lên</text>
+<path d="M124 298 h-8 v84 h8" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+<text x="90" y="343" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">DATA</text>
+
+</svg>

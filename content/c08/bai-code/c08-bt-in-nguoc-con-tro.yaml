@@ -1,0 +1,57 @@
+id: c08-bt-in-nguoc-con-tro
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: Khởi tạo mảng bằng chỉ số nhân 2, in ngược bằng con trỏ
+muc: "8.7"
+the: c08-duyet-mang-bang-con-tro
+do_kho: 1
+nguon: {loai: quiz, chi_tiet: 'Quiz 8, câu 11 (cũng là Bài tập 2 trong slide chương 8)'}
+de: |
+  Viết chương trình:
+  - Nhập kích thước N của mảng (0 <= N <= 1000). Tạo mảng N số nguyên bằng `malloc`.
+  - Khởi tạo các giá trị trong mảng bằng **chỉ số mảng nhân cho 2**: phần tử thứ i có giá trị 2 × i.
+  - **Dùng con trỏ** để duyệt và in mảng theo chiều đảo ngược, trên một dòng, các số cách nhau một dấu cách.
+
+  Ví dụ: nhập `5` thì mảng là 0 2 4 6 8 và in `8 6 4 2 0`. Nhập `0` thì mảng rỗng, in chữ `RONG`.
+khung: |
+  #include <stdio.h>
+  #include <stdlib.h>
+  int main() {
+      int n, i;
+      scanf("%d", &n);
+      int *a = (int*) malloc((n > 0 ? n : 1) * sizeof(int));
+      // Khởi tạo a[i] = 2 * i
+      // Dùng con trỏ p đi từ phần tử cuối về phần tử đầu để in
+      free(a);
+      return 0;
+  }
+goi_y:
+- "Vòng for thường: `for (i = 0; i < n; i++) a[i] = 2 * i;`"
+- "Phần tử cuối ở địa chỉ `a + n - 1`. Khai báo `int *p;` rồi cho p chạy từ `a + n - 1` lùi về `a`: `for (p = a + n - 1; p >= a; p--)`."
+- "In `*p` ở mỗi bước. Có thể in `\"%d \"`: trang bỏ qua dấu cách cuối dòng. Nhớ trường hợp N = 0 in `RONG`."
+loi_giai: |
+  #include <stdio.h>
+  #include <stdlib.h>
+  int main() {
+      int n, i;
+      int *p;
+      scanf("%d", &n);
+      int *a = (int*) malloc((n > 0 ? n : 1) * sizeof(int));
+      for (i = 0; i < n; i++)
+          a[i] = 2 * i;
+      if (n == 0)
+          printf("RONG");
+      for (p = a + n - 1; p >= a; p--)
+          printf("%d ", *p);
+      printf("\n");
+      free(a);
+      return 0;
+  }
+giai_thich: |
+  Mảng tạo bằng malloc theo đúng N. Sau khi gán a[i] = 2 × i, con trỏ p bắt đầu ở phần tử cuối `a + n - 1` và lùi từng phần tử (p--) cho tới a[0]. Với N = 0 thì in `RONG`; khi đó `a + n - 1` đứng trước a nên vòng lặp không chạy lần nào. Câu lệnh `(n > 0 ? n : 1)` chỉ để không gọi malloc với 0 byte.
+test:
+- {vao: "5", ra: "8 6 4 2 0"}
+- {vao: "3", ra: "4 2 0"}
+- {vao: "1", ra: "0", an: true, bien: "N = 1"}
+- {vao: "0", ra: "RONG", an: true, bien: "N = 0"}
+- {vao: "12", ra: "22 20 18 16 14 12 10 8 6 4 2 0", an: true, bien: "N lớn hơn 10"}
