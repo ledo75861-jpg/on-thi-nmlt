@@ -1,0 +1,53 @@
+id: c08-bt-tim-max-con-tro
+loai: ham
+nhom: luyen-tap
+tieu_de: Hàm trả về con trỏ tới phần tử lớn nhất
+muc: "8.4"
+the: c08-duyet-mang-bang-con-tro
+do_kho: 2
+nguon: {loai: moi}
+de: |
+  Viết hàm `int *timMax(int *a, int n)` trả về **con trỏ tới phần tử lớn nhất** trong n phần tử của mảng a (n >= 1). Nếu có nhiều phần tử cùng lớn nhất thì trả về con trỏ tới phần tử **đầu tiên** trong số đó.
+
+  Chương trình đọc n (1 <= n <= 100) và n số nguyên, gọi hàm và in giá trị lớn nhất, dấu cách, chỉ số của nó (tính bằng hiệu hai con trỏ).
+
+  Ví dụ: nhập `5` rồi `3 9 -2 9 1` thì in `9 1`.
+chuong_trinh: |
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int a[100], n, i;
+      scanf("%d", &n);
+      for (i = 0; i < n; i++)
+          scanf("%d", &a[i]);
+      int *q = timMax(a, n);
+      printf("%d %d\n", *q, (int)(q - a));
+      return 0;
+  }
+khung: |
+  int *timMax(int *a, int n) {
+      int *max = a;
+      // Viết code ở đây
+      return max;
+  }
+goi_y:
+- "Bắt đầu với `max = a` (con trỏ tới a[0])."
+- "Cho con trỏ p chạy từ `a + 1` đến trước `a + n`; nếu `*p > *max` thì gán `max = p`."
+- "Dùng `>` chứ không dùng `>=`, để giữ phần tử lớn nhất xuất hiện đầu tiên."
+loi_giai: |
+  int *timMax(int *a, int n) {
+      int *max = a;
+      int *p;
+      for (p = a + 1; p < a + n; p++)
+          if (*p > *max)
+              max = p;
+      return max;
+  }
+giai_thich: |
+  Hàm giữ con trỏ max tới phần tử lớn nhất đã gặp. So sánh `*p > *max` là so hai giá trị; gán `max = p` là nhớ vị trí. Main lấy giá trị bằng `*q` và chỉ số bằng `q - a` (số phần tử từ đầu mảng tới q).
+test:
+- {vao: "5\n3 9 -2 9 1", ra: "9 1"}
+- {vao: "4\n1 2 3 4", ra: "4 3"}
+- {vao: "1\n-6", ra: "-6 0", an: true, bien: "n = 1, số âm"}
+- {vao: "3\n-5 -2 -9", ra: "-2 1", an: true, bien: "toàn số âm"}
+- {vao: "4\n7 7 7 7", ra: "7 0", an: true, bien: "mọi phần tử bằng nhau"}

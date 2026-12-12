@@ -1,0 +1,63 @@
+id: c08-bt-loc-so-duong
+loai: ham
+nhom: luyen-tap
+tieu_de: Lọc số dương sang mảng động mới
+muc: "8.3"
+the: c08-malloc-code-mau
+do_kho: 3
+nguon: {loai: moi}
+de: |
+  Viết hàm `int *locDuong(int *a, int n, int *m)`:
+  - tạo bằng `malloc` một mảng mới chứa các số **dương** (lớn hơn 0) của mảng a, giữ nguyên thứ tự;
+  - ghi số phần tử của mảng mới vào `*m`;
+  - trả về địa chỉ mảng mới (main sẽ `free` nó).
+
+  Chương trình đọc n (0 <= n <= 100) và n số nguyên, gọi hàm, in m trên dòng đầu và các phần tử mảng mới trên dòng thứ hai (cách nhau một dấu cách; không có số dương thì dòng thứ hai để trống).
+
+  Ví dụ: `5` rồi `3 -1 0 8 2` thì in `3` và `3 8 2`.
+chuong_trinh: |
+  #include <stdio.h>
+  #include <stdlib.h>
+  {{BAI_LAM}}
+  int main() {
+      int a[100], n, i, m = -1;
+      scanf("%d", &n);
+      for (i = 0; i < n; i++)
+          scanf("%d", &a[i]);
+      int *b = locDuong(a, n, &m);
+      printf("%d\n", m);
+      for (i = 0; i < m; i++)
+          printf("%d ", b[i]);
+      printf("\n");
+      free(b);
+      return 0;
+  }
+khung: |
+  int *locDuong(int *a, int n, int *m) {
+      int *b = (int*) malloc((n > 0 ? n : 1) * sizeof(int));
+      // Viết code ở đây
+      return b;
+  }
+goi_y:
+- "Mảng mới không thể dài hơn n, nên xin n phần tử là đủ (khung đã xin sẵn, có xử lý n = 0)."
+- "Đặt `*m = 0;`. Duyệt a, gặp số > 0 thì `b[*m] = a[i];` rồi `(*m)++`."
+loi_giai: |
+  int *locDuong(int *a, int n, int *m) {
+      int *b = (int*) malloc((n > 0 ? n : 1) * sizeof(int));
+      int i;
+      *m = 0;
+      for (i = 0; i < n; i++)
+          if (a[i] > 0) {
+              b[*m] = a[i];
+              (*m)++;
+          }
+      return b;
+  }
+giai_thich: |
+  Mảng b nằm trên HEAP nên vẫn còn sau khi hàm kết thúc; đó là lý do trả về được địa chỉ của nó (một mảng cục bộ khai báo trong hàm thì không trả về được, vì nó mất khi hàm kết thúc). `*m` vừa là chỗ ghi phần tử tiếp theo vừa là số phần tử đã lọc. Main dùng xong thì free(b).
+test:
+- {vao: "5\n3 -1 0 8 2", ra: "3\n3 8 2"}
+- {vao: "4\n1 2 3 4", ra: "4\n1 2 3 4"}
+- {vao: "0", ra: "0", an: true, bien: "n = 0"}
+- {vao: "3\n-5 0 -2", ra: "0", an: true, bien: "không có số dương (có số 0)"}
+- {vao: "1\n9", ra: "1\n9", an: true, bien: "n = 1"}

@@ -1,0 +1,54 @@
+id: c08-bt-do-dai-chuoi
+loai: ham
+nhom: luyen-tap
+tieu_de: Độ dài chuỗi bằng con trỏ
+muc: "8.7"
+the: c08-duyet-mang-bang-con-tro
+do_kho: 2
+nguon: {loai: moi}
+de: |
+  Viết hàm `int doDai(const char *s)` trả về số ký tự của chuỗi s, **không dùng hàm strlen** và không dùng dấu `[ ]`: cho một con trỏ chạy dọc chuỗi tới ký tự kết thúc `'\0'`.
+
+  Chương trình đọc một dòng (có thể có dấu cách, có thể rỗng, tối đa 200 ký tự), bỏ ký tự xuống dòng ở cuối, gọi hàm và in độ dài.
+
+  Ví dụ: dòng `Xin chao` có độ dài `8`.
+chuong_trinh: |
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      char s[256];
+      int i;
+      if (fgets(s, 256, stdin) == NULL)
+          s[0] = '\0';
+      for (i = 0; s[i] != '\0'; i++)
+          if (s[i] == '\n') {
+              s[i] = '\0';
+              break;
+          }
+      printf("%d\n", doDai(s));
+      return 0;
+  }
+khung: |
+  int doDai(const char *s) {
+      const char *p = s;
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+- "Cho p tiến (p++) khi `*p != '\\0'`."
+- "Khi dừng, p trỏ vào ký tự `'\\0'`. Số ký tự đã đi qua là hiệu `p - s`."
+loi_giai: |
+  int doDai(const char *s) {
+      const char *p = s;
+      while (*p != '\0')
+          p++;
+      return p - s;
+  }
+giai_thich: |
+  Chuỗi trong C kết thúc bằng ký tự `'\0'`. p bắt đầu ở ký tự đầu, tiến từng ký tự cho tới khi gặp `'\0'`. Hiệu hai con trỏ `p - s` là số ký tự nằm giữa, tức độ dài chuỗi. Chuỗi rỗng thì `*p` là `'\0'` ngay từ đầu, kết quả 0. `const` cho biết hàm chỉ đọc chuỗi, không sửa.
+test:
+- {vao: "Xin chao", ra: "8"}
+- {vao: "Bach Khoa TPHCM", ra: "15"}
+- {vao: "", ra: "0", an: true, bien: "chuỗi rỗng"}
+- {vao: "a", ra: "1", an: true, bien: "1 ký tự"}
+- {vao: "  hai dau cach  ", ra: "16", an: true, bien: "dấu cách ở đầu và cuối"}

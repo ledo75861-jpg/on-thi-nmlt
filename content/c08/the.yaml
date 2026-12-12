@@ -1,0 +1,1097 @@
+- id: c08-bo-nho-thuc-thi
+  muc: "8.2"
+  tieu_de: Bộ nhớ của một chương trình đang chạy
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Khi chương trình chạy, mã lệnh, biến toàn cục và biến cục bộ được cất ở đâu?**
+
+      Khi chương trình được nạp vào để thực thi, bộ nhớ của nó chia thành bốn vùng (theo slide chương 8):
+      - **TEXT**: chứa mã lệnh đã biên dịch. Vùng này chỉ đọc.
+      - **DATA**: chứa biến toàn cục và biến `static`. Phần **INITIALIZED DATA** cho biến đã có giá trị đầu, phần **UNINITIALIZED DATA** cho biến chưa khởi tạo.
+      - **HEAP**: chứa bộ nhớ mà người lập trình **xin cấp phát động** khi chương trình đang chạy (mục 8.3).
+      - **STACK**: chứa biến cục bộ, tham số của hàm và thông tin các lần gọi hàm.
+
+      Hình 8.1 vẽ bốn vùng này, từ địa chỉ thấp (dưới) lên địa chỉ cao (trên). STACK lớn dần xuống, HEAP lớn dần lên, ở giữa là vùng trống.
+  - hinh: hinh/bo-nho-thuc-thi.svg
+    chu_thich: Hình 8.1. Các vùng TEXT, DATA, HEAP, STACK của chương trình đang chạy
+- id: c08-stack-va-heap
+  muc: "8.2"
+  tieu_de: STACK và HEAP khác nhau thế nào?
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Biến cục bộ tự mất khi hàm chạy xong. Muốn dữ liệu sống lâu hơn hàm đã tạo ra nó thì để ở đâu?**
+
+      Để trên **HEAP**. So sánh hai vùng mà người lập trình hay dùng nhất:
+
+      **STACK**
+      - Máy tự cấp chỗ cho biến cục bộ khi vào hàm và tự thu hồi khi ra khỏi hàm.
+      - Kích thước khá hạn chế. Gọi hàm lồng nhau quá sâu (ví dụ đệ quy không dừng) làm đầy STACK, gọi là **tràn bộ nhớ stack** (stack overflow).
+
+      **HEAP**
+      - Người lập trình **tự xin** chỗ bằng hàm `malloc`, `calloc`, `realloc`.
+      - Chỗ đã xin **không tự giải phóng** khi hàm kết thúc. Nó còn đó cho đến khi gọi `free` hoặc cả chương trình kết thúc.
+
+      Vì vậy dữ liệu trên HEAP dùng được ở nhiều hàm, nhưng người lập trình phải nhớ trả lại bằng `free`. Muốn làm việc với vùng HEAP thì cần biết địa chỉ của nó, và đó là việc của **con trỏ** ở các thẻ tiếp theo.
+- id: c08-con-tro-la-gi
+  muc: "8.1"
+  tieu_de: Con trỏ là gì?
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn ghi lại "chỗ ở" của một biến để lúc khác tìm đến nó, thì cất thông tin đó vào đâu?**
+
+      Mỗi biến nằm ở một ô nhớ, và mỗi ô nhớ có một số thứ tự gọi là **địa chỉ**. Một **con trỏ** (pointer) là một biến dùng để chứa **địa chỉ** của một biến khác.
+
+      Hình 8.2 vẽ ví dụ của slide:
+      - `int a = 10;` tạo biến a chứa 10. Giả sử a nằm ở địa chỉ `0x1234FFFF` (số viết ở hệ 16, bắt đầu bằng `0x`).
+      - `int *p;` khai báo p là con trỏ đến số nguyên.
+      - `p = &a;` cất địa chỉ của a vào p. Ta nói **p trỏ tới a**.
+  - hinh: hinh/con-tro-tro-toi-a.svg
+    chu_thich: Hình 8.2. Con trỏ p chứa địa chỉ 0x1234FFFF của biến a
+  - md: |
+      Trong Hình 8.2, ô của p không chứa số 10 mà chứa địa chỉ `0x1234FFFF`. Đi theo mũi tên từ p sẽ tới ô của a.
+- id: c08-toan-tu-dia-chi
+  muc: "8.1"
+  tieu_de: "Toán tử `&` lấy địa chỉ"
+  loai: code-mau
+  khoi:
+  - md: |
+      **Làm sao biết một biến đang nằm ở địa chỉ nào?**
+
+      Đặt dấu `&` trước tên biến: `&a` là **địa chỉ** của biến a. Mã định dạng `%p` in một địa chỉ ra màn hình (ví dụ `0073FBC0` như trong slide). Địa chỉ đổi mỗi lần chạy, nên chương trình dưới không in địa chỉ mà **so sánh** hai địa chỉ: phép so sánh đúng thì in 1, sai thì in 0.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a = 100, b = 100;
+          int *p = &a;
+          printf("%d\n", a);
+          printf("%d\n", p == &a);
+          printf("%d\n", p == &b);
+          return 0;
+      }
+    output: |
+      100
+      1
+      0
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: a và b cùng chứa 100 nhưng là hai biến khác nhau, nằm ở hai ô nhớ khác nhau.
+    - dong: 4
+      y: "`&a` là địa chỉ của a. Con trỏ p nhận địa chỉ đó."
+    - dong: 6
+      y: p chứa đúng địa chỉ của a, nên `p == &a` đúng và in 1.
+    - dong: 7
+      y: b cũng chứa 100 nhưng ở chỗ khác, nên `p == &b` sai và in 0. Con trỏ so **địa chỉ**, không so giá trị bên trong.
+- id: c08-khai-bao-con-tro
+  muc: "8.1"
+  tieu_de: Khai báo con trỏ
+  loai: code-mau
+  khoi:
+  - md: |
+      **Khi khai báo một con trỏ, có bắt buộc cho nó trỏ vào đâu ngay không?**
+
+      Không bắt buộc. Slide đưa ba cách khai báo, tất cả đều có dấu `*` đứng trước tên biến:
+      - `<Tên kiểu> *<tên biến>;` : con trỏ chưa có giá trị xác định.
+      - `<Tên kiểu> *<tên biến> = 0;` : con trỏ có giá trị **NULL**, nghĩa là "không trỏ vào đâu cả". `NULL` và `0` dùng như nhau.
+      - `<Tên kiểu> *<tên biến> = &<tên biến b>;` : con trỏ trỏ ngay vào biến b.
+
+      `<Tên kiểu>` là kiểu của biến mà con trỏ sẽ trỏ tới. `int *` trỏ tới `int`, `float *` trỏ tới `float`.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a = 5;
+          int *p1;
+          int *p2 = 0;
+          int *p3 = &a;
+          p1 = p3;
+          printf("%d\n", p2 == NULL);
+          printf("%d %d\n", *p3, *p1);
+          return 0;
+      }
+    output: |
+      1
+      5 5
+    dong:
+    - dong: 4
+      y: p1 chưa trỏ vào đâu, chưa được dùng `*p1` lúc này.
+    - dong: 5
+      y: "p2 bằng 0, tức NULL: không trỏ vào đâu."
+    - dong: 6
+      y: p3 trỏ ngay vào a.
+    - dong: 7
+      y: Gán một con trỏ cho con trỏ khác thì chép địa chỉ. Giờ p1 cũng trỏ vào a.
+    - dong: 8
+      y: p2 đúng là NULL nên in 1.
+    - dong: 9
+      y: "`*p3` và `*p1` đều là giá trị của a, tức 5. Dấu `*` ở đây là toán tử lấy giá trị, giải thích ở thẻ sau."
+- id: c08-toan-tu-sao
+  muc: "8.1"
+  tieu_de: "Toán tử `*` lấy giá trị tại một địa chỉ"
+  loai: code-mau
+  khoi:
+  - md: |
+      **Đã có địa chỉ của a trong p, làm sao đọc được số đang nằm trong a?**
+
+      Đặt dấu `*` trước con trỏ: `*p` là **giá trị nằm ở địa chỉ mà p chứa**. Slide gọi là lấy giá trị (tham khảo) tại một địa chỉ. Với `p = &a` thì `*p` chính là a.
+
+      Hai toán tử `&` và `*` ngược nhau: `&` đi từ biến ra địa chỉ, `*` đi từ địa chỉ về biến. Vì vậy `*&a` là a.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a = 100;
+          int *p;
+          p = &a;
+          printf("a  : %d\n", a);
+          printf("*p : %d\n", *p);
+          printf("*&a: %d\n", *&a);
+          return 0;
+      }
+    output: |
+      a  : 100
+      *p : 100
+      *&a: 100
+    chay_thu: true
+    dong:
+    - dong: 5
+      y: p trỏ tới a.
+    - dong: 7
+      y: "`*p` là giá trị ở địa chỉ p chứa, tức giá trị của a: 100."
+    - dong: 8
+      y: "`&a` là địa chỉ của a, rồi `*` lấy giá trị ở địa chỉ đó: lại là a, 100."
+  - md: |
+      Dấu `*` có hai vai trò: trong **khai báo** (`int *p;`) nó nói "p là con trỏ"; trong **biểu thức** (`*p`) nó lấy giá trị tại địa chỉ.
+- id: c08-ghi-qua-con-tro
+  muc: "8.1"
+  tieu_de: Sửa biến qua con trỏ
+  loai: code-mau
+  khoi:
+  - md: |
+      **Gán vào `*p` thì biến nào bị đổi: p hay biến mà p trỏ tới?**
+
+      Biến mà p trỏ tới. `*p` là chính ô nhớ đó, nên `*p = 20;` ghi 20 vào biến kia. Còn gán `p = q;` (không có `*`) thì chỉ đổi **chỗ trỏ** của p.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int i = 8, j = 9;
+          int *p = &i, *q = &j;
+          *p = 20;
+          printf("%d %d\n", i, j);
+          p = q;
+          *p = 30;
+          printf("%d %d\n", i, j);
+          return 0;
+      }
+    output: |
+      20 9
+      20 30
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: p trỏ tới i, q trỏ tới j.
+    - dong: 5
+      y: Ghi 20 vào ô p trỏ tới, tức i. i thành 20.
+    - dong: 7
+      y: Chép địa chỉ trong q sang p. Giờ p trỏ tới j; i không đổi.
+    - dong: 8
+      y: Ghi 30 vào ô p trỏ tới, mà bây giờ là j. j thành 30.
+    - dong: 9
+      y: In `20 30`.
+- id: c08-bay-khai-bao-nhieu-bien
+  muc: "8.1"
+  tieu_de: "Bẫy: `int *p, q;` thì q có phải con trỏ không?"
+  loai: bay
+  khoi:
+  - md: |
+      **Viết `int *p, q;` trên một dòng thì cả p và q đều là con trỏ?**
+  - bay: Dấu `*` chỉ gắn với tên đứng ngay sau nó
+    code: |
+      #include <stdio.h>
+      int main() {
+          int a = 5;
+          int *p, q;
+          p = &a;
+          q = 7;
+          printf("%d %d", *p, q);
+          return 0;
+      }
+    output: 5 7
+    chay_thu: true
+    giai_thich: |
+      Trong `int *p, q;`, dấu `*` chỉ đi với p. Vì vậy p là con trỏ đến int, còn q chỉ là một biến `int` bình thường: gán `q = 7;` hợp lệ, và in `5 7`.
+
+      Muốn cả hai là con trỏ thì phải viết dấu `*` trước mỗi tên: `int *p, *q;`. Quiz 8 có dòng `int *p, str[10];`: p là con trỏ, str là mảng 10 số int.
+- id: c08-bay-con-tro-chua-gan
+  muc: "8.1"
+  tieu_de: "Bẫy: dùng `*p` khi p chưa trỏ vào đâu"
+  loai: bay
+  khoi:
+  - md: |
+      **`float *p; printf("%f", *p);` có đúng cú pháp không, và chạy ra gì?**
+  - bay: Đúng cú pháp nhưng p chưa trỏ vào biến nào
+    code: |
+      #include <stdio.h>
+      int main() {
+          int *p = NULL;
+          int a = 3;
+          if (p == NULL)
+              printf("p chua tro vao dau\n");
+          p = &a;
+          printf("%d", *p);
+          return 0;
+      }
+    output: |-
+      p chua tro vao dau
+      3
+    giai_thich: |
+      Câu lệnh `float *p; printf("%f", *p);` (Quiz 8, câu 2) **đúng cú pháp** nên trình biên dịch vẫn chấp nhận. Nhưng p chưa được gán địa chỉ, nên `*p` đọc một ô nhớ không biết ở đâu: kết quả là số rác hoặc chương trình bị dừng.
+
+      Cách an toàn như chương trình trên: khai báo con trỏ bằng `NULL` khi chưa có chỗ trỏ, kiểm tra `p == NULL` trước khi dùng, và chỉ dùng `*p` sau khi đã gán `p = &a;`.
+    nguon: Quiz 8, câu 2
+- id: c08-bay-kieu-con-tro
+  muc: "8.1"
+  tieu_de: "Bẫy: ép kiểu biến để con trỏ trỏ vào"
+  loai: bay
+  khoi:
+  - md: |
+      **Có `float *p;` và `int i;`. Viết `p = &(float)i;` để p trỏ vào i có được không?**
+  - bay: Kết quả của phép ép kiểu không có địa chỉ
+    code: |
+      #include <stdio.h>
+      int main() {
+          int i = 7;
+          float f = (float)i;
+          float *p = &f;
+          printf("%.1f", *p);
+          return 0;
+      }
+    output: "7.0"
+    giai_thich: |
+      Không được: `p = &(float)i;` **báo lỗi biên dịch**. Toán tử `&` chỉ lấy được địa chỉ của một **biến** (một ô nhớ có thật). `(float)i` chỉ là một giá trị tạm tính ra từ i, không nằm ở ô nhớ nào, nên không có địa chỉ.
+
+      Tương tự, `int *p; float a; p = &((int) a);` cũng sai. Con trỏ kiểu `int *` dùng để trỏ tới biến `int`, con trỏ `float *` trỏ tới biến `float`. Muốn có một `float` mang giá trị của i thì làm như chương trình trên: tạo biến f, rồi cho p trỏ vào f.
+    nguon: Quiz 8, câu 2 và câu 4
+- id: c08-con-tro-chiem-bo-nho
+  muc: "8.1"
+  tieu_de: Bản thân con trỏ chiếm bao nhiêu bộ nhớ?
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Con trỏ đến `double` (8 byte) có lớn hơn con trỏ đến `char` (1 byte) không?**
+
+      Không. Con trỏ cũng là một biến nên cũng cần chỗ trong bộ nhớ, nhưng nó chỉ chứa **một địa chỉ**. Mọi địa chỉ trên cùng một máy có cùng độ dài, nên mọi con trỏ chiếm **cùng một lượng bộ nhớ cố định**, không phụ thuộc vào kiểu mà nó trỏ tới.
+      - Trên máy 64-bit (gcc thông thường), mỗi con trỏ chiếm 8 byte.
+      - Trình chạy C trên trang này là máy 32-bit, mỗi con trỏ chiếm 4 byte.
+
+      Chương trình dưới không in số byte (vì hai máy khác nhau) mà so sánh: con trỏ `char *` và con trỏ `double *` có cùng kích thước không. Trên máy nào cũng in 1 (đúng).
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("%d\n", sizeof(char *) == sizeof(double *));
+          printf("%d\n", sizeof(char) == sizeof(double));
+          return 0;
+      }
+    output: |
+      1
+      0
+    dong:
+    - dong: 3
+      y: Hai con trỏ cùng kích thước, dù chúng trỏ tới hai kiểu khác nhau. In 1.
+    - dong: 4
+      y: Còn bản thân `char` (1 byte) và `double` (8 byte) thì khác nhau. In 0.
+- id: c08-con-tro-const
+  muc: "8.1"
+  tieu_de: "Con trỏ và `const`"
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn đưa địa chỉ của một biến cho người khác đọc nhưng không cho sửa thì làm sao?**
+
+      Khai báo con trỏ với chữ `const` đứng trước kiểu: `const int *p;`. Khi đó:
+      - **p thay đổi được**: có thể cho p trỏ sang biến khác (`p = &b;`).
+      - **giá trị mà p trỏ tới không đổi được thông qua `*p`**: viết `*p = 30;` là lỗi biên dịch.
+
+      Biến gốc vẫn sửa được trực tiếp bằng tên của nó. `const` chỉ chặn việc sửa **qua p**.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a = 20, b = 50;
+          const int *p = &a;
+          printf("%d\n", *p);
+          a = 25;
+          printf("%d\n", *p);
+          p = &b;
+          printf("%d\n", *p);
+          return 0;
+      }
+    output: |
+      20
+      25
+      50
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: p trỏ tới a nhưng chỉ được đọc qua p.
+    - dong: 6
+      y: Sửa a trực tiếp vẫn được. `*p` đọc ra 25.
+    - dong: 8
+      y: Cho p trỏ sang b vẫn được, vì bản thân p không phải hằng.
+  - md: |
+      Thử thêm dòng `*p = 30;` vào chương trình rồi bấm Chạy: trình biên dịch báo lỗi vì không được sửa qua con trỏ `const`.
+- id: c08-phep-toan-con-tro
+  muc: "8.4"
+  tieu_de: "Cộng trừ con trỏ: `p + 1` nhích bao nhiêu byte?"
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Con trỏ chứa một địa chỉ. Cộng 1 vào nó thì địa chỉ tăng 1 byte hay tăng nhiều hơn?**
+
+      Các phép toán dùng được với con trỏ: tăng, giảm (`++`, `--`); cộng, trừ một số nguyên (`+`, `-`); cộng trừ kết hợp gán (`+=`, `-=`); so sánh (`==`, `!=`).
+
+      Gọi p là con trỏ đến kiểu T. Phép cộng trừ làm p tăng hay giảm **một bội số của kích thước kiểu T**:
+
+      `địa chỉ của p + k`
+      `= địa chỉ trong p + k × (số byte của T)`
+
+      Nghĩa là `p + 1` nhích sang **phần tử T kế tiếp**. Với `int` (4 byte), p + 1 tăng 4 byte. Slide in `00AFF944` rồi `00AFF948` sau `p++`: tăng đúng 4.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a[3];
+          double d[3];
+          int *p = a;
+          double *q = d;
+          printf("%d\n", (int)((char *)(p + 1) - (char *)p));
+          printf("%d\n", (int)((char *)(q + 1) - (char *)q));
+          return 0;
+      }
+    output: |
+      4
+      8
+    dong:
+    - dong: 7
+      y: "Đổi hai địa chỉ sang `char *` (tính theo từng byte) rồi trừ nhau để đếm số byte. `p + 1` cách p 4 byte, bằng kích thước một int."
+    - dong: 8
+      y: "`q + 1` cách q 8 byte, bằng kích thước một double."
+- id: c08-con-tro-va-mang
+  muc: "8.7"
+  tieu_de: Tên mảng là địa chỉ của phần tử đầu
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn một con trỏ trỏ vào đầu mảng thì có phải viết `&a[0]` không?**
+
+      Không cần. Tên mảng `a` đã giữ **địa chỉ của phần tử đầu tiên**, tức `a` có cùng giá trị với `&a[0]`. Vì vậy có thể gán mảng vào con trỏ: `p = a;`. Sau đó a và p giữ cùng một địa chỉ.
+
+      Hình 8.3 vẽ mảng `int a[4] = {6, 7, 8, 9};` bắt đầu ở địa chỉ 1000. Mỗi int chiếm 4 byte nên các phần tử ở 1000, 1004, 1008, 1012. Theo thẻ trước, `p + i` nhích i phần tử, nên `p + i` trỏ tới `a[i]`.
+  - hinh: hinh/con-tro-va-mang.svg
+    chu_thich: Hình 8.3. p = a; p trỏ tới a[0], p + i trỏ tới a[i]
+
+- id: c08-con-tro-va-mang-code
+  muc: "8.7"
+  tieu_de: "`a`, `&a[0]` và `p` là cùng một địa chỉ"
+  loai: code-mau
+  khoi:
+  - md: |
+      **Có thể tự kiểm tra tên mảng a đúng là địa chỉ của a[0] không?** Chương trình dưới dùng mảng của Hình 8.3, `int a[4] = {6, 7, 8, 9};`, và so sánh các địa chỉ: so sánh đúng thì in 1. Nhớ lại: `p + i` trỏ tới a[i].
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a[4] = {6, 7, 8, 9};
+          int *p;
+          p = a;
+          printf("%d %d\n", a == &a[0], p == a);
+          printf("%d %d\n", *p, *(p + 3));
+          return 0;
+      }
+    output: |
+      1 1
+      6 9
+    dong:
+    - dong: 6
+      y: a bằng &a[0], và p bằng a. Cả hai phép so sánh đều đúng nên in `1 1`.
+    - dong: 7
+      y: "`*p` là a[0] = 6. `p + 3` trỏ tới a[3] nên `*(p + 3)` là 9."
+- id: c08-bon-cach-truy-cap
+  muc: "8.7"
+  tieu_de: Bốn cách viết cùng truy cập một phần tử
+  loai: code-mau
+  khoi:
+  - md: |
+      **Đã có `p = a`, vậy `p[2]` có dùng được như `a[2]` không?**
+
+      Được. Con trỏ và mảng có cùng cách truy cập ô nhớ, bằng toán tử `[ ]` hoặc bằng `*` và `+`. Bốn cách viết dưới đây cùng chỉ phần tử thứ i:
+
+      `a[i]`, `p[i]`, `*(a + i)`, `*(p + i)`
+
+      Lý do: `a + i` là địa chỉ của phần tử thứ i (thẻ trước), và `*` lấy giá trị ở địa chỉ đó. Máy thực chất hiểu `a[i]` là `*(a + i)`.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a[4] = {6, 7, 8, 9};
+          int *p = a;
+          int i = 2;
+          printf("%d\n", a[i]);
+          printf("%d\n", p[i]);
+          printf("%d\n", *(a + i));
+          printf("%d\n", *(p + i));
+          return 0;
+      }
+    output: |
+      8
+      8
+      8
+      8
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: p trỏ tới a[0].
+    - dong: "6-9"
+      y: Cả bốn dòng đều in a[2] = 8. Đổi i thành 0, 1 hay 3 rồi chạy lại để thấy bốn dòng luôn giống nhau.
+  - md: |
+      Cẩn thận: `*(a + i)` có ngoặc khác với `*a + i`. `*a + i` là a[0] cộng thêm i, vì `*` được tính trước `+`.
+- id: c08-duyet-mang-bang-con-tro
+  muc: "8.7"
+  tieu_de: Duyệt mảng bằng con trỏ
+  loai: code-mau
+  khoi:
+  - md: |
+      **Có thể đi qua cả mảng mà không dùng chỉ số i không?**
+
+      Được: cho con trỏ đi từ phần tử đầu, mỗi bước `p++` nhích sang phần tử kế tiếp, đến khi vượt phần tử cuối thì dừng. Mảng n phần tử có phần tử cuối ở `a + n - 1`.
+
+      Hai con trỏ trỏ vào cùng một mảng thì **trừ** được cho nhau: `p - a` là số phần tử giữa hai địa chỉ, tức chính chỉ số của phần tử p đang trỏ.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a[5] = {4, 1, 7, 3, 9};
+          int n = 5;
+          int *p;
+          for (p = a; p < a + n; p++)
+              printf("%d ", *p);
+          printf("\n");
+          for (p = a + n - 1; p >= a; p--)
+              printf("a[%d]=%d ", (int)(p - a), *p);
+          return 0;
+      }
+    output: |-
+      4 1 7 3 9
+      a[4]=9 a[3]=3 a[2]=7 a[1]=1 a[0]=4
+    chay_thu: true
+    dong:
+    - dong: 6
+      y: "p bắt đầu ở a[0]; còn trước `a + n` (ngay sau phần tử cuối) thì lặp; mỗi vòng p++ nhích một phần tử."
+    - dong: 7
+      y: In giá trị ở chỗ p trỏ.
+    - dong: 9
+      y: "Chiều ngược: bắt đầu ở phần tử cuối `a + n - 1` = a[4], lùi dần đến a[0]."
+    - dong: 10
+      y: "`p - a` là chỉ số của phần tử p đang trỏ. Đổi sang int để in bằng %d."
+- id: c08-bay-tang-giam-con-tro
+  muc: "8.4"
+  tieu_de: "Bẫy: `++*p` và `*p++`"
+  loai: bay
+  khoi:
+  - md: |
+      **Nhập 8 9 10 vào mảng rồi in `*p`, `++*p`, `*p++`, `*p--`. Bốn số in ra là gì?**
+  - bay: Dấu `++` đứng trước hay sau quyết định cái gì được tăng
+    code: |
+      #include <stdio.h>
+      int main() {
+          int *p, str[3];
+          scanf("%d %d %d", &str[0], &str[1], &str[2]);
+          p = str;
+          printf("%d ", *p);
+          printf("%d ", ++*p);
+          printf("%d ", *p++);
+          printf("%d ", *p--);
+          printf("\n%d %d %d", str[0], str[1], str[2]);
+          return 0;
+      }
+    stdin: "8 9 10"
+    output: "8 9 9 9 \n9 9 10"
+    chay_thu: true
+    giai_thich: |
+      p bắt đầu trỏ tới str[0]; mảng là {8, 9, 10}. Đi từng dòng:
+      1. `*p` là str[0]: in **8**.
+      2. `++*p` nghĩa là `++(*p)`: tăng **giá trị** str[0] từ 8 lên 9 rồi in **9**. p vẫn trỏ str[0].
+      3. `*p++` nghĩa là `*(p++)`: dấu `++` đứng sau gắn với **p**. Lấy giá trị ở chỗ p đang trỏ (str[0], giờ là 9) để in **9**, rồi p nhích sang str[1].
+      4. `*p--` cũng vậy: lấy giá trị ở chỗ p đang trỏ (str[1] = 9) để in **9**, rồi p lùi về str[0].
+
+      Kết quả `8 9 9 9`. Bẫy là nghĩ bước 4 in 10: p chỉ nhích sang str[1] (giá trị 9), chưa tới str[2]. Dòng cuối cho thấy chỉ có str[0] bị đổi (thành 9), vì chỉ bước 2 tăng giá trị; bước 3 và 4 chỉ dời p.
+    nguon: Quiz 8, câu 7
+- id: c08-bay-gan-con-tro-vao-mang
+  muc: "8.7"
+  tieu_de: "Bẫy: `str = p;` và `str++;`"
+  loai: bay
+  khoi:
+  - md: |
+      **Có `int *p, str[10];`. Đã gán được `p = str;` thì có gán ngược `str = p;` hay viết `str++;` được không?**
+  - bay: Có thể gán mảng vào con trỏ, nhưng không thể gán con trỏ vào mảng
+    code: |
+      #include <stdio.h>
+      int main() {
+          int *p, str[10] = {5, 6, 7};
+          p = str;
+          p++;
+          printf("%d %d", *p, str[0]);
+          return 0;
+      }
+    output: 6 5
+    chay_thu: true
+    giai_thich: |
+      Tên mảng `str` luôn gắn với chỗ của mảng trong bộ nhớ, giống như một hằng địa chỉ. Vì vậy:
+      - `p = str;` **đúng**: con trỏ p là biến, nhận địa chỉ phần tử đầu.
+      - `p++;` **đúng**: p nhích sang str[1], nên `*p` là 6. Mảng vẫn nguyên, str[0] vẫn là 5.
+      - `str = p;` và `str++;` **báo lỗi biên dịch**: không được đổi địa chỉ của mảng.
+      - `p = &str;` cũng **sai kiểu**: `&str` là địa chỉ của **cả mảng** 10 số, không phải địa chỉ của một int. Muốn lấy địa chỉ phần tử đầu thì viết `str` hoặc `&str[0]`.
+    nguon: Quiz 8, câu 6
+- id: c08-ham-tham-so-mang
+  muc: "8.5"
+  tieu_de: Truyền mảng vào hàm là truyền địa chỉ
+  loai: code-mau
+  khoi:
+  - md: |
+      **Truyền một mảng 1000 phần tử vào hàm thì máy có chép cả 1000 phần tử không?**
+
+      Không. C luôn truyền mảng vào hàm bằng cách **truyền địa chỉ của phần tử đầu tiên**. Vì vậy hàm xử lý mảng thường nhận hai tham số: mảng và **số phần tử** (hàm không tự biết mảng dài bao nhiêu).
+
+      Ba cách khai báo tham số dưới đây là như nhau, cả ba đều nhận một địa chỉ:
+      - `void print_array1(int arr[MAX_SIZE], int size)`
+      - `void print_array2(int arr[], int size)`
+      - `void print_array3(int *arr, int size)`
+
+      Hệ quả: hàm sửa `arr[i]` là sửa thẳng vào mảng của nơi gọi.
+  - code: |
+      #include <stdio.h>
+      void nhan_doi(int *arr, int size) {
+          int i;
+          for (i = 0; i < size; i++)
+              arr[i] = arr[i] * 2;
+      }
+      int main() {
+          int a[4] = {1, 5, 2, 8};
+          int i;
+          nhan_doi(a, 4);
+          for (i = 0; i < 4; i++)
+              printf("%d ", a[i]);
+          return 0;
+      }
+    output: "2 10 4 16 "
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: arr khai báo là con trỏ `int *`. Nó nhận địa chỉ của a[0].
+    - dong: 5
+      y: "`arr[i]` dùng được với con trỏ (thẻ bốn cách truy cập: `arr[i]` là `*(arr + i)`). Ghi vào arr[i] là ghi vào a[i] của main."
+    - dong: 10
+      y: Truyền tên mảng a, tức địa chỉ a[0], cùng số phần tử 4.
+    - dong: "11-12"
+      y: Mảng của main đã bị nhân đôi.
+- id: c08-truyen-con-tro-vao-ham
+  muc: "8.5"
+  tieu_de: Truyền con trỏ để hàm sửa được biến
+  loai: code-mau
+  khoi:
+  - md: |
+      **Hàm chỉ nhận bản sao của tham số. Muốn hàm sửa được biến ở nơi gọi thì làm sao?**
+
+      Truyền **địa chỉ** của biến (`&x`) vào một tham số con trỏ, rồi trong hàm ghi qua `*`. Ở chương 6, hàm `swap(int *a, int *b)` gọi bằng `swap(&x, &y)` đã đổi x = 10, y = 100 thành x = 100, y = 10 theo đúng cách này.
+
+      Chương trình dưới còn có một biến toàn cục b (khai báo ngoài mọi hàm, nằm ở vùng DATA). Mọi hàm đều đọc và sửa được biến toàn cục.
+  - code: |
+      #include <stdio.h>
+      int b = 2;
+      int func(int *a) {
+          b += *a;
+          *a = 0;
+          return b;
+      }
+      int main() {
+          int a = 3, res = 2;
+          res += func(&a);
+          printf("%d %d %d", res, a, b);
+          return 0;
+      }
+    output: 7 0 5
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: b là biến toàn cục, giá trị đầu 2.
+    - dong: 4
+      y: "`*a` là a của main (3). b thành 2 + 3 = 5."
+    - dong: 5
+      y: Ghi 0 vào a của main qua con trỏ.
+    - dong: 6
+      y: Trả về b, tức 5.
+    - dong: 10
+      y: "res = 2 + 5 = 7."
+    - dong: 11
+      y: "In res = 7, a = 0 (đã bị hàm sửa), b = 5."
+- id: c08-cap-phat-dong-la-gi
+  muc: "8.3"
+  tieu_de: Cấp phát bộ nhớ động
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Chưa biết người dùng sẽ nhập bao nhiêu số thì khai báo mảng bao nhiêu phần tử?**
+
+      Mảng thường phải biết số phần tử khi viết chương trình, nên ta hay khai báo thật lớn (ví dụ 1000) dù chỉ dùng vài phần tử: lãng phí. Con trỏ cho phép tạo **mảng động**: số phần tử chỉ cần biết lúc chương trình đang chạy. Mảng động nằm trên **HEAP**.
+
+      Các hàm trong thư viện `stdlib.h`:
+      - xin cấp phát: `malloc()`, `calloc()`, `realloc()`;
+      - giải phóng (trả lại): `free()`.
+
+      Cách xin chỗ cho num số nguyên bằng malloc:
+
+      `p1 = (int*) malloc(num * sizeof(int));`
+
+      Đọc từng phần:
+      - `num`: số phần tử xin cấp phát.
+      - `sizeof(int)`: số byte của mỗi phần tử.
+      - `num * sizeof(int)`: tổng số byte cần xin. malloc nhận **số byte**, không nhận số phần tử.
+      - `(int*)`: malloc trả về địa chỉ chưa định kiểu (`void *`), ép về `int *` để gán cho p1.
+
+      Vùng nhớ này **không tự giải phóng**, nên dùng xong phải gọi `free(p1);`.
+- id: c08-malloc-code-mau
+  muc: "8.3"
+  tieu_de: Mảng động bằng malloc
+  loai: code-mau
+  khoi:
+  - md: |
+      **Viết thế nào để nhập n rồi tạo đúng n ô số nguyên?**
+
+      Ngoài công thức `malloc(n * sizeof(int))` ở thẻ trước, slide nhắc thêm một việc: malloc trả về **NULL** nếu không cấp phát được (hết bộ nhớ), nên kiểm tra bằng `if` trước khi dùng.
+  - code: |
+      #include <stdio.h>
+      #include <stdlib.h>
+      int main() {
+          int n, i, tong = 0;
+          scanf("%d", &n);
+          int *p1 = (int*) malloc(n * sizeof(int));
+          if (p1 == NULL) {
+              printf("Khong cap phat duoc!\n");
+              exit(1);
+          }
+          for (i = 0; i < n; i++) {
+              scanf("%d", &p1[i]);
+              tong += p1[i];
+          }
+          printf("tong = %d", tong);
+          free(p1);
+          return 0;
+      }
+    stdin: |
+      4
+      3 8 -1 6
+    output: tong = 16
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: malloc, free, exit nằm trong stdlib.h.
+    - dong: 6
+      y: Xin n × 4 byte trên HEAP (n = 4 nên 16 byte), địa chỉ đầu cất vào p1.
+    - dong: "7-10"
+      y: Nếu không xin được thì báo lỗi và dừng chương trình bằng `exit(1)`.
+    - dong: 12
+      y: Dùng p1 như một mảng; `&p1[i]` là địa chỉ ô thứ i để scanf ghi vào.
+    - dong: 15
+      y: "3 + 8 + (-1) + 6 = 16."
+    - dong: 16
+      y: Dùng xong thì trả vùng nhớ lại cho HEAP.
+- id: c08-bay-quen-sizeof
+  muc: "8.3"
+  tieu_de: "Bẫy: `malloc(n)` thay vì `malloc(n * sizeof(int))`"
+  loai: bay
+  khoi:
+  - md: |
+      **Muốn 5 số nguyên mà viết `malloc(5)` thì được bao nhiêu ô?**
+  - bay: malloc nhận số byte, không nhận số phần tử
+    code: |
+      #include <stdio.h>
+      #include <stdlib.h>
+      int main() {
+          int n = 5;
+          int soByte = n * sizeof(int);
+          int *p = (int*) malloc(soByte);
+          printf("can %d byte cho %d so int\n", soByte, n);
+          p[4] = 9;
+          printf("%d", p[4]);
+          free(p);
+          return 0;
+      }
+    output: |-
+      can 20 byte cho 5 so int
+      9
+    giai_thich: |
+      `malloc(5)` chỉ xin **5 byte**, đủ cho một int (4 byte) và thừa 1 byte, không phải 5 số int. Ghi vào p[1], p[2]... là ghi ra ngoài vùng đã xin: chương trình có thể chạy sai hoặc dừng đột ngột.
+
+      Luôn nhân với `sizeof` của kiểu phần tử: 5 số int cần 5 × 4 = 20 byte, như chương trình trên. Khi đó p[0] đến p[4] đều hợp lệ.
+- id: c08-bay-quen-free
+  muc: "8.3"
+  tieu_de: "Bẫy: quên `free` vùng nhớ đã xin"
+  loai: bay
+  khoi:
+  - md: |
+      **Hàm xin vùng nhớ bằng malloc rồi kết thúc mà không free. Vùng nhớ đó có tự mất như biến cục bộ không?**
+  - bay: Vùng nhớ trên HEAP không tự giải phóng khi hàm kết thúc
+    code: |
+      #include <stdio.h>
+      #include <stdlib.h>
+      int tong_binh_phuong(int n) {
+          int i, s = 0;
+          int *t = (int*) malloc(n * sizeof(int));
+          for (i = 0; i < n; i++) {
+              t[i] = (i + 1) * (i + 1);
+              s += t[i];
+          }
+          free(t);
+          return s;
+      }
+      int main() {
+          int k;
+          for (k = 1; k <= 3; k++)
+              printf("%d ", tong_binh_phuong(k));
+          return 0;
+      }
+    output: "1 5 14 "
+    giai_thich: |
+      Biến con trỏ t nằm trên STACK nên mất khi hàm kết thúc, nhưng vùng n số int mà nó trỏ tới nằm trên **HEAP** và **vẫn còn**. Nếu thiếu dòng `free(t);`, mỗi lần gọi hàm lại bỏ quên một vùng nhớ mà không còn con trỏ nào trỏ tới nữa. Hiện tượng này gọi là **rò rỉ bộ nhớ** (memory leak): chương trình chạy lâu sẽ chiếm ngày càng nhiều bộ nhớ.
+
+      Quy tắc: mỗi lần `malloc` thành công phải có đúng một lần `free` khi dùng xong. Sau khi free thì không dùng vùng nhớ đó nữa.
+- id: c08-calloc-realloc
+  muc: "8.3"
+  tieu_de: "calloc và realloc"
+  loai: mo-rong
+  khoi:
+  - md: |
+      **Muốn xin vùng nhớ đã đặt sẵn về 0, hoặc muốn nới rộng mảng động đang dùng, thì làm sao?**
+
+      Hai hàm còn lại trong slide:
+      - `calloc(num, sizeof(int))`: xin num phần tử như malloc, và **đặt mọi byte bằng 0**. Lưu ý calloc nhận hai số (số phần tử, kích thước một phần tử), còn malloc nhận một số (tổng byte).
+      - `realloc(p, so_byte_moi)`: đổi kích thước vùng nhớ p đang trỏ. Dữ liệu cũ được giữ lại. realloc có thể chuyển vùng nhớ sang chỗ khác, nên phải dùng địa chỉ nó trả về.
+  - code: |
+      #include <stdio.h>
+      #include <stdlib.h>
+      int main() {
+          int i;
+          int *p = (int*) calloc(3, sizeof(int));
+          for (i = 0; i < 3; i++)
+              printf("%d ", p[i]);
+          p[0] = 4; p[1] = 5; p[2] = 6;
+          p = (int*) realloc(p, 5 * sizeof(int));
+          p[3] = 7; p[4] = 8;
+          printf("\n");
+          for (i = 0; i < 5; i++)
+              printf("%d ", p[i]);
+          free(p);
+          return 0;
+      }
+    output: "0 0 0 \n4 5 6 7 8 "
+    dong:
+    - dong: 5
+      y: calloc xin 3 số int và đặt cả 3 bằng 0.
+    - dong: 7
+      y: In `0 0 0`.
+    - dong: 9
+      y: Nới vùng nhớ lên 5 số int. Ba giá trị cũ 4 5 6 được giữ.
+    - dong: 10
+      y: Hai ô mới được gán 7, 8.
+    - dong: 14
+      y: Vùng do calloc hay realloc cấp cũng trả lại bằng free.
+- id: c08-con-tro-cau-truc
+  muc: "8.6"
+  tieu_de: Con trỏ đến một cấu trúc
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn tạo một điểm 3 chiều (x, y, z) trên HEAP để nhiều hàm cùng dùng thì làm sao?**
+
+      Dùng con trỏ đến cấu trúc. Slide làm theo 5 bước:
+      1. Định nghĩa kiểu cấu trúc `Point3D` gồm ba trường x, y, z kiểu float.
+      2. Khai báo con trỏ `Point3D *p_ptr`.
+      3. Xin cấp phát bộ nhớ trên HEAP: `malloc(sizeof(Point3D))`. p_ptr giữ địa chỉ ô nhớ đầu tiên trong vùng được cấp.
+      4. Sử dụng các trường qua con trỏ.
+      5. Giải phóng vùng nhớ bằng `free(p_ptr)`.
+
+      Hình 8.4 vẽ kết quả sau bước 4: p_ptr nằm trên STACK, chứa địa chỉ 2000 (giả sử) của một Point3D trên HEAP. Mỗi trường được gọi bằng `p_ptr->x`, `p_ptr->y`, `p_ptr->z`; dấu `->` giải thích ở thẻ sau.
+  - hinh: hinh/con-tro-cau-truc.svg
+    chu_thich: Hình 8.4. p_ptr trên STACK trỏ tới một Point3D trên HEAP
+
+- id: c08-con-tro-cau-truc-code
+  muc: "8.6"
+  tieu_de: Chương trình Point3D trên HEAP
+  loai: code-mau
+  khoi:
+  - md: |
+      **Năm bước ở thẻ trước viết thành code thì thế nào?** Đây là chương trình cho kết quả như Hình 8.4: p_ptr trỏ tới một Point3D trên HEAP có x = 7.5, y = 8.5, z = 9.5.
+  - code: |
+      #include <stdio.h>
+      #include <stdlib.h>
+      typedef struct {
+          float x, y, z;
+      } Point3D;
+      int main() {
+          Point3D *p_ptr = (Point3D*) malloc(sizeof(Point3D));
+          p_ptr->x = 7.5f; p_ptr->y = 8.5f; p_ptr->z = 9.5f;
+          printf("%.1f %.1f %.1f", p_ptr->x, p_ptr->y, p_ptr->z);
+          free(p_ptr);
+          return 0;
+      }
+    output: 7.5 8.5 9.5
+    dong:
+    - dong: "3-5"
+      y: "Bước 1: định nghĩa kiểu Point3D."
+    - dong: 7
+      y: "Bước 2 và 3: khai báo p_ptr và xin đúng sizeof(Point3D) byte trên HEAP."
+    - dong: "8-9"
+      y: "Bước 4: gán và in ba trường. Chữ `f` sau số (7.5f) cho biết đó là hằng float."
+    - dong: 10
+      y: "Bước 5: trả vùng nhớ."
+- id: c08-mui-ten
+  muc: "8.6"
+  tieu_de: "`(*p).x` và `p->x`"
+  loai: code-mau
+  khoi:
+  - md: |
+      **Có con trỏ p_ptr đến một cấu trúc, viết gì để lấy trường x?**
+
+      Theo slide, với p_ptr là con trỏ chứa địa chỉ một Point3D:
+      - `(*p_ptr)` là vùng nhớ của cả cấu trúc Point3D;
+      - `(*p_ptr).x` là vùng nhớ của trường x trong cấu trúc đó;
+      - `p_ptr->x` cũng là trường x, viết gọn bằng **toán tử `->`** (gạch ngang và dấu lớn hơn).
+
+      Hai cách viết là một. Dùng dấu chấm với **biến cấu trúc**, dùng `->` với **con trỏ đến cấu trúc**.
+  - code: |
+      #include <stdio.h>
+      typedef struct {
+          float x, y, z;
+      } Point3D;
+      int main() {
+          Point3D diem;
+          Point3D *p_ptr = &diem;
+          (*p_ptr).x = 4.5f; (*p_ptr).y = 5.5f; (*p_ptr).z = 6.5f;
+          printf("%.1f %.1f %.1f\n", diem.x, diem.y, diem.z);
+          p_ptr->x = 7.5f; p_ptr->y = 8.5f; p_ptr->z = 9.5f;
+          printf("%.1f %.1f %.1f", diem.x, diem.y, diem.z);
+          return 0;
+      }
+    output: |-
+      4.5 5.5 6.5
+      7.5 8.5 9.5
+    chay_thu: true
+    dong:
+    - dong: 7
+      y: Lần này p_ptr trỏ tới một biến cấu trúc trên STACK (không cần malloc).
+    - dong: 8
+      y: Ghi vào các trường bằng `(*p_ptr).x`.
+    - dong: 9
+      y: diem.x, diem.y, diem.z đã đổi, vì p_ptr trỏ tới diem.
+    - dong: 10
+      y: Ghi đè bằng cách viết gọn `p_ptr->x`. Kết quả giống hệt cách dùng `(*p_ptr).x`.
+- id: c08-bay-sao-cham
+  muc: "8.6"
+  tieu_de: "Bẫy: viết `*p.x` thay cho `(*p).x`"
+  loai: bay
+  khoi:
+  - md: |
+      **Bỏ cặp ngoặc trong `(*p).x` thành `*p.x` thì có còn đúng không?**
+  - bay: Dấu chấm được tính trước dấu `*`
+    code: |
+      #include <stdio.h>
+      typedef struct {
+          int x, y;
+      } Diem;
+      int main() {
+          Diem d = {3, 4};
+          Diem *p = &d;
+          printf("%d %d", (*p).x, p->y);
+          return 0;
+      }
+    output: 3 4
+    chay_thu: true
+    giai_thich: |
+      Toán tử dấu chấm `.` được tính **trước** toán tử `*`. Vì vậy `*p.x` được hiểu là `*(p.x)`: lấy trường x của p, nhưng p là con trỏ, không phải cấu trúc, nên **báo lỗi biên dịch**.
+
+      Hai cách đúng: `(*p).x` (có ngoặc, lấy cấu trúc trước rồi mới lấy trường) hoặc `p->x`. Thử sửa dòng printf thành `*p.x` rồi chạy để xem lỗi.
+- id: c08-ham-nhan-con-tro-cau-truc
+  muc: "8.6"
+  tieu_de: Hàm nhận con trỏ đến cấu trúc
+  loai: code-mau
+  khoi:
+  - md: |
+      **Muốn viết hàm sửa điểm của một sinh viên lưu trong cấu trúc thì truyền cấu trúc hay truyền địa chỉ?**
+
+      Truyền **địa chỉ** (con trỏ). Truyền cả cấu trúc thì hàm chỉ nhận bản sao, sửa bản sao không đổi được biến gốc (như mọi tham số truyền bằng trị). Truyền con trỏ thì hàm sửa thẳng vào biến gốc qua `->`, và không phải chép cả cấu trúc.
+  - code: |
+      #include <stdio.h>
+      typedef struct {
+          char ma[10];
+          float toan, ly;
+      } SinhVien;
+      void cong_diem(SinhVien *sv, float d) {
+          sv->toan = sv->toan + d;
+          if (sv->toan > 10)
+              sv->toan = 10;
+      }
+      float trung_binh(SinhVien *sv) {
+          return (sv->toan + sv->ly) / 2;
+      }
+      int main() {
+          SinhVien a = {"SV01", 8.5f, 6.0f};
+          cong_diem(&a, 2);
+          printf("%.1f %.2f", a.toan, trung_binh(&a));
+          return 0;
+      }
+    output: 10.0 8.00
+    chay_thu: true
+    dong:
+    - dong: 6
+      y: sv là con trỏ đến SinhVien; d là số điểm cộng thêm.
+    - dong: "7-9"
+      y: "Cộng điểm qua `sv->toan`; nếu vượt 10 thì giữ 10. 8.5 + 2 = 10.5 nên toan thành 10."
+    - dong: 12
+      y: "Trung bình (10 + 6) / 2 = 8."
+    - dong: 16
+      y: Truyền &a để hàm sửa được chính a.
+- id: c08-con-tro-den-con-tro
+  muc: "8.1"
+  tieu_de: Con trỏ đến con trỏ
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Con trỏ cũng là một biến, có địa chỉ riêng. Vậy có con trỏ nào chứa địa chỉ của một con trỏ không?**
+
+      Có. Mỗi dấu `*` trong khai báo thêm một bậc:
+      - `int *px = &x;` : px chứa địa chỉ của x (int).
+      - `int **ppx = &px;` : ppx chứa địa chỉ của px (con trỏ đến int).
+      - `int ***pppx = &ppx;` : pppx chứa địa chỉ của ppx.
+
+      Hình 8.5 vẽ chuỗi này với x = 10. Mỗi dấu `*` trong biểu thức đi theo một mũi tên, nên `*px`, `**ppx`, `***pppx` đều đi tới x và đều bằng 10.
+  - hinh: hinh/con-tro-den-con-tro.svg
+    chu_thich: Hình 8.5. px, ppx, pppx nối nhau và cùng dẫn tới x = 10
+
+- id: c08-con-tro-den-con-tro-code
+  muc: "8.1"
+  tieu_de: Chạy thử chuỗi con trỏ x, px, ppx, pppx
+  loai: code-mau
+  khoi:
+  - md: |
+      **Đi qua hai bậc con trỏ rồi gán thì biến nào bị đổi?** Chương trình dưới tạo đúng chuỗi trong Hình 8.5: px chứa địa chỉ x, ppx chứa địa chỉ px, pppx chứa địa chỉ ppx, với x = 10.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int x = 10;
+          int *px = &x;
+          int **ppx = &px;
+          int ***pppx = &ppx;
+          printf("%d %d %d\n", *px, **ppx, ***pppx);
+          **ppx = 25;
+          printf("%d", x);
+          return 0;
+      }
+    output: |-
+      10 10 10
+      25
+    chay_thu: true
+    dong:
+    - dong: 7
+      y: Một, hai, ba bước theo mũi tên đều tới x.
+    - dong: 8
+      y: "`*ppx` là px, `**ppx` là `*px`, tức x. Gán 25 là sửa x."
+- id: c08-con-tro-void
+  muc: "8.1"
+  tieu_de: "Con trỏ `void *`"
+  loai: mo-rong
+  khoi:
+  - md: |
+      **Có loại con trỏ nào trỏ được tới mọi kiểu không?**
+
+      Có: `void *ptr;` là **con trỏ chưa định kiểu**. Nó chứa được địa chỉ của biến thuộc kiểu bất kỳ, nhưng muốn lấy giá trị thì phải **ép kiểu** về kiểu mong muốn trước, ví dụ `*(int *)ptr`. malloc trả về đúng loại con trỏ này.
+
+      Con trỏ void giúp chương trình uyển chuyển, nhưng có rủi ro: trình biên dịch không kiểm tra được kiểu có khớp không. Ép sai kiểu thì đọc ra số sai mà không có lỗi nào được báo.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a = 12;
+          double d = 2.5;
+          void *ptr;
+          ptr = &a;
+          printf("%d\n", *(int *)ptr);
+          ptr = &d;
+          printf("%.1f", *(double *)ptr);
+          return 0;
+      }
+    output: |-
+      12
+      2.5
+    dong:
+    - dong: 6
+      y: ptr nhận địa chỉ một int.
+    - dong: 7
+      y: Ép ptr về `int *` rồi mới dùng `*`.
+    - dong: 8
+      y: Cùng ptr đó nhận địa chỉ một double.
+    - dong: 9
+      y: Lần này ép về `double *`.
+- id: c08-con-tro-ham
+  muc: "8.8"
+  tieu_de: Con trỏ hàm (tự đọc)
+  loai: mo-rong
+  khoi:
+  - md: |
+      **Có thể cất "một hàm" vào biến để lúc khác mới quyết định gọi hàm nào không?**
+
+      Có, bằng **con trỏ hàm**. Hàm cũng nằm trong bộ nhớ (vùng TEXT), nên có địa chỉ. Khai báo:
+
+      `int (*p)(int, int);`
+
+      đọc là: p là con trỏ tới một hàm nhận hai tham số int và trả về int. Cặp ngoặc quanh `*p` là bắt buộc; thiếu nó thì `int *p(int, int);` lại là khai báo một hàm trả về `int *`.
+
+      Gán `p = min;` (tên hàm, không có ngoặc) rồi gọi `p(4, 5)` như gọi chính hàm min. Ví dụ của slide, viết lại bằng `int main` và bỏ `getch()`:
+  - code: |
+      #include <stdio.h>
+      int min(int a, int b) {
+          if (a < b) return a;
+          else return b;
+      }
+      int max(int a, int b) {
+          if (a > b) return a;
+          else return b;
+      }
+      int main() {
+          int (*p)(int, int);
+          p = min;
+          printf("min(4,5) = %d\n", p(4, 5));
+          p = max;
+          printf("max(4,5) = %d", p(4, 5));
+          return 0;
+      }
+    output: |-
+      min(4,5) = 4
+      max(4,5) = 5
+    dong:
+    - dong: 11
+      y: Khai báo con trỏ hàm p.
+    - dong: "12-13"
+      y: p trỏ tới min, gọi p(4, 5) cho 4.
+    - dong: "14-15"
+      y: Cùng một dòng gọi p(4, 5) nhưng p giờ trỏ tới max, nên cho 5.
+- id: c08-tom-tat
+  muc: "8.1"
+  tieu_de: Tóm tắt chương 8
+  loai: tom-tat
+  khoi:
+  - md: |
+      - **Bộ nhớ** chương trình gồm TEXT (mã lệnh), DATA (biến toàn cục, static), HEAP (cấp phát động), STACK (biến cục bộ, tham số).
+      - **Con trỏ** là biến chứa địa chỉ. `&a` là địa chỉ của a; `*p` là giá trị ở địa chỉ p chứa. Mọi con trỏ chiếm cùng số byte.
+      - `int *p, q;`: chỉ p là con trỏ. Con trỏ chưa gán thì đừng dùng `*p`; đặt `NULL` khi chưa có chỗ trỏ.
+      - `p + k` nhích k **phần tử**, không phải k byte. `p - a` là số phần tử giữa hai con trỏ.
+      - `++*p` tăng giá trị; `*p++` lấy giá trị rồi dời p.
+      - Tên mảng là địa chỉ phần tử đầu: `p = a` đúng, `a = p` và `a++` sai. `a[i]`, `p[i]`, `*(a + i)`, `*(p + i)` như nhau.
+      - Truyền mảng vào hàm là truyền địa chỉ; truyền `&x` để hàm sửa được x.
+      - `malloc(n * sizeof(int))`, kiểm tra NULL, dùng xong `free`. calloc đặt 0, realloc đổi kích thước.
+      - Con trỏ đến cấu trúc: `(*p).x` hay `p->x`, không viết `*p.x`.
+      - `const int *p`: không sửa được qua p. `int **pp`: con trỏ đến con trỏ. `void *`: phải ép kiểu trước khi dùng.

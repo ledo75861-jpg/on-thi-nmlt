@@ -1,0 +1,83 @@
+id: c08-bt-diem-sinh-vien
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: Điểm trung bình lớn nhất và nhỏ nhất của sinh viên
+muc: "8.6"
+the: c08-ham-nhan-con-tro-cau-truc
+do_kho: 2
+nguon: {loai: moi, chi_tiet: 'Theo Bài tập 3 trong slide chương 8 (điểm nhập từ bàn phím thay cho số ngẫu nhiên)'}
+de: |
+  Cho cấu trúc sinh viên như trong slide:
+
+  ```
+  typedef struct sStudent {
+      char student_code[10];
+      char student_name[50];
+      float math, english, physics;
+  } Student;
+  ```
+
+  Nhập N (1 <= N <= 100), rồi N dòng, mỗi dòng ba điểm math, english, physics (số thực từ 0 đến 10) của một sinh viên. Mã số và tên chưa cần gán.
+
+  Tạo danh sách N sinh viên bằng `malloc`. Dùng **con trỏ** (`Student *`) để duyệt danh sách và tìm điểm trung bình (trung bình cộng ba môn) lớn nhất và nhỏ nhất. In hai dòng, mỗi số lấy 2 chữ số sau dấu chấm:
+
+  ```
+  Max: <điểm TB lớn nhất>
+  Min: <điểm TB nhỏ nhất>
+  ```
+khung: |
+  #include <stdio.h>
+  #include <stdlib.h>
+  typedef struct sStudent {
+      char student_code[10];
+      char student_name[50];
+      float math, english, physics;
+  } Student;
+  int main() {
+      int n, i;
+      scanf("%d", &n);
+      Student *ds = (Student*) malloc(n * sizeof(Student));
+      for (i = 0; i < n; i++)
+          scanf("%f %f %f", &ds[i].math, &ds[i].english, &ds[i].physics);
+      // Dùng con trỏ Student *p duyệt ds, tìm TB lớn nhất và nhỏ nhất
+      free(ds);
+      return 0;
+  }
+goi_y:
+- "Điểm trung bình của sinh viên p trỏ tới: `(p->math + p->english + p->physics) / 3`."
+- "Lấy TB của sinh viên đầu làm max và min ban đầu."
+- "Cho p chạy từ `ds` đến trước `ds + n` (p++), cập nhật max, min. In bằng `%.2f`."
+loi_giai: |
+  #include <stdio.h>
+  #include <stdlib.h>
+  typedef struct sStudent {
+      char student_code[10];
+      char student_name[50];
+      float math, english, physics;
+  } Student;
+  int main() {
+      int n, i;
+      Student *p;
+      float tb, max, min;
+      scanf("%d", &n);
+      Student *ds = (Student*) malloc(n * sizeof(Student));
+      for (i = 0; i < n; i++)
+          scanf("%f %f %f", &ds[i].math, &ds[i].english, &ds[i].physics);
+      max = min = (ds->math + ds->english + ds->physics) / 3;
+      for (p = ds; p < ds + n; p++) {
+          tb = (p->math + p->english + p->physics) / 3;
+          if (tb > max) max = tb;
+          if (tb < min) min = tb;
+      }
+      printf("Max: %.2f\nMin: %.2f\n", max, min);
+      free(ds);
+      return 0;
+  }
+giai_thich: |
+  Danh sách là một mảng động các Student trên HEAP. Con trỏ p đi qua từng sinh viên (p++ nhích đúng một Student), và `p->math` lấy trường math của sinh viên đang trỏ. Điểm trung bình đầu tiên làm mốc cho cả max và min.
+test:
+- {vao: "3\n8 7 9\n5 6 4\n10 9.5 8.5", ra: "Max: 9.33\nMin: 5.00"}
+- {vao: "2\n6.5 7 8\n7 7 7", ra: "Max: 7.17\nMin: 7.00"}
+- {vao: "1\n4 5 6", ra: "Max: 5.00\nMin: 5.00", an: true, bien: "N = 1"}
+- {vao: "4\n0 0 0\n10 10 10\n3 4 5\n9 9 6", ra: "Max: 10.00\nMin: 0.00", an: true, bien: "điểm 0 và điểm 10"}
+- {vao: "3\n7 8 6\n6 8 7\n8 6 7", ra: "Max: 7.00\nMin: 7.00", an: true, bien: "mọi TB bằng nhau"}

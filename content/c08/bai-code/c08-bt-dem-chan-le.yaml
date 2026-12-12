@@ -1,0 +1,54 @@
+id: c08-bt-dem-chan-le
+loai: ham
+nhom: luyen-tap
+tieu_de: Đếm số chẵn, số lẻ và trả về qua con trỏ
+muc: "8.5"
+the: c08-truyen-con-tro-vao-ham
+do_kho: 2
+nguon: {loai: moi}
+de: |
+  Viết hàm `void demChanLe(int *a, int n, int *chan, int *le)` đếm trong n số của mảng a có bao nhiêu số chẵn, bao nhiêu số lẻ, rồi ghi hai kết quả vào `*chan` và `*le`.
+
+  Chương trình đọc n (0 <= n <= 100) và n số nguyên, gọi hàm và in số lượng số chẵn, dấu cách, số lượng số lẻ.
+
+  Ví dụ: nhập `5` rồi `4 7 -3 0 10` thì in `3 2` (chẵn: 4, 0, 10; lẻ: 7, -3).
+chuong_trinh: |
+  #include <stdio.h>
+  {{BAI_LAM}}
+  int main() {
+      int a[100], n, i, c = -1, l = -1;
+      scanf("%d", &n);
+      for (i = 0; i < n; i++)
+          scanf("%d", &a[i]);
+      demChanLe(a, n, &c, &l);
+      printf("%d %d\n", c, l);
+      return 0;
+  }
+khung: |
+  void demChanLe(int *a, int n, int *chan, int *le) {
+      // Viết code ở đây
+  }
+goi_y:
+- "Đặt `*chan = 0;` và `*le = 0;` trước vòng lặp (main cố tình gán sẵn -1 để bắt lỗi quên khởi tạo)."
+- "Một số là chẵn khi chia 2 dư 0. Với số lẻ âm, `-3 % 2` bằng -1 chứ không phải 1, nên kiểm tra `a[i] % 2 == 0` thay vì `a[i] % 2 == 1`."
+- "Tăng biến đếm qua con trỏ phải có ngoặc: `(*chan)++`."
+loi_giai: |
+  void demChanLe(int *a, int n, int *chan, int *le) {
+      int i;
+      *chan = 0;
+      *le = 0;
+      for (i = 0; i < n; i++) {
+          if (a[i] % 2 == 0)
+              (*chan)++;
+          else
+              (*le)++;
+      }
+  }
+giai_thich: |
+  Hàm cần trả về hai số nên ghi vào hai biến của main qua địa chỉ. Phải đặt hai biến đếm bằng 0 trước khi đếm. Viết `(*chan)++` có ngoặc để tăng giá trị; `*chan++` lại dời con trỏ. Kiểm tra số chẵn bằng `% 2 == 0` đúng cả với số âm.
+test:
+- {vao: "5\n4 7 -3 0 10", ra: "3 2"}
+- {vao: "3\n1 3 5", ra: "0 3"}
+- {vao: "0", ra: "0 0", an: true, bien: "n = 0"}
+- {vao: "1\n8", ra: "1 0", an: true, bien: "n = 1"}
+- {vao: "4\n-1 -2 -3 -5", ra: "1 3", an: true, bien: "số âm lẻ"}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 215" width="620" height="215" role="img" aria-label="Con trỏ p_ptr trên STACK giữ địa chỉ 2000 của một Point3D trên HEAP gồm x, y, z" font-family="sans-serif" font-size="15">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+<rect x="0" y="0" width="620" height="215" rx="10" fill="#ffffff"/>
+<text x="110" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">STACK</text>
+<text x="420" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">HEAP</text>
+<rect x="40" y="90" width="140" height="50" rx="4" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+<text x="110" y="121" text-anchor="middle" font-size="18" font-weight="bold" font-family="monospace" fill="#1e293b">2000</text>
+<text x="110" y="162" text-anchor="middle" font-size="15" font-weight="bold" font-family="monospace" fill="#1e293b">p_ptr</text>
+<rect x="330" y="55" width="180" height="40" rx="4" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+<text x="420" y="81" text-anchor="middle" font-size="16" font-family="monospace" fill="#1e293b">x = 7.5</text>
+<rect x="330" y="95" width="180" height="40" rx="4" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+<text x="420" y="121" text-anchor="middle" font-size="16" font-family="monospace" fill="#1e293b">y = 8.5</text>
+<rect x="330" y="135" width="180" height="40" rx="4" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+<text x="420" y="161" text-anchor="middle" font-size="16" font-family="monospace" fill="#1e293b">z = 9.5</text>
+<text x="420" y="192" text-anchor="middle" font-size="13" fill="#1e293b">*p_ptr: một Point3D, địa chỉ 2000</text>
+<path d="M182 112 C250 112 260 75 326 75" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#m)"/>
+<text x="555" y="81" text-anchor="middle" font-size="13" font-family="monospace" fill="#1d4ed8">p_ptr->x</text>
+<text x="555" y="121" text-anchor="middle" font-size="13" font-family="monospace" fill="#1d4ed8">p_ptr->y</text>
+<text x="555" y="161" text-anchor="middle" font-size="13" font-family="monospace" fill="#1d4ed8">p_ptr->z</text>
+
+</svg>

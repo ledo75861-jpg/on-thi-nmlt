@@ -1,0 +1,53 @@
+id: c08-bt-tong-mang-con-tro
+loai: ham
+nhom: luyen-tap
+tieu_de: Tổng mảng chỉ dùng con trỏ
+muc: "8.4"
+the: c08-duyet-mang-bang-con-tro
+do_kho: 1
+nguon: {loai: moi}
+de: |
+  Viết hàm `int tongMang(int *p, int n)` trả về tổng n số nguyên bắt đầu từ địa chỉ p. **Không dùng dấu `[ ]`** trong hàm: chỉ dùng `*` và phép cộng, tăng con trỏ.
+
+  Chương trình đọc n (0 <= n <= 1000), tạo mảng động n số, nhập các số, gọi hàm và in tổng. Với n = 0 thì tổng là 0.
+
+  Ví dụ: nhập `4` rồi `3 8 -1 6` thì in `16`.
+chuong_trinh: |
+  #include <stdio.h>
+  #include <stdlib.h>
+  {{BAI_LAM}}
+  int main() {
+      int n, i;
+      scanf("%d", &n);
+      int *a = (int*) malloc((n > 0 ? n : 1) * sizeof(int));
+      for (i = 0; i < n; i++)
+          scanf("%d", &a[i]);
+      printf("%d\n", tongMang(a, n));
+      free(a);
+      return 0;
+  }
+khung: |
+  int tongMang(int *p, int n) {
+      int tong = 0;
+      // Viết code ở đây, không dùng [ ]
+      return tong;
+  }
+goi_y:
+- "Phần tử cuối nằm ở `p + n - 1`, nên vòng lặp dừng khi con trỏ tới `p + n`."
+- "Dùng thêm con trỏ `int *q;` chạy từ p đến trước `p + n`, cộng `*q` vào tổng."
+loi_giai: |
+  int tongMang(int *p, int n) {
+      int tong = 0;
+      int *q;
+      for (q = p; q < p + n; q++)
+          tong += *q;
+      return tong;
+  }
+giai_thich: |
+  q bắt đầu ở phần tử đầu, mỗi lần q++ nhích sang phần tử kế tiếp. `p + n` là địa chỉ ngay sau phần tử cuối, nên điều kiện `q < p + n` đi qua đúng n phần tử. Với n = 0, điều kiện sai ngay và tổng là 0.
+test:
+- {vao: "4\n3 8 -1 6", ra: "16"}
+- {vao: "5\n1 2 3 4 5", ra: "15"}
+- {vao: "0", ra: "0", an: true, bien: "n = 0"}
+- {vao: "1\n-7", ra: "-7", an: true, bien: "n = 1, số âm"}
+- {vao: "3\n-5 -10 -20", ra: "-35", an: true, bien: "toàn số âm"}

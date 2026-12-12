@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" width="600" height="200" role="img" aria-label="Biến a chứa 10 ở địa chỉ 0x1234FFFF, con trỏ p chứa địa chỉ đó" font-family="sans-serif" font-size="15">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+<rect x="0" y="0" width="600" height="200" rx="10" fill="#ffffff"/>
+<text x="140" y="40" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Biến a</text>
+<text x="460" y="40" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">Con trỏ p</text>
+<rect x="80" y="55" width="120" height="60" rx="4" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+<text x="140" y="92" text-anchor="middle" font-size="22" font-weight="bold" font-family="monospace" fill="#1e293b">10</text>
+<text x="140" y="140" text-anchor="middle" font-size="14" font-family="monospace" fill="#1e293b">địa chỉ: 0x1234FFFF</text>
+<rect x="380" y="55" width="160" height="60" rx="4" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+<text x="460" y="92" text-anchor="middle" font-size="18" font-weight="bold" font-family="monospace" fill="#1e293b">0x1234FFFF</text>
+<text x="460" y="140" text-anchor="middle" font-size="14" font-family="monospace" fill="#1e293b">p = &amp;a</text>
+<path d="M378 85 H206" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#m)"/>
+<text x="292" y="74" text-anchor="middle" font-size="13" fill="#1d4ed8">p trỏ tới a</text>
+<text x="300" y="180" text-anchor="middle" font-size="14" fill="#1e293b">*p là ô nhớ mà p trỏ tới, tức chính biến a (giá trị 10)</text>
+
+</svg>

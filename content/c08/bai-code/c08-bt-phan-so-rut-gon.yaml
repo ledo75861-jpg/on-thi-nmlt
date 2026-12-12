@@ -1,0 +1,65 @@
+id: c08-bt-phan-so-rut-gon
+loai: ham
+nhom: luyen-tap
+tieu_de: Rút gọn phân số qua con trỏ đến cấu trúc
+muc: "8.6"
+the: c08-ham-nhan-con-tro-cau-truc
+do_kho: 3
+nguon: {loai: moi}
+de: |
+  Cho cấu trúc `typedef struct { int tu, mau; } PhanSo;`. Viết hàm `void rutGon(PhanSo *p)` rút gọn phân số mà p trỏ tới, theo hai quy tắc:
+  - chia cả tử và mẫu cho ước chung lớn nhất của |tử| và |mẫu|;
+  - mẫu số luôn dương (nếu mẫu âm thì đổi dấu cả tử và mẫu).
+
+  Phân số có tử bằng 0 rút gọn thành `0/1`.
+
+  Chương trình đọc tử và mẫu (mẫu khác 0, |tử|, |mẫu| <= 1 000 000), gọi hàm và in dạng `tu/mau`.
+
+  Ví dụ: `6 -8` in `-3/4`.
+chuong_trinh: |
+  #include <stdio.h>
+  typedef struct {
+      int tu, mau;
+  } PhanSo;
+  {{BAI_LAM}}
+  int main() {
+      PhanSo x;
+      scanf("%d %d", &x.tu, &x.mau);
+      rutGon(&x);
+      printf("%d/%d\n", x.tu, x.mau);
+      return 0;
+  }
+khung: |
+  void rutGon(PhanSo *p) {
+      // Viết code ở đây, dùng p->tu và p->mau
+  }
+goi_y:
+- "Lấy a = |p->tu|, b = |p->mau|. Tìm ước chung lớn nhất bằng thuật toán Euclid: lặp khi b != 0 thì (a, b) thành (b, a % b); kết quả là a."
+- "Với tử bằng 0: a = 0, b = |mẫu| cho ra ước chung là |mẫu|, nên phân số thành 0/1 tự nhiên."
+- "Chia p->tu và p->mau cho ước chung, rồi nếu p->mau < 0 thì đổi dấu cả hai."
+loi_giai: |
+  void rutGon(PhanSo *p) {
+      int a = p->tu < 0 ? -p->tu : p->tu;
+      int b = p->mau < 0 ? -p->mau : p->mau;
+      int r;
+      while (b != 0) {
+          r = a % b;
+          a = b;
+          b = r;
+      }
+      p->tu = p->tu / a;
+      p->mau = p->mau / a;
+      if (p->mau < 0) {
+          p->tu = -p->tu;
+          p->mau = -p->mau;
+      }
+  }
+giai_thich: |
+  Hàm nhận địa chỉ của phân số nên sửa thẳng vào biến x của main qua `p->tu`, `p->mau`. Thuật toán Euclid trên trị tuyệt đối cho ước chung lớn nhất a (luôn khác 0 vì mẫu khác 0). Chia cả hai cho a rồi chuyển dấu âm (nếu có) lên tử.
+test:
+- {vao: "6 -8", ra: "-3/4"}
+- {vao: "12 18", ra: "2/3"}
+- {vao: "0 5", ra: "0/1", an: true, bien: "tử = 0"}
+- {vao: "-4 -10", ra: "2/5", an: true, bien: "tử và mẫu đều âm"}
+- {vao: "7 1", ra: "7/1", an: true, bien: "mẫu = 1"}
+- {vao: "5 -1", ra: "-5/1", an: true, bien: "mẫu = -1"}
