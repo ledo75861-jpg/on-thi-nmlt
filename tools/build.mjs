@@ -11,6 +11,22 @@ import { gzipSync } from 'node:zlib';
 import * as esbuild from 'esbuild';
 import * as yaml from 'js-yaml';
 import { docNoiDung, moRongCau } from './lib/noi-dung.mjs';
+import { banSang, banToi, tenBanToi } from './lib/hinh.mjs';
+
+// Chép thư mục hình; mỗi file SVG xuất hai bản (sáng và tối) để hình theo nút đổi giao diện.
+function xuatHinh(tu, den) {
+  mkdirSync(den, { recursive: true });
+  for (const ten of readdirSync(tu, { withFileTypes: true })) {
+    const a = join(tu, ten.name);
+    const b = join(den, ten.name);
+    if (ten.isDirectory()) xuatHinh(a, b);
+    else if (/\.svg$/i.test(ten.name)) {
+      const svg = readFileSync(a, 'utf8');
+      writeFileSync(b, banSang(svg));
+      writeFileSync(tenBanToi(b), banToi(svg));
+    } else cpSync(a, b);
+  }
+}
 
 const args = process.argv.slice(2);
 const iNoiDung = args.indexOf('--noi-dung');
@@ -88,7 +104,11 @@ function xuatThe(t, ma) {
   return {
     ...t,
     muc: String(t.muc),
-    khoi: t.khoi.map((k) => (k.hinh ? { ...k, hinh: `data/${ma}/${k.hinh}` } : k)),
+    khoi: t.khoi.map((k) =>
+      k.hinh
+        ? { ...k, hinh: `data/${ma}/${k.hinh}`, ...(/\.svg$/i.test(k.hinh) ? { hinh_toi: `data/${ma}/${tenBanToi(k.hinh)}` } : {}) }
+        : k,
+    ),
   };
 }
 
@@ -107,7 +127,7 @@ for (const ch of chuong) {
     bai: ch.baiCode.filter(luyen).map(xuatBai),
   };
   writeFileSync(join(DIST, 'data', ch.ma + '.json'), JSON.stringify(du));
-  if (existsSync(join(ch.dir, 'hinh'))) cpSync(join(ch.dir, 'hinh'), join(DIST, 'data', ch.ma, 'hinh'), { recursive: true });
+  if (existsSync(join(ch.dir, 'hinh'))) xuatHinh(join(ch.dir, 'hinh'), join(DIST, 'data', ch.ma, 'hinh'));
   index.push({
     ma: ch.ma,
     so: ch.so,
