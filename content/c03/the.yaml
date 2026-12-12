@@ -1,0 +1,1310 @@
+- id: c03-ba-hinh-thuc
+  muc: '3.1'
+  tieu_de: Dữ liệu trong chương trình C
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Chương trình cần nhớ số 15 và số tuổi của người dùng. Hai thứ đó có cùng cách lưu không?**
+
+      Khi chạy, dữ liệu được lưu trong **RAM** (bộ nhớ trong) của máy. Trong chương trình C, dữ liệu xuất hiện dưới ba hình thức:
+      - **Giá trị cố định** (literal): ghi thẳng trong code, như `7` hay `'A'`.
+      - **Hằng** (constant): một giá trị được đặt cho một cái tên, không đổi (mục 3.4), như `MAX` thay cho 15.
+      - **Biến** (variable): có tên, có kiểu, và giá trị bên trong **có thể thay đổi** (mục 3.2).
+  - code: |
+      #include <stdio.h>
+      #define MAX 15
+      int main() {
+          int tuoi = 18;
+          printf("%d %d %d", 7, MAX, tuoi);
+          return 0;
+      }
+    output: 7 15 18
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: '`MAX` là hằng: tên `MAX` thay cho giá trị 15.'
+    - dong: 4
+      y: '`tuoi` là biến kiểu số nguyên, giá trị ban đầu 18.'
+    - dong: 5
+      y: '`7` là giá trị cố định, `MAX` là hằng, `tuoi` là biến: bộ ba in ra là 7, 15, 18.'
+- id: c03-so-nguyen-co-dinh
+  muc: '3.1'
+  tieu_de: Giá trị cố định kiểu số nguyên
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Số 20 viết trong code có thể nghĩa là hai mươi, mười sáu hay ba mươi hai?** Tùy cách viết đầu số:
+      - Hệ **thập phân** (cơ số 10): viết bình thường, như `169`, `-2053`.
+      - Hệ **bát phân** (cơ số 8, chỉ dùng chữ số 0 đến 7): bắt đầu bằng chữ số **0**, như `0165`.
+      - Hệ **thập lục phân** (cơ số 16, dùng chữ số 0 đến 9 và chữ A đến F): bắt đầu bằng **0x**, như `0x3D`.
+      - Thêm hậu tố `U` (unsigned: không dấu) hoặc `L` (long) sau số, như `30u`, `30l`.
+
+      Để in ra một số ở hệ khác dùng `%o` (hệ 8) và `%X` (hệ 16).
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("%d %d %d\n", 20, 020, 0x20);
+          printf("%d %o %X\n", 30, 30, 30);
+          return 0;
+      }
+    output: |-
+      20 16 32
+      30 36 1E
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`20` là hai mươi. `020` là hệ 8: 2 × 8 + 0 = 16. `0x20` là hệ 16: 2 × 16 + 0 = 32. `%d` luôn in ra số thập phân.'
+    - dong: 4
+      y: 'Cùng số 30: `%o` in hệ 8 (3 × 8 + 6, tức 36), `%X` in hệ 16 (1 × 16 + 14, mà 14 viết là E, tức 1E).'
+- id: c03-bay-so-0-dau
+  muc: '3.1'
+  tieu_de: Số bắt đầu bằng chữ số 0
+  loai: bay
+  khoi:
+  - md: |
+      Trong toán học, viết thêm số 0 ở đầu không đổi giá trị (`010` vẫn là mười). Trong C thì sao?
+  - bay: printf("%d", 010) in ra gì?
+    code: |
+      #include <stdio.h>
+      int main() {
+          int a = 010, b = 10;
+          printf("%d %d", a, b);
+          return 0;
+      }
+    output: 8 10
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`010` bắt đầu bằng 0 nên là hệ 8, giá trị 8. `10` là mười.'
+    giai_thich: |
+      Số bắt đầu bằng chữ số `0` là số **hệ 8**, nên `010` có nghĩa 1 × 8 + 0 = 8, không phải 10. Muốn viết mười thì bỏ số 0 đầu: `10`. Đây là lý do không nên viết thêm số 0 ở đầu số nguyên trong code.
+- id: c03-ky-tu-chuoi-co-dinh
+  muc: '3.1'
+  tieu_de: Giá trị cố định kiểu ký tự và chuỗi
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Làm sao viết chữ A trong code, và có cách nào khác ngoài gõ chữ A không?**
+      - **Ký tự** đặt trong cặp nháy **đơn** `' '`: có thể là ký tự bình thường (`'A'`, `'7'`) hoặc escape sequence (`'\n'`, `'\t'`).
+      - **Chuỗi** đặt trong cặp nháy **kép** `" "`, như `"Dai Hoc Bach Khoa"`.
+      - Có thể viết ký tự bằng **mã**: `'\101'` là ký tự có mã bát phân 101 (= 65 thập phân), `'\x41'` là mã hệ 16 là 41 (= 65). Cả hai cùng là chữ A.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("%c%c%c\n", 'A', '\101', '\x41');
+          printf("%s", "Dai Hoc Bach Khoa");
+          return 0;
+      }
+    output: |-
+      AAA
+      Dai Hoc Bach Khoa
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: 'Ba cách viết cùng là ký tự A (mã ASCII 65): gõ thẳng, mã bát phân 101, mã hệ 16 là 41.'
+    - dong: 4
+      y: Chuỗi trong nháy kép được in bằng `%s`.
+- id: c03-kieu-du-lieu-la-gi
+  muc: '3.1'
+  tieu_de: Kiểu dữ liệu
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Tại sao số 5 và chữ 'A' cần được lưu và xử lý theo cách khác nhau?** Vì mỗi loại dữ liệu có cách lưu trong bộ nhớ riêng và có phép toán riêng. Ví dụ số có phép nhân, còn chuỗi ký tự thì không.
+
+      Mỗi loại như vậy gọi là một **kiểu dữ liệu**. Hình 3.1 chia các kiểu của C thành ba nhóm.
+  - hinh: hinh/kieu-du-lieu.svg
+    chu_thich: Hình 3.1. Ba nhóm kiểu dữ liệu trong C
+  - md: |
+      - **Kiểu dữ liệu cơ bản**: C có sẵn, như `char` (ký tự), `int` (số nguyên), `float` (số thực). Tên các kiểu này cũng là **từ khóa** (từ có nghĩa dành riêng cho C).
+      - **Kiểu dữ liệu dẫn xuất**: tạo ra từ kiểu có sẵn, như mảng (array) và con trỏ (pointer).
+      - **Kiểu dữ liệu do người lập trình tự định nghĩa**: người viết tự đặt tên kiểu, như `struct`, `enum`.
+- id: c03-so-nguyen-kich-thuoc
+  muc: '3.1'
+  tieu_de: Kiểu số nguyên và kích thước
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Cùng là số nguyên, vì sao C có đến mấy kiểu?** Mỗi kiểu chiếm số **byte** (đơn vị bộ nhớ; một byte có 8 bit) khác nhau, nên chứa được khoảng giá trị khác nhau. Theo bảng trong slide:
+      - `char`: 1 byte, từ -128 đến 127. `unsigned char`: 1 byte, từ 0 đến 255.
+      - `short`: 2 byte, từ -32768 đến 32767. `unsigned short`: từ 0 đến 65535.
+      - `int`: 2 hoặc 4 byte tùy máy (máy hiện nay thường là 4: từ -2147483648 đến 2147483647).
+      - `long`: 4 byte, từ -2147483648 đến 2147483647. `unsigned long`: từ 0 đến 4294967295.
+
+      Từ `unsigned` nghĩa là **không dấu**: chỉ chứa số không âm, nhưng chứa được số lớn gấp đôi. Kiểu `long long` (8 byte) dành cho số rất lớn.
+- id: c03-sizeof
+  muc: '3.1'
+  tieu_de: Hàm sizeof
+  loai: code-mau
+  khoi:
+  - md: |
+      **Làm sao biết một kiểu chiếm bao nhiêu byte trên máy mình đang dùng?** Dùng `sizeof(kiểu)`: cho ra số byte của kiểu đó. Kết quả của `sizeof` thuộc một kiểu số riêng, nên khi in bằng `%d` ta ghi thêm `(int)` ở trước để đổi sang `int` cho khớp.
+
+      Ví dụ dưới chạy trên máy 64-bit.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("%d %d %d %d\n", (int)sizeof(char), (int)sizeof(short),
+                 (int)sizeof(int), (int)sizeof(long long));
+          printf("%d %d", (int)sizeof(float), (int)sizeof(double));
+          return 0;
+      }
+    output: |-
+      1 2 4 8
+      4 8
+    chay_thu: true
+    dong:
+    - dong: 3-4
+      y: Lần lượt `char` 1 byte, `short` 2 byte, `int` 4 byte, `long long` 8 byte.
+    - dong: 5
+      y: '`float` 4 byte, `double` 8 byte. Kích thước của `long` và con trỏ có thể khác nhau giữa các máy, nên đề thi luôn ghi rõ máy dùng.'
+- id: c03-pham-vi-bit
+  muc: '3.1'
+  tieu_de: Vì sao char chứa từ -128 đến 127?
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Một ô nhớ 1 byte có 8 bit; vậy ô đó chứa được bao nhiêu số khác nhau?** Mỗi **bit** chỉ là 0 hoặc 1. Có 8 bit thì có 2 × 2 × ... × 2 (tám lần) = 256 cách ghi, tức 256 giá trị khác nhau.
+
+      - Kiểu **không dấu** (`unsigned`): dùng 256 cách đó cho các số từ 0 đến 255. Tổng quát n bit chứa từ 0 đến 2^n - 1.
+      - Kiểu **có dấu**: bit đầu tiên (bit bên trái nhất) được dùng để cho biết số âm hay số dương, nên chỉ còn 7 bit cho độ lớn: từ -128 đến 127. Tổng quát n bit chứa từ -2^(n-1) đến 2^(n-1) - 1.
+
+      Vì vậy số nguyên có dấu 2 byte (16 bit) có giá trị lớn nhất là 2^15 - 1 = 32767.
+- id: c03-bay-tran-unsigned
+  muc: '3.1'
+  tieu_de: Số không dấu vượt quá giới hạn
+  loai: bay
+  khoi:
+  - md: |
+      Biến `unsigned char` chứa tối đa 255. Gán cho nó giá trị lớn hơn thì sao: báo lỗi, hay cắt bớt?
+  - bay: unsigned char c = 250; c = c + 10; in c ra bao nhiêu?
+    code: |
+      #include <stdio.h>
+      int main() {
+          unsigned char c = 250;
+          c = c + 10;
+          printf("%d", c);
+          return 0;
+      }
+    output: '4'
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: c = 250, gần mức tối đa 255.
+    - dong: 4
+      y: '`c + 10` là 260. Gán lại vào `c` chỉ còn 260 - 256 = 4.'
+    giai_thich: |
+      Máy tính `c + 10 = 260` (tính trong kiểu `int`, nên chưa tràn). Khi gán 260 trở lại cho `c`, chỉ giữ được phần còn lại sau khi chia cho 256 (số giá trị của 8 bit): 260 - 256 = 4. Giống đồng hồ quay hết vòng thì trở về 0. Với số **không dấu** việc này luôn xảy ra như vậy. Với số **có dấu** tràn là hành vi không xác định, nên đề thi không hỏi.
+- id: c03-bay-char-tinh-int
+  muc: '3.1'
+  tieu_de: Phép tính với char được tính trong int
+  loai: bay
+  khoi:
+  - md: |
+      Biến `char` chỉ chứa tối đa 127. Nếu `a = 126` mà ta tính `a + 5 = 131` thì có tràn không?
+  - bay: char a = 126; a = (a + 5) % 5; in a ra bao nhiêu?
+    code: |
+      #include <stdio.h>
+      int main() {
+          char a = 126;
+          a = (a + 5) % 5;
+          printf("%d", a);
+          return 0;
+      }
+    output: '1'
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: '`a + 5` tính trong `int` là 131, rồi `131 % 5` là 1 trước khi gán lại vào `a`.'
+    giai_thich: |
+      Khi tính toán, máy tự đổi `char` thành `int` trước. Vì vậy `a + 5 = 131` được tính trong `int` và **không tràn**. Rồi 131 % 5 = 1 (131 = 26 × 5 + 1), và 1 vừa trong `char`, nên a = 1. Chỉ khi gán kết quả quá lớn vào `char` mới có vấn đề.
+    nguon: Đề HK242, câu 4
+- id: c03-kieu-so-thuc
+  muc: '3.1'
+  tieu_de: Kiểu số thực
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Làm sao lưu 3.14159, hoặc số rất nhỏ như 0.0000000831?** Dùng kiểu **số thực dấu chấm động**:
+      - `float`: 4 byte, chính xác khoảng 6 chữ số lẻ (độ chính xác đơn).
+      - `double`: 8 byte, chính xác khoảng 15 chữ số lẻ (độ chính xác kép).
+      - `long double`: độ chính xác cao hơn nữa (slide ghi 10 byte).
+
+      Cách viết: `3.14159` mặc định là `double`; thêm `f` thì thành `float`, như `13.5f`; số mũ viết bằng `E`, như `-83.1E-9` nghĩa là -83.1 × 10^(-9). Muốn dùng các giới hạn của kiểu thực thì thêm `#include <float.h>`.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          float f = 0.1f;
+          double d = 0.1;
+          printf("%.10f\n%.10f", f, d);
+          return 0;
+      }
+    output: |-
+      0.1000000015
+      0.1000000000
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`float` chỉ lưu khoảng 6 chữ số lẻ chính xác nên 0.1f không đúng hẳn là 0.1.'
+    - dong: 5
+      y: 'In 10 chữ số lẻ: `float` lộ ra sai số ở chữ số thứ 9; `double` chính xác hơn nên vẫn là 0.1000000000.'
+- id: c03-bay-so-thuc-bang
+  muc: '3.1'
+  tieu_de: So sánh bằng với số thực
+  loai: bay
+  khoi:
+  - md: |
+      Máy lưu số thực ở hệ nhị phân nên nhiều số thập phân như 0.1 không lưu chính xác được. Điều đó ảnh hưởng gì khi so sánh bằng?
+  - bay: 0.1 + 0.2 == 0.3 có đúng không?
+    code: |
+      #include <stdio.h>
+      int main() {
+          double a = 0.1, b = 0.2;
+          printf("%d\n", a + b == 0.3);
+          printf("%.17f", a + b);
+          return 0;
+      }
+    output: |-
+      0
+      0.30000000000000004
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: Phép so sánh cho 0, tức là sai.
+    - dong: 5
+      y: In 17 chữ số lẻ thì thấy tổng thực ra là 0.30000000000000004.
+    giai_thich: |
+      Không. 0.1 và 0.2 đều bị lưu gần đúng, cộng lại được 0.30000000000000004, hơi khác 0.3. Phép `==` hỏi hai số có giống nhau từng bit không, nên trả về 0 (sai). Vì vậy không nên so sánh số thực bằng `==`; nên xét hiệu của chúng có đủ nhỏ hay không.
+- id: c03-ky-tu-la-so
+  muc: '3.1'
+  tieu_de: Kiểu char thực chất là số
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Máy chỉ biết số, vậy chữ 'A' được lưu như thế nào?** Mỗi ký tự có một **mã** (bảng mã ASCII). Kiểu `char` thực chất lưu mã này, nên là một số nguyên nhỏ (1 byte). Vì vậy ta cộng trừ ký tự như số:
+      - `'A'` có mã 65, `'a'` có mã 97, `'0'` có mã 48.
+      - `'A' + 2` là mã 67, tức ký tự `'C'`.
+      - `'a' - 'A'` = 32 là khoảng cách giữa chữ thường và chữ hoa.
+      - `'7' - '0'` = 7: cách đổi ký tự chữ số thành số.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          char c = '7';
+          int d = c - '0';
+          printf("%d %c %d", d, 'A' + 2, 'a' - 'A');
+          return 0;
+      }
+    output: 7 C 32
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: '`''7'' - ''0''` là 55 - 48 = 7: số 7 thật, dùng tính toán được.'
+    - dong: 5
+      y: '`%d` in 7. `''A'' + 2` là 67, in bằng `%c` ra chữ C. `''a'' - ''A''` là 97 - 65 = 32.'
+- id: c03-enum-la-gi
+  muc: '3.1'
+  tieu_de: Kiểu enum
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn lưu màu "đỏ, xanh lá, xanh dương" mà không phải nhớ đỏ là số 0, xanh lá là số 1...?** Dùng **enum** (liệt kê): đặt tên gợi nhớ cho một nhóm số nguyên.
+
+      Cú pháp: `enum tên { danh sách tên hằng };`. Ví dụ `enum colors {RED, GREEN, BLUE};` tạo kiểu `colors`; một biến kiểu này chỉ nhận RED, GREEN hoặc BLUE. Bản chất mỗi tên là một **hằng số nguyên** do máy tự gán: hằng đầu tiên là 0, các hằng sau lần lượt hơn 1.
+  - code: |
+      #include <stdio.h>
+      enum colors {RED, GREEN, BLUE};
+      int main() {
+          enum colors c = GREEN;
+          printf("%d %d %d\n", RED, GREEN, BLUE);
+          printf("c = %d", c);
+          return 0;
+      }
+    output: |-
+      0 1 2
+      c = 1
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: 'Tạo kiểu `colors`: RED là 0, GREEN là 1, BLUE là 2.'
+    - dong: 4
+      y: Biến `c` kiểu `colors` được gán giá trị GREEN (tức 1).
+    - dong: 5
+      y: 'In ba hằng: 0 1 2.'
+    - dong: 6
+      y: Biến `c` in ra 1.
+- id: c03-enum-gan-gia-tri
+  muc: '3.1'
+  tieu_de: Gán giá trị cho enum
+  loai: code-mau
+  khoi:
+  - md: |
+      **Tuần bắt đầu từ chủ nhật là ngày 1 thay vì 0 thì sao?** Ta có thể gán giá trị cho hằng đầu tiên (hoặc bất kỳ hằng nào); các hằng sau tiếp tục **tăng thêm 1**.
+  - code: |
+      #include <stdio.h>
+      enum Days {sun = 1, mon, tue, wed, thu, fri, sat};
+      int main() {
+          enum Days k;
+          k = mon;
+          printf("Current Day: %d\n", k);
+          printf("Friday: %d", fri);
+          return 0;
+      }
+    output: |-
+      Current Day: 2
+      Friday: 6
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: '`sun = 1` đặt sun là 1; mon tự thành 2, tue 3, wed 4, thu 5, fri 6, sat 7.'
+    - dong: 5
+      y: Gán `mon` cho biến `k`.
+    - dong: 6
+      y: 'In giá trị của `k`: 2.'
+    - dong: 7
+      y: 'In giá trị của `fri`: 6.'
+- id: c03-bay-enum-tiep-noi
+  muc: '3.1'
+  tieu_de: 'enum: số sau tiếp nối số trước'
+  loai: bay
+  khoi:
+  - md: |
+      Khi một hằng enum được gán giá trị riêng, các hằng đứng sau nó tính tiếp từ đâu: từ 0 trở lại hay từ giá trị vừa gán?
+  - bay: 'enum {A = 5, B, C = 2, D}: giá trị của A, B, C, D là gì?'
+    code: |
+      #include <stdio.h>
+      enum {A = 5, B, C = 2, D};
+      int main() {
+          printf("%d %d %d %d", A, B, C, D);
+          return 0;
+      }
+    output: 5 6 2 3
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: A = 5; B không gán nên là 5 + 1 = 6; C = 2; D không gán nên là 2 + 1 = 3.
+    giai_thich: |
+      Mỗi hằng không được gán giá trị thì lấy **giá trị của hằng ngay trước nó cộng 1**. B đứng sau A = 5 nên B = 6. C được gán 2. D đứng sau C nên D = 3 (không phải 7). Quy luật không phải "bắt đầu từ 0" mà là "tiếp nối hằng trước".
+- id: c03-void
+  muc: '3.1'
+  tieu_de: Kiểu void
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Có hàm nào làm xong việc mà không cần đưa ra kết quả không?** Có, và kiểu `void` ("không có giá trị") chỉ điều đó. Theo slide, `void` dùng trong ba trường hợp:
+      1. Hàm không trả về giá trị: `void exit(int status);`.
+      2. Hàm không có tham số: `int rand(void);`.
+      3. Con trỏ trỏ đến kiểu nào cũng được: `void *malloc(size_t size);` (sẽ học ở chương 8).
+
+      Hàm là một nhóm lệnh có tên, học kỹ ở chương 6. Ví dụ dưới là hàm `chao` không trả về gì và không nhận gì.
+  - code: |
+      #include <stdio.h>
+      void chao(void) {
+          printf("Xin chao");
+      }
+      int main() {
+          chao();
+          return 0;
+      }
+    output: Xin chao
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: '`void` đầu tiên: hàm không trả về giá trị. `void` trong ngoặc: hàm không có tham số.'
+    - dong: 6
+      y: 'Gọi hàm `chao`: nhóm lệnh bên trong chạy và in "Xin chao".'
+- id: c03-struct-so-luoc
+  muc: '3.6'
+  tieu_de: Kiểu cấu trúc struct (đọc lướt)
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Một điểm trên mặt phẳng có hai số: hoành độ và tung độ. Có gom hai số đó thành một biến được không?** Được, bằng **struct** (cấu trúc): gom các dữ liệu có thể **khác kiểu** vào một kiểu do người lập trình tự định nghĩa (cùng nhóm với `enum`). Mỗi dữ liệu bên trong gọi là một **thành viên**, truy cập bằng dấu chấm `.`.
+
+      Chương 7 sẽ học struct kỹ hơn; ở đây chỉ cần biết cú pháp.
+  - code: |
+      #include <stdio.h>
+      struct Diem {
+          int x;
+          int y;
+      };
+      int main() {
+          struct Diem p = {3, 4};
+          printf("%d %d", p.x, p.y);
+          return 0;
+      }
+    output: 3 4
+    chay_thu: true
+    dong:
+    - dong: 2-5
+      y: Khai báo kiểu `Diem` gồm hai thành viên nguyên `x` và `y`.
+    - dong: 7
+      y: 'Biến `p` kiểu `Diem`: thành viên đầu `x` nhận 3, thành viên sau `y` nhận 4.'
+    - dong: 8
+      y: '`p.x` là thành viên x của p, `p.y` là thành viên y: in 3 4.'
+- id: c03-bien-la-gi
+  muc: '3.2'
+  tieu_de: Biến là gì?
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn nhớ điểm của sinh viên để dùng lại và sửa khi cần, máy cất ở đâu?** Trong một **biến**: một vùng nhớ được đặt tên, nên khi viết tên trong code ta không cần biết địa chỉ thật của nó.
+
+      Theo Hình 3.2, mỗi biến có ba yếu tố:
+      - **Tên**: do người dùng tự đặt.
+      - **Kiểu dữ liệu**: cho biết loại và độ lớn của giá trị biến chứa được.
+      - **Giá trị**: dữ liệu đang nằm trong biến; giá trị này có thể thay đổi.
+
+      Biến phải được **khai báo trước khi sử dụng**.
+  - hinh: hinh/bien-la-gi.svg
+    chu_thich: Hình 3.2. Một biến có Tên, Kiểu dữ liệu và Giá trị
+- id: c03-bien-doi-gia-tri
+  muc: '3.2'
+  tieu_de: Giá trị của biến có thể đổi
+  loai: code-mau
+  khoi:
+  - md: |
+      **Điểm của sinh viên được sửa thì biến phải đổi theo. Máy làm việc này thế nào?** Gán giá trị mới vào biến; Tên và Kiểu dữ liệu giữ nguyên.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int diem = 7;
+          printf("%d\n", diem);
+          diem = 9;
+          printf("%d", diem);
+          return 0;
+      }
+    output: |-
+      7
+      9
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: Biến có Tên `diem`, Kiểu dữ liệu `int`, Giá trị ban đầu 7.
+    - dong: 5
+      y: 'Gán lại: Giá trị trong biến đổi thành 9, còn Tên và Kiểu dữ liệu không đổi.'
+    - dong: 6
+      y: Lần in thứ hai ra 9.
+- id: c03-khai-bao-bien
+  muc: '3.2'
+  tieu_de: Khai báo biến
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Làm sao nói với máy "dành cho tôi một ô nhớ chứa số nguyên, đặt tên là a"?** Bằng câu lệnh **khai báo biến**:
+
+      `<kiểu> <tên biến> [= giá trị ban đầu];`
+
+      Phần `= giá trị ban đầu` có thể có hoặc không. Có thể khai báo nhiều biến cùng kiểu trên một dòng, ngăn bằng dấu phẩy. Cho giá trị ngay lúc khai báo gọi là **khởi động** (khởi tạo) biến.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a = 10, b;
+          char c1 = 'A', c2 = 'a';
+          b = 3;
+          printf("%d %d %c %c", a, b, c1, c2);
+          return 0;
+      }
+    output: 10 3 A a
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: Khai báo hai biến `int`. Chỉ `a` được khởi động bằng 10; `b` chưa có giá trị, phải gán (như dòng 5) trước khi dùng.
+    - dong: 4
+      y: Khai báo hai biến `char`, cả hai đều được khởi động.
+    - dong: 5
+      y: Gán 3 cho `b`.
+- id: c03-ten-bien
+  muc: '3.2'
+  tieu_de: Quy tắc đặt tên
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Tên `67KDJ` hay `First-Var` có làm biến được không?** Không. Tên biến, tên hằng, tên hàm đều gọi là **danh hiệu** (identifier), phải theo quy tắc:
+      - Ký tự đầu là **chữ cái** hoặc **dấu gạch dưới** `_`.
+      - Các ký tự sau là chữ cái, chữ số hoặc dấu gạch dưới.
+      - Không có ký hiệu khác như `! @ # $ % ^ & * - +` và không có dấu cách.
+      - Không trùng **từ khóa** (từ C dành riêng, như `int`, `do`, `if`, `else`, `void`, `for`).
+
+      C **phân biệt chữ hoa và chữ thường**: `a` và `A` là hai biến khác nhau, `For` hợp lệ còn `for` thì không.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a = 1, A = 2, abc_123 = 3, _x = 4;
+          printf("%d %d %d %d", a, A, abc_123, _x);
+          return 0;
+      }
+    output: 1 2 3 4
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`a` và `A` là hai biến khác nhau. `abc_123` và `_x` đều theo đúng quy tắc.'
+- id: c03-stack
+  muc: '3.3'
+  tieu_de: Biến cục bộ và ngăn xếp (stack)
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Biến khai báo trong một cặp `{ }` có còn dùng được sau khi ra khỏi `{ }` không?** Không. Biến khai báo trong một khối (hoặc trong hàm) gọi là **biến cục bộ**. Nó được đặt vào vùng nhớ gọi là **ngăn xếp** (stack): vùng nhớ làm việc như chồng đĩa, đặt thêm lên trên, lấy bớt từ trên, nên cái đặt sau thì bị lấy ra trước.
+
+      Hình 3.3 mô tả: khi chương trình vào khối `{ }` thì biến mới được đặt lên **đỉnh ngăn xếp**; khi ra khỏi khối, biến đó bị lấy khỏi ngăn xếp và hết tồn tại.
+  - hinh: hinh/stack.svg
+    chu_thich: Hình 3.3. Biến cục bộ được đặt lên đỉnh ngăn xếp khi vào khối và bị lấy ra khi ra khỏi khối
+- id: c03-stack-vi-du
+  muc: '3.3'
+  tieu_de: Ví dụ biến cục bộ trong khối
+  loai: code-mau
+  khoi:
+  - md: |
+      **Dùng biến `b` ở ngoài khối đã chứa nó thì sao?** Hãy xem biến vào và ra khỏi ngăn xếp (Hình 3.3) ở từng dòng.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a = 10;
+          {
+              int b = 20;
+              printf("%d %d\n", a, b);
+          }
+          printf("%d", a);
+          return 0;
+      }
+    output: |-
+      10 20
+      10
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`a` được đặt vào ngăn xếp.'
+    - dong: 5
+      y: '`b` được đặt lên trên `a`, trên đỉnh ngăn xếp.'
+    - dong: 6
+      y: 'Lúc này cả `a` và `b` đều dùng được: in 10 20.'
+    - dong: 7
+      y: 'Ra khỏi khối: `b` bị lấy khỏi ngăn xếp. Từ đây dùng `b` sẽ báo lỗi.'
+    - dong: 8
+      y: '`a` vẫn còn: in 10.'
+- id: c03-bay-bien-trung-ten
+  muc: '3.3'
+  tieu_de: Hai biến cùng tên ở hai khối
+  loai: bay
+  khoi:
+  - md: |
+      Nếu trong khối con ta khai báo biến trùng tên với biến ở ngoài thì máy dùng biến nào?
+  - bay: int x = 10; trong khối con lại khai báo int x = 20; in x ở trong và ở ngoài khối.
+    code: |
+      #include <stdio.h>
+      int main() {
+          int x = 10;
+          {
+              int x = 20;
+              printf("%d ", x);
+          }
+          printf("%d", x);
+          return 0;
+      }
+    output: 20 10
+    chay_thu: true
+    dong:
+    - dong: 5
+      y: 'Khai báo `x` thứ hai, gán 20: che biến `x` bên ngoài.'
+    - dong: 6
+      y: 'In 20: lấy `x` trong khối.'
+    - dong: 8
+      y: 'Ngoài khối, `x` là biến ban đầu: in 10.'
+    giai_thich: |
+      Hai biến `x` là **hai ô nhớ khác nhau** dù trùng tên. Trong khối con, biến `x` mới (20) che mất biến ngoài, nên in 20. Ra khỏi khối, biến `x` của khối con bị lấy khỏi ngăn xếp, biến ngoài hiện lại với giá trị 10 chưa hề đổi.
+- id: c03-hang
+  muc: '3.4'
+  tieu_de: Hằng
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Số 15 xuất hiện ở 20 chỗ trong chương trình; đổi thành 20 thì phải sửa 20 chỗ sao?** Không, nếu ta đặt tên cho nó một lần. **Hằng** là giá trị được đặt tên và không đổi trong lúc chạy (thường viết tên bằng chữ hoa). Có hai cách:
+      - `const <kiểu> <tên> = <giá trị>;` Ví dụ `const int MAX = 15;`
+      - `#define <tên> <giá trị>` Ví dụ `#define MAX 15`. Cách này **không có dấu `=` và không có dấu `;`**.
+
+      Với hằng `const`, nếu code gán lại giá trị cho hằng thì trình biên dịch báo lỗi.
+  - code: |
+      #include <stdio.h>
+      #define MAX 15
+      int main() {
+          const int MIN = 3;
+          printf("%d %d", MAX, MIN);
+          return 0;
+      }
+    output: 15 3
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: '`#define` đặt tên MAX cho 15: không có `=` và không có `;`.'
+    - dong: 4
+      y: '`const` đặt tên MIN cho 3: có kiểu, có `=`, kết thúc bằng `;`.'
+    - dong: 5
+      y: In ra 15 và 3.
+- id: c03-hang-ky-tu-so
+  muc: '3.4'
+  tieu_de: Hằng ký tự, chuỗi và số
+  loai: code-mau
+  khoi:
+  - md: |
+      **Có đặt tên được cho một chữ cái hoặc một câu không?** Có, với mọi kiểu. Hằng chuỗi viết kèm cặp `[ ]` sau tên (chuỗi được lưu bằng mảng, học ở chương 7).
+  - code: |
+      #include <stdio.h>
+      int main() {
+          const char c = 'a';
+          const char s[] = "LAP TRINH C";
+          const float f = 10.5f;
+          const double d = 10.5;
+          printf("%c %s %.1f %.1f", c, s, f, d);
+          return 0;
+      }
+    output: a LAP TRINH C 10.5 10.5
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: 'Hằng ký tự: một chữ trong nháy đơn.'
+    - dong: 4
+      y: 'Hằng chuỗi: kiểu `char`, tên có `[ ]`, giá trị trong nháy kép.'
+    - dong: 5-6
+      y: Hằng số thực `float` (hậu tố `f`) và `double`.
+    - dong: 7
+      y: 'Mỗi hằng được in bằng chỉ thị khớp kiểu của nó: `%c`, `%s`, `%.1f`, `%.1f`.'
+- id: c03-bay-define-bieu-thuc
+  muc: '3.4'
+  tieu_de: '#define chỉ thay chữ'
+  loai: bay
+  khoi:
+  - md: |
+      `#define` không tính giá trị trước; nó chỉ **thay chữ** trong code bằng đoạn chữ đã định. Điều này có hậu quả gì khi giá trị là một biểu thức?
+  - bay: '#define N 5 + 1 thì N * 2 bằng bao nhiêu?'
+    code: |
+      #include <stdio.h>
+      #define N 5 + 1
+      #define M (5 + 1)
+      int main() {
+          printf("%d %d", N * 2, M * 2);
+          return 0;
+      }
+    output: 7 12
+    chay_thu: true
+    dong:
+    - dong: 5
+      y: '`N * 2` bị thay thành `5 + 1 * 2` = 7. `M * 2` bị thay thành `(5 + 1) * 2` = 12.'
+    giai_thich: |
+      Máy thay chữ `N` bằng `5 + 1` rồi mới tính: `N * 2` thành `5 + 1 * 2`. Phép nhân tính trước nên 1 * 2 = 2, rồi cộng 5 được 7, chứ không phải 6 × 2 = 12. Muốn ra 12 phải viết `#define M (5 + 1)`, có ngoặc.
+- id: c03-bieu-thuc
+  muc: '3.5'
+  tieu_de: Biểu thức và toán tử
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Làm sao nói với máy "lấy 7 chia 3 lấy dư, rồi cộng với 2"?** Bằng một **biểu thức**, giống công thức toán học. Biểu thức gồm:
+      - **Toán hạng**: giá trị tham gia phép tính (biến, hằng, giá trị cố định).
+      - **Toán tử**: ký hiệu phép tính (`+`, `-`, `*`, `/`, ...).
+      - Quy trình tính theo **độ ưu tiên** của toán tử, và cho ra một giá trị với một **kiểu** nhất định.
+
+      Theo số toán hạng cần có, toán tử chia ba loại: **một ngôi** (một toán hạng, như `-` đổi dấu và `!` phủ định), **hai ngôi** (hai toán hạng, như `*` và `%`), **ba ngôi** (ba toán hạng, chỉ có `?:`).
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("%d %d %d", -5, 7 % 3, 4 > 2 ? 10 : 20);
+          return 0;
+      }
+    output: -5 1 10
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`-5` dùng toán tử một ngôi `-` (đổi dấu). `7 % 3` dùng toán tử hai ngôi, ra 1. `4 > 2 ? 10 : 20` dùng toán tử ba ngôi: 4 > 2 đúng nên lấy 10.'
+- id: c03-toan-tu-gan
+  muc: '3.5'
+  tieu_de: Toán tử gán
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn đặt giá trị mới cho một biến thì viết thế nào?** Dùng toán tử **gán** `=`: `<biến> = <biểu thức>;`. Máy tính biểu thức ở bên **phải** rồi cất kết quả vào biến ở bên **trái**. Vế trái bắt buộc phải là một biến.
+
+      Vế phải cũng có thể chứa phép gán khác, nên có thể gán nối tiếp: `a = b = c = 5` gán 5 cho `c`, rồi cho `b`, rồi cho `a`.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a, b, c;
+          a = b = c = 5;
+          printf("%d %d %d\n", a, b, c);
+          a = 5 + (b = 4);
+          printf("%d %d", a, b);
+          return 0;
+      }
+    output: |-
+      5 5 5
+      9 4
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: 'Từ phải sang trái: `c = 5`, rồi `b = c` (5), rồi `a = b` (5).'
+    - dong: 6
+      y: 'Trong ngoặc: gán 4 cho `b`, phép gán có giá trị 4. Rồi `a = 5 + 4 = 9`. In 9 4.'
+- id: c03-bay-gan-trong-if
+  muc: '3.5'
+  tieu_de: Dùng = thay cho == trong điều kiện
+  loai: bay
+  khoi:
+  - md: |
+      Dấu `=` là **gán**, còn `==` là **so sánh bằng** (bên dưới còn nói thêm). Điều gì xảy ra nếu viết nhầm `=` trong điều kiện của `if`?
+  - bay: int x = 3; if (x = 5) ... thì có vào nhánh if không, và x bằng bao nhiêu?
+    code: |
+      #include <stdio.h>
+      int main() {
+          int x = 3;
+          if (x = 5)
+              printf("vao if, x = %d", x);
+          else
+              printf("vao else, x = %d", x);
+          return 0;
+      }
+    output: vao if, x = 5
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: '`x = 5` gán 5 cho x; giá trị của phép gán là 5, khác 0 nên là đúng.'
+    - dong: 5
+      y: Chạy nhánh if, và x đã là 5.
+    giai_thich: |
+      `x = 5` là **phép gán**: nó đặt x thành 5 và có giá trị là 5. Giá trị 5 khác 0 nên điều kiện **đúng**, chương trình vào nhánh `if`, và x đã bị đổi thành 5. Muốn so sánh phải viết `x == 5`; khi đó x = 3 thì điều kiện sai.
+- id: c03-toan-tu-so-hoc
+  muc: '3.5'
+  tieu_de: Toán tử số học
+  loai: khai-niem
+  khoi:
+  - md: |
+      **7 chia 2 bằng bao nhiêu, và còn lại mấy?** Toán tử số học: `+` cộng, `-` trừ, `*` nhân, `/` chia, `%` chia lấy phần dư (hai toán hạng đều là số nguyên), cùng `++` tăng và `--` giảm (sẽ học ở thẻ sau).
+
+      Với hai số nguyên, `/` cho **thương** (bỏ phần thập phân) và `%` cho **số dư**, và luôn có: **thương × số chia + số dư = số bị chia**.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a = 17, b = 5;
+          printf("%d %d %d %d", a + b, a * b, a / b, a % b);
+          return 0;
+      }
+    output: 22 85 3 2
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: Cộng 22, nhân 85, thương 3 (vì 17 = 3 × 5 + 2), dư 2.
+- id: c03-bay-chia-so-am
+  muc: '3.5'
+  tieu_de: Chia và lấy dư với số âm
+  loai: bay
+  khoi:
+  - md: |
+      Với số âm, `-7 / 2` là -3 hay -4? Và `-7 % 3` là 2 hay -1? Máy C dùng hai quy tắc đơn giản: phép `/` **cắt phần thập phân về phía 0**; số dư của `%` luôn **cùng dấu với số bị chia**.
+  - bay: -7 / 2, -7 % 3 và 7 % -3 bằng bao nhiêu?
+    code: |
+      #include <stdio.h>
+      int main() {
+          printf("%d %d %d", -7 / 2, -7 % 3, 7 % -3);
+          return 0;
+      }
+    output: -3 -1 1
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`-7 / 2` = -3; `-7 % 3` = -1; `7 % -3` = 1.'
+    giai_thich: |
+      `-7 / 2` là -3,5; cắt phần thập phân về phía 0 thì được -3 (không phải -4). Để thương × số chia + dư = số bị chia: -3 × 2 + dư = -7 nên dư = -1. Với `-7 % 3`: thương là -2, nên dư là -7 - (-2 × 3) = -1, cùng dấu với -7. Với `7 % -3`: thương là -2, dư = 7 - (-2 × -3) = 1, cùng dấu với 7. Dấu của số chia không ảnh hưởng dấu của số dư.
+- id: c03-kieu-ket-qua
+  muc: '3.5'
+  tieu_de: Kiểu của kết quả biểu thức
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Vì sao 7 / 2 ra 3, mà 7 / 2.0 ra 3.5?** Kiểu của kết quả phụ thuộc kiểu hai toán hạng:
+      - Cả hai là số nguyên thì kết quả là số nguyên.
+      - Chỉ cần **một** toán hạng là số thực thì máy đổi toán hạng còn lại sang số thực, và kết quả là số thực.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("%d\n", 7 / 2);
+          printf("%.1f\n", 7 / 2.0);
+          printf("%.1f", 7 / 2 * 1.0);
+          return 0;
+      }
+    output: |-
+      3
+      3.5
+      3.0
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: 'Hai số nguyên: thương nguyên 3.'
+    - dong: 4
+      y: '`2.0` là số thực nên 7 được đổi thành 7.0: 7.0 / 2.0 = 3.5.'
+    - dong: 5
+      y: '`7 / 2` tính trước (ưu tiên như nhau, trái sang phải) ra 3, rồi `3 * 1.0` = 3.0. Số thực xuất hiện sau nên không cứu được phần lẻ đã mất.'
+- id: c03-bay-thu-tu-kieu
+  muc: '3.5'
+  tieu_de: Vị trí của số thực quyết định kết quả
+  loai: bay
+  khoi:
+  - md: |
+      Cùng các số 1, 2, 3.0 nhưng đổi thứ tự thì kết quả có khác không?
+  - bay: 1 / 2 * 3.0 và 3.0 * 1 / 2 có bằng nhau không?
+    code: |
+      #include <stdio.h>
+      int main() {
+          printf("%.2f %.2f", 1 / 2 * 3.0, 3.0 * 1 / 2);
+          return 0;
+      }
+    output: 0.00 1.50
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`1 / 2` là chia hai số nguyên (0) nên về sau mọi thứ đều là 0. Còn `3.0 * 1` ra 3.0 rồi `/ 2` là chia thực: 1.5.'
+    giai_thich: |
+      Các phép `*` và `/` cùng độ ưu tiên nên tính từ trái sang phải. `1 / 2 * 3.0`: phép chia đầu tiên là hai số nguyên, ra 0; rồi `0 * 3.0` = 0.00. `3.0 * 1 / 2`: phép nhân đầu tiên có số thực nên ra 3.0; rồi `3.0 / 2` = 1.50. Số thực phải xuất hiện **trước** phép chia nguyên mới giữ được phần lẻ.
+- id: c03-chuyen-doi-kieu
+  muc: '3.5'
+  tieu_de: Chuyển đổi kiểu và ép kiểu
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Gán số thực 10.5 cho biến nguyên thì máy làm gì?** Khi kiểu hai bên phép gán khác nhau, giá trị phải được **chuyển đổi** sang kiểu của vế trái:
+      - **Chuyển ngầm** (máy tự làm): kiểu nhỏ vào kiểu lớn (`char` vào `short`, `short` vào `int`, `int` vào `double`) thì giữ nguyên giá trị. Kiểu lớn vào kiểu nhỏ thì **mất thông tin**: số thực gán cho `int` bị cắt bỏ phần lẻ (về phía 0, không làm tròn).
+      - **Ép kiểu**: ta viết kiểu đích trong ngoặc trước giá trị, như `(int) x`.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          double x = 10.5;
+          int a = (int) x;
+          int b = -x;
+          double d = 7;
+          printf("%d %d %.1f %.1f", a, b, d, 5 * (int)2 + 1.5);
+          return 0;
+      }
+    output: 10 -10 7.0 11.5
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: 'Ép kiểu: cắt phần lẻ của 10.5, được 10.'
+    - dong: 5
+      y: 'Chuyển ngầm: -10.5 gán vào `int` thành -10 (cắt về phía 0, không phải -11).'
+    - dong: 6
+      y: 'Số nguyên 7 vào `double` giữ nguyên giá trị: 7.0.'
+    - dong: 7
+      y: '`5 * (int)2 + 1.5`: (int)2 là 2, nhân 5 được 10, cộng 1.5 được 11.5 (đề HK171).'
+- id: c03-bay-ep-kieu-vi-tri
+  muc: '3.5'
+  tieu_de: Ép kiểu ở đâu?
+  loai: bay
+  khoi:
+  - md: |
+      Phép ép kiểu `(double)` chỉ đổi kiểu của giá trị đứng **ngay sau nó**. Đặt ép kiểu trước cả phép chia hay chỉ trước một số thì khác nhau thế nào?
+  - bay: int a = 7, b = 2; (double)(a / b) và (double)a / b có bằng nhau không?
+    code: |
+      #include <stdio.h>
+      int main() {
+          int a = 7, b = 2;
+          printf("%.1f %.1f", (double)(a / b), (double)a / b);
+          return 0;
+      }
+    output: 3.0 3.5
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: Ép kiểu sau khi chia cho 3.0; ép kiểu trước khi chia cho 3.5.
+    giai_thich: |
+      `(double)(a / b)`: phép chia trong ngoặc làm trước, hai số nguyên nên ra 3; rồi mới ép 3 thành 3.0. `(double)a / b`: ép chỉ áp cho `a`, thành 7.0; rồi 7.0 / 2 là chia thực = 3.5. Muốn giữ phần lẻ, ép kiểu một toán hạng **trước** khi chia.
+- id: c03-tang-giam
+  muc: '3.5'
+  tieu_de: Toán tử tăng ++ và giảm --
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn tăng biến đếm lên 1 mà không phải viết `k = k + 1`?** Dùng `k++`. Toán tử `++` tăng 1, `--` giảm 1; chúng có thể đứng **trước** (prefix) hoặc **sau** (postfix) tên biến:
+      - **Prefix** `++k`: tăng k **trước**, rồi dùng giá trị mới. `d = ++k;` giống `k++; d = k;`.
+      - **Postfix** `k++`: dùng giá trị **cũ** của k, rồi mới tăng. `d = k++;` giống `d = k; k++;`.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int k = 5, d;
+          d = k++;
+          printf("%d %d\n", d, k);
+          d = ++k;
+          printf("%d %d", d, k);
+          return 0;
+      }
+    output: |-
+      5 6
+      7 7
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: 'Postfix: d nhận giá trị cũ của k là 5, rồi k tăng thành 6.'
+    - dong: 5
+      y: In d = 5, k = 6.
+    - dong: 6
+      y: 'Prefix: k tăng trước thành 7, rồi d nhận 7.'
+    - dong: 7
+      y: In d = 7, k = 7.
+- id: c03-bay-tang-giam-trong-bieu-thuc
+  muc: '3.5'
+  tieu_de: ++ và -- trong biểu thức
+  loai: bay
+  khoi:
+  - md: |
+      Postfix và prefix chỉ khác nhau khi giá trị của `a++` hoặc `++a` được dùng tiếp trong một biểu thức. Hãy xem khác nhau ở đâu.
+  - bay: a = 5; b = a++ + 2; c = ++a + 2; thì a, b, c bằng bao nhiêu?
+    code: |
+      #include <stdio.h>
+      int main() {
+          int a = 5, b, c;
+          b = a++ + 2;
+          c = ++a + 2;
+          printf("%d %d %d", b, a, c);
+          return 0;
+      }
+    output: 7 7 9
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: 'Postfix: dùng 5 để tính 5 + 2 = 7 cho b; sau đó a = 6.'
+    - dong: 5
+      y: 'Prefix: a tăng thành 7 trước, rồi 7 + 2 = 9 cho c.'
+    giai_thich: |
+      `b = a++ + 2`: dùng a cũ (5) nên b = 7, sau đó a mới tăng lên 6. `c = ++a + 2`: a tăng trước thành 7, rồi dùng 7 nên c = 9. Kết quả b = 7, a = 7, c = 9. (Mỗi biểu thức dưới đây chỉ có một `++`; đừng viết hai `++` hay `--` của cùng một biến trong một biểu thức, vì kết quả không xác định và đề không hỏi.)
+- id: c03-gan-phuc-hop
+  muc: '3.5'
+  tieu_de: Toán tử gán phức hợp
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Cộng 5 vào biến x thì phải viết `x = x + 5`, có cách ngắn hơn không?** Có: `x += 5`. Mỗi toán tử gán phức hợp là cách viết gọn: `x += 5` nghĩa là `x = x + 5`; tương tự `-=`, `*=`, `/=`, `%=`. Với bit có thêm `<<=`, `>>=`, `&=`, `^=`, `|=`.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int x = 10;
+          x += 5;
+          printf("%d ", x);
+          x -= 3;
+          printf("%d ", x);
+          x *= 2;
+          printf("%d ", x);
+          x /= 4;
+          printf("%d ", x);
+          x %= 4;
+          printf("%d", x);
+          return 0;
+      }
+    output: 15 12 24 6 2
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: 10 + 5 = 15.
+    - dong: 6
+      y: 15 - 3 = 12.
+    - dong: 8
+      y: 12 × 2 = 24.
+    - dong: 10
+      y: 24 / 4 = 6.
+    - dong: 12
+      y: 6 % 4 = 2 (6 = 1 × 4 + 2).
+- id: c03-bay-gan-phuc-hop-ve-phai
+  muc: '3.5'
+  tieu_de: Vế phải của phép gán phức hợp
+  loai: bay
+  khoi:
+  - md: |
+      `x *= 2 + 3` có phải là `x = x * 2 + 3` không? Điều quan trọng là phần đứng bên phải của `*=` được tính **hết** trước.
+  - bay: int x = 4; x *= 2 + 3; thì x bằng bao nhiêu?
+    code: |
+      #include <stdio.h>
+      int main() {
+          int x = 4;
+          x *= 2 + 3;
+          printf("%d", x);
+          return 0;
+      }
+    output: '20'
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: '`2 + 3` = 5 tính trước, rồi `x = 4 * 5` = 20.'
+    giai_thich: |
+      Phần bên phải `2 + 3` được tính trọn vẹn trước: bằng 5. Rồi mới `x = x * 5` = 4 × 5 = 20. Nên `x *= 2 + 3` nghĩa là `x = x * (2 + 3)`, có ngoặc, chứ không phải `x = x * 2 + 3` (sẽ ra 11).
+- id: c03-so-sanh
+  muc: '3.5'
+  tieu_de: Toán tử so sánh
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Làm sao hỏi máy "a có lớn hơn b không?"** Dùng toán tử so sánh (còn gọi là toán tử quan hệ): `==` bằng, `!=` khác, `>` lớn hơn, `<` nhỏ hơn, `>=` lớn hơn hoặc bằng, `<=` nhỏ hơn hoặc bằng.
+
+      Kết quả chỉ có hai giá trị: **1** nếu đúng (true) và **0** nếu sai (false). Khi dùng làm điều kiện, giá trị khác 0 là đúng, bằng 0 là sai.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("%d %d %d %d", 5 > 3, 5 == 3, 5 != 3, 'a' < 'b');
+          return 0;
+      }
+    output: 1 0 1 1
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`5 > 3` đúng: 1. `5 == 3` sai: 0. `5 != 3` đúng: 1. `''a'' < ''b''` so mã 97 với 98: đúng, 1.'
+- id: c03-bay-so-sanh-day
+  muc: '3.5'
+  tieu_de: So sánh liên tiếp a > b > c
+  loai: bay
+  khoi:
+  - md: |
+      Trong toán học, `5 > 3 > 1` nghĩa là "5 lớn hơn 3 và 3 lớn hơn 1". C có hiểu vậy không?
+  - bay: 'a = 5, b = 3, c = 1: a > b > c cho kết quả gì?'
+    code: |
+      #include <stdio.h>
+      int main() {
+          int a = 5, b = 3, c = 1;
+          printf("%d %d", a > b > c, a > b && b > c);
+          return 0;
+      }
+    output: 0 1
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: '`a > b > c` là `(a > b) > c` = `1 > 1` = 0. `a > b && b > c` là đúng và đúng nên 1.'
+    giai_thich: |
+      C tính từ trái sang phải. `a > b` là 5 > 3 đúng nên có giá trị 1. Rồi `1 > c` là 1 > 1, sai, ra 0. Vì vậy kết quả là 0, dù trong toán học đúng. Muốn kiểm tra hai điều kiện thì phải viết rõ `a > b && b > c`.
+- id: c03-luan-ly
+  muc: '3.5'
+  tieu_de: Toán tử luận lý
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Làm sao nói "điểm từ 5 đến 10"? Hay "không phải số chẵn"?** Dùng toán tử luận lý, nhận toán hạng là true (khác 0) hoặc false (bằng 0) và cho ra 1 hoặc 0:
+      - `!` **NOT**: đảo ngược. `!x` đúng khi x sai.
+      - `&&` **AND** (và): đúng khi **cả hai** vế đúng.
+      - `||` **OR** (hoặc): đúng khi **có ít nhất một** vế đúng.
+
+      Bảng chân trị: `1 && 1` = 1, các trường hợp còn lại của `&&` đều là 0. `0 || 0` = 0, các trường hợp còn lại của `||` đều là 1.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("%d %d %d", !5, 3 && 0, 0 || -2);
+          return 0;
+      }
+    output: 0 0 1
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`!5`: 5 khác 0 là đúng, đảo lại là 0. `3 && 0`: vế phải sai nên 0. `0 || -2`: -2 khác 0 (đúng) nên 1.'
+- id: c03-ngan-mach
+  muc: '3.5'
+  tieu_de: Đánh giá ngắn mạch
+  loai: mo-rong
+  khoi:
+  - md: |
+      **Nếu vế trái của `&&` đã sai thì máy có cần xét vế phải?** Không, vì kết quả chắc chắn là sai. C **bỏ qua** vế phải, nên nếu vế phải có `++` thì `++` đó **không chạy**. Tương tự với `||`: vế trái đã đúng thì bỏ qua vế phải.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a = 0, b = 5;
+          int r1 = a && b++;
+          int r2 = 1 || b++;
+          printf("%d %d %d", r1, r2, b);
+          return 0;
+      }
+    output: 0 1 5
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: '`a` là 0 (sai) nên `b++` bị bỏ qua; r1 = 0.'
+    - dong: 5
+      y: Vế trái `1` đã đúng nên `b++` bị bỏ qua; r2 = 1.
+    - dong: 6
+      y: b vẫn là 5 vì `b++` chưa chạy lần nào.
+- id: c03-nhi-phan
+  muc: '3.5'
+  tieu_de: Số nhị phân
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Phép toán bit làm việc trên "từng bit" của số. Vậy một số được viết bằng bit như thế nào?** Máy lưu số bằng **hệ nhị phân** (cơ số 2): mỗi **bit** là 0 hoặc 1, và bit ở vị trí thứ k (đếm từ phải, bắt đầu từ 0) có giá trị 2^k. Với 8 bit, các giá trị là 128, 64, 32, 16, 8, 4, 2, 1 (từ trái sang phải).
+
+      Muốn viết số 5: 5 = 4 + 1, nên bật bit giá trị 4 và bit giá trị 1: `00000101`. Muốn viết số 6: 6 = 4 + 2, nên `00000110`. Số bit 1 cho biết các giá trị cần cộng.
+- id: c03-bitwise
+  muc: '3.5'
+  tieu_de: 'Toán tử bitwise: &, | và ^'
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Làm sao tính trên từng bit của hai số cùng lúc?** Toán tử **bitwise** xử lý từng cặp bit cùng vị trí:
+      - `&` (AND): kết quả 1 khi **cả hai** bit là 1.
+      - `|` (OR): kết quả 1 khi **có ít nhất một** bit là 1.
+      - `^` (XOR): kết quả 1 khi hai bit **khác nhau**.
+
+      Hình 3.4: a = 5 và b = 6.
+  - hinh: hinh/bitwise.svg
+    chu_thich: Hình 3.4. Các phép a & b, a | b, a ^ b với a = 5 và b = 6
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a = 5, b = 6;
+          printf("%d %d %d", a & b, a | b, a ^ b);
+          return 0;
+      }
+    output: 4 7 3
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: 'Đối chiếu với Hình 3.4: `a & b` = 00000100 = 4; `a | b` = 00000111 = 7; `a ^ b` = 00000011 = 3.'
+- id: c03-dich-bit-not
+  muc: '3.5'
+  tieu_de: Dịch bit << >> và đảo bit ~
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Làm sao nhân một số với 4 mà không dùng phép nhân?** Dịch các bit sang trái 2 vị trí.
+      - `a << n`: **dịch trái** n bit (thêm n số 0 bên phải): nhân a với 2^n. Ví dụ `5 << 2` = 5 × 4 = 20.
+      - `a >> n`: **dịch phải** n bit: chia a cho 2^n rồi bỏ phần lẻ. Ví dụ `6 >> 2` = 6 / 4 = 1.
+      - `~a`: **đảo** mọi bit (0 thành 1, 1 thành 0). Với số nguyên có dấu `~a` = -a - 1, nên `~5` = -6.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          char a = 5, b = 6;
+          unsigned char c;
+          printf("%d %d %d\n", a << 2, b >> 2, ~a);
+          c = ~a;
+          printf("%d", c);
+          return 0;
+      }
+    output: |-
+      20 1 -6
+      250
+    chay_thu: true
+    dong:
+    - dong: 5
+      y: '`5 << 2` = 20, `6 >> 2` = 1, `~5` = -6 (số có dấu).'
+    - dong: 6
+      y: '`~a` có các bit 11111010. Gán vào `unsigned char` (không dấu) thì đọc cả 8 bit như một số dương: 250 (= 256 - 6).'
+    - dong: 7
+      y: In 250.
+- id: c03-bay-xor-khong-phai-mu
+  muc: '3.5'
+  tieu_de: Dấu ^ không phải lũy thừa
+  loai: bay
+  khoi:
+  - md: |
+      Trong toán học `2^3` là 8. Ở C, nhiều người viết `^` mong tính lũy thừa. C hiểu thế nào?
+  - bay: 2 ^ 3 và 12 ^ 5 bằng bao nhiêu?
+    code: |
+      #include <stdio.h>
+      int main() {
+          printf("%d %d", 2 ^ 3, 12 ^ 5);
+          return 0;
+      }
+    output: 1 9
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: 'XOR từng bit: 010 ^ 011 = 001 (1); 1100 ^ 0101 = 1001 (9).'
+    giai_thich: |
+      Trong C, `^` là phép **XOR theo bit**, **không** phải lũy thừa. `2 ^ 3`: 010 XOR 011 = 001 = 1. `12 ^ 5`: 1100 XOR 0101 = 1001 = 9. Muốn tính lũy thừa, dùng hàm `pow` trong `<math.h>`, hoặc nhân liên tiếp.
+    nguon: Đề HK171, câu 19
+- id: c03-toan-tu-dieu-kien
+  muc: '3.5'
+  tieu_de: 'Toán tử điều kiện ?:'
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn lấy số lớn hơn trong hai số a, b mà không viết cả câu if?** Dùng toán tử điều kiện, toán tử **ba ngôi** duy nhất của C:
+
+      `điều_kiện ? giá_trị_1 : giá_trị_2`
+
+      Nếu điều kiện đúng thì kết quả là `giá_trị_1`, nếu sai thì là `giá_trị_2`. Ví dụ `a > b ? a : b` cho ra số lớn hơn.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a = 9, b = 4;
+          printf("%d %d %d", 7 == 5 ? 4 : 3, 7 == 5 + 2 ? 4 : 3, a > b ? a : b);
+          return 0;
+      }
+    output: 3 4 9
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: '`7 == 5` sai nên lấy 3. `7 == 5 + 2` đúng nên lấy 4 (phép `+` tính trước `==`). `a > b` đúng nên lấy a = 9.'
+- id: c03-do-uu-tien
+  muc: '3.5'
+  tieu_de: Độ ưu tiên của các toán tử
+  loai: khai-niem
+  khoi:
+  - md: |
+      **`2 + 3 * 4` bằng 14 hay 20?** Quy tắc **độ ưu tiên** quyết định toán tử nào tính trước: `*` ưu tiên hơn `+` nên là 14. Từ **cao đến thấp** (dòng trên tính trước):
+      1. Ngoặc `( )`.
+      2. Toán tử một ngôi: `!`, `~`, `++`, `--`, `-` đổi dấu, ép kiểu `(kiểu)`, `sizeof`.
+      3. `*`, `/`, `%`.
+      4. `+`, `-`.
+      5. `<<`, `>>`.
+      6. `<`, `<=`, `>`, `>=`.
+      7. `==`, `!=`.
+      8. `&`, rồi `^`, rồi `|` (bitwise).
+      9. `&&`, rồi `||` (luận lý).
+      10. `?:`, rồi các phép gán `=`, `+=`, ... (thấp nhất).
+
+      Muốn chắc chắn hoặc đổi thứ tự thì dùng ngoặc.
+- id: c03-cung-uu-tien
+  muc: '3.5'
+  tieu_de: 'Cùng độ ưu tiên: tính từ trái sang phải'
+  loai: code-mau
+  khoi:
+  - md: |
+      **`100 / 10 * 5` là 100 / 50 hay 10 × 5?** Các toán tử **cùng mức ưu tiên** được tính **từ trái sang phải** (riêng phép gán, `?:` và toán tử một ngôi tính từ phải sang trái). Vậy `100 / 10 * 5` là `(100 / 10) * 5` = 50.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("%d\n", 100 / 10 * 5);
+          printf("%d", 2 * 13 % 7 + 19 / 4);
+          return 0;
+      }
+    output: |-
+      50
+      9
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`/` và `*` cùng mức: 100 / 10 = 10, rồi 10 * 5 = 50.'
+    - dong: 4
+      y: 'Bước 1: `2 * 13` = 26. Bước 2: `26 % 7` = 5 (cùng mức nên tính tiếp từ trái). Bước 3: `19 / 4` = 4. Bước 4: 5 + 4 = 9.'
+- id: c03-bay-uu-tien-so-sanh-bit
+  muc: '3.5'
+  tieu_de: == ưu tiên hơn &
+  loai: bay
+  khoi:
+  - md: |
+      Nhiều người nghĩ `&` (bitwise) tính trước vì nó là phép toán bit. Thực ra thứ tự trong bảng độ ưu tiên là: `==` (mục 7) cao hơn `&` (mục 8).
+  - bay: 6 & 4 == 4 bằng bao nhiêu? Còn (6 & 4) == 4?
+    code: |
+      #include <stdio.h>
+      int main() {
+          printf("%d %d", 6 & 4 == 4, (6 & 4) == 4);
+          return 0;
+      }
+    output: 0 1
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: 'Không ngoặc: `6 & 1` = 0. Có ngoặc: `4 == 4` = 1.'
+    giai_thich: |
+      `==` ưu tiên hơn `&` nên `6 & 4 == 4` là `6 & (4 == 4)` = `6 & 1`. Số 6 là 110, số 1 là 001: không bit nào cùng là 1 nên kết quả 0. Muốn so sánh kết quả của `&` thì phải thêm ngoặc: `(6 & 4) == 4`; ở đó `6 & 4` = 4 và 4 == 4 đúng nên được 1.
+- id: c03-tom-tat
+  muc: '3.6'
+  tieu_de: Tóm tắt chương 3
+  loai: tom-tat
+  khoi:
+  - md: |
+      - Dữ liệu có ba hình thức: **giá trị cố định** (số hệ 8 bắt đầu bằng `0`, hệ 16 bằng `0x`), **hằng** (`const`, `#define`), **biến** (tên, kiểu, giá trị).
+      - Kiểu: cơ bản (`char` 1 byte, `short` 2, `int` thường 4, `float` 4, `double` 8), dẫn xuất (mảng, con trỏ), tự định nghĩa (`struct`, `enum`). n bit có dấu chứa từ -2^(n-1) đến 2^(n-1) - 1.
+      - `char` là số: `'A'` là 65; `enum` tự đánh số từ 0 và tiếp nối hằng trước.
+      - Biến cục bộ nằm trong ngăn xếp và hết tồn tại khi ra khỏi khối.
+      - Hai số nguyên chia nhau cho thương nguyên (`-7 / 2` = -3); số dư cùng dấu số bị chia; một toán hạng là số thực thì chia thực. Ép kiểu trước phép chia.
+      - `k++` dùng giá trị cũ rồi tăng; `++k` tăng rồi dùng. `x *= 2 + 3` là `x = x * (2 + 3)`.
+      - So sánh cho 1 hoặc 0; `a > b > c` không phải "a > b và b > c". `&&`, `||` bỏ qua vế phải khi đã biết kết quả.
+      - `^` là XOR, không phải lũy thừa. `==` ưu tiên hơn `&`. `#define N 5 + 1` chỉ thay chữ.

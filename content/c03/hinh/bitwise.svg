@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" width="480" height="230" role="img" aria-label="Các phép bitwise với a = 5 và b = 6" font-family="sans-serif" font-size="15" fill="none" stroke="currentColor" stroke-width="2">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <g fill="currentColor" stroke="none" font-family="monospace" font-size="18">
+    <text x="20" y="34" xml:space="preserve">a = 5</text>
+    <text x="200" y="34" text-anchor="middle">0</text>
+    <text x="230" y="34" text-anchor="middle">0</text>
+    <text x="260" y="34" text-anchor="middle">0</text>
+    <text x="290" y="34" text-anchor="middle">0</text>
+    <text x="320" y="34" text-anchor="middle">0</text>
+    <text x="350" y="34" text-anchor="middle">1</text>
+    <text x="380" y="34" text-anchor="middle">0</text>
+    <text x="410" y="34" text-anchor="middle">1</text>
+    <text x="20" y="70" xml:space="preserve">b = 6</text>
+    <text x="200" y="70" text-anchor="middle">0</text>
+    <text x="230" y="70" text-anchor="middle">0</text>
+    <text x="260" y="70" text-anchor="middle">0</text>
+    <text x="290" y="70" text-anchor="middle">0</text>
+    <text x="320" y="70" text-anchor="middle">0</text>
+    <text x="350" y="70" text-anchor="middle">1</text>
+    <text x="380" y="70" text-anchor="middle">1</text>
+    <text x="410" y="70" text-anchor="middle">0</text>
+    <text x="20" y="120" xml:space="preserve">a & b = 4</text>
+    <text x="200" y="120" text-anchor="middle">0</text>
+    <text x="230" y="120" text-anchor="middle">0</text>
+    <text x="260" y="120" text-anchor="middle">0</text>
+    <text x="290" y="120" text-anchor="middle">0</text>
+    <text x="320" y="120" text-anchor="middle">0</text>
+    <text x="350" y="120" text-anchor="middle">1</text>
+    <text x="380" y="120" text-anchor="middle">0</text>
+    <text x="410" y="120" text-anchor="middle">0</text>
+    <text x="20" y="156" xml:space="preserve">a | b = 7</text>
+    <text x="200" y="156" text-anchor="middle">0</text>
+    <text x="230" y="156" text-anchor="middle">0</text>
+    <text x="260" y="156" text-anchor="middle">0</text>
+    <text x="290" y="156" text-anchor="middle">0</text>
+    <text x="320" y="156" text-anchor="middle">0</text>
+    <text x="350" y="156" text-anchor="middle">1</text>
+    <text x="380" y="156" text-anchor="middle">1</text>
+    <text x="410" y="156" text-anchor="middle">1</text>
+    <text x="20" y="192" xml:space="preserve">a ^ b = 3</text>
+    <text x="200" y="192" text-anchor="middle">0</text>
+    <text x="230" y="192" text-anchor="middle">0</text>
+    <text x="260" y="192" text-anchor="middle">0</text>
+    <text x="290" y="192" text-anchor="middle">0</text>
+    <text x="320" y="192" text-anchor="middle">0</text>
+    <text x="350" y="192" text-anchor="middle">0</text>
+    <text x="380" y="192" text-anchor="middle">1</text>
+    <text x="410" y="192" text-anchor="middle">1</text>
+  </g>
+  <path d="M14 86H460" stroke-dasharray="4 4" stroke-width="1"/>
+</svg>
