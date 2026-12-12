@@ -155,6 +155,8 @@ kbd { font: 500 12px var(--font-mono); border: 1px solid var(--line); border-bot
 .nut:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .nut-chinh { background: var(--action); color: var(--action-ink); border-color: var(--action); }
 .nut-chinh:hover { background: var(--action); filter: brightness(1.08); }
+/* Nhãn phím trong nút: lấy màu chữ của nút để đủ tương phản trên nền nút (đen ở nền sáng, xanh chanh ở nền tối). */
+.nut kbd { color: inherit; border-color: color-mix(in srgb, currentColor 55%, transparent); background: transparent; }
 .nut-nhat { background: none; border-color: transparent; }
 .nut-nhat:hover { background: var(--surface); }
 .nut-to { min-height: 56px; font-size: 17px; }
