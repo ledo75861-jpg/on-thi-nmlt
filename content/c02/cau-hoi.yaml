@@ -1,0 +1,857 @@
+- id: c02-tn-include-tac-dung
+  loai: trac-nghiem
+  the: c02-include-stdio
+  muc: '2.1'
+  do_kho: 1
+  nguon: &id001
+    loai: moi
+  de: Dòng `#include <stdio.h>` ở đầu chương trình có tác dụng gì?
+  dap_an: Nạp thư viện để dùng `printf` và `scanf`
+  sai:
+  - chon: Khai báo hàm `main` cho chương trình này
+    vi_sao: Hàm `main` do ta tự viết ở dòng `int main()`, không liên quan đến `#include`.
+  - chon: In dòng chữ `stdio.h` ra màn hình khi chạy
+    vi_sao: '`#include` là chỉ thị cho bộ tiền xử lý, không phải lệnh in ra màn hình.'
+  - chon: Kết thúc chương trình khi chạy tới dòng này
+    vi_sao: Chương trình chỉ kết thúc ở `return 0` hoặc hết hàm `main`; `#include` chạy trước cả khi biên dịch.
+  giai_thich: Dòng `#include` nhờ bộ tiền xử lý chép nội dung thư viện stdio vào chương trình trước khi biên dịch, nhờ vậy máy biết `printf` và `scanf`.
+- id: c02-tn-main-mot
+  loai: trac-nghiem
+  the: c02-ham-main
+  muc: '2.1'
+  do_kho: 1
+  nguon: *id001
+  de: Một chương trình C đầy đủ cần có bao nhiêu hàm `main`?
+  dap_an: Một và chỉ một hàm `main`
+  sai:
+  - chon: Có thể không có, máy tự chạy từ dòng đầu của file
+    vi_sao: Thiếu `main` thì chương trình không biết bắt đầu chạy từ đâu và không liên kết được.
+  - chon: Có nhiều hàm `main` cũng được, máy chạy hàm đầu tiên
+    vi_sao: Có hai hàm `main` thì trình biên dịch báo lỗi trùng tên hàm.
+  - chon: 'Đúng hai hàm `main`: một để nhập, một để xuất'
+    vi_sao: Nhập và xuất là việc của `scanf` và `printf`, không có quy tắc hai `main`.
+  giai_thich: Chương trình có thể có nhiều hàm, nhưng bắt buộc có đúng một hàm `main`, và máy bắt đầu chạy từ đó.
+- id: c02-tn-chu-thich-code
+  loai: trac-nghiem
+  the: c02-chu-thich
+  muc: '2.1'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("{{a}}");
+        /* printf("{{b}}"); */
+        printf("{{c}}"); // printf("{{d}}");
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{a}}{{b}}{{c}}{{d}}'
+    vi_sao: Coi cả hai kiểu chú thích như lệnh thường. `/* */` và `//` đều làm máy bỏ qua phần chú thích.
+  - chon: '{{a}}{{c}}{{d}}'
+    vi_sao: Lệnh sau `//` bị bỏ qua đến hết dòng, kể cả khi đứng sau một lệnh khác trên cùng dòng.
+  - chon: '{{a}}{{b}}{{c}}'
+    vi_sao: Lệnh nằm giữa `/*` và `*/` là chú thích nên không chạy.
+  giai_thich: 'Hai lệnh in {{a}} và {{c}} chạy bình thường. Lệnh in {{b}} nằm trong `/* */` nên là chú thích. Lệnh in {{d}} nằm sau `//` nên cũng là chú thích. Kết quả: {{out}}.'
+  bien_the:
+  - a: X
+    b: Y
+    c: Z
+    d: W
+    out: XZ
+  - a: A
+    b: B
+    c: C
+    d: D
+    out: AC
+  - a: '1'
+    b: '2'
+    c: '3'
+    d: '4'
+    out: '13'
+- id: c02-tn-specifier-char
+  loai: trac-nghiem
+  the: c02-chi-thi-dinh-dang
+  muc: '2.3'
+  do_kho: 1
+  nguon:
+    loai: de-cu
+    chi_tiet: Đề HK171, câu 8
+  de: 'Chỉ thị định dạng dùng để đọc/ghi một ký tự (kiểu `char`) bằng `scanf`, `printf` là:'
+  dap_an: '%c'
+  sai:
+  - chon: '%s'
+    vi_sao: '`%s` dùng cho một chuỗi ký tự (dãy nhiều ký tự), không phải một ký tự đơn.'
+  - chon: '%d'
+    vi_sao: '`%d` đọc hoặc in số nguyên; in một `char` bằng `%d` sẽ ra mã ASCII chứ không ra ký tự.'
+  - chon: '%e'
+    vi_sao: '`%e` in số thực theo ký hiệu mũ, không dùng cho ký tự.'
+  giai_thich: '`%c` đọc hoặc in một ký tự. `%s` cho chuỗi, `%d` cho số nguyên, `%e` cho số thực dạng mũ.'
+- id: c02-tn-dinh-dang-so-thuc
+  loai: trac-nghiem
+  the: c02-so-le
+  muc: '2.3'
+  do_kho: 3
+  nguon:
+    loai: de-cu
+    chi_tiet: Đề HK171, câu 7
+  de: Dòng lệnh dưới in gì ra màn hình?
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%0{{w}}.{{p}}f", {{v}});
+        return 0;
+    }
+  dap_an: '{{ans}}'
+  sai:
+  - chon: '{{raw}}'
+    vi_sao: Quên rằng số 0 trước độ rộng buộc phải lấp chỗ trống bằng 0 cho đủ {{w}} vị trí.
+  - chon: '{{more}}'
+    vi_sao: Sau dấu chấm chỉ giữ {{p}} chữ số lẻ, không phải nhiều hơn.
+  - chon: '{{trunc}}'
+    vi_sao: Máy làm tròn chữ số lẻ cuối chứ không cắt bỏ phần còn lại.
+  giai_thich: 'Độ rộng {{w}}, {{p}} chữ số lẻ, số 0 đứng trước độ rộng nên lấp chỗ trống bằng 0. Máy làm tròn {{v}} thành {{ans_raw}} (không cắt bỏ), rồi thêm số 0 bên trái cho đủ {{w}} vị trí: {{ans}}.'
+  bien_the:
+  - w: 8
+    p: 1
+    v: '123.154'
+    ans: '000123.2'
+    ans_raw: '123.2'
+    raw: '123.2'
+    more: '00123.15'
+    trunc: '000123.1'
+  - w: 9
+    p: 2
+    v: '45.678'
+    ans: '000045.68'
+    ans_raw: '45.68'
+    raw: '45.68'
+    more: '00045.678'
+    trunc: '000045.67'
+  - w: 7
+    p: 1
+    v: '9.96'
+    ans: '00010.0'
+    ans_raw: '10.0'
+    raw: '10.0'
+    more: '0009.96'
+    trunc: '00009.9'
+- id: c02-tn-escape-duong-dan
+  loai: trac-nghiem
+  the: c02-bay-gach-cheo-kep
+  muc: '2.3'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("C:\\{{d}}\\{{f}}");
+        return 0;
+    }
+  dap_an: C:\{{d}}\{{f}}
+  sai:
+  - chon: C:\\{{d}}\\{{f}}
+    vi_sao: Mỗi `\\` trong mã nguồn chỉ in ra MỘT dấu gạch chéo ngược, không phải hai.
+  - chon: C:{{d}}{{f}}
+    vi_sao: Dấu gạch chéo ngược do `\\` tạo ra vẫn được in ra, không biến mất.
+  - chon: C:<Tab>{{d1}}<xuống dòng>{{f1}}
+    vi_sao: 'Đó là kết quả nếu chỉ viết MỘT dấu `\`: khi đó `\t` và `\n` thành Tab và xuống dòng. Ở đây có hai dấu nên không xảy ra.'
+  giai_thich: 'Mỗi `\\` là một dấu gạch chéo ngược, và chữ đứng sau chỉ là chữ thường. Kết quả: C:\{{d}}\{{f}}.'
+  bien_the:
+  - d: temp
+    f: new
+    d1: emp
+    f1: ew
+  - d: tmp
+    f: num
+    d1: mp
+    f1: um
+  - d: tab
+    f: note
+    d1: ab
+    f1: ote
+- id: c02-tn-in-phan-tram
+  loai: trac-nghiem
+  the: c02-escape
+  muc: '2.3'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("Dat %d%%", {{n}});
+        return 0;
+    }
+  dap_an: Dat {{n}}%
+  sai:
+  - chon: Dat {{n}}%%
+    vi_sao: '`%%` chỉ in MỘT dấu `%`, không in hai.'
+  - chon: Dat {{n}}
+    vi_sao: Dấu `%%` vẫn được in ra, nó thành một dấu `%`.
+  - chon: Dat %{{n}}
+    vi_sao: Dấu `%` do `%%` tạo ra nằm sau số, không nằm trước.
+  giai_thich: '`%d` nhận {{n}} và `%%` in ra một dấu phần trăm. Kết quả {{n}}%.'
+  bien_the:
+  - n: 50
+  - n: 85
+  - n: 100
+- id: c02-tn-dau-tru-do-rong
+  loai: trac-nghiem
+  the: c02-do-rong
+  muc: '2.3'
+  do_kho: 1
+  nguon: *id001
+  de: Trong chỉ thị `%-8d`, dấu `-` có tác dụng gì?
+  dap_an: Canh lề trái, dấu cách thêm bên phải
+  sai:
+  - chon: Lấp chỗ trống bằng chữ số 0, không dùng dấu cách
+    vi_sao: Việc lấp bằng 0 là của số `0` đứng trước độ rộng, như `%08d`.
+  - chon: Cắt bớt dữ liệu nếu nó dài hơn 8 vị trí
+    vi_sao: Máy không bao giờ cắt dữ liệu; dữ liệu dài hơn thì tự dãn ra để in đủ.
+  - chon: Chỉ in các số âm và bỏ qua mọi số dương
+    vi_sao: Dấu `-` ở đây không lọc số theo dấu; nó chỉ đổi cách canh lề.
+  giai_thich: Mặc định dữ liệu canh lề phải. Thêm dấu `-` trước độ rộng thì canh lề trái.
+- id: c02-tn-do-rong-dan-ra
+  loai: trac-nghiem
+  the: c02-bay-do-rong-nho
+  muc: '2.3'
+  do_kho: 2
+  nguon:
+    loai: moi
+    chi_tiet: Slide chương 2, trang "Khai báo độ rộng và số số lẻ"
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("[%{{w}}d]", {{n}});
+        return 0;
+    }
+  dap_an: '[{{n}}]'
+  sai:
+  - chon: '[{{cut1}}]'
+    vi_sao: Máy không cắt dữ liệu cho vừa độ rộng; độ rộng chỉ là chỗ tối thiểu.
+  - chon: '[{{cut2}}]'
+    vi_sao: Máy không giữ lại chữ số cuối để vừa độ rộng; nó in đủ cả số.
+  - chon: Lỗi biên dịch
+    vi_sao: Độ rộng nhỏ hơn dữ liệu không phải lỗi; chương trình biên dịch và chạy bình thường.
+  giai_thich: Độ rộng {{w}} chỉ là chỗ tối thiểu. Số {{n}} cần {{len}} vị trí nên máy in đủ cả số.
+  bien_the:
+  - w: 2
+    n: 12345
+    len: 5
+    cut1: '12'
+    cut2: '45'
+  - w: 3
+    n: 98765
+    len: 5
+    cut1: '987'
+    cut2: '765'
+  - w: 1
+    n: 4096
+    len: 4
+    cut1: '4'
+    cut2: '6'
+- id: c02-tn-scanf-dung
+  loai: trac-nghiem
+  the: c02-scanf
+  muc: '2.4'
+  do_kho: 1
+  nguon: *id001
+  de: Cho `int x;`. Câu lệnh nào đọc một số nguyên từ bàn phím vào `x` đúng cú pháp?
+  dap_an: scanf("%d", &x);
+  sai:
+  - chon: scanf("%d", x);
+    vi_sao: 'Thiếu `&`: `scanf` cần địa chỉ của `x`, không phải giá trị của `x`.'
+  - chon: scanf("%f", &x);
+    vi_sao: '`%f` dành cho số thực, không khớp với biến kiểu `int`.'
+  - chon: scanf(&x, "%d");
+    vi_sao: 'Sai thứ tự: chuỗi định dạng phải đứng trước, địa chỉ biến đứng sau.'
+  giai_thich: '`scanf` cần chuỗi định dạng `"%d"` trước, rồi tới địa chỉ của biến, tức `&x`.'
+- id: c02-tn-scanf-hai-so
+  loai: trac-nghiem
+  the: c02-scanf-nhieu
+  muc: '2.4'
+  do_kho: 2
+  nguon: *id001
+  de: Người dùng gõ vào hai số như ở ô nhập. Chương trình in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a, b;
+        scanf("%d %d", &a, &b);
+        printf("%d", a - b);
+        return 0;
+    }
+  stdin: |
+    {{a}} {{b}}
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{rev}}'
+    vi_sao: 'Đảo thứ tự: số gõ trước được gán cho `a`, không phải `b`.'
+  - chon: '{{sum}}'
+    vi_sao: Chương trình trừ chứ không cộng.
+  - chon: '{{prod}}'
+    vi_sao: Chương trình trừ chứ không nhân.
+  giai_thich: '`scanf` gán số gõ trước cho `a` ({{a}}) và số gõ sau cho `b` ({{b}}). Chương trình in a - b = {{a}} - {{b}} = {{out}}.'
+  bien_the:
+  - a: 4
+    b: 9
+    out: '-5'
+    rev: 5
+    sum: 13
+    prod: 36
+  - a: 20
+    b: 6
+    out: '14'
+    rev: -14
+    sum: 26
+    prod: 120
+  - a: 2
+    b: 15
+    out: '-13'
+    rev: 13
+    sum: 17
+    prod: 30
+- id: c02-tn-chia-nguyen
+  loai: trac-nghiem
+  the: c02-chia-nguyen
+  muc: '2.5'
+  do_kho: 2
+  nguon:
+    loai: moi
+    chi_tiet: Slide chương 2, trang "Lưu ý về kiểu dữ liệu trong biểu thức"
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d", {{a}} / {{b}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{rnd}}'
+    vi_sao: Phần thập phân bị cắt đi, không làm tròn lên.
+  - chon: '{{rem}}'
+    vi_sao: Đó là phần dư `{{a}} % {{b}}`; phép `/` cho phần thương.
+  - chon: '{{real}}'
+    vi_sao: Hai toán hạng đều là số nguyên nên không có phần thập phân trong kết quả.
+  giai_thich: 'Cả `{{a}}` và `{{b}}` là số nguyên nên `/` cho phần thương, cắt bỏ phần thập phân: {{a}} / {{b}} = {{out}}.'
+  bien_the:
+  - a: 19
+    b: 4
+    out: '4'
+    rnd: 5
+    rem: 3
+    real: '4.75'
+  - a: 7
+    b: 4
+    out: '1'
+    rnd: 2
+    rem: 3
+    real: '1.75'
+  - a: 23
+    b: 6
+    out: '3'
+    rnd: 4
+    rem: 5
+    real: '3.83'
+- id: c02-tn-chia-gan-float
+  loai: trac-nghiem
+  the: c02-bay-chia-nguyen-gan-float
+  muc: '2.5'
+  do_kho: 3
+  nguon:
+    loai: moi
+    chi_tiet: Slide chương 2, trang "Lưu ý về kiểu dữ liệu trong biểu thức"
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        float x;
+        int a = {{a}}, b = {{b}};
+        x = a / b;
+        printf("%f", x);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{real}}'
+    vi_sao: Đó là kết quả chia thực. Nhưng phép chia xảy ra giữa hai số nguyên, nên đã mất phần thập phân trước khi gán cho `x`.
+  - chon: '{{q}}'
+    vi_sao: '`%f` in số thực với 6 chữ số lẻ, nên phải có dạng như {{out}}.'
+  - chon: '{{q}}.0'
+    vi_sao: '`%f` mặc định in 6 chữ số lẻ, không phải một.'
+  giai_thich: '`a / b` là chia hai số nguyên nên ra {{q}}; sau đó {{q}} mới được đổi thành số thực và gán cho `x`. Vì vậy `%f` in {{out}}, dù `x` là `float`.'
+  bien_the:
+  - a: 7
+    b: 4
+    out: '1.000000'
+    q: 1
+    real: '1.750000'
+  - a: 9
+    b: 2
+    out: '4.000000'
+    q: 4
+    real: '4.500000'
+  - a: 5
+    b: 3
+    out: '1.000000'
+    q: 1
+    real: '1.666667'
+- id: c02-tn-ket-thuc-lenh
+  loai: trac-nghiem
+  the: c02-khoang-trang
+  muc: '2.1'
+  do_kho: 1
+  nguon:
+    loai: moi
+    chi_tiet: Slide chương 2, câu ôn tập 6
+  de: Câu nào sau đây đúng?
+  dap_an: Mỗi câu lệnh phải kết thúc bằng dấu chấm phẩy
+  sai:
+  - chon: Mỗi dòng trong một chương trình phải kết thúc bằng dấu chấm phẩy
+    vi_sao: Có dòng không phải câu lệnh như `#include <stdio.h>` hay `int main() {`, những dòng này không có dấu chấm phẩy.
+  - chon: Mỗi dòng chú thích phải kết thúc bằng dấu chấm phẩy
+    vi_sao: Chú thích bị bỏ qua hoàn toàn nên không cần dấu chấm phẩy.
+  - chon: Không thể khai báo nhiều biến trên cùng một dòng lệnh
+    vi_sao: 'Được: `int a, b;` khai báo hai biến trên một dòng.'
+  giai_thich: Dấu chấm phẩy kết thúc mỗi **câu lệnh**. Dòng chú thích, dòng `#include`, tiêu đề hàm không phải câu lệnh nên không có dấu chấm phẩy.
+- id: c02-tn-printf-hop-le
+  loai: trac-nghiem
+  the: c02-chuong-trinh-dau-tien
+  muc: '2.1'
+  do_kho: 1
+  nguon:
+    loai: moi
+    chi_tiet: Slide chương 2, câu ôn tập 4
+  de: Câu lệnh nào sau đây hiển thị dòng chữ Welcome to C ra màn hình?
+  dap_an: printf("Welcome to C");
+  sai:
+  - chon: printf('Welcome to C');
+    vi_sao: Nháy đơn `' '` dành cho một ký tự, không bao được cả chuỗi.
+  - chon: printf(Welcome to C);
+    vi_sao: Thiếu cặp nháy kép nên máy hiểu `Welcome`, `to`, `C` là tên biến, không phải chữ cần in.
+  - chon: printf("Welcome to C');
+    vi_sao: Mở bằng nháy kép nhưng đóng bằng nháy đơn nên chuỗi không có chỗ kết thúc.
+  giai_thich: Chuỗi phải nằm trong cặp nháy kép `" "`, cả hai đầu cùng một loại nháy.
+- id: c02-tn-ten-ham
+  loai: trac-nghiem
+  the: c02-quy-tac-ten-ham
+  muc: '2.2'
+  do_kho: 1
+  nguon: *id001
+  de: Theo quy tắc đặt tên hàm trong slide, tên nào hợp lý nhất cho hàm kiểm tra một số có phải số nguyên tố không?
+  dap_an: is_prime_number
+  sai:
+  - chon: prime
+    vi_sao: Chỉ là một danh từ, không nói hàm làm gì (kiểm tra? tính? in?).
+  - chon: x1
+    vi_sao: Tên không nêu tính năng của hàm.
+  - chon: PRIME_NUMBER
+    vi_sao: Tên viết toàn chữ hoa là quy tắc của hằng, không phải của hàm.
+  giai_thich: Tên hàm bắt đầu bằng động từ hoặc tiền tố `is` khi kiểm tra điều kiện, và nêu rõ hàm làm gì.
+- id: c02-dien-tong-chu-so
+  loai: dien
+  the: c02-chia-du
+  muc: '2.5'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int main() {
+        int n = {{n}};
+        printf("%d", n / 10 + n % 10);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: '`n / 10` bỏ chữ số cuối: {{q}}. `n % 10` là chữ số cuối: {{r}}. Cộng lại: {{q}} + {{r}} = {{out}}.'
+  bien_the:
+  - n: 4372
+    out: '439'
+    q: 437
+    r: 2
+  - n: 905
+    out: '95'
+    q: 90
+    r: 5
+  - n: 1268
+    out: '134'
+    q: 126
+    r: 8
+- id: c02-dien-he-16
+  loai: dien
+  the: c02-chi-thi-dinh-dang
+  muc: '2.3'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả (chữ thường).
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%x", {{n}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: '`%x` in số nguyên dưới dạng hệ 16 với chữ thường. {{n}} = {{out}} trong hệ 16.'
+  bien_the:
+  - n: 255
+    out: ff
+  - n: 171
+    out: ab
+  - n: 4095
+    out: fff
+- id: c02-dien-printf-nhieu-cho
+  loai: dien
+  the: c02-printf-cu-phap
+  muc: '2.3'
+  do_kho: 1
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}};
+        printf("%d x %d = %d", a, b, a * b);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: Ba chỗ `%d` nhận lần lượt `a` ({{a}}), `b` ({{b}}) và `a * b` ({{p}}). Các chữ còn lại in nguyên văn.
+  bien_the:
+  - a: 3
+    b: 4
+    out: 3 x 4 = 12
+    p: 12
+  - a: 7
+    b: 8
+    out: 7 x 8 = 56
+    p: 56
+  - a: 12
+    b: 5
+    out: 12 x 5 = 60
+    p: 60
+- id: c02-dien-thuong-du
+  loai: dien
+  the: c02-chia-du
+  muc: '2.5'
+  do_kho: 2
+  nguon: *id001
+  de: Người dùng gõ hai số như ở ô nhập. Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a, b;
+        scanf("%d %d", &a, &b);
+        printf("%d %d", a / b, a % b);
+        return 0;
+    }
+  stdin: |
+    {{a}} {{b}}
+  dap_an: '{{out}}'
+  giai_thich: '`a / b` là phần thương {{q}}, `a % b` là phần dư {{r}}. In ra {{q}} {{r}}.'
+  bien_the:
+  - a: 17
+    b: 5
+    out: 3 2
+    q: 3
+    r: 2
+  - a: 45
+    b: 8
+    out: 5 5
+    q: 5
+    r: 5
+  - a: 100
+    b: 7
+    out: 14 2
+    q: 14
+    r: 2
+- id: c02-dien-ma-ascii
+  loai: dien
+  the: c02-bay-ky-tu-in-so
+  muc: '2.3'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả. (Mã ASCII của A là 65.)
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d %c", '{{ch}}', '{{ch}}');
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: '`%d` in mã số của ký tự: {{code}}. `%c` in chính ký tự: {{ch}}. Kết quả: {{out}}.'
+  bien_the:
+  - ch: A
+    out: 65 A
+    code: 65
+  - ch: C
+    out: 67 C
+    code: 67
+  - ch: D
+    out: 68 D
+    code: 68
+- id: c02-dien-chia-roi-nhan
+  loai: dien
+  the: c02-chia-nguyen
+  muc: '2.5'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}};
+        printf("%d", a / b * b + a % b);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: '`{{a}} / {{b}}` = {{q}} (phần thương), nhân với {{b}} được {{qb}}, cộng `{{a}} % {{b}}` = {{r}} thì được {{out}}. Luôn quay về số ban đầu: thương × số chia + dư = số bị chia.'
+  bien_the:
+  - a: 17
+    b: 5
+    out: '17'
+    q: 3
+    qb: 15
+    r: 2
+  - a: 29
+    b: 6
+    out: '29'
+    q: 4
+    qb: 24
+    r: 5
+  - a: 40
+    b: 7
+    out: '40'
+    q: 5
+    qb: 35
+    r: 5
+- id: c02-tt-scanf-dau-hai-cham
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c02-bay-scanf-dau-phay
+  muc: '2.4'
+  do_kho: 3
+  nguon: *id001
+  de: Người dùng gõ giờ và phút như ở ô nhập. Chương trình in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int h, m;
+        scanf("%d:%d", &h, &m);
+        printf("%d", h * 60 + m);
+        return 0;
+    }
+  stdin: |
+    {{h}}:{{m}}
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{wrong1}}'
+    vi_sao: 'Đây là h * 60 - m? Không: chương trình cộng h * 60 với m.'
+  - chon: '{{wrong2}}'
+    vi_sao: Đây là h + m; quên nhân giờ với 60.
+  - chon: '{{wrong3}}'
+    vi_sao: Một giờ có 60 phút, không phải 100.
+  giai_thich: Chuỗi định dạng `"%d:%d"` có dấu hai chấm, khớp với dữ liệu gõ vào nên `h` = {{h}}, `m` = {{m}}. In h * 60 + m = {{h}} * 60 + {{m}} = {{out}}.
+  bien_the:
+  - h: 7
+    m: 45
+    out: '465'
+    wrong1: 375
+    wrong2: 52
+    wrong3: 745
+  - h: 2
+    m: 30
+    out: '150'
+    wrong1: 90
+    wrong2: 32
+    wrong3: 230
+  - h: 10
+    m: 5
+    out: '605'
+    wrong1: 595
+    wrong2: 15
+    wrong3: 1005
+- id: c02-tt-hang-chuc
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c02-chia-du
+  muc: '2.5'
+  do_kho: 3
+  nguon: *id001
+  de: Cho `n` là số nguyên có đúng ba chữ số. Biểu thức nào cho chữ số hàng chục của `n`?
+  dap_an: n / 10 % 10
+  sai:
+  - chon: n % 10 / 10
+    vi_sao: '`n % 10` là chữ số cuối (một chữ số), chia 10 lại cho 0.'
+  - chon: n / 100
+    vi_sao: Đó là chữ số hàng trăm.
+  - chon: n % 100
+    vi_sao: Đó là số gồm hai chữ số cuối (hàng chục và hàng đơn vị), chưa tách riêng hàng chục.
+  giai_thich: '`n / 10` bỏ chữ số cuối (còn hai chữ số đầu), rồi `% 10` lấy chữ số cuối của số đó, chính là chữ số hàng chục. Ví dụ n = 572: 572 / 10 = 57, 57 % 10 = 7.'
+- id: c02-tt-ten-hang
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c02-quy-tac-ten-bien
+  muc: '2.2'
+  do_kho: 1
+  nguon: *id001
+  de: Theo quy tắc đặt tên trong slide, cách viết nào hợp lý cho một hằng toàn cục?
+  dap_an: MAX_SIZE
+  sai:
+  - chon: max_size
+    vi_sao: Toàn chữ thường là cách viết thường dùng cho biến.
+  - chon: g_maxsize
+    vi_sao: Tiền tố `g_` là quy tắc của biến toàn cục (global), không phải của hằng.
+  - chon: Max Size
+    vi_sao: Tên không được chứa dấu cách.
+  giai_thich: Hằng được viết toàn chữ hoa, các từ nối bằng dấu gạch dưới.
+- id: c02-tt-escape-nhay-kep
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c02-escape
+  muc: '2.3'
+  do_kho: 1
+  nguon: *id001
+  de: 'Để in ra màn hình dấu nháy kép `"` bên trong một chuỗi trong `printf`, ta viết:'
+  dap_an: \"
+  sai:
+  - chon: '""'
+    vi_sao: Hai dấu nháy kép liền nhau làm chuỗi kết thúc sớm, gây lỗi biên dịch.
+  - chon: \\"
+    vi_sao: '`\\` in một dấu `\`, rồi dấu `"` lại kết thúc chuỗi.'
+  - chon: '%"'
+    vi_sao: Dấu `%` mở một chỉ thị định dạng, không phải cách in dấu nháy kép.
+  giai_thich: 'Dấu `\` biến ký tự đứng sau thành ký tự thường (không kết thúc chuỗi): `\"` in một dấu nháy kép.'
+- id: c02-tt-dien-tong-chu-so-ba
+  loai: dien
+  nhom: thi-thu
+  the: c02-chia-du
+  muc: '2.5'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int main() {
+        int n = {{n}};
+        printf("%d", n / 100 + n / 10 % 10 + n % 10);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: Chữ số hàng trăm là `n / 100` = {{a}}, hàng chục là `n / 10 % 10` = {{b}}, hàng đơn vị là `n % 10` = {{c}}. Tổng = {{out}}.
+  bien_the:
+  - n: 123
+    out: '6'
+    a: 1
+    b: 2
+    c: 3
+  - n: 809
+    out: '17'
+    a: 8
+    b: 0
+    c: 9
+  - n: 555
+    out: '15'
+    a: 5
+    b: 5
+    c: 5
+- id: c02-tt-dien-chu-tu-ma
+  loai: dien
+  nhom: thi-thu
+  the: c02-bay-ky-tu-in-so
+  muc: '2.3'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả. (Mã ASCII của A là 65, của a là 97.)
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%c%c%c", {{a}}, {{b}}, {{c}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: '`%c` in ký tự có mã tương ứng: {{a}} là {{x}}, {{b}} là {{y}}, {{c}} là {{z}}.'
+  bien_the:
+  - a: 72
+    b: 105
+    c: 33
+    out: Hi!
+    x: H
+    y: i
+    z: '!'
+  - a: 67
+    b: 111
+    c: 33
+    out: Co!
+    x: C
+    y: o
+    z: '!'
+  - a: 79
+    b: 75
+    c: 33
+    out: OK!
+    x: O
+    y: K
+    z: '!'
+- id: c02-tt-dien-phan-tram
+  loai: dien
+  nhom: thi-thu
+  the: c02-escape
+  muc: '2.3'
+  do_kho: 1
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d%%", {{a}} * {{b}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: '`%d` nhận {{a}} * {{b}} = {{p}}, rồi `%%` in một dấu `%`. Kết quả {{p}}%.'
+  bien_the:
+  - a: 5
+    b: 10
+    out: 50%
+    p: 50
+  - a: 4
+    b: 20
+    out: 80%
+    p: 80
+  - a: 9
+    b: 9
+    out: 81%
+    p: 81
+- id: c02-tt-dien-chia-nhan-thuc
+  loai: dien
+  nhom: thi-thu
+  the: c02-chia-nguyen
+  muc: '2.5'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%.1f", {{a}} / {{b}} * 1.0);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: '`{{a}} / {{b}}` được tính trước, hai số nguyên nên ra {{q}}. Rồi {{q}} * 1.0 = {{q}}.0, in với `%.1f` là {{out}}. Nếu viết `1.0 * {{a}} / {{b}}` thì kết quả sẽ khác.'
+  bien_the:
+  - a: 9
+    b: 2
+    out: '4.0'
+    q: 4
+  - a: 7
+    b: 3
+    out: '2.0'
+    q: 2
+  - a: 15
+    b: 4
+    out: '3.0'
+    q: 3

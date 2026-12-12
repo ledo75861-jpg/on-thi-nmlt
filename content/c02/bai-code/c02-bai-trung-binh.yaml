@@ -1,0 +1,69 @@
+id: c02-bai-trung-binh
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: Trung bình cộng ba số
+muc: '2.5'
+the: c02-bay-chia-nguyen-gan-float
+do_kho: 2
+nguon:
+  loai: moi
+de: |
+  Nhập ba số nguyên `a`, `b`, `c` (mỗi số có giá trị tuyệt đối không quá 1000). In ra trung bình cộng của ba số, làm tròn đến **hai chữ số lẻ**, trên một dòng.
+
+  Ví dụ: nhập `1 2 4` thì in `2.33`. Nhập `3 3 3` thì in `3.00`.
+khung: |
+  #include <stdio.h>
+  int main() {
+      int a, b, c;
+      scanf("%d %d %d", &a, &b, &c);
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+- Nếu viết `(a + b + c) / 3` thì cả hai vế đều là số nguyên nên phần lẻ bị cắt. Hãy để một vế là số thực.
+- 'Chia cho `3.0` thay vì `3`: `(a + b + c) / 3.0`.'
+- In bằng `printf("%.2f", tb);` để có đúng hai chữ số lẻ.
+loi_giai: |
+  #include <stdio.h>
+  int main() {
+      int a, b, c;
+      scanf("%d %d %d", &a, &b, &c);
+      double tb = (a + b + c) / 3.0;
+      printf("%.2f", tb);
+      return 0;
+  }
+giai_thich: |
+  `(a + b + c) / 3` chia hai số nguyên nên bị cắt phần lẻ, 7 / 3 chỉ ra 2. Viết `3.0` làm phép chia thành chia thực, nên 7 / 3.0 = 2.3333... và `%.2f` làm tròn thành 2.33.
+test:
+- vao: 1 2 4
+  ra: '2.33'
+- vao: 3 3 3
+  ra: '3.00'
+- vao: 0 0 0
+  ra: '0.00'
+  an: true
+  bien: toàn số 0
+- vao: 1 0 0
+  ra: '0.33'
+  an: true
+  bien: chia không hết
+- vao: -1 -2 -4
+  ra: '-2.33'
+  an: true
+  bien: số âm
+- vao: -3 3 0
+  ra: '0.00'
+  an: true
+  bien: trung bình bằng 0
+- vao: 1000 1000 999
+  ra: '999.67'
+  an: true
+  bien: số lớn
+- vao: 2 2 3
+  ra: '2.33'
+  an: true
+  bien: làm tròn lên
+- vao: -1 0 0
+  ra: '-0.33'
+  an: true
+  bien: làm tròn xuống số âm

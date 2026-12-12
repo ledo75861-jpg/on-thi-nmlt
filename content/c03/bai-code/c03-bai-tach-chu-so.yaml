@@ -1,0 +1,71 @@
+id: c03-bai-tach-chu-so
+loai: chuong-trinh
+nhom: luyen-tap
+tieu_de: Tách các chữ số của số có ba chữ số
+muc: '3.5'
+the: c03-toan-tu-so-hoc
+do_kho: 1
+nguon:
+  loai: moi
+de: |
+  Nhập một số nguyên dương `n` có đúng ba chữ số (từ 100 đến 999). In ra chữ số hàng trăm, hàng chục và hàng đơn vị của `n`, cách nhau một dấu cách, trên một dòng.
+
+  Ví dụ: nhập `473` thì in `4 7 3`. Nhập `905` thì in `9 0 5`.
+khung: |
+  #include <stdio.h>
+  int main() {
+      int n;
+      scanf("%d", &n);
+      // Viết code ở đây
+      return 0;
+  }
+goi_y:
+- 'Chữ số hàng đơn vị là phần dư khi chia n cho 10: `n % 10`.'
+- Bỏ chữ số cuối bằng `n / 10` (phép chia nguyên cắt phần lẻ). Số mới còn hai chữ số; lấy chữ số cuối của nó bằng `% 10` để được hàng chục.
+- Chữ số hàng trăm là `n / 100`. In ba số bằng một lệnh `printf("%d %d %d", ...)`.
+loi_giai: |
+  #include <stdio.h>
+  int main() {
+      int n;
+      scanf("%d", &n);
+      int tram = n / 100;
+      int chuc = n / 10 % 10;
+      int donvi = n % 10;
+      printf("%d %d %d", tram, chuc, donvi);
+      return 0;
+  }
+giai_thich: |
+  `n / 100` bỏ hai chữ số cuối nên chỉ còn hàng trăm. `n / 10` bỏ chữ số cuối, rồi `% 10` lấy chữ số cuối của số còn lại, đó là hàng chục. `n % 10` là hàng đơn vị. Cả ba phép đều dựa vào quy tắc: chia nguyên cho thương, `%` cho số dư.
+test:
+- vao: '473'
+  ra: 4 7 3
+- vao: '905'
+  ra: 9 0 5
+- vao: '100'
+  ra: 1 0 0
+  an: true
+  bien: số nhỏ nhất, có hai chữ số 0
+- vao: '999'
+  ra: 9 9 9
+  an: true
+  bien: số lớn nhất
+- vao: '110'
+  ra: 1 1 0
+  an: true
+  bien: chữ số hàng đơn vị bằng 0
+- vao: '101'
+  ra: 1 0 1
+  an: true
+  bien: chữ số hàng chục bằng 0
+- vao: '340'
+  ra: 3 4 0
+  an: true
+  bien: số tròn chục
+- vao: '555'
+  ra: 5 5 5
+  an: true
+  bien: ba chữ số giống nhau
+- vao: '987'
+  ra: 9 8 7
+  an: true
+  bien: giảm dần

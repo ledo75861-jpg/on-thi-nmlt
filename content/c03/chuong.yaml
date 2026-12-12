@@ -1,0 +1,12 @@
+ma: c03
+so: 3
+ten: Tổ chức dữ liệu trong chương trình
+trong_pham_vi_thi: true
+gioi_thieu: Kiểu dữ liệu, biến, hằng, kiểu enum và struct, cùng các toán tử và độ ưu tiên để lập thành biểu thức, và những bẫy hay gặp trong đề.
+muc:
+  '3.1': Dữ liệu và kiểu dữ liệu
+  '3.2': Biến và khai báo biến
+  '3.3': Lưu trữ biến, stack
+  '3.4': Định nghĩa hằng
+  '3.5': Phép toán và biểu thức
+  '3.6': Kiểu cấu trúc (enum, struct)

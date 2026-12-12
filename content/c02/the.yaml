@@ -1,0 +1,749 @@
+- id: c02-chuong-trinh-dau-tien
+  muc: '2.1'
+  tieu_de: Chương trình C đầu tiên
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn máy tính nói "Welcome to C!" thì phải viết những gì?**
+
+      Một chương trình C đơn giản có vài phần cố định, được chỉ ra ở Hình 2.1: một dòng **chỉ thị `#include`**, một **hàm `main`** (chỗ chương trình bắt đầu chạy), và bên trong cặp ngoặc nhọn `{ }` (gọi là **thân hàm**) là các câu lệnh như `printf` và `return 0`.
+  - hinh: hinh/cau-truc-chuong-trinh.svg
+    chu_thich: Hình 2.1. Các phần của một chương trình C đơn giản
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("Welcome to C!\n");
+          return 0;
+      }
+    output: Welcome to C!
+    chay_thu: true
+    dong:
+    - dong: 1
+      y: Chỉ thị `#include` nạp thư viện nhập xuất `stdio.h`, để dùng được `printf`.
+    - dong: 2
+      y: Hàm `main` bắt đầu ở đây. Dấu `{` mở thân hàm.
+    - dong: 3
+      y: '`printf` in chuỗi ra màn hình. `\n` là ký hiệu xuống dòng. Câu lệnh kết thúc bằng dấu `;`.'
+    - dong: 4
+      y: '`return 0` báo cho hệ điều hành biết chương trình kết thúc bình thường.'
+    - dong: 5
+      y: Dấu `}` đóng thân hàm.
+- id: c02-chu-thich
+  muc: '2.1'
+  tieu_de: Chú thích trong chương trình
+  loai: code-mau
+  khoi:
+  - md: |
+      **Làm sao ghi chú vào code cho người đọc, mà máy không coi đó là lệnh?**
+
+      Dùng **chú thích** (comment). Trình biên dịch (phần mềm dịch code thành chương trình chạy được) bỏ qua mọi chú thích. C có hai dạng:
+      - Chú thích **một dòng**: bắt đầu bằng `//`, kéo dài đến hết dòng.
+      - Chú thích **nhiều dòng**: nằm giữa cặp `/*` và `*/`.
+  - code: |
+      #include <stdio.h>
+      /* Chương trình in hai dòng.
+         Đây là chú thích nhiều dòng. */
+      int main() {
+          printf("Hello\n");   // chú thích một dòng
+          /* printf("Bye\n"); */
+          printf("Done");
+          return 0;
+      }
+    output: |-
+      Hello
+      Done
+    chay_thu: true
+    dong:
+    - dong: 2-3
+      y: Chú thích nhiều dòng, nằm giữa `/*` và `*/`. Máy bỏ qua.
+    - dong: 5
+      y: '`printf` chạy bình thường. Từ `//` đến hết dòng là chú thích.'
+    - dong: 6
+      y: Lệnh `printf("Bye\n")` nằm trong `/* */` nên bị biến thành chú thích, máy không chạy nó.
+    - dong: 7
+      y: 'In "Done". Kết quả chỉ có hai dòng: Hello và Done.'
+- id: c02-include-stdio
+  muc: '2.1'
+  tieu_de: 'Chỉ thị #include và thư viện stdio'
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Tại sao chương trình nào cũng bắt đầu bằng `#include <stdio.h>`?**
+
+      `printf` và `scanf` không có sẵn trong ngôn ngữ C; chúng nằm trong một **thư viện** (bộ hàm viết sẵn) tên là **stdio** (Standard Input/Output: nhập xuất chuẩn). Dòng
+      `#include <stdio.h>` là một **chỉ thị tiền xử lý**: nó nhờ **bộ tiền xử lý** (bước chạy trước khi biên dịch) chép nội dung thư viện `stdio` vào chương trình trước khi biên dịch.
+
+      Thư viện này cung cấp hai hàm hay dùng:
+      - `printf()`: xuất dữ liệu ra màn hình theo định dạng.
+      - `scanf()`: nhập dữ liệu từ bàn phím theo định dạng.
+
+      Quên dòng `#include` thì trình biên dịch không biết `printf` là gì.
+- id: c02-ham-main
+  muc: '2.1'
+  tieu_de: Hàm main
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Chương trình có nhiều hàm thì máy bắt đầu chạy từ hàm nào?**
+
+      Luôn là hàm `main`. Một chương trình C có thể có nhiều hàm, nhưng **phải có một và chỉ một** hàm `main`. Máy chạy từ dòng đầu tiên trong thân `main` rồi đi xuống.
+
+      Từ khóa đứng trước tên hàm cho biết hàm trả về gì: `int` nghĩa là hàm trả về một số nguyên, `void` nghĩa là hàm không trả về gì. Slide viết `void main()` ở nhiều ví dụ, còn chuẩn C (và các đề thi) dùng `int main()` kết thúc bằng `return 0;`. Ở đây ta viết `int main()`.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("A");
+          printf("B");
+          printf("C");
+          return 0;
+      }
+    output: ABC
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: Máy bắt đầu chạy từ đây, trong hàm `main`.
+    - dong: 3-5
+      y: 'Ba lệnh chạy lần lượt từ trên xuống dưới, mỗi lệnh in một chữ. Không có `\n` nên cả ba nằm trên cùng một dòng: ABC.'
+    - dong: 6
+      y: '`return 0;` là lệnh cuối: hàm `main` trả về số 0.'
+- id: c02-khoang-trang
+  muc: '2.1'
+  tieu_de: Dòng trắng và khoảng trắng
+  loai: mo-rong
+  khoi:
+  - md: |
+      **Thụt đầu dòng, chèn dòng trống có làm chương trình chạy khác đi không?**
+
+      Không. Dòng trống, dấu cách và phím Tab gọi chung là **white space** (khoảng trắng). Trình biên dịch bỏ qua chúng; ta dùng chúng chỉ để chương trình dễ đọc. Chương trình dưới có cả thân hàm viết trên một dòng mà vẫn chạy bình thường.
+  - code: |
+      #include <stdio.h>
+      int main(){printf("Hi ");printf("there");return 0;}
+    output: Hi there
+    chay_thu: true
+    dong:
+    - dong: 2
+      y: Cả chương trình viết trên một dòng, không dấu cách thừa. Vẫn biên dịch được vì máy chỉ nhìn các từ và dấu `;`, `{ }`, không nhìn cách xuống dòng.
+- id: c02-phong-cach
+  muc: '2.2'
+  tieu_de: Phong cách lập trình
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Hai chương trình chạy giống hệt nhau, vì sao thầy cô vẫn chấm bài viết gọn gàng cao hơn?**
+
+      **Phong cách lập trình** là cách viết code sao cho dễ đọc, dễ hiểu và dễ phát hiện lỗi, giống một bài văn mạch lạc. Với dự án lớn, phong cách tốt giúp các thành viên phối hợp, tìm lỗi nhanh và bảo trì, nâng cấp dễ hơn.
+
+      Quy tắc đầu tiên của slide: **dùng phím Tab để canh lề** (thụt đầu dòng). Mọi lệnh trong cùng một khối `{ }` thụt vào cùng một mức.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("%d\n", 123);
+          printf("%5d\n", 123);
+          printf("%05d\n", 123);
+          return 0;
+      }
+    output: |-
+      123
+        123
+      00123
+    dong:
+    - dong: 3-5
+      y: Ba lệnh cùng nằm trong thân `main` nên thẳng hàng, cùng thụt vào một Tab. Đây là cách viết **nên làm**.
+- id: c02-phong-cach-khong-nen
+  muc: '2.2'
+  tieu_de: 'Canh lề lộn xộn: không nên'
+  loai: mo-rong
+  khoi:
+  - md: |
+      **Nếu mỗi dòng thụt một kiểu thì chương trình có chạy sai không?** Không sai, kết quả vẫn y hệt, nhưng người đọc khó thấy dòng nào thuộc khối nào, và dễ sót lỗi. Đây là cách viết **không nên** (slide ghi "Không nên!"):
+  - code: |
+      #include <stdio.h>
+      int main() {
+      printf("%d\n", 123);
+            printf("%5d\n", 123);
+       printf("%05d\n", 123);
+            return 0;
+      }
+    output: |-
+      123
+        123
+      00123
+    dong:
+    - dong: 3-5
+      y: Ba lệnh `printf` cùng khối nhưng thụt vào ba mức khác nhau (sát lề, thụt nhiều, thụt ít).
+- id: c02-quy-tac-ten-ham
+  muc: '2.2'
+  tieu_de: Quy tắc đặt tên hàm
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Nhìn tên `x1()` ta đoán được hàm làm gì không?** Không. Vì vậy slide đưa ra quy tắc đặt tên hàm:
+      - Bắt đầu bằng một **động từ**, vì hàm là đơn vị xử lý (làm việc gì đó).
+      - Tên phải nêu được tính năng của hàm, ví dụ `check_for_errors()`.
+      - Dùng **tiền tố** (prefix, phần thêm vào đầu tên) để tăng nghĩa: `is` để kiểm tra điều kiện (ví dụ `is_prime_number()`), `get` để lấy giá trị, `set` để gán giá trị.
+- id: c02-quy-tac-ten-bien
+  muc: '2.2'
+  tieu_de: Quy tắc đặt tên biến và hằng
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Tên `diem_trung_binh` và tên `a1` khác nhau ở điểm nào khi đọc lại code sau một tháng?**
+
+      Slide đặt quy tắc cho tên **biến** (ô nhớ có tên, sẽ học ở chương 3):
+      - Thường bắt đầu bằng **danh từ**; các chữ đều là chữ thường.
+      - Nối các từ bằng dấu gạch dưới `_` (như `diem_trung_binh`), hoặc viết liền và viết hoa chữ đầu mỗi từ sau (như `diemTrungBinh`).
+      - Biến **con trỏ** (sẽ học ở chương 8): dấu `*` đặt sát tên biến, có thể thêm `ptr`, ví dụ `char *name;`.
+      - Biến **toàn cục** (khai báo ngoài mọi hàm) thường có tiền tố `g_`, ví dụ `g_logger`.
+      - **Hằng** (giá trị đặt tên, không đổi) viết **toàn chữ hoa**, ví dụ `A_GLOBAL_CONSTANT`.
+- id: c02-printf-cu-phap
+  muc: '2.3'
+  tieu_de: Lệnh printf
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn in "4 + 5 = 9" mà 4 và 5 là các giá trị có thể đổi thì viết thế nào?** Dùng `printf` với chỗ trống để máy điền giá trị vào.
+
+      Cú pháp: `printf("<chuỗi định dạng>", <danh sách tham số>);`
+      - **Chuỗi** là dãy ký tự đặt trong cặp nháy kép `" "`.
+      - **Chuỗi định dạng** là chuỗi in ra màn hình, trong đó có thể có các **chỉ thị định dạng**: dấu `%` theo sau là một chữ cái (gọi là *specifier*, cho biết kiểu dữ liệu), ví dụ `%d`.
+      - Mỗi chỉ thị là một **chỗ trống**; máy điền vào đó các **tham số** (giá trị đứng sau chuỗi, ngăn bằng dấu phẩy) theo đúng thứ tự, như Hình 2.2.
+  - hinh: hinh/printf-cho-trong.svg
+    chu_thich: Hình 2.2. Mỗi chỗ trong chuỗi định dạng nhận một tham số theo thứ tự
+- id: c02-printf-nhieu-tham-so
+  muc: '2.3'
+  tieu_de: Ví dụ printf với nhiều tham số
+  loai: code-mau
+  khoi:
+  - md: |
+      **Muốn in cả hai số và tổng của chúng trên một dòng thì sao?** Ghi ba chỗ `%d` và ba tham số, đúng như Hình 2.2: tham số đứng trước điền vào chỗ đứng trước.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int a = 4, b = 5;
+          printf("Ket qua: %d + %d = %d \n", a, b, a + b);
+          return 0;
+      }
+    output: 'Ket qua: 4 + 5 = 9'
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: Khai báo hai biến nguyên a = 4 và b = 5.
+    - dong: 4
+      y: Chuỗi định dạng có ba chỗ `%d`. Chỗ 1 nhận `a` (4), chỗ 2 nhận `b` (5), chỗ 3 nhận `a + b` (9). Các chữ còn lại in nguyên văn.
+- id: c02-chi-thi-dinh-dang
+  muc: '2.3'
+  tieu_de: Các chỉ thị định dạng thường gặp
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Cùng một số 255, làm sao in ra ở hệ thập phân, hệ 16 hay hệ 8?** Chọn specifier khác nhau. Specifier phải khớp với kiểu của tham số:
+      - `%d` hoặc `%i`: số nguyên thập phân có dấu.
+      - `%f`: số thực (dấu chấm động). `%e`: số thực viết dạng mũ.
+      - `%x` hoặc `%X`: số nguyên hệ 16 (chữ thường hoặc chữ hoa). `%o`: số nguyên hệ 8.
+      - `%c`: một ký tự. `%s`: một chuỗi ký tự.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("%d %x %X %o\n", 255, 255, 255, 255);
+          printf("%d\t%f\n", 123, 123.45);
+          printf("%c\t%s\n", 'A', "Hello");
+          return 0;
+      }
+    output: "255 ff FF 377\n123\t123.450000\nA\tHello"
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: 'Cùng số 255: thập phân 255, hệ 16 là `ff` (chữ thường) hay `FF` (chữ hoa), hệ 8 là `377`.'
+    - dong: 4
+      y: '`%f` in số thực với 6 chữ số sau dấu chấm nên 123.45 thành 123.450000. `\t` là phím Tab.'
+    - dong: 5
+      y: '`%c` in ký tự `A` (nháy đơn), `%s` in chuỗi `Hello` (nháy kép).'
+- id: c02-escape
+  muc: '2.3'
+  tieu_de: Escape sequence
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Làm sao in được ký hiệu xuống dòng, hay chính dấu nháy kép `"`, khi các ký tự này có nghĩa đặc biệt?** Dùng **escape sequence**: dấu `\` theo sau là một ký tự, tạo thành một ký hiệu có ý nghĩa riêng:
+      - `\n`: xuống dòng. `\t`: phím Tab. `\r`: về đầu dòng. `\a`: kêu bíp. `\b`: lùi một ký tự.
+      - `\\`: in một dấu `\`. `\"`: in dấu `"`. `\'`: in dấu `'`.
+      - `\ooo`: ký tự có mã bát phân ooo. `\xhh`: ký tự có mã hệ 16 hh.
+      Riêng dấu `%` trong `printf` phải viết `%%` mới in ra một dấu `%`.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("Welcome\nto\nC!\n");
+          printf("Ten:\t\"An\"\n");
+          printf("Duong dan: C:\\temp\n");
+          printf("Dat %d%%", 50);
+          return 0;
+      }
+    output: "Welcome\nto\nC!\nTen:\t\"An\"\nDuong dan: C:\\temp\nDat 50%"
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: 'Hai `\n` cắt chuỗi thành ba dòng: Welcome, to, C!.'
+    - dong: 4
+      y: '`\t` nhảy một Tab, `\"` in dấu nháy kép (không kết thúc chuỗi).'
+    - dong: 5
+      y: '`\\` in một dấu gạch chéo ngược.'
+    - dong: 6
+      y: '`%d` nhận 50, còn `%%` in ra một dấu phần trăm.'
+- id: c02-bay-gach-cheo-kep
+  muc: '2.3'
+  tieu_de: Hai dấu gạch chéo ngược trước chữ t
+  loai: bay
+  khoi:
+  - md: |
+      Dấu `\` mở đầu escape sequence nên khi gặp `\\`, máy lấy cả hai làm **một** dấu `\` và coi chữ đứng sau là chữ bình thường.
+  - bay: printf("Tab\\tExample") in ra gì?
+    code: |
+      #include <stdio.h>
+      int main() {
+          printf("Tab\\tExample");
+          return 0;
+      }
+    output: Tab\tExample
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`\\` được đọc là một dấu `\`; chữ `t` sau nó chỉ là chữ `t`.'
+    giai_thich: |
+      `\\` là một dấu gạch chéo ngược, nên chuỗi chỉ còn các ký tự bình thường: `Tab`, rồi `\`, rồi `tExample`. Máy **không** coi `\t` là phím Tab nữa. Kết quả là `Tab\tExample`: bạn thấy đúng chữ `\t` trên màn hình. Muốn có khoảng Tab thật thì chỉ viết một dấu `\`: `"Tab\tExample"`.
+    nguon: Slide chương 2, câu ôn tập 5
+- id: c02-do-rong
+  muc: '2.3'
+  tieu_de: Độ rộng khi in
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn in các số thẳng cột như một bảng thì làm thế nào?** Ghi **độ rộng** (số vị trí chiếm chỗ) ngay sau dấu `%`, ví dụ `%5d`.
+      - Dữ liệu ngắn hơn độ rộng thì máy chèn dấu cách vào **bên trái** (canh lề phải).
+      - Thêm dấu `-` trước độ rộng (`%-5d`) thì canh lề trái, dấu cách chèn bên phải.
+      - Thêm số `0` trước độ rộng (`%05d`) thì lấp chỗ trống bằng chữ số 0.
+      - Mỗi ký tự, kể cả dấu chấm và dấu trừ, chiếm một vị trí.
+
+      Hai dấu `|` trong ví dụ đánh dấu mép để thấy rõ chỗ trống.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("|%d|\n", 123);
+          printf("|%5d|\n", 123);
+          printf("|%-5d|\n", 123);
+          printf("|%05d|\n", 123);
+          return 0;
+      }
+    output: |-
+      |123|
+      |  123|
+      |123  |
+      |00123|
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: 'Không ghi độ rộng: in đúng 3 chữ số.'
+    - dong: 4
+      y: '`%5d`: rộng 5, số 123 chiếm 3 vị trí nên thêm 2 dấu cách ở bên trái.'
+    - dong: 5
+      y: '`%-5d`: dấu `-` canh trái, 2 dấu cách nằm bên phải.'
+    - dong: 6
+      y: '`%05d`: chỗ trống được lấp bằng 0 nên thành 00123.'
+- id: c02-so-le
+  muc: '2.3'
+  tieu_de: Số chữ số lẻ khi in số thực
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn in 123.456 thành 123.46 (đúng hai chữ số sau dấu chấm) thì viết thế nào?** Với số thực, viết `%<độ rộng>.<số chữ số lẻ>f`. Ví dụ `%.2f` là hai chữ số lẻ, `%10.2f` là hai chữ số lẻ trong độ rộng 10.
+
+      Máy **làm tròn** chữ số cuối theo chữ số bị cắt. Không ghi số chữ số lẻ thì mặc định in **6** chữ số lẻ.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("%f\n", 123.456);
+          printf("%.2f\n", 123.456);
+          printf("|%10.2f|\n", 123.456);
+          printf("%010.2f\n", 123.456);
+          return 0;
+      }
+    output: |-
+      123.456000
+      123.46
+      |    123.46|
+      0000123.46
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: 'Mặc định: 6 chữ số lẻ, nên thêm các chữ số 0 ở cuối: 123.456000.'
+    - dong: 4
+      y: '`%.2f`: giữ 2 chữ số lẻ, 123.456 làm tròn thành 123.46.'
+    - dong: 5
+      y: '`%10.2f`: 123.46 chiếm 6 vị trí (kể cả dấu chấm), rộng 10 nên có 4 dấu cách bên trái.'
+    - dong: 6
+      y: '`%010.2f`: như trên nhưng lấp chỗ trống bằng 0, thành 0000123.46.'
+- id: c02-bay-do-rong-nho
+  muc: '2.3'
+  tieu_de: Độ rộng nhỏ hơn dữ liệu
+  loai: bay
+  khoi:
+  - md: |
+      Khi độ rộng ghi sau `%` nhỏ hơn số vị trí cần để in dữ liệu thì sao: máy cắt bớt, hay in đủ?
+  - bay: printf("%2d", 12345) in ra gì?
+    code: |
+      #include <stdio.h>
+      int main() {
+          printf("[%2d]", 12345);
+          return 0;
+      }
+    output: '[12345]'
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: Độ rộng 2 nhưng số có 5 chữ số, nên máy in đủ cả 5 chữ số. Hai dấu `[ ]` chỉ để thấy rõ chỗ bắt đầu và kết thúc.
+    giai_thich: |
+      Máy **không bao giờ** cắt bớt dữ liệu. Độ rộng chỉ là chỗ **tối thiểu**; dữ liệu dài hơn thì tự dãn ra để in đủ. Vì vậy `%2d` với 12345 vẫn in 12345.
+    nguon: Slide chương 2, trang "Khai báo độ rộng và số số lẻ"
+- id: c02-bay-so-thuc-mac-dinh
+  muc: '2.3'
+  tieu_de: In số thực mà không ghi độ chính xác
+  loai: bay
+  khoi:
+  - md: |
+      Với số 2.5, `%f` có in "2.5" không?
+  - bay: printf("%f", 2.5) in ra gì?
+    code: |
+      #include <stdio.h>
+      int main() {
+          printf("%f\n", 2.5);
+          printf("%.1f\n", 2.5);
+          return 0;
+      }
+    output: |-
+      2.500000
+      2.5
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`%f` mặc định 6 chữ số lẻ: 2.500000.'
+    - dong: 4
+      y: '`%.1f` chỉ giữ 1 chữ số lẻ: 2.5.'
+    giai_thich: |
+      `%f` không ghi số chữ số lẻ thì luôn in **6 chữ số lẻ**. Số 2.5 có một chữ số lẻ nên máy thêm 0 cho đủ 6: 2.500000. Muốn in đúng "2.5" phải viết `%.1f`.
+- id: c02-ky-tu-chuoi
+  muc: '2.3'
+  tieu_de: In ký tự và chuỗi
+  loai: code-mau
+  khoi:
+  - md: |
+      **Trong C, `'A'` và `"A"` khác nhau thế nào?** Nháy đơn `' '` bao quanh **một ký tự** (kiểu `char`), in bằng `%c`. Nháy kép `" "` bao quanh **một chuỗi** (dãy ký tự), in bằng `%s`. C không có kiểu chuỗi riêng, chuỗi được lưu bằng mảng (học ở chương 7).
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("%c\n", 'A');
+          printf("|%3c|\n", 'b');
+          printf("%s\n", "DHBK");
+          printf("|%9s|\n", "DHBK");
+          printf("|%-9s|\n", "DHBK");
+          return 0;
+      }
+    output: |-
+      A
+      |  b|
+      DHBK
+      |     DHBK|
+      |DHBK     |
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`%c` với nháy đơn: in ký tự A.'
+    - dong: 4
+      y: '`%3c`: ký tự b chiếm 1 vị trí, rộng 3 nên có 2 dấu cách bên trái.'
+    - dong: 5
+      y: '`%s` với nháy kép: in cả chuỗi DHBK.'
+    - dong: 6
+      y: '`%9s`: chuỗi 4 ký tự trong độ rộng 9, 5 dấu cách bên trái.'
+    - dong: 7
+      y: '`%-9s`: canh trái, 5 dấu cách bên phải.'
+- id: c02-bay-ky-tu-in-so
+  muc: '2.3'
+  tieu_de: In ký tự bằng %d
+  loai: bay
+  khoi:
+  - md: |
+      Mỗi ký tự trong máy được lưu bằng một **mã số** (bảng mã ASCII, ví dụ chữ `A` có mã 65). Điều gì xảy ra nếu in ký tự bằng `%d` thay vì `%c`?
+  - bay: printf("%d %c", 'A', 'A') in ra gì?
+    code: |
+      #include <stdio.h>
+      int main() {
+          printf("%d %c\n", 'A', 'A');
+          printf("%c %d\n", 66, 66);
+          return 0;
+      }
+    output: |-
+      65 A
+      B 66
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`%d` in mã ASCII của A là 65; `%c` in chính ký tự A.'
+    - dong: 4
+      y: Ngược lại, số 66 in bằng `%c` là ký tự có mã 66, tức B; in bằng `%d` vẫn là 66.
+    giai_thich: |
+      Cùng một ký tự `'A'`, `%c` in ra hình dạng ký tự (A), còn `%d` in ra **mã số** của nó là 65. Chọn specifier nào thì máy hiểu dữ liệu theo cách đó.
+- id: c02-bien-dia-chi
+  muc: '2.4'
+  tieu_de: Biến và địa chỉ
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Người dùng gõ một số vào máy; con số đó cất ở đâu để lát nữa còn dùng?** Trong một **biến**: một vùng nhớ được đặt tên, có kiểu cho biết loại giá trị nó chứa. Ví dụ `int x;` tạo biến tên `x` chứa số nguyên (chương 3 sẽ nói kỹ hơn).
+
+      Mỗi vùng nhớ có một **địa chỉ** (số thứ tự của nó trong bộ nhớ). Toán tử `&` đặt trước tên biến cho ra địa chỉ của biến đó: `&x` là "địa chỉ của x". `scanf` cần địa chỉ này để biết phải cất giá trị vừa đọc vào ô nhớ nào.
+- id: c02-scanf
+  muc: '2.4'
+  tieu_de: Hàm scanf
+  loai: code-mau
+  khoi:
+  - md: |
+      **Làm sao cho chương trình hỏi người dùng một số rồi dùng số đó?** Dùng hàm `scanf` (cũng nằm trong `stdio.h`).
+
+      Cú pháp: `scanf("<chuỗi định dạng>", <địa chỉ biến>);` Chuỗi định dạng viết giống `printf` (số nguyên `%d`, số thực `%f`, ...); tham số là **địa chỉ** của biến, nên có dấu `&`.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int x;
+          printf("Nhap x: ");
+          scanf("%d", &x);
+          printf("x = %d\n", x);
+          return 0;
+      }
+    output: 'Nhap x: x = 123'
+    stdin: |
+      123
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: Tạo biến `x` kiểu số nguyên.
+    - dong: 4
+      y: In lời nhắc để người dùng biết cần nhập gì.
+    - dong: 5
+      y: '`scanf` chờ người dùng gõ một số rồi nhấn Enter, và cất số đó vào biến `x` (nhờ `&x`). Ở đây ta giả sử người dùng gõ 123.'
+    - dong: 6
+      y: 'In giá trị của x: x = 123.'
+- id: c02-scanf-nhieu
+  muc: '2.4'
+  tieu_de: Đọc nhiều giá trị cùng lúc
+  loai: code-mau
+  khoi:
+  - md: |
+      **Hỏi hai số thì dùng hai `scanf` hay một?** Cả hai đều được. Một `scanf` đọc nhiều biến thì mỗi biến có một specifier trong chuỗi định dạng và một địa chỉ ở phần tham số, ngăn bằng dấu phẩy; các giá trị khi gõ cách nhau bằng dấu cách hoặc xuống dòng.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int x, y;
+          scanf("%d %d", &x, &y);
+          printf("x = %d, y = %d\n", x, y);
+          printf("Tong = %d\n", x + y);
+          return 0;
+      }
+    output: |-
+      x = 123, y = 456
+      Tong = 579
+    stdin: |
+      123 456
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: 'Hai chỗ `%d` nhận hai số theo thứ tự: số gõ trước vào `x`, số gõ sau vào `y`. Người dùng gõ "123 456".'
+    - dong: 5
+      y: In x = 123, y = 456.
+    - dong: 6
+      y: 'Cộng hai số: 123 + 456 = 579.'
+- id: c02-bay-scanf-dau-phay
+  muc: '2.4'
+  tieu_de: scanf có dấu phẩy trong chuỗi định dạng
+  loai: bay
+  khoi:
+  - md: |
+      Với `scanf("%d,%d", &a, &b)`, người dùng phải gõ gì? Câu trả lời nằm ở một nguyên tắc: **ký tự thường (không phải `%`) trong chuỗi định dạng của `scanf` phải xuất hiện đúng như vậy trong dữ liệu gõ vào**.
+  - bay: Gõ "3,4" cho scanf("%d,%d", &a, &b) thì a và b là bao nhiêu?
+    code: |
+      #include <stdio.h>
+      int main() {
+          int a = 0, b = 0;
+          scanf("%d,%d", &a, &b);
+          printf("a = %d, b = %d", a, b);
+          return 0;
+      }
+    output: a = 3, b = 4
+    stdin: |
+      3,4
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: 'Chuỗi định dạng có dấu phẩy giữa hai `%d`: dữ liệu phải là số, dấu phẩy, số.'
+    - dong: 5
+      y: a = 3 và b = 4 vì dữ liệu gõ vào "3,4" đúng khuôn.
+    giai_thich: |
+      Dấu phẩy trong chuỗi định dạng nghĩa là "sau số đầu phải có một dấu phẩy". Gõ `3,4` thì khớp: a = 3, b = 4. Nếu gõ `3 4` (dấu cách), dấu phẩy không khớp nên `scanf` dừng sau số đầu, và b không được gán. Vì vậy dữ liệu gõ vào phải đúng khuôn của chuỗi định dạng.
+- id: c02-scanf-so-thuc
+  muc: '2.4'
+  tieu_de: 'Đọc số thực: %f và %lf'
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Đọc một số có phần lẻ như 3.5 thì dùng specifier nào?** Với `float` (số thực chính xác đơn, 4 byte) dùng `%f`. Với `double` (số thực chính xác kép, 8 byte) `scanf` cần `%lf` (chữ `l` là *long*). Còn `printf` thì cả hai kiểu đều dùng `%f`.
+
+      Nhớ quy tắc: `scanf` ghi trực tiếp vào ô nhớ nên phải biết chính xác ô đó dài bao nhiêu byte, vì vậy phải phân biệt `%f` và `%lf`; `printf` chỉ đọc giá trị truyền vào nên không cần phân biệt.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          float f;
+          double d;
+          scanf("%f %lf", &f, &d);
+          printf("%.2f %.2f", f, d);
+          return 0;
+      }
+    output: 3.50 2.25
+    stdin: |
+      3.5 2.25
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`f` là biến `float`, `d` là biến `double`.'
+    - dong: 5
+      y: '`%f` đọc vào `f`, `%lf` đọc vào `d`. Người dùng gõ "3.5 2.25".'
+    - dong: 6
+      y: '`printf` dùng `%.2f` cho cả hai, in 3.50 và 2.25.'
+- id: c02-toan-tu-co-ban
+  muc: '2.5'
+  tieu_de: Các phép toán đơn giản
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Muốn máy tính 7 + 3, 7 - 3, 7 × 3 thì viết thế nào?** C dùng các **toán tử** (ký hiệu phép tính) sau, viết giữa hai **toán hạng** (giá trị tham gia phép tính):
+      - `+` cộng, `-` trừ, `*` nhân, `/` chia.
+      - `%` lấy **phần dư** của phép chia; hai toán hạng của `%` phải là số nguyên.
+
+      Ví dụ `b * m` là tích của b và m. Mọi toán tử này đặt giữa hai toán hạng, và nên viết dấu cách hai bên cho dễ đọc.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int f = 7, p = 3;
+          printf("%d %d %d\n", f + p, f - p, f * p);
+          printf("%d %d\n", f / p, f % p);
+          return 0;
+      }
+    output: |-
+      10 4 21
+      2 1
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: Hai biến nguyên f = 7 và p = 3.
+    - dong: 4
+      y: Cộng 10, trừ 4, nhân 21.
+    - dong: 5
+      y: '`7 / 3` là 2 (phần nguyên của phép chia), `7 % 3` là 1 (phần dư): 7 = 2 × 3 + 1.'
+- id: c02-chia-nguyen
+  muc: '2.5'
+  tieu_de: Chia hai số nguyên
+  loai: khai-niem
+  khoi:
+  - md: |
+      **7 chia 4 bằng bao nhiêu? Toán học nói 1,75, nhưng máy C với hai số nguyên thì sao?**
+
+      Khi **cả hai** toán hạng của `/` là số nguyên, kết quả là **phần thương** (phần nguyên): phần thập phân bị **cắt bỏ**, không làm tròn. Chỉ cần **một** toán hạng là số thực thì phép chia là chia thực.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          printf("%d %d\n", 7 / 4, 17 / 5);
+          printf("%.2f %.2f %.2f\n", 7.0 / 4, 7 / 4.0, 7.0 / 4.0);
+          return 0;
+      }
+    output: |-
+      1 3
+      1.75 1.75 1.75
+    chay_thu: true
+    dong:
+    - dong: 3
+      y: '`7 / 4` = 1 (không phải 1.75) và `17 / 5` = 3 (không phải 3.4), vì cả hai vế đều là số nguyên.'
+    - dong: 4
+      y: Có một vế là số thực (`7.0` hoặc `4.0`) nên phép chia là chia thực, kết quả 1.75 trong cả ba cách viết.
+- id: c02-bay-chia-nguyen-gan-float
+  muc: '2.5'
+  tieu_de: Gán phép chia nguyên cho biến float
+  loai: bay
+  khoi:
+  - md: |
+      Biến `x` kiểu `float` thì đã đủ để phép chia 7 / 4 cho ra 1.75 chưa? Hay kiểu của **phép chia** mới quyết định?
+  - bay: float x = a / b; (a = 7, b = 4) in x ra gì?
+    code: |
+      #include <stdio.h>
+      int main() {
+          float x;
+          int a = 7, b = 4;
+          x = a / b;
+          printf("x = %f\n", x);
+          x = 7.0 / 4;
+          printf("x = %f\n", x);
+          return 0;
+      }
+    output: |-
+      x = 1.000000
+      x = 1.750000
+    chay_thu: true
+    dong:
+    - dong: 5
+      y: '`a / b` là chia hai biến nguyên: kết quả là 1; rồi 1 mới được đổi thành 1.0 để gán cho `x`.'
+    - dong: 7
+      y: '`7.0 / 4` có một vế là số thực nên chia thực: 1.75.'
+    giai_thich: |
+      Máy tính vế phải **trước**: `a / b` là chia hai số nguyên nên ra 1. Sau đó mới đem 1 gán vào biến `float` `x`, nên x = 1.000000. Kiểu của biến bên trái không làm phép chia thành chia thực. Muốn có 1.75, phải để ít nhất một toán hạng là số thực: `7.0 / 4`.
+    nguon: Slide chương 2, trang "Lưu ý về kiểu dữ liệu trong biểu thức"
+- id: c02-chia-du
+  muc: '2.5'
+  tieu_de: Phép lấy phần dư %
+  loai: khai-niem
+  khoi:
+  - md: |
+      **Làm sao biết một số chia hết cho 5, hay lấy chữ số cuối của một số?** Dùng phép `%`: `a % b` là **số dư** khi chia a cho b, và nó luôn là số dư nên nhỏ hơn b. Hai toán hạng phải là số nguyên.
+
+      Hai cách dùng quen thuộc:
+      - `n % 2` là 0 thì n chẵn, là 1 thì n lẻ; `n % 5 == 0` nghĩa là n chia hết cho 5.
+      - `n % 10` là chữ số cuối của n, còn `n / 10` là n bỏ chữ số cuối.
+  - code: |
+      #include <stdio.h>
+      int main() {
+          int n = 4372;
+          printf("chu so cuoi: %d\n", n % 10);
+          printf("bo chu so cuoi: %d\n", n / 10);
+          printf("du khi chia 5: %d\n", n % 5);
+          return 0;
+      }
+    output: |-
+      chu so cuoi: 2
+      bo chu so cuoi: 437
+      du khi chia 5: 2
+    chay_thu: true
+    dong:
+    - dong: 4
+      y: '4372 chia 10 được 437 dư 2: chữ số cuối là 2.'
+    - dong: 5
+      y: Phần thương 437 chính là số 4372 sau khi bỏ chữ số cuối.
+    - dong: 6
+      y: 4372 chia 5 được 874 dư 2, nên phần dư là 2.
+- id: c02-tom-tat
+  muc: '2.5'
+  tieu_de: Tóm tắt chương 2
+  loai: tom-tat
+  khoi:
+  - md: |
+      - Chương trình C đơn giản: `#include <stdio.h>`, hàm `int main()` có thân trong `{ }`, kết thúc bằng `return 0;`. Mỗi câu lệnh kết thúc bằng dấu `;`.
+      - Chú thích: `//` một dòng, `/* ... */` nhiều dòng. Khoảng trắng chỉ để dễ đọc.
+      - `printf("chuỗi định dạng", tham số...)`: mỗi `%d`, `%f`, `%c`, `%s`, `%x`, `%o` nhận một tham số theo thứ tự.
+      - Escape sequence: `\n`, `\t`, `\\`, `\"`; in dấu phần trăm bằng `%%`.
+      - Độ rộng `%5d` (canh phải), `%-5d` (canh trái), `%05d` (lấp bằng 0); `%.2f` hai chữ số lẻ, mặc định 6; dữ liệu dài hơn độ rộng thì dãn ra.
+      - `scanf("%d", &x)`: có dấu `&`; `%f` cho float, `%lf` cho double.
+      - Hai số nguyên chia nhau cho **phần thương** (7 / 4 = 1); `%` lấy phần dư, hai vế phải là số nguyên.
+      - Phong cách: canh lề bằng Tab, tên hàm bắt đầu bằng động từ, hằng viết chữ hoa.

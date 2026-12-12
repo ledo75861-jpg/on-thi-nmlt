@@ -1,0 +1,11 @@
+ma: c02
+so: 2
+ten: Cấu trúc và thành phần của chương trình C
+trong_pham_vi_thi: true
+gioi_thieu: Một chương trình C gồm những phần nào, cách xuất nhập dữ liệu bằng printf và scanf, các phép tính đơn giản và phong cách viết code.
+muc:
+  '2.1': Chương trình C đơn giản
+  '2.2': Phong cách lập trình
+  '2.3': Dữ liệu và kết xuất
+  '2.4': Dữ liệu và đọc dữ liệu
+  '2.5': Xử lý dữ liệu đơn giản

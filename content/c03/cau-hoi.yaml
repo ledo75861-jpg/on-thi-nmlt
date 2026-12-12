@@ -1,0 +1,1471 @@
+- id: c03-tn-kieu-luu-diem
+  loai: trac-nghiem
+  the: c03-kieu-so-thuc
+  muc: '3.1'
+  do_kho: 1
+  nguon:
+    loai: de-cu
+    chi_tiet: Đề HK171, câu 3
+  de: 'Kiểu dữ liệu phù hợp nhất để lưu điểm tổng kết một môn học (có phần lẻ, ví dụ 8.5):'
+  dap_an: float
+  sai:
+  - chon: int
+    vi_sao: 'Kiểu số nguyên cắt bỏ phần lẻ: 8.5 sẽ bị lưu thành 8.'
+  - chon: char
+    vi_sao: '`char` lưu một ký tự (hoặc số nguyên rất nhỏ), không lưu được điểm có phần lẻ.'
+  - chon: pointer
+    vi_sao: Con trỏ lưu địa chỉ của một ô nhớ, không lưu giá trị điểm.
+  giai_thich: Điểm tổng kết có phần thập phân nên cần kiểu số thực như `float`.
+- id: c03-tn-kieu-nguoi-dung
+  loai: trac-nghiem
+  the: c03-kieu-du-lieu-la-gi
+  muc: '3.1'
+  do_kho: 1
+  nguon:
+    loai: de-cu
+    chi_tiet: Đề HK242, câu 1 (đổi phương án cuối)
+  de: Cặp kiểu nào dưới đây đều là kiểu do người lập trình tự định nghĩa?
+  dap_an: struct và enum
+  sai:
+  - chon: int và float
+    vi_sao: Đây là kiểu dữ liệu cơ bản do C cung cấp sẵn.
+  - chon: mảng và con trỏ
+    vi_sao: Đây là kiểu dữ liệu dẫn xuất, tạo ra từ các kiểu có sẵn.
+  - chon: char và void
+    vi_sao: Đây đều là kiểu có sẵn của C, không do người lập trình định nghĩa.
+  giai_thich: '`struct` (gom nhiều dữ liệu) và `enum` (liệt kê) là hai kiểu do người lập trình tự đặt tên và định nghĩa.'
+- id: c03-tn-hang-define
+  loai: trac-nghiem
+  the: c03-hang
+  muc: '3.4'
+  do_kho: 1
+  nguon: &id001
+    loai: moi
+  de: Cách nào sau đây khai báo đúng hằng MAX có giá trị 15 bằng `#define`?
+  dap_an: '#define MAX 15'
+  sai:
+  - chon: '#define MAX = 15;'
+    vi_sao: 'Thừa dấu `=` và dấu `;`: chúng sẽ bị chép vào giá trị của MAX.'
+  - chon: define MAX 15
+    vi_sao: Thiếu dấu `#` ở đầu nên không phải chỉ thị tiền xử lý.
+  - chon: '#define int MAX 15'
+    vi_sao: '`#define` không có kiểu; chỉ có tên rồi giá trị.'
+  giai_thich: '`#define` theo sau là tên hằng rồi giá trị, không có dấu `=` và không có dấu chấm phẩy.'
+- id: c03-tn-ten-khong-hop-le
+  loai: trac-nghiem
+  the: c03-ten-bien
+  muc: '3.2'
+  do_kho: 1
+  nguon:
+    loai: moi
+    chi_tiet: Slide chương 2, câu ôn tập 2
+  de: Định danh nào sau đây KHÔNG hợp lệ?
+  dap_an: First-Var
+  sai:
+  - chon: For
+    vi_sao: 'Hợp lệ: C phân biệt chữ hoa chữ thường, `For` khác từ khóa `for`.'
+  - chon: abc_123
+    vi_sao: 'Hợp lệ: bắt đầu bằng chữ cái, sau đó là chữ cái, số và gạch dưới.'
+  - chon: WHILE
+    vi_sao: 'Hợp lệ: toàn chữ hoa nên khác từ khóa `while`.'
+  giai_thich: Dấu gạch ngang `-` không được dùng trong tên (chỉ chữ cái, chữ số, gạch dưới).
+- id: c03-tn-ten-hop-le
+  loai: trac-nghiem
+  the: c03-ten-bien
+  muc: '3.2'
+  do_kho: 1
+  nguon:
+    loai: moi
+    chi_tiet: Slide chương 2, câu ôn tập 3
+  de: Định danh nào sau đây hợp lệ?
+  dap_an: DK3__
+  sai:
+  - chon: abde+
+    vi_sao: Dấu `+` không được dùng trong tên.
+  - chon: '#KFJS'
+    vi_sao: Ký hiệu `#` không được dùng trong tên.
+  - chon: 67KDJ
+    vi_sao: Tên không được bắt đầu bằng chữ số.
+  giai_thich: Bắt đầu bằng chữ cái, sau đó chữ cái, chữ số và dấu gạch dưới là đúng quy tắc.
+- id: c03-tn-so-bat-phan
+  loai: trac-nghiem
+  the: c03-bay-so-0-dau
+  muc: '3.1'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d", {{lit}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{dec}}'
+    vi_sao: Đó là cách đọc nếu bỏ chữ số 0 đầu và coi như hệ 10. Số bắt đầu bằng 0 là hệ 8.
+  - chon: '{{hex}}'
+    vi_sao: Đó là cách đọc theo hệ 16, nhưng hệ 16 phải bắt đầu bằng `0x`.
+  - chon: Lỗi biên dịch
+    vi_sao: Số bắt đầu bằng 0 là số hệ 8 hợp lệ nên chương trình biên dịch bình thường.
+  giai_thich: Số bắt đầu bằng chữ số 0 là số hệ 8. `{{lit}}` hệ 8 có giá trị {{out}} (thập phân).
+  bien_the:
+  - lit: '010'
+    out: '8'
+    dec: 10
+    hex: 16
+  - lit: '017'
+    out: '15'
+    dec: 17
+    hex: 23
+  - lit: '0100'
+    out: '64'
+    dec: 100
+    hex: 256
+- id: c03-tn-hex-literal
+  loai: trac-nghiem
+  the: c03-so-nguyen-co-dinh
+  muc: '3.1'
+  do_kho: 1
+  nguon:
+    loai: de-cu
+    chi_tiet: Đề HK171, câu 9
+  de: Dòng lệnh sau xuất gì ra màn hình?
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d", {{h}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{raw}}'
+    vi_sao: '`%d` in giá trị thập phân, không in lại chữ số hệ 16 đã viết.'
+  - chon: Lỗi biên dịch
+    vi_sao: '`0x` mở đầu số hệ 16 hợp lệ nên chương trình biên dịch bình thường.'
+  - chon: '{{low}}'
+    vi_sao: '`%d` không in dạng hệ 16; muốn in hệ 16 phải dùng `%x`.'
+  giai_thich: '`0x` mở đầu số hệ 16, `%d` in số thập phân tương ứng. `{{h}}` hệ 16 = {{out}}.'
+  bien_the:
+  - h: '0x6A'
+    out: '106'
+    raw: 6A
+    low: '0x6a'
+  - h: '0x1F'
+    out: '31'
+    raw: 1F
+    low: '0x1f'
+  - h: '0x2C'
+    out: '44'
+    raw: 2C
+    low: '0x2c'
+- id: c03-tn-pham-vi-2-byte
+  loai: trac-nghiem
+  the: c03-pham-vi-bit
+  muc: '3.1'
+  do_kho: 2
+  nguon:
+    loai: de-cu
+    chi_tiet: Đề HK242, câu 12
+  de: 'Nếu một số nguyên cần hai byte, giá trị lớn nhất của số nguyên có dấu là:'
+  dap_an: 2^15 - 1
+  sai:
+  - chon: 2^16 - 1
+    vi_sao: Đó là giá trị lớn nhất của số **không dấu** 2 byte. Số có dấu mất một bit cho dấu.
+  - chon: 2^8 - 1
+    vi_sao: Đó là giá trị lớn nhất của số không dấu 1 byte.
+  - chon: 2^4 - 1
+    vi_sao: 4 bit chỉ chứa tối đa 15, quá nhỏ so với 16 bit.
+  giai_thich: Hai byte là 16 bit; số có dấu dùng một bit cho dấu nên còn 15 bit cho độ lớn, giá trị lớn nhất là 2^15 - 1 = 32767.
+- id: c03-tn-sizeof-kieu
+  loai: trac-nghiem
+  the: c03-sizeof
+  muc: '3.1'
+  do_kho: 2
+  nguon: *id001
+  de: Giả sử máy 64-bit. Chương trình in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d", (int)sizeof({{t}}));
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{w1}}'
+    vi_sao: Kích thước {{w1}} byte là của một kiểu khác, không phải `{{t}}`.
+  - chon: '{{w2}}'
+    vi_sao: Kích thước {{w2}} byte là của một kiểu khác, không phải `{{t}}`.
+  - chon: '{{w3}}'
+    vi_sao: Kích thước {{w3}} byte là của một kiểu khác, không phải `{{t}}`.
+  giai_thich: Trên máy 64-bit, `{{t}}` chiếm {{out}} byte.
+  bien_the:
+  - t: short
+    out: '2'
+    w1: 1
+    w2: 4
+    w3: 8
+  - t: double
+    out: '8'
+    w1: 1
+    w2: 2
+    w3: 4
+  - t: float
+    out: '4'
+    w1: 1
+    w2: 2
+    w3: 8
+  - t: char
+    out: '1'
+    w1: 2
+    w2: 4
+    w3: 8
+- id: c03-tn-char-la-so
+  loai: trac-nghiem
+  the: c03-ky-tu-la-so
+  muc: '3.1'
+  do_kho: 2
+  nguon: *id001
+  de: Cho biết mã ASCII của A là 65. Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%c", '{{c}}' + {{k}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{n}}'
+    vi_sao: Đó là mã số. Nhưng `%c` in ra ký tự có mã đó, không in mã.
+  - chon: '{{c}}'
+    vi_sao: Phép cộng làm đổi mã, nên ký tự in ra không còn là {{c}}.
+  - chon: '{{c}}{{k}}'
+    vi_sao: Đây là phép nối chữ; C không nối ký tự bằng dấu `+`, nó cộng mã số.
+  giai_thich: 'Ký tự là số nên `{{c}}` + {{k}} = {{n}}, và `%c` in ký tự có mã {{n}}: {{out}}.'
+  bien_the:
+  - c: A
+    k: 3
+    out: D
+    n: 68
+  - c: B
+    k: 5
+    out: G
+    n: 71
+  - c: K
+    k: 2
+    out: M
+    n: 77
+- id: c03-tn-enum-tiep-noi
+  loai: trac-nghiem
+  the: c03-bay-enum-tiep-noi
+  muc: '3.1'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    enum {X = {{x}}, Y, Z = {{z}}, W};
+    int main() {
+        printf("%d", W);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{z}}'
+    vi_sao: W không được gán nên không bằng Z; W lớn hơn hằng ngay trước nó 1 đơn vị.
+  - chon: '{{x3}}'
+    vi_sao: 'Không đếm tiếp từ X: Z đã được gán lại giá trị riêng, W tính tiếp từ Z.'
+  - chon: '{{z3}}'
+    vi_sao: Mỗi hằng không gán chỉ tăng thêm 1, không tăng thêm 3.
+  giai_thich: X = {{x}}, Y = {{x1}}, Z được gán {{z}}, nên W = Z + 1 = {{out}}. Hằng không gán giá trị lấy giá trị hằng ngay trước cộng 1.
+  bien_the:
+  - x: 5
+    z: 2
+    out: '3'
+    x1: 6
+    x3: 8
+    z3: 5
+  - x: 10
+    z: 4
+    out: '5'
+    x1: 11
+    x3: 13
+    z3: 7
+  - x: 1
+    z: 7
+    out: '8'
+    x1: 2
+    x3: 4
+    z3: 10
+- id: c03-tn-void
+  loai: trac-nghiem
+  the: c03-void
+  muc: '3.1'
+  do_kho: 2
+  nguon: *id001
+  de: Trường hợp nào sau đây KHÔNG phải cách dùng của kiểu `void`?
+  dap_an: Khai báo biến lưu một số nguyên
+  sai:
+  - chon: Hàm không trả về giá trị
+    vi_sao: 'Đây là một cách dùng `void`: `void exit(int status);`.'
+  - chon: Hàm không có tham số
+    vi_sao: 'Đây là một cách dùng `void`: `int rand(void);`.'
+  - chon: Con trỏ trỏ đến kiểu bất kỳ
+    vi_sao: 'Đây là một cách dùng `void`: `void *malloc(size_t size);`.'
+  giai_thich: '`void` nghĩa là "không có giá trị", nên không dùng để khai báo biến lưu một giá trị như số nguyên.'
+- id: c03-tn-bieu-thuc-slide
+  loai: trac-nghiem
+  the: c03-cung-uu-tien
+  muc: '3.5'
+  do_kho: 2
+  nguon:
+    loai: moi
+    chi_tiet: Slide chương 3, câu ôn tập 1
+  de: 'Trong chương trình viết bằng C, biểu thức dưới có giá trị bằng:'
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d", {{a}} * {{b}} % {{c}} + {{d}} / {{e}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{w1}}'
+    vi_sao: Đây là kết quả nếu chia thực {{d}} / {{e}}; nhưng hai số nguyên chia nhau cho thương nguyên.
+  - chon: '{{w2}}'
+    vi_sao: Đây là kết quả nếu tính {{b}} % {{c}} trước rồi mới nhân với {{a}}. `*` và `%` cùng mức, phải tính từ trái sang phải.
+  - chon: '{{w3}}'
+    vi_sao: Đây là kết quả nếu lấy phần dư của {{d}} / {{e}} thay cho thương.
+  giai_thich: '`*` và `%` cùng mức, tính từ trái sang phải: {{a}} * {{b}} = {{ab}}, rồi {{ab}} % {{c}} = {{m}}. Phép `/` giữa hai số nguyên là {{q}}. Cộng: {{m}} + {{q}} = {{out}}.'
+  bien_the:
+  - a: 2
+    b: 13
+    c: 7
+    d: 19
+    e: 4
+    out: '9'
+    ab: 26
+    m: 5
+    q: 4
+    w1: '9.75'
+    w2: 16
+    w3: 8
+  - a: 3
+    b: 7
+    c: 4
+    d: 17
+    e: 5
+    out: '4'
+    ab: 21
+    m: 1
+    q: 3
+    w1: '4.4'
+    w2: 12
+    w3: 3
+  - a: 5
+    b: 4
+    c: 3
+    d: 23
+    e: 6
+    out: '5'
+    ab: 20
+    m: 2
+    q: 3
+    w1: '5.83333'
+    w2: 8
+    w3: 7
+- id: c03-tn-chia-am
+  loai: trac-nghiem
+  the: c03-bay-chia-so-am
+  muc: '3.5'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d %d", {{a}} / {{b}}, {{a}} % {{b}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{fq}} {{fr}}'
+    vi_sao: Đây là kết quả nếu làm tròn xuống (kiểu toán học). C cắt về phía 0, không làm tròn xuống.
+  - chon: '{{q}} {{nr}}'
+    vi_sao: Số dư của `%` cùng dấu với số bị chia {{a}}, tức là âm.
+  - chon: '{{fq}} {{r}}'
+    vi_sao: Thương bị cắt về phía 0 chứ không làm tròn xuống.
+  giai_thich: 'Phép `/` cắt phần thập phân về phía 0: {{a}} / {{b}} = {{q}}. Số dư cùng dấu với số bị chia: {{r}}. Kiểm tra: {{q}} × {{b}} + ({{r}}) = {{a}}.'
+  bien_the:
+  - a: -7
+    b: 2
+    out: -3 -1
+    q: -3
+    r: -1
+    fq: -4
+    fr: 1
+    nr: 1
+  - a: -17
+    b: 5
+    out: -3 -2
+    q: -3
+    r: -2
+    fq: -4
+    fr: 3
+    nr: 2
+  - a: -9
+    b: 4
+    out: -2 -1
+    q: -2
+    r: -1
+    fq: -3
+    fr: 3
+    nr: 1
+- id: c03-tn-tang-giam
+  loai: trac-nghiem
+  the: c03-bay-tang-giam-trong-bieu-thuc
+  muc: '3.5'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b;
+        b = a++ + {{k}};
+        printf("%d %d", a, b);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{a1}} {{b1}}'
+    vi_sao: 'Đây là kết quả nếu là `++a`: tăng trước rồi mới cộng. Ở đây `a++` dùng giá trị cũ.'
+  - chon: '{{a}} {{b}}'
+    vi_sao: Sau lệnh `a++`, a đã tăng 1 nên a không còn là {{a}}.
+  - chon: '{{a2}} {{b}}'
+    vi_sao: a chỉ tăng 1 lần, không phải 2 lần.
+  giai_thich: '`a++` dùng giá trị cũ {{a}} để tính {{a}} + {{k}} = {{b}} rồi mới tăng a thành {{a1}}. In a rồi b: {{a1}} {{b}}.'
+  bien_the:
+  - a: 5
+    k: 2
+    out: 6 7
+    b: 7
+    a1: 6
+    b1: 8
+    a2: 7
+  - a: 9
+    k: 4
+    out: 10 13
+    b: 13
+    a1: 10
+    b1: 14
+    a2: 11
+  - a: 12
+    k: 1
+    out: 13 13
+    b: 13
+    a1: 13
+    b1: 14
+    a2: 14
+- id: c03-tn-gan-phuc-hop
+  loai: trac-nghiem
+  the: c03-bay-gan-phuc-hop-ve-phai
+  muc: '3.5'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}};
+        x *= {{y}} + {{z}};
+        printf("%d", x);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{w1}}'
+    vi_sao: Đây là `x * {{y}} + {{z}}`. Nhưng `*=` tính vế phải trước, như thể có ngoặc quanh `{{y}} + {{z}}`.
+  - chon: '{{w2}}'
+    vi_sao: Đây là `x * {{y}}`, bỏ sót phần `+ {{z}}` ở vế phải.
+  - chon: '{{w3}}'
+    vi_sao: Đây là `x + {{y}} + {{z}}`; `*=` là phép nhân, không phải cộng.
+  giai_thich: Vế phải {{y}} + {{z}} = {{s}} được tính hết trước, rồi x = {{x}} * {{s}} = {{out}}.
+  bien_the:
+  - x: 4
+    y: 2
+    z: 3
+    out: '20'
+    s: 5
+    w1: 11
+    w2: 8
+    w3: 9
+  - x: 3
+    y: 5
+    z: 2
+    out: '21'
+    s: 7
+    w1: 17
+    w2: 15
+    w3: 10
+  - x: 6
+    y: 1
+    z: 4
+    out: '30'
+    s: 5
+    w1: 10
+    w2: 6
+    w3: 11
+- id: c03-tn-so-sanh-day
+  loai: trac-nghiem
+  the: c03-bay-so-sanh-day
+  muc: '3.5'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}}, c = {{c}};
+        printf("%d", a > b > c);
+        return 0;
+    }
+  dap_an: '0'
+  sai:
+  - chon: '1'
+    vi_sao: Đó là kết quả nếu C hiểu như toán học ("a > b và b > c"). C tính từng cặp từ trái sang phải.
+  - chon: '{{a}}'
+    vi_sao: '`>` cho ra 0 hoặc 1, không trả về giá trị toán hạng.'
+  - chon: Lỗi biên dịch
+    vi_sao: Phép so sánh liên tiếp vẫn hợp lệ trong C, chỉ là không có nghĩa như trong toán.
+  giai_thich: '`a > b > c` là `(a > b) > c`. `{{a}} > {{b}}` đúng nên bằng 1, rồi `1 > {{c}}` sai nên bằng 0.'
+  bien_the:
+  - a: 5
+    b: 3
+    c: 1
+  - a: 9
+    b: 7
+    c: 2
+  - a: 8
+    b: 4
+    c: 1
+- id: c03-tn-luan-ly-gia-tri
+  loai: trac-nghiem
+  the: c03-luan-ly
+  muc: '3.5'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d", {{a}} && {{b}});
+        return 0;
+    }
+  dap_an: '1'
+  sai:
+  - chon: '{{b}}'
+    vi_sao: '`&&` không trả về toán hạng cuối; nó trả về 1 hoặc 0.'
+  - chon: '{{a}}'
+    vi_sao: '`&&` không trả về toán hạng đầu; nó trả về 1 hoặc 0.'
+  - chon: '0'
+    vi_sao: Cả hai vế khác 0 nên đều là đúng, `&&` cho ra 1.
+  giai_thich: Toán tử `&&` luôn cho ra 1 (đúng) hoặc 0 (sai). Cả {{a}} và {{b}} đều khác 0 nên kết quả là 1, không phải giá trị toán hạng nào.
+  bien_the:
+  - a: 3
+    b: 2
+  - a: 5
+    b: 7
+  - a: 4
+    b: 9
+- id: c03-tn-ngan-mach
+  loai: trac-nghiem
+  the: c03-ngan-mach
+  muc: '3.5'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = 0, b = {{b}};
+        int r = a && b++;
+        printf("%d %d", r, b);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: 0 {{b1}}
+    vi_sao: Đây là kết quả nếu `b++` đã chạy. Vế trái là 0 nên vế phải bị bỏ qua.
+  - chon: 1 {{b}}
+    vi_sao: '`&&` với vế trái bằng 0 luôn cho 0, không thể là 1.'
+  - chon: 1 {{b1}}
+    vi_sao: Vế trái bằng 0 nên cả phép `&&` là 0, và `b++` không chạy.
+  giai_thich: '`a` bằng 0 (sai) nên vế phải `b++` của `&&` bị bỏ qua: r = 0 và b vẫn là {{b}}.'
+  bien_the:
+  - b: 5
+    out: 0 5
+    b1: 6
+  - b: 9
+    out: 0 9
+    b1: 10
+  - b: 2
+    out: 0 2
+    b1: 3
+- id: c03-tn-bitwise
+  loai: trac-nghiem
+  the: c03-bitwise
+  muc: '3.5'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d", {{a}} {{op}} {{b}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{w1}}'
+    vi_sao: Đây là kết quả của một phép bitwise khác trên cùng hai số.
+  - chon: '{{w2}}'
+    vi_sao: Đây là kết quả của một phép bitwise khác trên cùng hai số.
+  - chon: '{{w3}}'
+    vi_sao: Đây là {{a}} + {{b}}; phép bitwise làm từng bit, không phải cộng.
+  giai_thich: 'Viết nhị phân: {{a}} = {{ab}}, {{b}} = {{bb}}. Phép `{{op}}` cho {{out}}.'
+  bien_the:
+  - a: 12
+    op: '&'
+    b: 10
+    out: '8'
+    ab: '1100'
+    bb: '1010'
+    w1: 14
+    w2: 6
+    w3: 22
+  - a: 12
+    op: '|'
+    b: 10
+    out: '14'
+    ab: '1100'
+    bb: '1010'
+    w1: 8
+    w2: 6
+    w3: 22
+  - a: 9
+    op: ^
+    b: 5
+    out: '12'
+    ab: '1001'
+    bb: '101'
+    w1: 1
+    w2: 13
+    w3: 14
+- id: c03-tn-dich-bit
+  loai: trac-nghiem
+  the: c03-dich-bit-not
+  muc: '3.5'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d", {{a}} << {{n}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{w1}}'
+    vi_sao: Đây là {{a}} * {{n}}; dịch trái {{n}} bit là nhân với 2^{{n}}, không nhân với {{n}}.
+  - chon: '{{w2}}'
+    vi_sao: Đây là dịch phải, không phải dịch trái.
+  - chon: '{{w3}}'
+    vi_sao: Đây là {{a}} + {{n}}; `<<` không phải phép cộng.
+  giai_thich: 'Dịch trái {{n}} bit là nhân với 2^{{n}} = {{p}}: {{a}} × {{p}} = {{out}}.'
+  bien_the:
+  - a: 3
+    n: 2
+    out: '12'
+    p: 4
+    w1: 6
+    w2: 0
+    w3: 5
+  - a: 5
+    n: 3
+    out: '40'
+    p: 8
+    w1: 15
+    w2: 0
+    w3: 8
+  - a: 7
+    n: 1
+    out: '14'
+    p: 2
+    w1: 7
+    w2: 3
+    w3: 8
+- id: c03-tn-uu-tien-dich-cong
+  loai: trac-nghiem
+  the: c03-do-uu-tien
+  muc: '3.5'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d", {{a}} << {{b}} + {{c}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{w1}}'
+    vi_sao: Đây là `({{a}} << {{b}}) + {{c}}`. Nhưng `+` ưu tiên hơn `<<`, nên `{{b}} + {{c}}` tính trước.
+  - chon: '{{w2}}'
+    vi_sao: Đây là `({{a}} + {{b}}) << {{c}}`; `+` chỉ nối {{b}} với {{c}}, không phải {{a}} với {{b}}.
+  - chon: '{{w3}}'
+    vi_sao: Đây chỉ là `{{a}} << {{b}}`, bỏ sót phần `+ {{c}}`.
+  giai_thich: '`+` ưu tiên hơn `<<` nên {{b}} + {{c}} = {{bc}} tính trước, rồi {{a}} << {{bc}} = {{out}}.'
+  bien_the:
+  - a: 1
+    b: 2
+    c: 1
+    out: '8'
+    bc: 3
+    w1: 5
+    w2: 6
+    w3: 4
+  - a: 3
+    b: 1
+    c: 2
+    out: '24'
+    bc: 3
+    w1: 8
+    w2: 16
+    w3: 6
+  - a: 2
+    b: 3
+    c: 1
+    out: '32'
+    bc: 4
+    w1: 17
+    w2: 10
+    w3: 16
+- id: c03-tn-dieu-kien-long
+  loai: trac-nghiem
+  the: c03-toan-tu-dieu-kien
+  muc: '3.5'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}}, c = {{c}};
+        int m = a > b ? a : b > c ? b : c;
+        printf("%d", m);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{mx}}'
+    vi_sao: Đây là số lớn nhất, nhưng biểu thức dừng ngay khi a > b mà không so a với c.
+  - chon: '{{mn}}'
+    vi_sao: Đây là số nhỏ nhất, không phải kết quả của biểu thức.
+  - chon: '{{sm}}'
+    vi_sao: Toán tử `?:` chọn một giá trị, không cộng các giá trị.
+  giai_thich: 'Toán tử `?:` kết hợp từ phải sang trái: `a > b ? a : (b > c ? b : c)`. Vì {{a}} > {{b}} đúng nên lấy ngay a = {{a}}, không so với c.'
+  bien_the:
+  - a: 5
+    b: 3
+    c: 9
+    out: '5'
+    mx: 9
+    mn: 3
+    sm: 17
+  - a: 6
+    b: 2
+    c: 7
+    out: '6'
+    mx: 7
+    mn: 2
+    sm: 15
+  - a: 4
+    b: 1
+    c: 8
+    out: '4'
+    mx: 8
+    mn: 1
+    sm: 13
+- id: c03-tn-define-bieu-thuc
+  loai: trac-nghiem
+  the: c03-bay-define-bieu-thuc
+  muc: '3.4'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    #define N {{a}} + {{b}}
+    int main() {
+        printf("%d", N * {{c}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{w1}}'
+    vi_sao: '`#define` chỉ thay chữ, không tự thêm ngoặc quanh `{{a}} + {{b}}`.'
+  - chon: '{{w2}}'
+    vi_sao: Đây là kết quả của phép tính `{{a}} * {{c}} + {{b}}`.
+  - chon: '{{w3}}'
+    vi_sao: Chương trình biên dịch được và in một số; không có lỗi.
+  giai_thich: 'Máy thay chữ `N` thành `{{a}} + {{b}}` nên `N * {{c}}` thành `{{a}} + {{b}} * {{c}}`. Phép nhân tính trước: {{a}} + {{bc}} = {{out}}.'
+  bien_the:
+  - a: 5
+    b: 1
+    c: 2
+    out: '7'
+    bc: 2
+    w1: 12
+    w2: 11
+    w3: Lỗi biên dịch
+  - a: 3
+    b: 4
+    c: 5
+    out: '23'
+    bc: 20
+    w1: 35
+    w2: 19
+    w3: Lỗi biên dịch
+  - a: 2
+    b: 6
+    c: 3
+    out: '20'
+    bc: 18
+    w1: 24
+    w2: 12
+    w3: Lỗi biên dịch
+- id: c03-tn-stack-pham-vi
+  loai: trac-nghiem
+  the: c03-bay-bien-trung-ten
+  muc: '3.3'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}};
+        {
+            int x = {{y}};
+            printf("%d ", x);
+        }
+        printf("%d", x);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{y}} {{y}}'
+    vi_sao: Biến `x` trong khối con chỉ tồn tại trong khối đó; ngoài khối in biến ngoài.
+  - chon: '{{x}} {{x}}'
+    vi_sao: Trong khối con, biến `x` mới che biến ngoài nên in {{y}}.
+  - chon: '{{x}} {{y}}'
+    vi_sao: 'Thứ tự bị đảo: trong khối in biến mới trước, ngoài khối in biến cũ sau.'
+  giai_thich: 'Trong khối con, biến `x` mới ({{y}}) che biến ngoài, nên in {{y}}. Ra khỏi khối, biến mới bị lấy khỏi ngăn xếp và biến ngoài hiện lại: {{x}}.'
+  bien_the:
+  - x: 10
+    y: 20
+    out: 20 10
+  - x: 3
+    y: 8
+    out: 8 3
+  - x: 7
+    y: 1
+    out: 1 7
+- id: c03-dien-ep-kieu
+  loai: dien
+  the: c03-bay-ep-kieu-vi-tri
+  muc: '3.5'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}}, b = {{b}};
+        printf("%.1f", (double)(a / b));
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: Trong ngoặc, `{{a}} / {{b}}` là chia hai số nguyên nên ra {{q}}; ép kiểu sau đó chỉ đổi {{q}} thành {{q}}.0. Kết quả {{out}}.
+  bien_the:
+  - a: 7
+    b: 2
+    out: '3.0'
+    q: 3
+  - a: 9
+    b: 4
+    out: '2.0'
+    q: 2
+  - a: 11
+    b: 3
+    out: '3.0'
+    q: 3
+- id: c03-dien-unsigned-quay-vong
+  loai: dien
+  the: c03-bay-tran-unsigned
+  muc: '3.1'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int main() {
+        unsigned char c = {{c}};
+        c = c + {{k}};
+        printf("%d", c);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: '`c + {{k}}` = {{s}}, vượt quá 255. Số không dấu 8 bit giữ phần dư khi chia cho 256: {{s}} - 256 = {{out}}.'
+  bien_the:
+  - c: 250
+    k: 10
+    out: '4'
+    s: 260
+  - c: 200
+    k: 100
+    out: '44'
+    s: 300
+  - c: 255
+    k: 1
+    out: '0'
+    s: 256
+- id: c03-dien-hieu-ky-tu
+  loai: dien
+  the: c03-ky-tu-la-so
+  muc: '3.1'
+  do_kho: 2
+  nguon: *id001
+  de: 'Chương trình in ra gì? Điền kết quả. (Mã ASCII: A là 65, a là 97, 0 là 48.)'
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d", '{{x}}' - '{{y}}');
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: 'Mã của `{{x}}` trừ mã của `{{y}}`: {{mx}} - {{my}} = {{out}}.'
+  bien_the:
+  - x: z
+    y: a
+    out: '25'
+    mx: 122
+    my: 97
+  - x: '9'
+    y: '0'
+    out: '9'
+    mx: 57
+    my: 48
+  - x: c
+    y: A
+    out: '34'
+    mx: 99
+    my: 65
+- id: c03-dien-bien-trong-khoi
+  loai: dien
+  the: c03-stack-vi-du
+  muc: '3.3'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{a}};
+        {
+            int b = {{k}};
+            a = a + b;
+            printf("%d ", b);
+        }
+        printf("%d", a);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: Trong khối, `a` được gán thêm {{k}} nên bằng {{s}}; `b` chỉ tồn tại trong khối. Ngoài khối, in `a` là {{s}}.
+  bien_the:
+  - a: 10
+    k: 5
+    out: 5 15
+    s: 15
+  - a: 3
+    k: 8
+    out: 8 11
+    s: 11
+  - a: 20
+    k: 7
+    out: 7 27
+    s: 27
+- id: c03-dien-define-bieu-thuc
+  loai: dien
+  the: c03-bay-define-bieu-thuc
+  muc: '3.4'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    #define SQ(n) n * n
+    int main() {
+        printf("%d", SQ({{a}} + {{b}}));
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: '`SQ(n)` được thay chữ thành `n * n`. Ở đây `{{a}} + {{b}}` được chép vào, nên `SQ({{a}} + {{b}})` thành `{{a}} + {{b}} * {{a}} + {{b}}`: {{a}} + {{ab}} + {{b}} = {{out}}.'
+  bien_the:
+  - a: 2
+    b: 3
+    out: '11'
+    ab: 6
+  - a: 1
+    b: 4
+    out: '9'
+    ab: 4
+  - a: 3
+    b: 2
+    out: '11'
+    ab: 6
+- id: c03-dien-enum-ngay
+  loai: dien
+  the: c03-enum-gan-gia-tri
+  muc: '3.1'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    enum Days {sun = {{s}}, mon, tue, wed, thu, fri, sat};
+    int main() {
+        printf("%d", thu);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: 'sun = {{s}}, mon = {{s1}}, tue = {{s2}}, wed = {{s3}}, thu = {{out}}: mỗi hằng hơn hằng trước 1.'
+  bien_the:
+  - s: 1
+    out: '5'
+    s1: 2
+    s2: 3
+    s3: 4
+  - s: 10
+    out: '14'
+    s1: 11
+    s2: 12
+    s3: 13
+  - s: 0
+    out: '4'
+    s1: 1
+    s2: 2
+    s3: 3
+- id: c03-dien-gan-phuc-hop-chuoi
+  loai: dien
+  the: c03-gan-phuc-hop
+  muc: '3.5'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int main() {
+        int x = {{x}};
+        x += {{a}};
+        x *= {{b}};
+        x %= {{c}};
+        x -= {{d}};
+        printf("%d", x);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: x lần lượt là {{x}}, rồi {{x1}} (cộng {{a}}), rồi {{x2}} (nhân {{b}}), rồi {{x3}} (chia lấy dư {{c}}), rồi {{out}} (trừ {{d}}).
+  bien_the:
+  - x: 10
+    a: 5
+    b: 3
+    c: 7
+    d: 2
+    out: '1'
+    x1: 15
+    x2: 45
+    x3: 3
+  - x: 4
+    a: 6
+    b: 2
+    c: 9
+    d: 5
+    out: '-3'
+    x1: 10
+    x2: 20
+    x3: 2
+  - x: 7
+    a: 3
+    b: 4
+    c: 11
+    d: 1
+    out: '6'
+    x1: 10
+    x2: 40
+    x3: 7
+- id: c03-dien-tang-giam-tuan-tu
+  loai: dien
+  the: c03-tang-giam
+  muc: '3.5'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả (hai số, cách nhau một dấu cách).
+  code: |
+    #include <stdio.h>
+    int main() {
+        int k = {{k}}, d;
+        d = k++;
+        d += ++k;
+        printf("%d %d", d, k);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: '`d = k++` cho d = {{k}} (giá trị cũ), k = {{k1}}. `d += ++k`: k tăng trước thành {{k2}}, rồi d = {{k}} + {{k2}} = {{d}}. In d rồi k: {{d}} {{k2}}.'
+  bien_the:
+  - k: 5
+    out: 12 7
+    k1: 6
+    k2: 7
+    d: 12
+  - k: 2
+    out: 6 4
+    k1: 3
+    k2: 4
+    d: 6
+  - k: 9
+    out: 20 11
+    k1: 10
+    k2: 11
+    d: 20
+- id: c03-dien-du-so-chia-am
+  loai: dien
+  the: c03-bay-chia-so-am
+  muc: '3.5'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d", {{a}} % {{b}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: Số dư cùng dấu với số bị chia ({{a}}), dấu của số chia {{b}} không ảnh hưởng. {{a}} = ({{q}}) × ({{b}}) + {{out}}.
+  bien_the:
+  - a: 7
+    b: -3
+    out: '1'
+    q: -2
+  - a: 10
+    b: -4
+    out: '2'
+    q: -2
+  - a: 9
+    b: -5
+    out: '4'
+    q: -1
+- id: c03-tt-cat-so-thuc
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c03-chuyen-doi-kieu
+  muc: '3.5'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    int main() {
+        int a = {{x}};
+        printf("%d", a);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  sai:
+  - chon: '{{r}}'
+    vi_sao: Máy không làm tròn mà cắt bỏ phần thập phân.
+  - chon: '{{x}}'
+    vi_sao: '`%d` in số nguyên; biến `a` kiểu `int` không còn giữ phần thập phân.'
+  - chon: '{{o}}'
+    vi_sao: Máy cắt về phía 0, không đổi dấu hay làm tròn sang phía còn lại.
+  giai_thich: 'Gán số thực cho biến `int` thì phần thập phân bị cắt về phía 0, không làm tròn: {{x}} thành {{out}}.'
+  bien_the:
+  - x: '-3.9'
+    out: '-3'
+    r: -4
+    o: 3
+  - x: '-7.5'
+    out: '-7'
+    r: -8
+    o: 7
+  - x: '4.8'
+    out: '4'
+    r: 5
+    o: -4
+- id: c03-tt-const-gan-lai
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c03-hang
+  muc: '3.4'
+  do_kho: 2
+  nguon: *id001
+  de: Chương trình dưới có biên dịch và chạy được không?
+  code: |
+    #include <stdio.h>
+    int main() {
+        const int N = 5;
+        N = 6;
+        printf("%d", N);
+        return 0;
+    }
+  kiem_tra:
+    kieu: loi-bien-dich
+  dap_an: Không, vì gán lại hằng `const` là lỗi
+  sai:
+  - chon: Được, và in ra 6
+    vi_sao: Hằng `const` không đổi được nên đoạn gán `N = 6` không hợp lệ.
+  - chon: Được, in ra 5
+    vi_sao: Câu lệnh gán lại hằng bị coi là lỗi, chương trình không chạy.
+  - chon: Được, kèm một cảnh báo
+    vi_sao: Gán cho hằng là lỗi biên dịch, không chỉ là cảnh báo.
+  giai_thich: Hằng `const` không đổi giá trị sau khi khai báo; gán lại `N = 6` bị trình biên dịch báo lỗi.
+  khong_doi_so: Câu hỏi về lỗi biên dịch, không có số để đổi.
+- id: c03-tt-define-cham-phay
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c03-hang
+  muc: '3.4'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình dưới in ra gì?
+  code: |
+    #include <stdio.h>
+    #define MAX {{m}};
+    int main() {
+        int x = MAX + {{k}};
+        printf("%d", x);
+        return 0;
+    }
+  dap_an: '{{m}}'
+  sai:
+  - chon: '{{s}}'
+    vi_sao: Nếu MAX không có dấu chấm phẩy thì x = {{m}} + {{k}}. Nhưng dấu chấm phẩy bị chép theo và cắt biểu thức làm đôi.
+  - chon: '{{k}}'
+    vi_sao: x nhận giá trị trước dấu chấm phẩy ({{m}}); phần `+ {{k}}` là câu lệnh riêng.
+  - chon: Lỗi biên dịch
+    vi_sao: '`+ {{k}};` là một câu lệnh hợp lệ (dù vô nghĩa), nên chương trình biên dịch bình thường.'
+  giai_thich: 'Dòng `#define MAX {{m}};` chép cả dấu chấm phẩy vào MAX. Dòng khai báo thành `int x = {{m}}; + {{k}};`: x = {{m}}, còn `+ {{k}};` là một câu lệnh không làm gì cả. Vì vậy x = {{m}}.'
+  bien_the:
+  - m: 15
+    k: 1
+    s: 16
+  - m: 20
+    k: 5
+    s: 25
+  - m: 8
+    k: 2
+    s: 10
+- id: c03-tt-nhi-phan-thap-phan
+  loai: trac-nghiem
+  nhom: thi-thu
+  the: c03-nhi-phan
+  muc: '3.5'
+  do_kho: 1
+  nguon: *id001
+  de: Số nhị phân 00001101 có giá trị thập phân là bao nhiêu?
+  dap_an: '13'
+  sai:
+  - chon: '11'
+    vi_sao: Đây là 8 + 2 + 1; nhưng bit giá trị 2 trong số này là 0, còn bit giá trị 4 là 1.
+  - chon: '15'
+    vi_sao: Đây là 8 + 4 + 2 + 1, sẽ là 00001111. Số đã cho không có bit giá trị 2.
+  - chon: '1101'
+    vi_sao: Đây chỉ là cách đọc các chữ số như hệ 10. Mỗi bit có giá trị 2 mũ vị trí, không phải 10 mũ vị trí.
+  giai_thich: 'Bit 1 ở các vị trí có giá trị 8, 4 và 1: 8 + 4 + 1 = 13.'
+- id: c03-tt-dien-xor
+  loai: dien
+  nhom: thi-thu
+  the: c03-bay-xor-khong-phai-mu
+  muc: '3.5'
+  do_kho: 2
+  nguon:
+    loai: de-cu
+    chi_tiet: Đề HK171, câu 19
+  de: Giá trị của biểu thức dưới là bao nhiêu? Điền kết quả. (Ký hiệu ^ là phép XOR từng bit.)
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d", {{a}} ^ {{b}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: '{{a}} = {{ab}} và {{b}} = {{bb}} trong nhị phân. XOR cho 1 ở bit mà hai số khác nhau: {{rb}} = {{out}}.'
+  bien_the:
+  - a: 12
+    b: 5
+    out: '9'
+    ab: '1100'
+    bb: '101'
+    rb: '1001'
+  - a: 10
+    b: 3
+    out: '9'
+    ab: '1010'
+    bb: '11'
+    rb: '1001'
+  - a: 9
+    b: 6
+    out: '15'
+    ab: '1001'
+    bb: '110'
+    rb: '1111'
+- id: c03-tt-dien-ep-kieu-hon-hop
+  loai: dien
+  nhom: thi-thu
+  the: c03-chuyen-doi-kieu
+  muc: '3.5'
+  do_kho: 3
+  nguon:
+    loai: de-cu
+    chi_tiet: Đề HK171, câu 18
+  de: Giá trị của biểu thức dưới là bao nhiêu? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%g", {{a}} * (int){{b}} + {{c}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: '`(int){{b}}` cắt thành {{ib}}. Rồi {{a}} * {{ib}} = {{p}} (số nguyên), cộng {{c}} được {{out}}.'
+  bien_the:
+  - a: 5
+    b: '2.7'
+    c: '1.5'
+    out: '11.5'
+    ib: 2
+    p: 10
+  - a: 3
+    b: '4.9'
+    c: '0.25'
+    out: '12.25'
+    ib: 4
+    p: 12
+  - a: 4
+    b: '1.2'
+    c: '2.5'
+    out: '6.5'
+    ib: 1
+    p: 4
+- id: c03-tt-dien-char-int
+  loai: dien
+  nhom: thi-thu
+  the: c03-bay-char-tinh-int
+  muc: '3.1'
+  do_kho: 3
+  nguon:
+    loai: de-cu
+    chi_tiet: Đề HK242, câu 4
+  de: Biết char chiếm 1 byte. Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int main() {
+        char a = {{a}};
+        a = (a + {{k}}) % {{m}};
+        printf("%d", a);
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: '`a + {{k}}` được tính trong `int` là {{s}}, không tràn. Rồi {{s}} % {{m}} = {{out}}, vừa trong `char`.'
+  bien_the:
+  - a: 126
+    k: 5
+    m: 5
+    out: '1'
+    s: 131
+  - a: 120
+    k: 10
+    m: 7
+    out: '4'
+    s: 130
+  - a: 100
+    k: 50
+    m: 9
+    out: '6'
+    s: 150
+- id: c03-tt-dien-sizeof-tong
+  loai: dien
+  nhom: thi-thu
+  the: c03-sizeof
+  muc: '3.1'
+  do_kho: 2
+  nguon:
+    loai: de-cu
+    chi_tiet: Đề HK171, câu 17 (mở rộng)
+  de: Máy 64-bit. Chương trình in ra gì? Điền kết quả.
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d", (int)sizeof(int) * {{n}} + (int)sizeof({{t}}));
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: '`int` chiếm 4 byte, `{{t}}` chiếm {{st}} byte. Tính: 4 × {{n}} + {{st}} = {{out}}.'
+  bien_the:
+  - n: 3
+    t: double
+    out: '20'
+    st: 8
+  - n: 5
+    t: char
+    out: '21'
+    st: 1
+  - n: 2
+    t: short
+    out: '10'
+    st: 2
+- id: c03-tt-dien-chia-so-am
+  loai: dien
+  nhom: thi-thu
+  the: c03-bay-chia-so-am
+  muc: '3.5'
+  do_kho: 3
+  nguon: *id001
+  de: Chương trình in ra gì? Điền kết quả (hai số, cách nhau một dấu cách).
+  code: |
+    #include <stdio.h>
+    int main() {
+        printf("%d %d", {{a}} / {{b}}, {{a}} % {{b}});
+        return 0;
+    }
+  dap_an: '{{out}}'
+  giai_thich: 'Thương cắt về phía 0: {{q}}. Số dư cùng dấu số bị chia: {{r}}. Kiểm tra {{q}} × {{b}} + ({{r}}) = {{a}}.'
+  bien_the:
+  - a: -23
+    b: 4
+    out: -5 -3
+    q: -5
+    r: -3
+  - a: -40
+    b: 7
+    out: -5 -5
+    q: -5
+    r: -5
+  - a: -9
+    b: 2
+    out: -4 -1
+    q: -4
+    r: -1
