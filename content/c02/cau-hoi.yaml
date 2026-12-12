@@ -153,7 +153,8 @@
     }
   dap_an: C:\{{d}}\{{f}}
   sai:
-  - chon: C:\\{{d}}\\{{f}}
+  # Trang hiện phương án qua Markdown, nên mỗi dấu \ phải viết đôi để hiện đúng C:\\temp\\new.
+  - chon: C:\\\\{{d}}\\\\{{f}}
     vi_sao: Mỗi `\\` trong mã nguồn chỉ in ra MỘT dấu gạch chéo ngược, không phải hai.
   - chon: C:{{d}}{{f}}
     vi_sao: Dấu gạch chéo ngược do `\\` tạo ra vẫn được in ra, không biến mất.
@@ -717,13 +718,13 @@
   do_kho: 1
   nguon: *id001
   de: 'Để in ra màn hình dấu nháy kép `"` bên trong một chuỗi trong `printf`, ta viết:'
-  dap_an: \"
+  dap_an: '`\"`'
   sai:
-  - chon: '""'
+  - chon: '`""`'
     vi_sao: Hai dấu nháy kép liền nhau làm chuỗi kết thúc sớm, gây lỗi biên dịch.
-  - chon: \\"
+  - chon: '`\\"`'
     vi_sao: '`\\` in một dấu `\`, rồi dấu `"` lại kết thúc chuỗi.'
-  - chon: '%"'
+  - chon: '`%"`'
     vi_sao: Dấu `%` mở một chỉ thị định dạng, không phải cách in dấu nháy kép.
   giai_thich: 'Dấu `\` biến ký tự đứng sau thành ký tự thường (không kết thúc chuỗi): `\"` in một dấu nháy kép.'
 - id: c02-tt-dien-tong-chu-so-ba

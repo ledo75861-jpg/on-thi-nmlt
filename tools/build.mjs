@@ -11,6 +11,7 @@ import { gzipSync } from 'node:zlib';
 import * as esbuild from 'esbuild';
 import * as yaml from 'js-yaml';
 import { docNoiDung, moRongCau } from './lib/noi-dung.mjs';
+import { ghepDe, khoaNguon } from './lib/ghep-de.mjs';
 import { banSang, banToi, tenBanToi } from './lib/hinh.mjs';
 
 // Chép thư mục hình; mỗi file SVG xuất hai bản (sáng và tối) để hình theo nút đổi giao diện.
@@ -138,37 +139,32 @@ for (const ch of chuong) {
     phien_ban: bam(JSON.stringify(du)).slice(0, 10),
   });
   // Kho câu để riêng cho thi thử: không đưa vào phần luyện tập.
-  for (const c of ch.cauHoi.filter((x) => x.nhom === 'thi-thu')) {
-    if (c.loai === 'trac-nghiem') (kho.tn[ch.ma] ??= []).push(xuatCau(c));
-    else kho.dien.push(xuatCau(c));
+  // Chương ngoài phạm vi thi cuối kỳ (trong_pham_vi_thi: false) không đưa vào đề thi thử.
+  if (ch.trong_pham_vi_thi === false) {
+    const bo = ch.cauHoi.filter((x) => x.nhom === 'thi-thu').length + ch.baiCode.filter((x) => x.nhom === 'thi-thu').length;
+    if (bo) console.log(`Thi thử: bỏ ${bo} câu để riêng của ${ch.ma} (chương ngoài phạm vi thi cuối kỳ).`);
+    continue;
   }
-  for (const b of ch.baiCode.filter((x) => x.nhom === 'thi-thu')) kho.tuLuan.push(xuatBai(b));
+  const muc = (x, xuat) => ({ ...xuat, chuong: ch.ma, khoa: khoaNguon(x.nguon) });
+  for (const c of ch.cauHoi.filter((x) => x.nhom === 'thi-thu')) {
+    if (c.loai === 'trac-nghiem') (kho.tn[ch.ma] ??= []).push(muc(c, xuatCau(c)));
+    else kho.dien.push(muc(c, xuatCau(c)));
+  }
+  for (const b of ch.baiCode.filter((x) => x.nhom === 'thi-thu')) kho.tuLuan.push(muc(b, xuatBai(b)));
 }
 index.sort((a, b) => a.so - b.so);
 
-/* ---- Ghép đề thi thử: cố định lúc build, các đề không trùng câu nào ---- */
+/* ---- Ghép đề thi thử: cố định lúc build, các đề không trùng câu nào (luật ở tools/lib/ghep-de.mjs) ---- */
 const tt = cauHinh.thi_thu;
-const xep = (ds) => [...ds].sort((a, b) => bam(a.id).localeCompare(bam(b.id)));
-const quota = tt.trac_nghiem.theo_chuong;
-let soDe = Infinity;
-for (const [ma, n] of Object.entries(quota)) soDe = Math.min(soDe, Math.floor((kho.tn[ma]?.length ?? 0) / n));
-soDe = Math.min(soDe, Math.floor(kho.dien.length / tt.dien.so_cau), Math.floor(kho.tuLuan.length / tt.tu_luan.diem.length));
-if (!Number.isFinite(soDe)) soDe = 0;
-const deThi = [];
-const tnXep = Object.fromEntries(Object.keys(quota).map((ma) => [ma, xep(kho.tn[ma] ?? [])]));
-// Câu điền và tự luận chia lần lượt cho các đề (xếp theo chương trước) để mỗi đề có nhiều chương.
-const dienXep = [...kho.dien].sort((a, b) => a.id.localeCompare(b.id));
-const tuLuanXep = [...kho.tuLuan].sort((a, b) => a.do_kho - b.do_kho || a.id.localeCompare(b.id));
-for (let k = 0; k < soDe; k++) {
-  const tn = Object.entries(quota).flatMap(([ma, n]) => tnXep[ma].slice(k * n, k * n + n));
-  const dien = dienXep.filter((_, i) => i % soDe === k).slice(0, tt.dien.so_cau);
-  const tl = tuLuanXep.filter((_, i) => i % soDe === k).slice(0, tt.tu_luan.diem.length);
-  deThi.push({ so: k + 1, tn: tn.map((c) => c.id), dien: dien.map((c) => c.id), tu_luan: tl.map((b) => b.id) });
-}
-const tatCaCauThi = Object.values(kho.tn).flat().concat(kho.dien);
+const ghep = ghepDe(kho, tt);
+const deThi = ghep.de;
+for (const c of ghep.canhBao) console.warn('⚠ Thi thử: ' + c);
+console.log(`Thi thử: ${deThi.length} đề. Phần giới hạn số đề: ${ghep.gioiHan.join('; ')}.`);
+const boKhoa = ({ chuong: _c, khoa: _k, ...x }) => x;
+const tatCaCauThi = Object.values(kho.tn).flat().concat(kho.dien).map(boKhoa);
 writeFileSync(
   join(DIST, 'data', 'thi-thu.json'),
-  JSON.stringify({ cau_hinh: tt, de: deThi, cau: tatCaCauThi, bai: kho.tuLuan }),
+  JSON.stringify({ cau_hinh: tt, de: deThi, cau: tatCaCauThi, bai: kho.tuLuan.map(boKhoa) }),
 );
 writeFileSync(
   join(DIST, 'data', 'index.json'),
