@@ -118,6 +118,11 @@ Quy tắc (script kiểm những gì kiểm được; phần còn lại người
   Chú thích chỉ nằm ở `chu_thich`, **không vẽ lại chú thích bên trong file hình**.
 - **Nhãn trong hình dùng đúng tên như trong chữ** (và đúng thuật ngữ slide), và hình vẽ đủ mọi phần
   mà chữ nhắc tới. Chữ nói "ba phần Khởi động, Thân, Điều khiển" thì hình phải có ba khối mang đúng ba tên đó.
+- **Hình SVG phải đọc rõ ở cả nền sáng và nền tối.** Build tạo sẵn bản tối cho mỗi hình, trang hiện bản
+  khớp nút đổi giao diện (tools/lib/hinh.mjs). Viết hình theo một trong ba kiểu: nét và chữ dùng
+  `currentColor`; hoặc có khối `@media (prefers-color-scheme: dark) {...}` trong `<style>`; hoặc màu viết cứng
+  nằm trong bảng `BANG_TOI`. Màu cứng ngoài bảng, dấu `&` hay `<` chưa viết thành `&amp;` `&lt;` thì script báo lỗi.
+  Chữ trong hình không được tràn ra ngoài khung `viewBox` (sẽ bị cắt).
 - **Thẻ khái niệm mở đầu bằng một câu hỏi đời thường** mà khái niệm đó trả lời, rồi mới tới định nghĩa.
   Ví dụ: "Muốn máy làm một việc 100 lần mà không phải viết 100 dòng thì làm thế nào?"
 - `output` là kết quả của gcc 64-bit. Script chạy gcc, clang và trình chạy của trang; khác nhau là lỗi.

@@ -133,7 +133,18 @@ export function veThe(t, { tenMuc } = {}) {
           h('div', { html: md(k.giai_thich) }),
           k.nguon ? h('div.nguon', 'Nguồn: ' + k.nguon) : null,
         );
-      if (k.hinh !== undefined) return h('figure', h('img', { src: k.hinh, alt: k.chu_thich, loading: 'lazy' }), h('figcaption', k.chu_thich));
+      if (k.hinh !== undefined)
+        return h(
+          'figure',
+          // Hai bản hình (sáng/tối); CSS chỉ hiện bản khớp với giao diện đang chọn.
+          k.hinh_toi
+            ? [
+                h('img.hinh-sang', { src: k.hinh, alt: k.chu_thich, loading: 'lazy' }),
+                h('img.hinh-toi', { src: k.hinh_toi, alt: k.chu_thich, loading: 'lazy' }),
+              ]
+            : h('img', { src: k.hinh, alt: k.chu_thich, loading: 'lazy' }),
+          h('figcaption', k.chu_thich),
+        );
       if (k.code !== undefined) return h('div.khoi', khoiCodeDayDu(k));
       return khoiMd(k.md);
     }),
